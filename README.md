@@ -29,4 +29,4 @@ Para añadir una tanda: crear `datos/tandas/tanda-NN.json` con el mismo formato 
 | `js/interfaz/` | Pantallas |
 | `pruebas/` | Pruebas automáticas (`npm test`) |
 
-App de aficionado, sin relación con ningún club. Los escudos son dibujos genéricos propios.
+App de aficionado, sin relación con ningún club. Los escudos reales son solo los de dominio público (Milan, Inter y Bayern) y siguen siendo marcas de sus clubes; el resto son dibujos genéricos propios.
