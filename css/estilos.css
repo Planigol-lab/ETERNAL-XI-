@@ -270,3 +270,14 @@ fieldset { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; display: grid;
 .normas { margin: 24px 0 4px; } .notas-torneo { columns: 2; margin: 0; padding: 0; list-style: none; font-size: .9rem; }
 .previa { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 14px 0 16px; text-align: center; } .previa div { display: grid; justify-items: center; gap: 4px; } .previa span, .previa small { color: var(--suave); }
 @media (min-width: 740px) { .clasificacion .ancho { display: table-cell; } .grupos { grid-template-columns: 1fr 1fr; } .grupos .ancho { display: none; } .avanzar { max-width: 520px; } }
+.pestanas button { flex: 1 1 auto; font-size: .92rem; }
+.premios { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+.premios li { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 14px 12px; border-radius: 14px; background: var(--panel); }
+.premios h3 { margin: 0; color: var(--acento); } .premios div { display: grid; gap: 6px; } .premios .avatar { width: 56px; height: 56px; }
+.premios b, .premios small { display: block; line-height: 1.25; overflow-wrap: anywhere; } .premios small { color: var(--suave); }
+.premios p { margin: auto 0 0; font-weight: 600; font-size: .92rem; }
+.datos { display: grid; gap: 12px; margin: 0; } .datos dt { font-size: .85rem; color: var(--suave); } .datos dd { margin: 0; font-weight: 600; }
+.enlace { min-height: 44px; padding: 0; border: 0; background: none; color: var(--acento); font-weight: 600; text-align: left; text-decoration: underline; }
+#contenido .goleadores { margin-top: 0; } #contenido .columnas { margin-top: 0; }
+@media (min-width: 740px) { .premios div { grid-template-columns: auto 1fr; align-items: center; } #contenido > .panel { margin-bottom: 20px; } }
+@media (min-width: 740px) { .columnas > section.panel + section.panel { margin-top: 0; } }

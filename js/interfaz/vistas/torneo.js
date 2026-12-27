@@ -1,8 +1,8 @@
 import { CONFIG } from '../../config.js';
 import { crearMotor } from '../../motor/index.js';
-import { DESEMPATES, FORMATOS, SORTEOS, calcular, explicar, goleadoresTorneo, golesPartido, jugarJornada, jugarPartido, jugarTodo, ordinal } from '../../torneos/index.js';
+import { DESEMPATES, FORMATOS, SORTEOS, calcular, estadisticasTorneo, explicar, golesPartido, jugarJornada, jugarPartido, jugarTodo, ordinal } from '../../torneos/index.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
-import { avisar, esc, nota3, porcentaje } from '../util.js';
+import { avisar, decimal, esc, nota3, porcentaje } from '../util.js';
 import { equipoTorneo } from './torneos.js';
 
 // Pestaña y jornada que se estaban viendo en cada torneo.
@@ -32,7 +32,7 @@ export function torneo(raiz, contexto, id) {
     return;
   }
   const { formato } = t.config;
-  const pestanas = [['partidos', 'Partidos'], ...(formato === 'copa' ? [] : [['tabla', formato === 'liga' ? 'Tabla' : 'Grupos']]), ...(formato === 'liga' ? [] : [['cuadro', 'Cuadro']]), ['goles', 'Goleadores']];
+  const pestanas = [['partidos', 'Partidos'], ...(formato === 'copa' ? [] : [['tabla', formato === 'liga' ? 'Tabla' : 'Grupos']]), ...(formato === 'liga' ? [] : [['cuadro', 'Cuadro']]), ['datos', 'Estadísticas']];
   const visto = vistos.get(id) ?? { pestana: 'partidos', jornada: Math.max(0, e.actual < 0 ? e.jornadas.length - 1 : e.actual), ultimo: null };
   vistos.set(id, visto);
 
@@ -55,12 +55,27 @@ export function torneo(raiz, contexto, id) {
   };
   const escudoDe = (idEquipo, n) => (idEquipo ? escudo(mapa.get(idEquipo), n) : `<span class="hueco" style="width:${n}px;height:${n}px"></span>`);
 
+  // --- Premios ---
+  const jugadorDe = (g) => ({ x: mapa.get(g.equipo), j: mapa.get(g.equipo).titulares.find((y) => y.id === g.id) });
+  function premios(s) {
+    const tarjeta = (titulo, ganadores, dato) => {
+      if (!ganadores.length) return '';
+      const quien = ganadores.length > 3
+        ? `<b>Empate entre ${ganadores.length} jugadores</b>`
+        : ganadores.map((g) => { const { x, j } = jugadorDe(g); return `<div>${avatar(j, x)}<span><b>${esc(j.nombre)}</b><small>${esc(x.nombre)}</small></span></div>`; }).join('');
+      return `<li><h3>${titulo}</h3>${quien}<p>${dato(ganadores[0])}</p></li>`;
+    };
+    const lista = tarjeta('Máximo goleador', s.maximosGoleadores, (g) => `${g.goles} ${g.goles === 1 ? 'gol' : 'goles'}`)
+      + tarjeta('Trofeo Zamora', s.zamora, (g) => `${decimal(g.media)} goles encajados por partido`);
+    return lista && `<ul class="premios">${lista}</ul>`;
+  }
+
   // --- Cabecera: podio o botones para avanzar ---
   function pintarCabecera() {
     if (e.terminado) {
       const { campeon, subcampeon, terceros } = e.podio;
       const puesto = (ids, n, texto) => (ids.length ? `<li class="p${n}">${ids.map((x) => `<div>${escudo(mapa.get(x), n === 1 ? 60 : 44)}<b>${esc(mapa.get(x).nombreCorto)}</b><small>${esc(mapa.get(x).temporada)}</small></div>`).join('')}<span>${texto}</span></li>` : '');
-      $('#cabecera').innerHTML = `<ol class="podio" aria-label="Podio">${puesto([subcampeon], 2, 'Subcampeón')}${puesto([campeon], 1, 'Campeón')}${puesto(terceros, 3, terceros.length > 1 ? 'Semifinalistas' : 'Tercero')}</ol>`;
+      $('#cabecera').innerHTML = `<ol class="podio" aria-label="Podio">${puesto([subcampeon], 2, 'Subcampeón')}${puesto([campeon], 1, 'Campeón')}${puesto(terceros, 3, terceros.length > 1 ? 'Semifinalistas' : 'Tercero')}</ol>${premios(estadisticasTorneo(t, e))}`;
       return;
     }
     const j = e.jornadas[e.actual];
@@ -114,13 +129,27 @@ export function torneo(raiz, contexto, id) {
       ${e.cuadro.tercero ? `<section class="tercero"><h2>Tercer puesto</h2>${cruceHtml(e.cuadro.tercero)}</section>` : ''}`;
   }
 
-  function pintarGoleadores() {
-    const lista = goleadoresTorneo(t, e).slice(0, CONFIG.torneos.maximosGoleadores);
-    $('#contenido').innerHTML = lista.length ? `<section class="panel"><ol class="goleadores">${lista.map((g) => {
-      const x = mapa.get(g.equipo);
-      const j = x.titulares.find((y) => y.id === g.id);
-      return `<li>${avatar(j, x)}<span class="fila-texto"><b>${esc(j.nombre)}</b><small>${esc(x.nombre)}</small></span><span class="goles"><b>${g.goles}</b><small>${g.goles === 1 ? 'gol' : 'goles'}</small></span></li>`;
-    }).join('')}</ol></section>` : '<p class="vacio">Todavía no hay goles.</p>';
+  function pintarEstadisticas() {
+    const s = estadisticasTorneo(t, e);
+    if (!s.partidos) {
+      $('#contenido').innerHTML = '<p class="vacio">Juega algún partido para ver las estadísticas.</p>';
+      return;
+    }
+    const fila = (g, dato, texto) => {
+      const { x, j } = jugadorDe(g);
+      return `<li>${avatar(j, x)}<span class="fila-texto"><b>${esc(j.nombre)}</b><small>${esc(x.nombre)}</small></span><span class="goles"><b>${dato}</b><small>${texto}</small></span></li>`;
+    };
+    const partido = (p) => `<button class="enlace" data-partido="${p.id}">${esc(mapa.get(p.a).nombre)} ${p.golesA}-${p.golesB} ${esc(mapa.get(p.b).nombre)}</button>`;
+    const { maximosGoleadores, maximosPorteros } = CONFIG.torneos;
+    $('#contenido').innerHTML = `${e.terminado ? '' : `<h2>Así van los premios</h2>${premios(s)}`}
+      <section class="panel"><h2>Datos del torneo</h2><dl class="datos">
+        <div><dt>Goles</dt><dd>${s.goles} en ${s.partidos} ${s.partidos === 1 ? 'partido' : 'partidos'} (${decimal(s.media)} de media)</dd></div>
+        <div><dt>Mejor ataque</dt><dd>${s.mejorAtaque.length > 3 ? `Empate entre ${s.mejorAtaque.length} equipos` : s.mejorAtaque.map((x) => esc(mapa.get(x.equipo).nombre)).join(', ')} (${decimal(s.mejorAtaque[0].media)} goles por partido)</dd></div>
+        ${s.mayorGoleada ? `<div><dt>Mayor goleada</dt><dd>${partido(s.mayorGoleada)}</dd></div>` : ''}
+        ${s.masGoles ? `<div><dt>Partido con más goles</dt><dd>${partido(s.masGoles)}</dd></div>` : ''}</dl></section>
+      <div class="columnas"><section class="panel"><h2>Goleadores</h2>${s.goleadores.length ? `<ol class="goleadores">${s.goleadores.slice(0, maximosGoleadores).map((g) => fila(g, g.goles, g.goles === 1 ? 'gol' : 'goles')).join('')}</ol>` : '<p>Todavía no hay goles.</p>'}</section>
+      <section class="panel"><h2>Porteros menos goleados</h2><ol class="goleadores">${s.porteros.slice(0, maximosPorteros).map((g) => fila(g, decimal(g.media), `${g.encajados} en ${g.pj} PJ · ${g.aCero} a cero`)).join('')}</ol>
+        <p class="ayuda">El Zamora es para el portero con menos goles encajados por partido. Para optar hay que haber jugado al menos ${s.minimoZamora} ${s.minimoZamora === 1 ? 'partido' : 'partidos'}. Cuenta la prórroga, pero no los penaltis.</p></section></div>`;
   }
 
   function pintarNormas() {
@@ -186,7 +215,7 @@ export function torneo(raiz, contexto, id) {
 
   function pintarContenido() {
     raiz.querySelectorAll('[data-pestana]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.pestana === visto.pestana));
-    ({ partidos: pintarPartidos, tabla: pintarTabla, cuadro: pintarCuadro, goles: pintarGoleadores })[visto.pestana]();
+    ({ partidos: pintarPartidos, tabla: pintarTabla, cuadro: pintarCuadro, datos: pintarEstadisticas })[visto.pestana]();
   }
   function pintar() {
     pintarCabecera();

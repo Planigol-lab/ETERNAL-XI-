@@ -4,4 +4,5 @@
 //   jugarPartido / jugarJornada / jugarTodo (torneo) -> torneo nuevo
 export { DESEMPATES, FORMATOS, SORTEOS, configInicial, equiposEnCuadro, explicar, ordinal, validarConfig } from './formato.js';
 export { sortear, validarSorteo } from './sorteo.js';
+export { estadisticasTorneo } from './estadisticas.js';
 export { calcular, crearTorneo, goleadoresTorneo, golesPartido, jugarJornada, jugarPartido, jugarTodo } from './torneo.js';

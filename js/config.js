@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.3.0' },
+  app: { nombre: 'Eternal XI', version: '0.3.1' },
 
   notas: {
     minima: 1,
@@ -47,6 +47,8 @@ export const CONFIG = {
     minimoEquipos: 2,
     maximoEquipos: 64,
     maximosGoleadores: 20,
+    maximosPorteros: 10,
+    zamoraMinimo: 0.6, // parte de los partidos del equipo que más ha jugado que hace falta para optar al Zamora
     // Valores con los que empieza un torneo nuevo.
     porDefecto: {
       vueltasLiga: 1, vueltasCopa: 1, finalUnica: true, tercerPuesto: false, ventajaCampo: false, sorteo: 'azar',

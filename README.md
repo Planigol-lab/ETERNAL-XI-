@@ -7,7 +7,7 @@ Web app para enfrentar equipos históricos de fútbol desde el año 2000. Funcio
 ## Estado
 - **Fase 1, aprobada:** fichas con once ideal, notas explicadas, buscador, cara a cara, goleadores, simulador, fotos con sus créditos, ajustes del motor y copia de seguridad.
 - **Fase 2, aprobada:** los 16 equipos, editor de equipos y jugadores, equipos propios e imágenes desde el dispositivo.
-- **Fase 3, construida:** torneos de liguilla, eliminatorias o grupos con eliminatorias, con sorteo al azar, por bombos o manual, calendario, clasificación, cuadro, podio, goleadores e historial.
+- **Fase 3, construida:** torneos de liguilla, eliminatorias o grupos con eliminatorias, con sorteo al azar, por bombos o manual, calendario, clasificación, cuadro, podio, máximo goleador, trofeo Zamora, estadísticas e historial.
 - Fase 4: apuestas ficticias. Fase 5: pulido, instalación (PWA) y más equipos.
 
 ## Notas
