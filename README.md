@@ -9,7 +9,7 @@ Web app para enfrentar clubes de fútbol desde el año 2000 y selecciones de tod
 - **Fase 2, aprobada:** los 16 equipos, editor de equipos y jugadores, equipos propios e imágenes desde el dispositivo.
 - **Fase 3, aprobada:** torneos de liguilla, eliminatorias o grupos con eliminatorias, con sorteo al azar, por bombos o manual, calendario, clasificación, cuadro, podio, máximo goleador, trofeo Zamora, estadísticas e historial.
 - **Fase 4, aprobada:** apuestas con monedas ficticias (1X2, campeón, finalista, tercer puesto y clasificado de grupo), con cuotas calculadas al simular el torneo 10.000 veces.
-- **Fase 5, construida:** 53 equipos (32 clubes y 21 selecciones, desde Hungría 1954 hasta España 2026), app instalable en la pantalla de inicio, funciona sin conexión y avisa de las versiones nuevas.
+- **Fase 5, aprobada:** 53 equipos (32 clubes y 21 selecciones, desde Hungría 1954 hasta España 2026), app instalable en la pantalla de inicio, funciona sin conexión y avisa de las versiones nuevas.
 - **Portada nueva:** a pantalla completa, con jugadores modernos y clásicos que se turnan, y rótulo propio.
 
 ## Notas
