@@ -324,5 +324,38 @@
   "licenciaUrl": "",
   "origen": "",
   "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Hungría",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "hungria.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Inglaterra",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "inglaterra.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Países Bajos",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "paises-bajos.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
  }
 ]

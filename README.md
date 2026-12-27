@@ -2,20 +2,20 @@
 
 **Abrir la app:** https://planigol-lab.github.io/ETERNAL-XI-/
 
-Web app para enfrentar clubes y selecciones históricos de fútbol desde el año 2000. Funciona en el navegador del iPhone y el iPad, sin servidor, y guarda los datos solo en el dispositivo.
+Web app para enfrentar clubes de fútbol desde el año 2000 y selecciones de todas las épocas. Funciona en el navegador del iPhone y el iPad, sin servidor, y guarda los datos solo en el dispositivo.
 
 ## Estado
 - **Fase 1, aprobada:** fichas con once ideal, notas explicadas, buscador, cara a cara, goleadores, simulador, fotos con sus créditos, ajustes del motor y copia de seguridad.
 - **Fase 2, aprobada:** los 16 equipos, editor de equipos y jugadores, equipos propios e imágenes desde el dispositivo.
 - **Fase 3, aprobada:** torneos de liguilla, eliminatorias o grupos con eliminatorias, con sorteo al azar, por bombos o manual, calendario, clasificación, cuadro, podio, máximo goleador, trofeo Zamora, estadísticas e historial.
 - **Fase 4, aprobada:** apuestas con monedas ficticias (1X2, campeón, finalista, tercer puesto y clasificado de grupo), con cuotas calculadas al simular el torneo 10.000 veces.
-- **Fase 5, construida:** 41 equipos (32 clubes y 9 selecciones), app instalable en la pantalla de inicio, funciona sin conexión y avisa de las versiones nuevas.
+- **Fase 5, construida:** 53 equipos (32 clubes y 21 selecciones, desde Hungría 1954 hasta España 2026), app instalable en la pantalla de inicio, funciona sin conexión y avisa de las versiones nuevas.
 
 ## Notas
 Cada jugador recibe de 1 a 10 en cuatro criterios: rendimiento (40 %), importancia en el equipo (25 %), nivel frente a los mejores de su puesto (20 %) y títulos y premios (15 %). La nota del equipo es la media de sus 11 titulares. Son valoraciones propias, no datos oficiales.
 
 ## Datos
-La plantilla, los dorsales, el entrenador y los títulos de los 41 equipos están contrastados con Wikipedia. Un equipo nuevo sin contrastar se marca como "pendiente de verificar". Lo que se edita en la app se guarda solo en el dispositivo.
+La plantilla, los dorsales, el entrenador y los títulos de los 53 equipos están contrastados con Wikipedia. Un equipo nuevo sin contrastar se marca como "pendiente de verificar". Lo que se edita en la app se guarda solo en el dispositivo.
 
 Para añadir una tanda: crear `datos/tandas/tanda-NN.json` con el mismo formato que `tanda-01.json`, apuntarla en `datos/indice.json` y ejecutar `npm run validar`. Las selecciones llevan `"tipo": "seleccion"` y un solo año en `temporada`.
 

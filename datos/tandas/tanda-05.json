@@ -241,6 +241,7 @@
     {
      "id": "paulo-sergio",
      "nombre": "Paulo Sérgio",
+     "nombreCampo": "Paulo Sérgio",
      "posicion": "ED",
      "dorsal": 13,
      "nacionalidad": "Brasil",
@@ -844,6 +845,7 @@
     {
      "id": "rui-costa",
      "nombre": "Rui Costa",
+     "nombreCampo": "Rui Costa",
      "posicion": "MCO",
      "dorsal": 10,
      "nacionalidad": "Portugal",
@@ -1166,6 +1168,7 @@
     {
      "id": "luis-garcia-sanz",
      "nombre": "Luis García",
+     "nombreCampo": "Luis García",
      "posicion": "ED",
      "dorsal": 10,
      "nacionalidad": "España",
@@ -2133,6 +2136,7 @@
     {
      "id": "kim-min-jae",
      "nombre": "Kim Min-jae",
+     "nombreCampo": "Kim",
      "posicion": "DFC",
      "dorsal": 3,
      "nacionalidad": "Corea del Sur",
@@ -2147,6 +2151,7 @@
     {
      "id": "mario-rui",
      "nombre": "Mário Rui",
+     "nombreCampo": "Mário Rui",
      "posicion": "LI",
      "dorsal": 6,
      "nacionalidad": "Portugal",
@@ -2326,6 +2331,7 @@
     {
      "id": "juan-jesus",
      "nombre": "Juan Jesus",
+     "nombreCampo": "Juan Jesus",
      "posicion": "DFC",
      "dorsal": 5,
      "nacionalidad": "Brasil",

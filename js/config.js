@@ -11,7 +11,7 @@ export const CONFIG = {
     pesos: { rendimiento: 0.40, importancia: 0.25, comparacion: 0.20, titulos: 0.15 },
   },
 
-  equipos: { titulares: 11, minimoSuplentes: 5, primerAnio: 2000 },
+  equipos: { titulares: 11, minimoSuplentes: 5, primerAnio: 2000, primerAnioSelecciones: 1930 },
 
   motor: {
     activo: 'v1',

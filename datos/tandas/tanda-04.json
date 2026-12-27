@@ -408,6 +408,7 @@
     {
      "id": "jorge-costa",
      "nombre": "Jorge Costa",
+     "nombreCampo": "Jorge Costa",
      "posicion": "DFC",
      "dorsal": 2,
      "nacionalidad": "Portugal",
@@ -507,6 +508,7 @@
     {
      "id": "carlos-alberto",
      "nombre": "Carlos Alberto",
+     "nombreCampo": "Carlos Alberto",
      "posicion": "DC",
      "dorsal": 19,
      "nacionalidad": "Brasil",
@@ -565,6 +567,7 @@
     {
      "id": "pedro-emanuel",
      "nombre": "Pedro Emanuel",
+     "nombreCampo": "Pedro Emanuel",
      "posicion": "DFC",
      "dorsal": 3,
      "nacionalidad": "Portugal",
@@ -2129,6 +2132,7 @@
     {
      "id": "alex-sandro",
      "nombre": "Alex Sandro",
+     "nombreCampo": "Alex Sandro",
      "posicion": "LI",
      "dorsal": 12,
      "nacionalidad": "Brasil",

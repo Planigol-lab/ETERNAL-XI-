@@ -19,7 +19,7 @@ function repetidos(lista) {
 }
 
 function validarTemporada({ temporada: t, tipo }) {
-  if (tipo === 'seleccion') return /^\d{4}$/.test(t ?? '') && Number(t) >= CONFIG.equipos.primerAnio ? null : `el año "${t}" de una selección debe escribirse como 2010 y no ser anterior a ${CONFIG.equipos.primerAnio}`;
+  if (tipo === 'seleccion') return /^\d{4}$/.test(t ?? '') && Number(t) >= CONFIG.equipos.primerAnioSelecciones ? null : `el año "${t}" de una selección debe escribirse como 2010 y no ser anterior a ${CONFIG.equipos.primerAnioSelecciones}`;
   const m = /^(\d{4})-(\d{2})$/.exec(t ?? '');
   if (!m) return `la temporada "${t}" debe escribirse como 2008-09`;
   if ((Number(m[1]) + 1) % 100 !== Number(m[2])) return `la temporada "${t}" no son dos años seguidos`;

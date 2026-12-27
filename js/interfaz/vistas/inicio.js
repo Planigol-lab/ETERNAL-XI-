@@ -16,7 +16,7 @@ export function inicio(raiz, { equipos, almacen }) {
         <span class="nombre">Bergkamp</span><span class="nombre">Ronaldo</span>
       </div>
       <div class="portada-texto"><h1>¿Quién ganaría?</h1>
-        <p>Los grandes clubes y selecciones desde el año 2000, por fin en el mismo campo.</p>
+        <p>Los grandes clubes desde el año 2000 y las selecciones de todos los tiempos, por fin en el mismo campo.</p>
         <div class="acciones"><a class="boton principal" href="#/cara-a-cara">Jugar un cara a cara</a><a class="boton" href="#/torneos">Torneos</a></div></div>
     </section>
     ${enJuego.length ? `<section><h2>Torneos en juego</h2><ul class="lista">${enJuego.map((t) => filaTorneo(t, equipos)).join('')}</ul></section>` : ''}

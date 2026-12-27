@@ -451,6 +451,7 @@
     {
      "id": "roque-junior",
      "nombre": "Roque Júnior",
+     "nombreCampo": "Roque Júnior",
      "posicion": "DFC",
      "dorsal": 4,
      "nacionalidad": "Brasil",
@@ -580,6 +581,7 @@
     {
      "id": "juninho-paulista",
      "nombre": "Juninho Paulista",
+     "nombreCampo": "Juninho Paulista",
      "posicion": "MCO",
      "dorsal": 19,
      "nacionalidad": "Brasil",

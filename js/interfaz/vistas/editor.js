@@ -17,7 +17,8 @@ const temporadas = Array.from({ length: 28 }, (_, i) => {
   const inicio = CONFIG.equipos.primerAnio - 1 + i;
   return `${inicio}-${String((inicio + 1) % 100).padStart(2, '0')}`;
 }).reverse();
-const anios = temporadas.map((t) => String(Number(t.slice(0, 4)) + 1));
+const ultimoAnio = Number(temporadas[0].slice(0, 4)) + 1;
+const anios = Array.from({ length: ultimoAnio - CONFIG.equipos.primerAnioSelecciones + 1 }, (_, i) => String(ultimoAnio - i));
 const opciones = (lista, elegida) => lista.map(([v, t]) => `<option value="${esc(v)}"${v === elegida ? ' selected' : ''}>${esc(t)}</option>`).join('');
 
 const original = (contexto, id) => contexto.originales.crudos.find((e) => e.id === id);
@@ -122,7 +123,7 @@ export function editar(raiz, contexto, id) {
       const i = Math.max(0, (e.tipo ? anios : temporadas).indexOf(e.temporada));
       if (value === 'seleccion') e.tipo = value;
       else delete e.tipo;
-      e.temporada = (e.tipo ? anios : temporadas)[i];
+      e.temporada = (e.tipo ? anios : temporadas)[i] ?? temporadas.at(-1);
     } else e[name] = value.trimStart();
     cambiar(e);
     if (name === 'tipo') { pintarDatos(); $('[name=tipo]').focus({ preventScroll: true }); }
