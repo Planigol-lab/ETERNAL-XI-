@@ -61,7 +61,8 @@ function mostrar() {
 }
 
 async function leerJson(ruta) {
-  const r = await fetch(ruta);
+  // Pregunta siempre si hay versión nueva: GitHub Pages deja usar la guardada durante 10 minutos.
+  const r = await fetch(ruta, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`No se ha podido descargar ${ruta}.`);
   return r.json();
 }
