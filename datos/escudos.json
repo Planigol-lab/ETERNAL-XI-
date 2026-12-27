@@ -38,5 +38,82 @@
   "licencia": "Public domain",
   "licenciaUrl": "",
   "origen": "https://commons.wikimedia.org/wiki/File:Inter_Old_Logo_(2007-2014).svg"
+ },
+ {
+  "club": "Real Madrid",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "real-madrid-1920.png",
+  "autor": "Desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Real_emblem_5.png",
+  "nota": "Escudo histórico de 1920"
+ },
+ {
+  "club": "Arsenal",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "arsenal-1949.png",
+  "autor": "Desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Arsenal_F.C._crest_(1949%E2%80%932002).png",
+  "nota": "Escudo histórico, usado de 1949 a 2002"
+ },
+ {
+  "club": "FC Barcelona",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "barcelona.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Manchester United",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "manchester-united.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Manchester City",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "manchester-city.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Chelsea",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "chelsea.png",
+  "autor": "Eternal XI, con un león de Wikimedia Commons",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Lion.svg",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Liverpool",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "liverpool.png",
+  "autor": "Eternal XI, con el ave de Basque mapping, recoloreada",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "origen": "https://commons.wikimedia.org/wiki/File:Liver_bird.svg",
+  "nota": "Dibujo propio, no es el escudo oficial"
  }
 ]

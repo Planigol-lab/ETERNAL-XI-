@@ -6,10 +6,10 @@ export function creditos(raiz, { equipos }) {
   for (const e of equipos) for (const j of e.plantilla) if (j.foto && !j.imagen && !vistos.has(j.id)) vistos.set(j.id, [j, e]);
   const lista = [...vistos.values()].sort(([x], [y]) => x.nombre.localeCompare(y.nombre, 'es'));
   const escudos = [...new Map(equipos.filter((e) => e.escudo && !e.imagen).map((e) => [e.escudo.archivo, e])).values()].sort((a, b) => a.club.localeCompare(b.club, 'es'));
-  const licencia = (f) => `Autor: ${esc(f.autor)}<br>Licencia: ${f.licenciaUrl ? `<a href="${esc(f.licenciaUrl)}" target="_blank" rel="noopener">${esc(f.licencia)}</a>` : esc(f.licencia)} · <a href="${esc(f.origen)}" target="_blank" rel="noopener">Ver original</a>`;
+  const licencia = (f) => `Autor: ${esc(f.autor)}<br>Licencia: ${f.licenciaUrl ? `<a href="${esc(f.licenciaUrl)}" target="_blank" rel="noopener">${esc(f.licencia)}</a>` : esc(f.licencia)}${f.origen ? ` · <a href="${esc(f.origen)}" target="_blank" rel="noopener">Ver original</a>` : ''}`;
   raiz.innerHTML = `<a class="volver" href="#/ajustes">‹ Ajustes</a><h1>Créditos de las imágenes</h1>
     ${escudos.length ? `<h2>Escudos</h2><p>Los escudos son marcas de sus clubes. Aquí solo sirven para identificar a cada equipo: esta app no es oficial ni tiene relación con ellos.</p>
-    <ul class="lista rejilla">${escudos.map((e) => `<li class="credito">${escudo(e, 42)}<span class="fila-texto"><b>${esc(e.club)}</b><small>${licencia(e.escudo)}</small></span></li>`).join('')}</ul><h2>Fotos</h2>` : ''}
+    <ul class="lista rejilla">${escudos.map((e) => `<li class="credito">${escudo(e, 42)}<span class="fila-texto"><b>${esc(e.club)}</b><small>${e.escudo.nota ? `${esc(e.escudo.nota)}<br>` : ''}${licencia(e.escudo)}</small></span></li>`).join('')}</ul><h2>Fotos</h2>` : ''}
     ${lista.length ? `<p>Fotos de licencia libre de Wikimedia Commons, recortadas y reducidas para la app. Pueden ser de otra época o de otro equipo. Los recortes conservan la licencia de su original.</p>
     <ul class="lista rejilla">${lista.map(([j, e]) => `<li class="credito">${avatar(j, e)}<span class="fila-texto"><b>${esc(j.nombre)}</b>
       <small>${licencia(j.foto)}</small></span></li>`).join('')}</ul>`

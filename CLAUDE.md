@@ -24,7 +24,7 @@
 - Guía para "titulos": triplete 9,7-10; Liga + Champions 9,5-10; Liga + Copa 8,5-9; liga invicta 8,4-8,8; más si hay premios individuales, menos para suplentes.
 - El once va en el orden de puestos de `js/datos/formaciones.js` (portero primero, defensa de derecha a izquierda).
 - El mismo jugador usa el mismo `id` en todos sus equipos.
-- Escudos reales (pedidos por el usuario): solo los de dominio público en Wikimedia Commons, en `datos/escudos.json` (club y temporadas) e `imagenes/escudos/`, con crédito. Hoy: Milan, Inter y Bayern. Con derechos y por tanto NO: Real Madrid, Barcelona (libre solo en EE. UU.), United, City, Chelsea, Liverpool y Arsenal; esos usan el genérico o la imagen que ponga el usuario. Nada de fotos con derechos. Imágenes del usuario: solo en su dispositivo.
+- Escudos (pedidos por el usuario): en `datos/escudos.json` (club y temporadas) e `imagenes/escudos/`, con crédito. Reales de dominio público en Commons: Milan, Inter y Bayern. Históricos de dominio público: Real Madrid (1920) y Arsenal (1949-2002). Dibujos propios con símbolos de la ciudad o heráldicos, sin copiar el oficial y con `nota` que lo avisa: Barcelona, United, City, Chelsea y Liverpool. Los oficiales actuales de esos siete tienen derechos: NO publicarlos (el del Barça de 1910, protegido en España hasta 2057). El usuario puede poner los suyos. Nada de fotos con derechos. Imágenes del usuario: solo en su dispositivo.
 
 ## Especificación pendiente
 - **Fase 5:** pulido, PWA instalable, más equipos.

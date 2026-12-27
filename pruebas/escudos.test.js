@@ -7,11 +7,14 @@ import { claveClub, montarEquipos } from '../js/datos/equipos.js';
 const escudos = leerJson('datos/escudos.json');
 const carpeta = new URL('../imagenes/escudos/', import.meta.url);
 
-test('cada escudo existe, es de dominio público y tiene crédito', () => {
+test('cada escudo existe, es libre o dibujo propio y tiene crédito', () => {
   for (const e of escudos) {
     assert.ok(existsSync(new URL(e.archivo, carpeta)), e.archivo);
-    assert.equal(e.licencia, 'Public domain');
-    assert.ok(e.autor && e.origen.startsWith('https://commons.wikimedia.org/'));
+    assert.ok(['Public domain', 'CC BY-SA 4.0', 'Dibujo propio'].includes(e.licencia), e.archivo);
+    assert.ok(e.autor);
+    // Un dibujo propio avisa de que no es el escudo oficial; lo demás enlaza a su original.
+    if (e.licencia === 'Dibujo propio') assert.match(e.nota, /no es el escudo oficial/);
+    else assert.ok(e.origen.startsWith('https://commons.wikimedia.org/'));
   }
   assert.deepEqual(readdirSync(carpeta).sort(), escudos.map((e) => e.archivo).sort());
 });
@@ -23,7 +26,8 @@ test('cada equipo lleva el escudo de su temporada y la imagen del usuario se res
   assert.equal(de('bayern-2019-20').escudo.archivo, 'bayern-2017.png');
   assert.equal(de('inter-2009-10').escudo.archivo, 'inter-2007.png');
   assert.equal(de('milan-2006-07').imagen, 'mia');
-  assert.equal(de('chelsea-2004-05').escudo, null);
+  assert.equal(de('chelsea-2004-05').escudo.archivo, 'chelsea.png');
+  assert.ok(lista.every((e) => e.escudo), 'todos los equipos originales tienen escudo');
 });
 
 test('el escudo puesto a un club vale para todas sus temporadas, salvo que un equipo tenga el suyo', () => {
