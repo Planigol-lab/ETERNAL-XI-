@@ -1,5 +1,5 @@
 {
- "version": "09a95a1bcce3",
+ "version": "1aa3a6eef393",
  "base": {
   "css/estilos.css": "e355745c758067e3f3f525e48eff2f435dd3fa93b89dd0a3d08283e581e76004",
   "datos/escudos.json": "b7888aafa4aeef9106943940ff36baf2c40ff9b509ee236ba6698fb905033e1e",
@@ -12,11 +12,11 @@
   "datos/tandas/tanda-05.json": "d7195794f14491cdee7f484bd32fcbe7f6ec9dc7cc1cefa219a2467ae29a6a3e",
   "datos/tandas/tanda-06.json": "f89fb20c6572b952138beac5b09a7a863e340763f423e99d7dcf55f2ac876b02",
   "datos/tandas/tanda-07.json": "ad0de1379fea442d113269fa5b01635b916e490595186495bd15cf13c533c105",
-  "iconos/icono-180.png": "ecb27c570fcb1f7df4e881d72f82d8726046d6ada8d99b7cfb515dec07500c91",
-  "iconos/icono-192.png": "78407686a7f90100e94f9e6939be546d2618a9aef22dc7acb79e2358480b48e7",
-  "iconos/icono-512.png": "3aee89f6142f504ad99ef08f4ec28419ea64a9ba37ed1c2bedc445bb63ddbb57",
-  "iconos/icono.svg": "2e3ad6e45e5b0ce228ded2eb0d92551335834b9f67354c088209b953fe272c2c",
-  "index.html": "23fea827ba5d6a684f390ac62807cf5b8637c436988315ea2821ccdbf80f9a1f",
+  "iconos/app-180.png": "9453bdf67acc1cdda1e08298dcb1b6e1dbcc117a20f7b085188aff0b327aeec3",
+  "iconos/app-192.png": "0d395db16c41440e99ae0c2a678128d91f9630af248c898e0bacf182a034ce48",
+  "iconos/app-512-recortable.png": "0c07d611e7e590dc472c853aa45a553eabfd40064558502bacb3317b6012551b",
+  "iconos/app-512.png": "9122597d58b82b00b270acdf5aff690faa614114ec511c20f08f907578453db3",
+  "index.html": "f96c9d4534dfc955794cbb2c5e55b7009c8675f85b9ad4fd643d6f58a90ade03",
   "js/app.js": "1b6c8d18a3af84ab2aba48af25bb2ae01b6b9debb14a83c6342d0710f7bae7b8",
   "js/apuestas/calculo.js": "a74a817c982ed5e567de08c7d24f92c5f55d8565a3c117be2ee2735e50655a0b",
   "js/apuestas/index.js": "243cd0304ba83d2241b967b3382cc24f67e3d885072023bbda09dcdfdef31eef",
@@ -66,7 +66,7 @@
   "js/torneos/simulador.js": "913cc4df2eab7cc908fae7b56efff58fe52729b3fd8b6d36217e153f1d4de6b0",
   "js/torneos/sorteo.js": "839f78dd0b123d6278b01ce0a9c947d82abaf6dc5d8b4aa3a23d5f7b434867d8",
   "js/torneos/torneo.js": "7d396d6de7e5b5afeef744ec00d5b9858b59c51f327b4e973b671e362c4eec3e",
-  "manifest.webmanifest": "9959cd5700de46edda474568d058662bc4971d6663390ea5340ef44ea8468b91"
+  "manifest.webmanifest": "af6dc900831dfa2996099e280760833364ffbe30dc0d3bd191e23c460c55eacb"
  },
  "imagenes": {
   "imagenes/escudos/ajax.png": "0f970a57892d685a62c42f19aceed5c780d92afe23e2ba59d1d2288d6f8cb721",
