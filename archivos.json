@@ -1,5 +1,5 @@
 {
- "version": "53d5ff03fefe",
+ "version": "09a95a1bcce3",
  "base": {
   "css/estilos.css": "e355745c758067e3f3f525e48eff2f435dd3fa93b89dd0a3d08283e581e76004",
   "datos/escudos.json": "b7888aafa4aeef9106943940ff36baf2c40ff9b509ee236ba6698fb905033e1e",
@@ -32,7 +32,7 @@
   "js/datos/formaciones.js": "1dad892f02c0d23cdbee9d56700fce26168b819c954fe6398133b070a033ae90",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
   "js/datos/notas.js": "9c63339c40f719431ca443339ddfe163a9a6a8e7228b4aa8c7efdcac78a29206",
-  "js/datos/portada.js": "5b4059b0d186ae9cdcab1e234f904f03549bbc885d7081144b9f7a3215e0c885",
+  "js/datos/portada.js": "81e5cda108a2b97cb232aa0e6a87bf1422bbc09239f38298b6502f7fe2b9bbd8",
   "js/datos/validador.js": "dcbd4e301d59e8e094cb72a9d292e1c20e2d0068d24be6c4869496146014dd3c",
   "js/guardado/almacen.js": "4da985eaf47ee2dca3ed51e3c1596cc5084167e273871932c74bf22e5dab9d17",
   "js/guardado/imagenes.js": "1a955bac2bc687376b7fe0aa09128e20fb9631a8b1cd49134daedf7ed2f96c6d",
@@ -846,6 +846,6 @@
   "imagenes/portada/mbappe.webp": "826fbcce37637c10c4bcc17f53791679ef2231eba5dc76fbb9b3cf8abf23c264",
   "imagenes/portada/messi.webp": "c783664f9e2b6f2652f3accbd60d978e5f06ec142e0b1e42ae8eb8581a68974d",
   "imagenes/portada/rivellino.webp": "f52659aee6d4dbf34fdced967ed6c4142640ee6467351ee448cbb1935a159e62",
-  "imagenes/portada/ronaldo.webp": "fea3e6b262ced6748e59b8d5db13cb04630c081a1966e21103680fe04f958b94"
+  "imagenes/portada/ronaldo.webp": "8f313e85181a9a4f9aa6d39b3655aacfe1232abec33fe6e8a7f73ff407a972fb"
  }
 }
