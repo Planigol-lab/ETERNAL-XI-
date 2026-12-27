@@ -1,5 +1,5 @@
 {
- "version": "cbd20c12524a",
+ "version": "f700b7343b20",
  "base": {
   "css/estilos.css": "686d49a979f9f437d4ac0a311e2f3aacd981c5a99cbd93361b993682cdb7730d",
   "datos/escudos.json": "bbd3a473b9c48209699771528c247019c941ff742e1940e8e8bc8388e04ccf5a",
@@ -26,12 +26,12 @@
   "js/apuestas/mercados/resultado.js": "fb40dbe92b3c20a880dd8a06a34186652b99ad061e8aacafeb32b9f5ad4b11c9",
   "js/apuestas/mercados/tercero.js": "99b1a0f41822df88def2bd9a0d60effa95742599f126b3877c54b48762279fe3",
   "js/apuestas/trabajador.js": "de29f336ac384255732be22a9c5081e81d9bf66bda5e7b442d684cb0dd320a8e",
-  "js/config.js": "5e382ab1448d1e441a08afeb5754993b9077326781bcbd1f8d2e847643544b4f",
+  "js/config.js": "822328c6b15a6c863666f785f2d8a8c09beeeeb481e9607d660dfd0ab69e0423",
   "js/datos/equipos.js": "f1fe9b19a1a72395a910526b2bebe965a4ba3c337672cbd6d6b128bfd5fe1e6d",
   "js/datos/formaciones.js": "564bf2776b8a2da0a9fb5423b17fdd073e678f3b6d77019f49c546a6bae98d26",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
   "js/datos/notas.js": "9c63339c40f719431ca443339ddfe163a9a6a8e7228b4aa8c7efdcac78a29206",
-  "js/datos/portada.js": "d8e26ac4ffc362700703b847448890157101fed829ceabadbd3a861c42e49ca6",
+  "js/datos/portada.js": "5953ef43cd8c4bf36dcf6a5d494d67c29b7c6c0db9df24b60b8e62259748ac89",
   "js/datos/validador.js": "dcbd4e301d59e8e094cb72a9d292e1c20e2d0068d24be6c4869496146014dd3c",
   "js/guardado/almacen.js": "4da985eaf47ee2dca3ed51e3c1596cc5084167e273871932c74bf22e5dab9d17",
   "js/guardado/imagenes.js": "1a955bac2bc687376b7fe0aa09128e20fb9631a8b1cd49134daedf7ed2f96c6d",
@@ -1389,16 +1389,17 @@
   "imagenes/jugadores/zakaria-labyad.jpg": "18b796c148c03026290d16488ae552be446f1332c30bbca4004ed16dc784227e",
   "imagenes/jugadores/zeljko-kalac.jpg": "fc30b0d05e35be2ad4ffa7f8fea0cfc4a593a70de2e9aca870ad52b5d50deec0",
   "imagenes/jugadores/zinedine-zidane.jpg": "1c755fabf7b0526037f6db11d8c76a3d652189fcf0fe2b426708494c29b89b1e",
-  "imagenes/portada/beckenbauer.webp": "ec204d827acc0e58dfbdefe2b521fce248d68bbed233a6029a80bbf3de86a308",
   "imagenes/portada/bergkamp.webp": "4a661f1790e96adb0539b724ec8e43efc6c0c2c00bb0f28b6223920b767bb7c0",
+  "imagenes/portada/cannavaro.webp": "9795da0085ae534c3a834a478d7263134265b64e0376ec39765637b152479099",
   "imagenes/portada/cristiano.webp": "9ac936b3fce5fb6ab7afe314835623e9d7028f2f97c4f874b8911fd082549b83",
-  "imagenes/portada/cruyff.webp": "04bcafb8bea9b03dacdef1998c39b5672652d9bf1a847d7798c2244a4863281f",
   "imagenes/portada/haaland.webp": "d609b8f5dca329ae8584d8815d85fca5af3a39a8a3807fbc7c341265047cd61a",
   "imagenes/portada/humo.webp": "9ac7917908741811b44fe143ec04615c92bd8eef014ad4df5b1ac2e5cdbe20c5",
+  "imagenes/portada/kaka.webp": "8db84a4673395411dba2acb28d7cd8e61c31cfe9adea4d15e5bf8aab1983f1ed",
   "imagenes/portada/lamine-yamal.webp": "89b7013c3f9a7529ff7d295e5313bd7e62b4c75bb576b890a46acf807c9926db",
   "imagenes/portada/mbappe.webp": "826fbcce37637c10c4bcc17f53791679ef2231eba5dc76fbb9b3cf8abf23c264",
   "imagenes/portada/messi.webp": "c783664f9e2b6f2652f3accbd60d978e5f06ec142e0b1e42ae8eb8581a68974d",
   "imagenes/portada/ronaldo.webp": "8f313e85181a9a4f9aa6d39b3655aacfe1232abec33fe6e8a7f73ff407a972fb",
-  "imagenes/portada/shevchenko.webp": "b8bc2082ee2230e5abdf46bd0e32f3c4968750c376d1a8b46b9031c049f04b80"
+  "imagenes/portada/shevchenko.webp": "b8bc2082ee2230e5abdf46bd0e32f3c4968750c376d1a8b46b9031c049f04b80",
+  "imagenes/portada/zidane.webp": "81af8e3b80b29eb4e276130e210bcb271e8fcaf6dd724b0f08cad79f30f0a0c2"
  }
 }
