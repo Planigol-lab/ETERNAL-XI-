@@ -1,5 +1,5 @@
 {
- "version": "99f16888315d",
+ "version": "cbd20c12524a",
  "base": {
   "css/estilos.css": "686d49a979f9f437d4ac0a311e2f3aacd981c5a99cbd93361b993682cdb7730d",
   "datos/escudos.json": "bbd3a473b9c48209699771528c247019c941ff742e1940e8e8bc8388e04ccf5a",
@@ -26,12 +26,12 @@
   "js/apuestas/mercados/resultado.js": "fb40dbe92b3c20a880dd8a06a34186652b99ad061e8aacafeb32b9f5ad4b11c9",
   "js/apuestas/mercados/tercero.js": "99b1a0f41822df88def2bd9a0d60effa95742599f126b3877c54b48762279fe3",
   "js/apuestas/trabajador.js": "de29f336ac384255732be22a9c5081e81d9bf66bda5e7b442d684cb0dd320a8e",
-  "js/config.js": "b5b815fa40730cf9dede4f2e8fd7c29095b2d9a35d0912764648df2d92fb3fdb",
+  "js/config.js": "5e382ab1448d1e441a08afeb5754993b9077326781bcbd1f8d2e847643544b4f",
   "js/datos/equipos.js": "f1fe9b19a1a72395a910526b2bebe965a4ba3c337672cbd6d6b128bfd5fe1e6d",
   "js/datos/formaciones.js": "564bf2776b8a2da0a9fb5423b17fdd073e678f3b6d77019f49c546a6bae98d26",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
   "js/datos/notas.js": "9c63339c40f719431ca443339ddfe163a9a6a8e7228b4aa8c7efdcac78a29206",
-  "js/datos/portada.js": "81e5cda108a2b97cb232aa0e6a87bf1422bbc09239f38298b6502f7fe2b9bbd8",
+  "js/datos/portada.js": "d8e26ac4ffc362700703b847448890157101fed829ceabadbd3a861c42e49ca6",
   "js/datos/validador.js": "dcbd4e301d59e8e094cb72a9d292e1c20e2d0068d24be6c4869496146014dd3c",
   "js/guardado/almacen.js": "4da985eaf47ee2dca3ed51e3c1596cc5084167e273871932c74bf22e5dab9d17",
   "js/guardado/imagenes.js": "1a955bac2bc687376b7fe0aa09128e20fb9631a8b1cd49134daedf7ed2f96c6d",
@@ -1398,7 +1398,7 @@
   "imagenes/portada/lamine-yamal.webp": "89b7013c3f9a7529ff7d295e5313bd7e62b4c75bb576b890a46acf807c9926db",
   "imagenes/portada/mbappe.webp": "826fbcce37637c10c4bcc17f53791679ef2231eba5dc76fbb9b3cf8abf23c264",
   "imagenes/portada/messi.webp": "c783664f9e2b6f2652f3accbd60d978e5f06ec142e0b1e42ae8eb8581a68974d",
-  "imagenes/portada/rivellino.webp": "f52659aee6d4dbf34fdced967ed6c4142640ee6467351ee448cbb1935a159e62",
-  "imagenes/portada/ronaldo.webp": "8f313e85181a9a4f9aa6d39b3655aacfe1232abec33fe6e8a7f73ff407a972fb"
+  "imagenes/portada/ronaldo.webp": "8f313e85181a9a4f9aa6d39b3655aacfe1232abec33fe6e8a7f73ff407a972fb",
+  "imagenes/portada/shevchenko.webp": "b8bc2082ee2230e5abdf46bd0e32f3c4968750c376d1a8b46b9031c049f04b80"
  }
 }
