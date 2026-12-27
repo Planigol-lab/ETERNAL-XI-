@@ -1,0 +1,42 @@
+[
+ {
+  "club": "AC Milan",
+  "desde": "1998-99",
+  "hasta": "2026-27",
+  "archivo": "milan.png",
+  "autor": "AC Milan",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Logo_of_AC_Milan.svg"
+ },
+ {
+  "club": "Bayern de Múnich",
+  "desde": "2002-03",
+  "hasta": "2016-17",
+  "archivo": "bayern-2002.png",
+  "autor": "FC Bayern München",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Logo_FC_Bayern_M%C3%BCnchen_(2002%E2%80%932017).svg"
+ },
+ {
+  "club": "Bayern de Múnich",
+  "desde": "2017-18",
+  "hasta": "2023-24",
+  "archivo": "bayern-2017.png",
+  "autor": "FC Bayern München",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:FC_Bayern_M%C3%BCnchen_logo_(2017).svg"
+ },
+ {
+  "club": "Inter de Milán",
+  "desde": "2007-08",
+  "hasta": "2013-14",
+  "archivo": "inter-2007.png",
+  "autor": "FC Internazionale Milano",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Inter_Old_Logo_(2007-2014).svg"
+ }
+]

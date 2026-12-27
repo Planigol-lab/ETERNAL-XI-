@@ -63,7 +63,7 @@ export function editar(raiz, contexto, id) {
   const tieneCambiosGuardados = esOriginal && Object.hasOwn(almacen.datos.misEquipos, id);
 
   const verImagenes = () => new Map([...imagenes.mapa, ...Object.entries(borrador.imagenes)]);
-  const preparado = () => prepararEquipo(borrador.equipo, originales.fotos, verImagenes());
+  const preparado = () => prepararEquipo(borrador.equipo, originales.fotos, verImagenes(), originales.escudos);
 
   raiz.innerHTML = `
     <a class="volver" href="${borrador.nuevo ? '#/equipos' : `#/equipo/${esc(id)}`}">‹ Volver</a>

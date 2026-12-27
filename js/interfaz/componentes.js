@@ -11,9 +11,10 @@ function colorTexto(hex) {
 }
 
 let contador = 0;
-// Escudo genérico propio: no imita ningún escudo oficial.
+// Imagen del usuario, escudo real de uso libre o, si no hay, uno genérico.
 export function escudo(equipo, tamano = 48) {
-  if (equipo.imagen) return `<img class="escudo propio" src="${esc(equipo.imagen)}" width="${tamano}" height="${Math.round(tamano * 1.15)}" alt="">`;
+  const imagen = equipo.imagen ?? (equipo.escudo && `imagenes/escudos/${equipo.escudo.archivo}`);
+  if (imagen) return `<img class="escudo propio" src="${esc(imagen)}" width="${tamano}" height="${Math.round(tamano * 1.15)}" alt="">`;
   const [c1, c2] = equipo.colores;
   const id = `recorte${contador++}`;
   const dibujos = {

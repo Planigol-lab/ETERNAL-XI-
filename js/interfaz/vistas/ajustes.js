@@ -34,7 +34,7 @@ export function ajustes(raiz, contexto) {
         <button type="button" class="boton" data-restaurar>Restaurar originales</button>
       </form>
     </section></div>
-    <a class="boton" href="#/creditos">Créditos de las fotos</a>
+    <a class="boton" href="#/creditos">Créditos de las imágenes</a>
     <p class="ayuda">${esc(CONFIG.app.nombre)} ${esc(CONFIG.app.version)}. App de aficionado, sin relación con ningún club. Las notas son opiniones y los escudos son dibujos propios.</p>`;
 
   raiz.querySelectorAll('[data-tema-elegido]').forEach((x) => x.addEventListener('click', () => {

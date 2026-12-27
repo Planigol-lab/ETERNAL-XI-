@@ -24,7 +24,7 @@
 - Guía para "titulos": triplete 9,7-10; Liga + Champions 9,5-10; Liga + Copa 8,5-9; liga invicta 8,4-8,8; más si hay premios individuales, menos para suplentes.
 - El once va en el orden de puestos de `js/datos/formaciones.js` (portero primero, defensa de derecha a izquierda).
 - El mismo jugador usa el mismo `id` en todos sus equipos.
-- Nada de escudos oficiales ni fotos con derechos. Imágenes del usuario: solo en su dispositivo.
+- Escudos reales (pedidos por el usuario): solo los de dominio público en Wikimedia Commons, en `datos/escudos.json` (club y temporadas) e `imagenes/escudos/`, con crédito. Hoy: Milan, Inter y Bayern. Con derechos y por tanto NO: Real Madrid, Barcelona (libre solo en EE. UU.), United, City, Chelsea, Liverpool y Arsenal; esos usan el genérico o la imagen que ponga el usuario. Nada de fotos con derechos. Imágenes del usuario: solo en su dispositivo.
 
 ## Especificación pendiente
 - **Fase 3, torneos:** nombre y N equipos (mínimo 2). Liguilla, eliminatorias, o grupos + eliminatorias. Editable: grupos, clasificados, mejores terceros, ida o ida y vuelta, puntos, desempates, final única, tercer puesto. Sorteo aleatorio, por bombos según nota o manual. Exenciones a los mejores, explicadas. Bloquear configuraciones imposibles. Avanzar por partido, jornada o hasta el final. Calendario, clasificación, cuadro y podio. Varios torneos, duplicar, historial. Probar con 2, 3, 5, 8, 16 y 20 equipos.

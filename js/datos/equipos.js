@@ -3,7 +3,10 @@ import { notaDesdeValoracion, notaEquipo } from './notas.js';
 import { validarEquipos } from './validador.js';
 import { combinarEquipos } from './mis-equipos.js';
 
-export function prepararEquipo(crudo, fotos = {}, imagenes = new Map()) {
+// Escudo real que usaba el club esa temporada, si lo hay de uso libre.
+const buscarEscudo = (escudos, { club, temporada }) => escudos.find((e) => e.club === club && temporada >= e.desde && temporada <= e.hasta) ?? null;
+
+export function prepararEquipo(crudo, fotos = {}, imagenes = new Map(), escudos = []) {
   const plantilla = crudo.plantilla.map((j) => ({ ...j, foto: fotos[j.id] ?? null, imagen: imagenes.get(`${crudo.id}/${j.id}`) ?? null, nota: j.nota ?? notaDesdeValoracion(j.valoracion) }));
   const porId = new Map(plantilla.map((j) => [j.id, j]));
   const titulares = crudo.once.map((id) => porId.get(id));
@@ -11,6 +14,7 @@ export function prepararEquipo(crudo, fotos = {}, imagenes = new Map()) {
   return {
     ...crudo,
     imagen: imagenes.get(crudo.id) ?? null,
+    escudo: buscarEscudo(escudos, crudo),
     plantilla,
     titulares,
     suplentes,
@@ -28,11 +32,12 @@ export async function cargarOriginales(leerJson) {
   if (errores.length) throw new Error(`Los datos de equipos tienen errores: ${errores.join(' · ')}`);
   // Sin fotos la app funciona igual: se ven las iniciales.
   const fotos = await leerJson('datos/fotos.json').catch(() => ({}));
-  return { crudos, fotos };
+  const escudos = await leerJson('datos/escudos.json').catch(() => []);
+  return { crudos, fotos, escudos };
 }
 
-export function montarEquipos({ crudos, fotos }, misEquipos, imagenes) {
-  return combinarEquipos(crudos, misEquipos).map((e) => prepararEquipo(e, fotos, imagenes));
+export function montarEquipos({ crudos, fotos, escudos }, misEquipos, imagenes) {
+  return combinarEquipos(crudos, misEquipos).map((e) => prepararEquipo(e, fotos, imagenes, escudos));
 }
 
 const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
