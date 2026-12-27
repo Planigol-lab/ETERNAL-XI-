@@ -1,15 +1,23 @@
-// Todo lo que se guarda en el dispositivo pasa por aquí.
+// Ajustes, partidos y equipos propios: todo lo que se guarda como texto en el dispositivo pasa por aquí.
+// Las imágenes van aparte, en imagenes.js, porque ocupan más.
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 1;
+export const VERSION_DATOS = 2;
 
-const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {} }, caraACara: {}, historial: [] });
+const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {} }, caraACara: {}, historial: [], misEquipos: {} });
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+// Convierte datos de versiones anteriores al formato actual, sin perder nada.
+function migrar(d) {
+  if (esObjeto(d) && d.version === 1) return { ...d, version: 2, misEquipos: {} };
+  return d;
+}
 
 function esValido(d) {
   return esObjeto(d) && d.version === VERSION_DATOS && esObjeto(d.ajustes) && esObjeto(d.ajustes.motor)
     && ['auto', 'claro', 'oscuro'].includes(d.ajustes.tema)
-    && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido);
+    && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido)
+    && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto);
 }
 
 const esPartido = (p) => esObjeto(p) && [p.fecha, p.a, p.b, p.semilla].every((v) => typeof v === 'string')
@@ -22,21 +30,27 @@ export function crearAlmacen(soporte) {
   try {
     const texto = soporte.getItem(CLAVE);
     if (texto) {
-      const leido = JSON.parse(texto);
+      const leido = migrar(JSON.parse(texto));
       if (esValido(leido)) datos = leido;
-      else throw new Error('formato no reconocido');
+      else {
+        // Se aparta lo ilegible en vez de machacarlo.
+        soporte.setItem(`${CLAVE}-dañado`, texto);
+        throw new Error('formato no reconocido');
+      }
     }
   } catch {
     aviso = 'No se pudieron leer los datos guardados y se ha empezado de cero.';
   }
 
+  // Devuelve false, sin cambiar nada, si el dispositivo no deja guardar.
   function guardar(cambios) {
-    datos = { ...datos, ...cambios };
+    const nuevos = { ...datos, ...cambios };
     try {
-      soporte.setItem(CLAVE, JSON.stringify(datos));
+      soporte.setItem(CLAVE, JSON.stringify(nuevos));
+      datos = nuevos;
       return true;
     } catch {
-      return false; // sin espacio o navegación privada
+      return false;
     }
   }
 
@@ -44,12 +58,14 @@ export function crearAlmacen(soporte) {
     get datos() { return datos; },
     aviso,
     guardar,
-    exportar: () => JSON.stringify({ app: 'eternal-xi', exportado: new Date().toISOString(), datos }, null, 2),
-    importar(texto) {
+    exportar: (imagenes = {}) => JSON.stringify({ app: 'eternal-xi', exportado: new Date().toISOString(), datos, imagenes }),
+    // Comprueba una copia sin tocar nada todavía.
+    leerCopia(texto) {
       let copia;
       try { copia = JSON.parse(texto); } catch { throw new Error('El archivo no es una copia válida.'); }
-      if (copia?.app !== 'eternal-xi' || !esValido(copia.datos)) throw new Error('El archivo no es una copia de Eternal XI o está dañado.');
-      if (!guardar(copia.datos)) throw new Error('No hay espacio para guardar la copia en este dispositivo.');
+      const nuevos = migrar(copia?.datos);
+      if (copia?.app !== 'eternal-xi' || !esValido(nuevos)) throw new Error('El archivo no es una copia de Eternal XI o está dañado.');
+      return { datos: nuevos, imagenes: esObjeto(copia.imagenes) ? copia.imagenes : {} };
     },
     borrar: () => guardar(inicial()),
   };

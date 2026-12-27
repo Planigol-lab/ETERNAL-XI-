@@ -15,15 +15,16 @@ test('exportar e importar conserva todo', () => {
   const a = crearAlmacen(memoria());
   a.guardar({ historial: [partido], ajustes: { tema: 'oscuro', motor: {} } });
   const b = crearAlmacen(memoria());
-  b.importar(a.exportar());
-  assert.deepEqual(b.datos, a.datos);
+  const copia = b.leerCopia(a.exportar({ x: 'data:image/png;base64,AA==' }));
+  assert.deepEqual(copia.datos, a.datos);
+  assert.deepEqual(copia.imagenes, { x: 'data:image/png;base64,AA==' });
 });
 
 test('una copia dañada se rechaza sin perder lo que había', () => {
   const a = crearAlmacen(memoria());
   a.guardar({ historial: [partido] });
   for (const malo of ['hola', '{}', '{"app":"eternal-xi","datos":{"version":1}}', '{"app":"eternal-xi","datos":{"version":1,"ajustes":{"tema":"auto","motor":{}},"caraACara":{},"historial":[{}]}}']) {
-    assert.throws(() => a.importar(malo));
+    assert.throws(() => a.leerCopia(malo));
   }
   assert.equal(a.datos.historial.length, 1);
 });
@@ -36,4 +37,20 @@ test('si lo guardado está dañado, empieza de cero y avisa', () => {
 
 test('si no hay espacio, lo dice en vez de fallar', () => {
   assert.equal(crearAlmacen({ getItem: () => null, setItem: () => { throw new Error('lleno'); } }).guardar({}), false);
+});
+
+test('los datos de la versión 1 se conservan al actualizar la app', () => {
+  const m = memoria();
+  const v1 = { version: 1, ajustes: { tema: 'oscuro', motor: {} }, caraACara: { a: 'x' }, historial: [partido] };
+  m.setItem('eternal-xi', JSON.stringify(v1));
+  const a = crearAlmacen(m);
+  assert.equal(a.aviso, null);
+  assert.deepEqual(a.datos, { ...v1, version: 2, misEquipos: {} });
+  assert.deepEqual(a.leerCopia(JSON.stringify({ app: 'eternal-xi', datos: v1 })).datos.historial, [partido]);
+});
+
+test('si falla el guardado, los datos en memoria no cambian', () => {
+  const a = crearAlmacen({ getItem: () => null, setItem: () => { throw new Error('lleno'); } });
+  a.guardar({ misEquipos: { x: {} } });
+  assert.deepEqual(a.datos.misEquipos, {});
 });

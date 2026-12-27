@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.1.0' },
+  app: { nombre: 'Eternal XI', version: '0.2.0' },
 
   notas: {
     minima: 1,

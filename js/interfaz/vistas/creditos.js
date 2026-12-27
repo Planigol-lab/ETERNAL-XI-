@@ -3,7 +3,7 @@ import { avatar } from '../componentes.js';
 
 export function creditos(raiz, { equipos }) {
   const vistos = new Map();
-  for (const e of equipos) for (const j of e.plantilla) if (j.foto && !vistos.has(j.id)) vistos.set(j.id, [j, e]);
+  for (const e of equipos) for (const j of e.plantilla) if (j.foto && !j.imagen && !vistos.has(j.id)) vistos.set(j.id, [j, e]);
   const lista = [...vistos.values()].sort(([x], [y]) => x.nombre.localeCompare(y.nombre, 'es'));
   raiz.innerHTML = `<a class="volver" href="#/ajustes">‹ Ajustes</a><h1>Créditos de las fotos</h1>
     ${lista.length ? `<p>Fotos de licencia libre de Wikimedia Commons, recortadas y reducidas para la app. Pueden ser de otra época o de otro equipo. Los recortes conservan la licencia de su original.</p>

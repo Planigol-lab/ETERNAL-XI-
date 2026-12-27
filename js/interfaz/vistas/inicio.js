@@ -19,7 +19,7 @@ export function inicio(raiz, { equipos, almacen }) {
         const extra = p.penaltis ? ` (pen. ${p.penaltis.a}-${p.penaltis.b})` : p.prorroga ? ' (prórroga)' : '';
         const golesA = p.golesA + (p.prorroga?.a ?? 0);
         const golesB = p.golesB + (p.prorroga?.b ?? 0);
-        return `<li class="resultado"><span>${esc(x?.nombre ?? p.a)}</span><b>${golesA}-${golesB}</b><span>${esc(y?.nombre ?? p.b)}</span>${extra ? `<small>${esc(extra.trim())}</small>` : ''}</li>`;
+        return `<li class="resultado"><span>${esc(x?.nombre ?? 'Equipo eliminado')}</span><b>${golesA}-${golesB}</b><span>${esc(y?.nombre ?? 'Equipo eliminado')}</span>${extra ? `<small>${esc(extra.trim())}</small>` : ''}</li>`;
       }).join('')}</ul>` : '<p class="vacio">Todavía no has jugado ningún partido.</p>'}
     </section>
     <section><h2>Mejores equipos</h2><ul class="lista">${mejores.slice(0, 5).map(filaEquipo).join('')}</ul></section>`;

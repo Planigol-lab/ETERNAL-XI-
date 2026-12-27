@@ -3,7 +3,7 @@ import { POSICIONES } from '../../datos/formaciones.js';
 import { esc, nota3, decimal } from '../util.js';
 import { avatar, campo, escudo, filaJugador } from '../componentes.js';
 
-const CRITERIOS = { rendimiento: 'Rendimiento individual', importancia: 'Importancia en el equipo', comparacion: 'Nivel frente a los mejores', titulos: 'Títulos y premios' };
+export const CRITERIOS = { rendimiento: 'Rendimiento individual', importancia: 'Importancia en el equipo', comparacion: 'Nivel frente a los mejores', titulos: 'Títulos y premios' };
 
 export function equipo(raiz, { equipos, almacen }, id) {
   const e = equipos.find((x) => x.id === id);
@@ -20,8 +20,9 @@ export function equipo(raiz, { equipos, almacen }, id) {
       <div><h1>${esc(e.nombreCorto)}</h1><p>${esc(e.temporada)} · ${esc(e.pais)}<br>Entrenador: ${esc(e.entrenador)}</p></div>
       <div class="nota-grande"><strong>${nota3(e.nota)}</strong><small>nota media del 11</small></div>
     </section>
-    <p class="verificacion ${v.estado}"><b>${v.estado === 'verificado' ? 'Datos verificados' : 'Pendiente de verificar'}.</b> ${esc(v.nota)}${enlaces ? ` Fuentes: ${enlaces}.` : ''}</p>
+    <p class="verificacion ${v.estado}"><b>${{ verificado: 'Datos verificados', pendiente: 'Pendiente de verificar', propio: e.origen === 'editado' ? 'Editado por ti' : 'Creado por ti' }[v.estado]}.</b> ${esc(v.nota)}${enlaces ? ` Fuentes: ${enlaces}.` : ''}</p>
     <a class="boton principal" href="#/cara-a-cara" data-enfrentar>Enfrentar a este equipo</a>
+    <a class="boton editar" href="#/editar/${esc(e.id)}">Editar equipo</a>
     <div class="columnas">
       <section><h2>Once ideal <small>${esc(e.formacion)}</small></h2>${campo(e)}<p class="ayuda">Toca a un jugador para ver su nota explicada. <a href="#/creditos">Créditos de las fotos</a></p></section>
       <div>

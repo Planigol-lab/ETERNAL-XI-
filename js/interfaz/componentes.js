@@ -13,6 +13,7 @@ function colorTexto(hex) {
 let contador = 0;
 // Escudo genérico propio: no imita ningún escudo oficial.
 export function escudo(equipo, tamano = 48) {
+  if (equipo.imagen) return `<img class="escudo propio" src="${esc(equipo.imagen)}" width="${tamano}" height="${Math.round(tamano * 1.15)}" alt="">`;
   const [c1, c2] = equipo.colores;
   const id = `recorte${contador++}`;
   const dibujos = {
@@ -36,7 +37,7 @@ function iniciales(nombre) {
 // Foto si la hay; si no (o si no carga), se ven las iniciales de debajo.
 export function avatar(jugador, equipo) {
   const [c1, c2] = equipo.colores;
-  return `<span class="avatar" style="background:${c1};color:${colorTexto(c1)};border-color:${c2}" aria-hidden="true">${esc(iniciales(jugador.nombre))}${jugador.foto ? `<img src="imagenes/jugadores/${esc(jugador.foto.archivo)}" alt="" loading="lazy">` : ''}</span>`;
+  return `<span class="avatar" style="background:${c1};color:${colorTexto(c1)};border-color:${c2}" aria-hidden="true">${esc(iniciales(jugador.nombre))}${jugador.imagen || jugador.foto ? `<img src="${esc(jugador.imagen ?? `imagenes/jugadores/${jugador.foto.archivo}`)}" alt="" loading="lazy">` : ''}</span>`;
 }
 
 const nombreEnCampo = (j) => {
@@ -47,11 +48,11 @@ const nombreEnCampo = (j) => {
   return /^[a-z]/.test(partes.at(-2)) ? partes.slice(-2).join(' ') : partes.at(-1);
 };
 
-export function campo(equipo) {
+export function campo(equipo, etiqueta = 'Once ideal') {
   const puestos = FORMACIONES[equipo.formacion];
-  return `<div class="campo" role="group" aria-label="Once ideal, ${esc(equipo.formacion)}">
+  return `<div class="campo" role="group" aria-label="${etiqueta}, ${esc(equipo.formacion)}">
     <svg class="lineas" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true"><rect x="3" y="3" width="94" height="122"/><path d="M3 64h94M24 3v18h52V3M24 125v-18h52v18M39 3v7h22V3M39 125v-7h22v7"/><circle cx="50" cy="64" r="12"/></svg>
-    ${equipo.titulares.map((j, i) => `<button class="ficha-campo" data-jugador="${esc(j.id)}" style="left:${puestos[i][1]}%;top:${puestos[i][2]}%"
+    ${equipo.titulares.map((j, i) => `<button class="ficha-campo" data-jugador="${esc(j.id)}" data-puesto="${i}" style="left:${puestos[i][1]}%;top:${puestos[i][2]}%"
       aria-label="${esc(j.nombre)}, ${POSICIONES[puestos[i][0]]}, nota ${nota3(j.nota)}">
       ${avatar(j, equipo)}<b>${esc(nombreEnCampo(j))}</b><i>${nota3(j.nota)}</i></button>`).join('')}
   </div>`;
@@ -65,7 +66,7 @@ export function filaJugador(j, equipo) {
 
 export function filaEquipo(e) {
   return `<li><a class="fila" href="#/equipo/${esc(e.id)}">${escudo(e, 42)}
-    <span class="fila-texto"><b>${esc(e.nombreCorto)}</b><small>${esc(e.temporada)} · ${esc(e.entrenador)}</small></span>
+    <span class="fila-texto"><b>${esc(e.nombreCorto)}</b><small>${esc(e.temporada)} · ${e.origen === 'original' ? esc(e.entrenador) : e.origen === 'editado' ? 'Editado por ti' : 'Creado por ti'}</small></span>
     <span class="nota">${nota3(e.nota)}</span></a></li>`;
 }
 

@@ -10,7 +10,7 @@ export function equipos(raiz, { equipos: todos }) {
   const opciones = (campo, vacio) => `<option value="">${vacio}</option>${unicos(campo).map((v) => `<option${filtros[campo] === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}`;
   const elegida = (v, actual) => `value="${v}"${v === actual ? ' selected' : ''}`;
   raiz.innerHTML = `
-    <h1>Equipos</h1>
+    <div class="titulo-accion"><h1>Equipos</h1><a class="boton" href="#/crear">Crear equipo</a></div>
     <form class="filtros" role="search">
       <input type="search" name="texto" value="${esc(filtros.texto)}" placeholder="Barcelona 2009, Henry…" aria-label="Buscar equipo o jugador" autocomplete="off" enterkeyhint="search">
       <select name="club" aria-label="Club">${opciones('club', 'Club')}</select>

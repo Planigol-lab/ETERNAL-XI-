@@ -5,15 +5,15 @@
 Web app para enfrentar equipos históricos de fútbol desde el año 2000. Funciona en el navegador del iPhone y el iPad, sin servidor, y guarda los datos solo en el dispositivo.
 
 ## Estado
-- **Fase 1, construida:** 4 equipos, fichas con once ideal, notas explicadas, buscador, cara a cara, goleadores, simulador, fotos de jugadores con sus créditos, ajustes del motor y copia de seguridad.
-- Fase 2: los 16 equipos, el editor y las imágenes propias.
+- **Fase 1, aprobada:** fichas con once ideal, notas explicadas, buscador, cara a cara, goleadores, simulador, fotos con sus créditos, ajustes del motor y copia de seguridad.
+- **Fase 2, construida:** los 16 equipos, editor de equipos y jugadores, equipos propios e imágenes desde el dispositivo.
 - Fase 3: torneos. Fase 4: apuestas ficticias. Fase 5: pulido, instalación (PWA) y más equipos.
 
 ## Notas
 Cada jugador recibe de 1 a 10 en cuatro criterios: rendimiento (40 %), importancia en el equipo (25 %), nivel frente a los mejores de su puesto (20 %) y títulos y premios (15 %). La nota del equipo es la media de sus 11 titulares. Son valoraciones propias, no datos oficiales.
 
 ## Datos
-Los equipos marcados como "pendiente de verificar" aún no se han contrastado del todo con fuentes.
+La plantilla, los dorsales, el entrenador y los títulos de los 16 equipos están contrastados con Wikipedia. Un equipo nuevo sin contrastar se marca como "pendiente de verificar". Lo que se edita en la app se guarda solo en el dispositivo.
 
 Para añadir una tanda: crear `datos/tandas/tanda-NN.json` con el mismo formato que `tanda-01.json`, apuntarla en `datos/indice.json` y ejecutar `npm run validar`.
 

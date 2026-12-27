@@ -1,14 +1,16 @@
 // Prepara los equipos para la app: calcula notas, separa titulares y suplentes, busca y filtra.
 import { notaDesdeValoracion, notaEquipo } from './notas.js';
 import { validarEquipos } from './validador.js';
+import { combinarEquipos } from './mis-equipos.js';
 
-export function prepararEquipo(crudo, fotos = {}) {
-  const plantilla = crudo.plantilla.map((j) => ({ ...j, foto: fotos[j.id] ?? null, nota: j.nota ?? notaDesdeValoracion(j.valoracion) }));
+export function prepararEquipo(crudo, fotos = {}, imagenes = new Map()) {
+  const plantilla = crudo.plantilla.map((j) => ({ ...j, foto: fotos[j.id] ?? null, imagen: imagenes.get(`${crudo.id}/${j.id}`) ?? null, nota: j.nota ?? notaDesdeValoracion(j.valoracion) }));
   const porId = new Map(plantilla.map((j) => [j.id, j]));
   const titulares = crudo.once.map((id) => porId.get(id));
   const suplentes = plantilla.filter((j) => !crudo.once.includes(j.id)).sort((a, b) => b.nota - a.nota);
   return {
     ...crudo,
+    imagen: imagenes.get(crudo.id) ?? null,
     plantilla,
     titulares,
     suplentes,
@@ -18,14 +20,19 @@ export function prepararEquipo(crudo, fotos = {}) {
   };
 }
 
-export async function cargarEquipos(leerJson) {
+// Lee los datos originales. No incluye nada del usuario.
+export async function cargarOriginales(leerJson) {
   const { tandas } = await leerJson('datos/indice.json');
   const crudos = (await Promise.all(tandas.map((t) => leerJson(`datos/tandas/${t}`)))).flatMap((t) => t.equipos);
   const errores = validarEquipos(crudos);
   if (errores.length) throw new Error(`Los datos de equipos tienen errores: ${errores.join(' · ')}`);
   // Sin fotos la app funciona igual: se ven las iniciales.
   const fotos = await leerJson('datos/fotos.json').catch(() => ({}));
-  return crudos.map((e) => prepararEquipo(e, fotos));
+  return { crudos, fotos };
+}
+
+export function montarEquipos({ crudos, fotos }, misEquipos, imagenes) {
+  return combinarEquipos(crudos, misEquipos).map((e) => prepararEquipo(e, fotos, imagenes));
 }
 
 const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

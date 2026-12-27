@@ -1,0 +1,1327 @@
+{
+  "tanda": 2,
+  "equipos": [
+    {
+      "id": "barcelona-2010-11",
+      "club": "FC Barcelona",
+      "nombreCorto": "Barcelona",
+      "siglas": "FCB",
+      "alias": [
+        "Barça"
+      ],
+      "pais": "España",
+      "colores": ["#a50044", "#004d98", "#edbb00"],
+      "patron": "rayas",
+      "temporada": "2010-11",
+      "entrenador": "Pep Guardiola",
+      "formacion": "4-3-3",
+      "titulos": [
+        "Liga",
+        "Liga de Campeones",
+        "Supercopa de España"
+      ],
+      "verificacion": {
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2010%E2%80%9311_FC_Barcelona_season"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+      },
+      "once": [
+        "victor-valdes",
+        "dani-alves",
+        "gerard-pique",
+        "carles-puyol",
+        "eric-abidal",
+        "xavi",
+        "sergio-busquets",
+        "andres-iniesta",
+        "pedro",
+        "lionel-messi",
+        "david-villa"
+      ],
+      "plantilla": [
+        {
+          "id": "victor-valdes",
+          "nombre": "Víctor Valdés",
+          "posicion": "POR",
+          "dorsal": 1,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.9, "importancia": 8.7, "comparacion": 8.9, "titulos": 9.6 },
+          "justificacion": "Una de sus mejores temporadas, muy fiable y con gran juego de pies."
+        },
+        {
+          "id": "dani-alves",
+          "nombre": "Dani Alves",
+          "posicion": "LD",
+          "dorsal": 2,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 9.2, "importancia": 9.1, "comparacion": 9.7, "titulos": 9.6 },
+          "justificacion": "Un extremo más en ataque; el mejor lateral derecho del mundo."
+        },
+        {
+          "id": "gerard-pique",
+          "nombre": "Gerard Piqué",
+          "posicion": "DFC",
+          "dorsal": 3,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 9.1, "importancia": 9.1, "comparacion": 9.4, "titulos": 9.7 },
+          "justificacion": "Central completo y con salida limpia, ya entre los mejores del mundo."
+        },
+        {
+          "id": "carles-puyol",
+          "nombre": "Carles Puyol",
+          "posicion": "DFC",
+          "dorsal": 5,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.9, "comparacion": 9.1, "titulos": 9.6 },
+          "justificacion": "Capitán y líder; las lesiones le quitaron partidos, pero elevó al equipo cuando jugó."
+        },
+        {
+          "id": "eric-abidal",
+          "nombre": "Éric Abidal",
+          "posicion": "LI",
+          "dorsal": 22,
+          "nacionalidad": "Francia",
+          "valoracion": { "rendimiento": 8.9, "importancia": 8.8, "comparacion": 8.8, "titulos": 9.7 },
+          "justificacion": "Gran año como lateral y central; volvió tras un tumor para jugar la final de Wembley."
+        },
+        {
+          "id": "xavi",
+          "nombre": "Xavi",
+          "posicion": "MC",
+          "dorsal": 6,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 9.7, "importancia": 9.8, "comparacion": 9.9, "titulos": 9.8 },
+          "justificacion": "Director de un equipo que dominaba la posesión como ninguno."
+        },
+        {
+          "id": "sergio-busquets",
+          "nombre": "Sergio Busquets",
+          "posicion": "MCD",
+          "dorsal": 16,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 9, "importancia": 9.1, "comparacion": 9.3, "titulos": 9.7 },
+          "justificacion": "Dio orden y salida al medio campo, casi sin perder balones."
+        },
+        {
+          "id": "andres-iniesta",
+          "nombre": "Andrés Iniesta",
+          "posicion": "MC",
+          "dorsal": 8,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 9.5, "importancia": 9.5, "comparacion": 9.8, "titulos": 9.7 },
+          "justificacion": "Regate, pase y continuidad; uno de los tres mejores del mundo ese año."
+        },
+        {
+          "id": "pedro",
+          "nombre": "Pedro Rodríguez",
+          "nombreCampo": "Pedro",
+          "posicion": "ED",
+          "dorsal": 17,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.5, "comparacion": 8.5, "titulos": 9.7 },
+          "justificacion": "Desmarques, presión y gol; abrió el marcador en la final de Wembley."
+        },
+        {
+          "id": "lionel-messi",
+          "nombre": "Lionel Messi",
+          "posicion": "DC",
+          "dorsal": 10,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 10, "importancia": 10, "comparacion": 10, "titulos": 10 },
+          "justificacion": "Imparable como falso nueve, goleador de la final y Balón de Oro 2011."
+        },
+        {
+          "id": "david-villa",
+          "nombre": "David Villa",
+          "posicion": "EI",
+          "dorsal": 7,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.8, "importancia": 8.7, "comparacion": 9.1, "titulos": 9.7 },
+          "justificacion": "Muchos goles desde la izquierda y un golazo en la final de Wembley."
+        },
+        {
+          "id": "javier-mascherano",
+          "nombre": "Javier Mascherano",
+          "posicion": "MCD",
+          "dorsal": 14,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 8.2, "importancia": 7.8, "comparacion": 8.1, "titulos": 9.4 },
+          "justificacion": "Empezó de suplente y acabó como central titular en la final."
+        },
+        {
+          "id": "seydou-keita",
+          "nombre": "Seydou Keita",
+          "posicion": "MC",
+          "dorsal": 15,
+          "nacionalidad": "Malí",
+          "valoracion": { "rendimiento": 7.8, "importancia": 7.4, "comparacion": 7.5, "titulos": 9.2 },
+          "justificacion": "Recambio fiable, con llegada y trabajo."
+        },
+        {
+          "id": "adriano",
+          "nombre": "Adriano",
+          "posicion": "LI",
+          "dorsal": 21,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 7.6, "importancia": 7.1, "comparacion": 7.3, "titulos": 9.1 },
+          "justificacion": "Suplente para los dos laterales."
+        },
+        {
+          "id": "maxwell",
+          "nombre": "Maxwell",
+          "posicion": "LI",
+          "dorsal": 19,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 7.5, "importancia": 7.1, "comparacion": 7.3, "titulos": 9.1 },
+          "justificacion": "Lateral técnico, con bastantes partidos en la Liga."
+        },
+        {
+          "id": "bojan-krkic",
+          "nombre": "Bojan Krkić",
+          "posicion": "DC",
+          "dorsal": 9,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.1, "importancia": 6.6, "comparacion": 6.7, "titulos": 8.9 },
+          "justificacion": "Delantero de rotación en su último año en el club."
+        },
+        {
+          "id": "ibrahim-afellay",
+          "nombre": "Ibrahim Afellay",
+          "posicion": "MCO",
+          "dorsal": 20,
+          "nacionalidad": "Países Bajos",
+          "valoracion": { "rendimiento": 7, "importancia": 6.5, "comparacion": 6.7, "titulos": 8.9 },
+          "justificacion": "Llegó en invierno y dio una asistencia clave en la semifinal contra el Madrid."
+        },
+        {
+          "id": "gabriel-milito",
+          "nombre": "Gabriel Milito",
+          "posicion": "DFC",
+          "dorsal": 18,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 6.8, "importancia": 6.4, "comparacion": 6.6, "titulos": 8.8 },
+          "justificacion": "Central de rotación con experiencia."
+        },
+        {
+          "id": "pinto",
+          "nombre": "José Manuel Pinto",
+          "posicion": "POR",
+          "dorsal": 13,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.1, "importancia": 6.4, "comparacion": 6.3, "titulos": 8.9 },
+          "justificacion": "Portero suplente, titular en la Copa."
+        }
+      ]
+    },
+    {
+      "id": "barcelona-2014-15",
+      "club": "FC Barcelona",
+      "nombreCorto": "Barcelona",
+      "siglas": "FCB",
+      "alias": [
+        "Barça"
+      ],
+      "pais": "España",
+      "colores": ["#a50044", "#004d98", "#edbb00"],
+      "patron": "rayas",
+      "temporada": "2014-15",
+      "entrenador": "Luis Enrique",
+      "formacion": "4-3-3",
+      "titulos": [
+        "Liga",
+        "Copa del Rey",
+        "Liga de Campeones"
+      ],
+      "verificacion": {
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_FC_Barcelona_season"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+      },
+      "once": [
+        "claudio-bravo",
+        "dani-alves",
+        "gerard-pique",
+        "javier-mascherano",
+        "jordi-alba",
+        "ivan-rakitic",
+        "sergio-busquets",
+        "andres-iniesta",
+        "lionel-messi",
+        "luis-suarez",
+        "neymar"
+      ],
+      "plantilla": [
+        {
+          "id": "claudio-bravo",
+          "nombre": "Claudio Bravo",
+          "posicion": "POR",
+          "dorsal": 13,
+          "nacionalidad": "Chile",
+          "valoracion": { "rendimiento": 9, "importancia": 8.6, "comparacion": 8.9, "titulos": 9.7 },
+          "justificacion": "Titular en toda la Liga y Trofeo Zamora en su primer año."
+        },
+        {
+          "id": "dani-alves",
+          "nombre": "Dani Alves",
+          "posicion": "LD",
+          "dorsal": 22,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.6, "comparacion": 9, "titulos": 9.7 },
+          "justificacion": "Recuperó su mejor nivel en la segunda mitad de la temporada."
+        },
+        {
+          "id": "gerard-pique",
+          "nombre": "Gerard Piqué",
+          "posicion": "DFC",
+          "dorsal": 3,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 9, "importancia": 9, "comparacion": 9.3, "titulos": 9.8 },
+          "justificacion": "Volvió a ser uno de los mejores centrales del mundo."
+        },
+        {
+          "id": "javier-mascherano",
+          "nombre": "Javier Mascherano",
+          "posicion": "DFC",
+          "dorsal": 14,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 8.8, "importancia": 8.8, "comparacion": 8.9, "titulos": 9.7 },
+          "justificacion": "Cortes decisivos y liderazgo como central."
+        },
+        {
+          "id": "jordi-alba",
+          "nombre": "Jordi Alba",
+          "posicion": "LI",
+          "dorsal": 18,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.8, "importancia": 8.6, "comparacion": 9.2, "titulos": 9.7 },
+          "justificacion": "Velocidad constante por la izquierda y mejoría en defensa."
+        },
+        {
+          "id": "ivan-rakitic",
+          "nombre": "Ivan Rakitić",
+          "posicion": "MC",
+          "dorsal": 4,
+          "nacionalidad": "Croacia",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.6, "comparacion": 8.7, "titulos": 9.7 },
+          "justificacion": "Equilibrio para el tridente y primer gol en la final de Berlín."
+        },
+        {
+          "id": "sergio-busquets",
+          "nombre": "Sergio Busquets",
+          "posicion": "MCD",
+          "dorsal": 5,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.9, "importancia": 9.1, "comparacion": 9.4, "titulos": 9.7 },
+          "justificacion": "Pieza clave para recuperar y dar salida al juego."
+        },
+        {
+          "id": "andres-iniesta",
+          "nombre": "Andrés Iniesta",
+          "posicion": "MC",
+          "dorsal": 8,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.7, "comparacion": 9.1, "titulos": 9.8 },
+          "justificacion": "De menos a más; brillante en la final de Berlín."
+        },
+        {
+          "id": "lionel-messi",
+          "nombre": "Lionel Messi",
+          "posicion": "ED",
+          "dorsal": 10,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 10, "importancia": 10, "comparacion": 10, "titulos": 10 },
+          "justificacion": "Goles, asistencias y creación a un nivel histórico; Balón de Oro 2015."
+        },
+        {
+          "id": "luis-suarez",
+          "nombre": "Luis Suárez",
+          "posicion": "DC",
+          "dorsal": 9,
+          "nacionalidad": "Uruguay",
+          "valoracion": { "rendimiento": 9.2, "importancia": 9.2, "comparacion": 9.5, "titulos": 9.8 },
+          "justificacion": "Debutó a finales de octubre y fue decisivo; marcó en la final."
+        },
+        {
+          "id": "neymar",
+          "nombre": "Neymar",
+          "posicion": "EI",
+          "dorsal": 11,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 9.4, "importancia": 9.3, "comparacion": 9.5, "titulos": 9.9 },
+          "justificacion": "Goleador en las grandes noches europeas, incluida la final."
+        },
+        {
+          "id": "marc-andre-ter-stegen",
+          "nombre": "Marc-André ter Stegen",
+          "posicion": "POR",
+          "dorsal": 1,
+          "nacionalidad": "Alemania",
+          "valoracion": { "rendimiento": 8.5, "importancia": 8.1, "comparacion": 8.4, "titulos": 9.7 },
+          "justificacion": "Portero de la Copa y de la Liga de Campeones, con paradas de mucho mérito."
+        },
+        {
+          "id": "xavi",
+          "nombre": "Xavi",
+          "posicion": "MC",
+          "dorsal": 6,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8, "importancia": 7.9, "comparacion": 8.1, "titulos": 9.6 },
+          "justificacion": "Último año en el club, dando control desde el banquillo."
+        },
+        {
+          "id": "pedro",
+          "nombre": "Pedro Rodríguez",
+          "nombreCampo": "Pedro",
+          "posicion": "ED",
+          "dorsal": 7,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.6, "importancia": 7.2, "comparacion": 7.6, "titulos": 9.3 },
+          "justificacion": "Primer recambio del tridente, siempre trabajador."
+        },
+        {
+          "id": "jeremy-mathieu",
+          "nombre": "Jérémy Mathieu",
+          "posicion": "DFC",
+          "dorsal": 24,
+          "nacionalidad": "Francia",
+          "valoracion": { "rendimiento": 7.9, "importancia": 7.5, "comparacion": 7.6, "titulos": 9.3 },
+          "justificacion": "Central y lateral con goles importantes de cabeza."
+        },
+        {
+          "id": "rafinha",
+          "nombre": "Rafinha",
+          "posicion": "MC",
+          "dorsal": 12,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 7.5, "importancia": 7, "comparacion": 7.2, "titulos": 9.2 },
+          "justificacion": "Centrocampista de rotación con buena llegada."
+        },
+        {
+          "id": "sergi-roberto",
+          "nombre": "Sergi Roberto",
+          "posicion": "MC",
+          "dorsal": 20,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 6.9, "importancia": 6.4, "comparacion": 6.6, "titulos": 9 },
+          "justificacion": "Aún buscaba su sitio en el equipo."
+        },
+        {
+          "id": "marc-bartra",
+          "nombre": "Marc Bartra",
+          "posicion": "DFC",
+          "dorsal": 15,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.2, "importancia": 6.7, "comparacion": 6.9, "titulos": 9.1 },
+          "justificacion": "Central rápido que cumplió en la rotación."
+        },
+        {
+          "id": "adriano",
+          "nombre": "Adriano",
+          "posicion": "LI",
+          "dorsal": 21,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 6.9, "importancia": 6.4, "comparacion": 6.7, "titulos": 9 },
+          "justificacion": "Suplente para los dos laterales."
+        },
+        {
+          "id": "munir-el-haddadi",
+          "nombre": "Munir El Haddadi",
+          "posicion": "DC",
+          "dorsal": 31,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 6.5, "importancia": 6, "comparacion": 6.1, "titulos": 8.8 },
+          "justificacion": "Canterano que empezó la temporada con minutos."
+        }
+      ]
+    },
+    {
+      "id": "real-madrid-2001-02",
+      "club": "Real Madrid",
+      "nombreCorto": "Real Madrid",
+      "siglas": "RMA",
+      "pais": "España",
+      "colores": ["#ffffff", "#3a3f8f", "#febe10"],
+      "patron": "liso",
+      "temporada": "2001-02",
+      "entrenador": "Vicente del Bosque",
+      "formacion": "4-3-1-2",
+      "titulos": [
+        "Liga de Campeones",
+        "Supercopa de España"
+      ],
+      "verificacion": {
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2001%E2%80%9302_Real_Madrid_CF_season"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+      },
+      "once": [
+        "iker-casillas",
+        "michel-salgado",
+        "fernando-hierro",
+        "ivan-helguera",
+        "roberto-carlos",
+        "luis-figo",
+        "claude-makelele",
+        "santiago-solari",
+        "zinedine-zidane",
+        "raul",
+        "fernando-morientes"
+      ],
+      "plantilla": [
+        {
+          "id": "iker-casillas",
+          "nombre": "Iker Casillas",
+          "posicion": "POR",
+          "dorsal": 1,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.2, "importancia": 8, "comparacion": 8.3, "titulos": 9.2 },
+          "justificacion": "Perdió el puesto en primavera, pero salvó la final de Glasgow al salir desde el banquillo."
+        },
+        {
+          "id": "michel-salgado",
+          "nombre": "Míchel Salgado",
+          "posicion": "LD",
+          "dorsal": 2,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.3, "importancia": 8.1, "comparacion": 8.4, "titulos": 8.9 },
+          "justificacion": "Lateral intenso y constante, con mucho recorrido."
+        },
+        {
+          "id": "fernando-hierro",
+          "nombre": "Fernando Hierro",
+          "posicion": "DFC",
+          "dorsal": 4,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.6, "importancia": 8.9, "comparacion": 9, "titulos": 9 },
+          "justificacion": "Capitán, líder de la defensa y gran pasador en largo."
+        },
+        {
+          "id": "ivan-helguera",
+          "nombre": "Iván Helguera",
+          "posicion": "DFC",
+          "dorsal": 6,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.4, "importancia": 8.3, "comparacion": 8.5, "titulos": 8.9 },
+          "justificacion": "Central con salida de balón y mucha llegada al área."
+        },
+        {
+          "id": "roberto-carlos",
+          "nombre": "Roberto Carlos",
+          "posicion": "LI",
+          "dorsal": 3,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 9.4, "importancia": 9.2, "comparacion": 9.9, "titulos": 9.3 },
+          "justificacion": "El mejor lateral izquierdo del mundo; suyo fue el pase del gol de Zidane en Glasgow."
+        },
+        {
+          "id": "luis-figo",
+          "nombre": "Luís Figo",
+          "posicion": "MD",
+          "dorsal": 10,
+          "nacionalidad": "Portugal",
+          "valoracion": { "rendimiento": 8.7, "importancia": 9, "comparacion": 9.5, "titulos": 9.1 },
+          "justificacion": "Desborde y centros, aunque acabó la temporada con molestias físicas."
+        },
+        {
+          "id": "claude-makelele",
+          "nombre": "Claude Makélélé",
+          "posicion": "MCD",
+          "dorsal": 24,
+          "nacionalidad": "Francia",
+          "valoracion": { "rendimiento": 8.9, "importancia": 9.1, "comparacion": 9.3, "titulos": 9 },
+          "justificacion": "Sostuvo él solo el equilibrio de un equipo muy ofensivo."
+        },
+        {
+          "id": "santiago-solari",
+          "nombre": "Santiago Solari",
+          "posicion": "MI",
+          "dorsal": 21,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 8.1, "importancia": 7.8, "comparacion": 7.9, "titulos": 8.9 },
+          "justificacion": "Se ganó el puesto y participó en la jugada del gol de la final."
+        },
+        {
+          "id": "zinedine-zidane",
+          "nombre": "Zinedine Zidane",
+          "posicion": "MCO",
+          "dorsal": 5,
+          "nacionalidad": "Francia",
+          "valoracion": { "rendimiento": 9.3, "importancia": 9.5, "comparacion": 9.9, "titulos": 9.5 },
+          "justificacion": "Clase única y una volea histórica para ganar la final de Glasgow."
+        },
+        {
+          "id": "raul",
+          "nombre": "Raúl González",
+          "nombreCampo": "Raúl",
+          "posicion": "DC",
+          "dorsal": 7,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 9.2, "importancia": 9.4, "comparacion": 9.4, "titulos": 9.2 },
+          "justificacion": "Goleador y alma del equipo; marcó el primer gol de la final."
+        },
+        {
+          "id": "fernando-morientes",
+          "nombre": "Fernando Morientes",
+          "posicion": "DC",
+          "dorsal": 9,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.4, "comparacion": 8.6, "titulos": 9 },
+          "justificacion": "Gran rematador y complemento ideal para Raúl."
+        },
+        {
+          "id": "cesar-sanchez",
+          "nombre": "César Sánchez",
+          "nombreCampo": "César",
+          "posicion": "POR",
+          "dorsal": 13,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8, "importancia": 7.6, "comparacion": 7.7, "titulos": 9 },
+          "justificacion": "Acabó la temporada como titular y empezó la final hasta lesionarse."
+        },
+        {
+          "id": "guti",
+          "nombre": "Guti",
+          "posicion": "MCO",
+          "dorsal": 14,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.8, "importancia": 7.3, "comparacion": 7.8, "titulos": 8.7 },
+          "justificacion": "Talento para el último pase, con minutos en varios puestos."
+        },
+        {
+          "id": "steve-mcmanaman",
+          "nombre": "Steve McManaman",
+          "posicion": "MD",
+          "dorsal": 8,
+          "nacionalidad": "Inglaterra",
+          "valoracion": { "rendimiento": 7.7, "importancia": 7.2, "comparacion": 7.6, "titulos": 8.8 },
+          "justificacion": "Recambio útil que marcó en la semifinal contra el Barcelona."
+        },
+        {
+          "id": "francisco-pavon",
+          "nombre": "Francisco Pavón",
+          "posicion": "DFC",
+          "dorsal": 22,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.4, "importancia": 7, "comparacion": 7, "titulos": 8.7 },
+          "justificacion": "Central canterano con presencia regular."
+        },
+        {
+          "id": "aitor-karanka",
+          "nombre": "Aitor Karanka",
+          "posicion": "DFC",
+          "dorsal": 18,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.1, "importancia": 6.7, "comparacion": 6.9, "titulos": 8.6 },
+          "justificacion": "Defensa de rotación con experiencia."
+        },
+        {
+          "id": "flavio-conceicao",
+          "nombre": "Flávio Conceição",
+          "posicion": "MC",
+          "dorsal": 16,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 7, "importancia": 6.6, "comparacion": 7, "titulos": 8.5 },
+          "justificacion": "Centrocampista de recambio."
+        },
+        {
+          "id": "savio",
+          "nombre": "Sávio",
+          "posicion": "EI",
+          "dorsal": 11,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 7, "importancia": 6.5, "comparacion": 7.1, "titulos": 8.5 },
+          "justificacion": "Extremo zurdo con menos protagonismo que otros años."
+        }
+      ]
+    },
+    {
+      "id": "real-madrid-2013-14",
+      "club": "Real Madrid",
+      "nombreCorto": "Real Madrid",
+      "siglas": "RMA",
+      "pais": "España",
+      "colores": ["#ffffff", "#3a3f8f", "#febe10"],
+      "patron": "liso",
+      "temporada": "2013-14",
+      "entrenador": "Carlo Ancelotti",
+      "formacion": "4-3-3",
+      "titulos": [
+        "Liga de Campeones",
+        "Copa del Rey"
+      ],
+      "verificacion": {
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_Real_Madrid_CF_season"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+      },
+      "once": [
+        "iker-casillas",
+        "dani-carvajal",
+        "pepe",
+        "sergio-ramos",
+        "marcelo",
+        "luka-modric",
+        "xabi-alonso",
+        "angel-di-maria",
+        "gareth-bale",
+        "karim-benzema",
+        "cristiano-ronaldo"
+      ],
+      "plantilla": [
+        {
+          "id": "iker-casillas",
+          "nombre": "Iker Casillas",
+          "posicion": "POR",
+          "dorsal": 1,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.3, "importancia": 8, "comparacion": 8.5, "titulos": 9.4 },
+          "justificacion": "Capitán y portero titular en la Copa y en la Liga de Campeones."
+        },
+        {
+          "id": "dani-carvajal",
+          "nombre": "Dani Carvajal",
+          "posicion": "LD",
+          "dorsal": 15,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.2, "importancia": 8, "comparacion": 8.1, "titulos": 9.3 },
+          "justificacion": "Volvió al club y se hizo con el puesto por energía y profundidad."
+        },
+        {
+          "id": "pepe",
+          "nombre": "Pepe",
+          "posicion": "DFC",
+          "dorsal": 3,
+          "nacionalidad": "Portugal",
+          "valoracion": { "rendimiento": 8.8, "importancia": 8.6, "comparacion": 8.9, "titulos": 9.3 },
+          "justificacion": "Una de sus temporadas más serias y regulares."
+        },
+        {
+          "id": "sergio-ramos",
+          "nombre": "Sergio Ramos",
+          "posicion": "DFC",
+          "dorsal": 4,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 9.2, "importancia": 9.4, "comparacion": 9.5, "titulos": 9.8 },
+          "justificacion": "Dos goles en Múnich y el cabezazo en el 93 que salvó la final de Lisboa."
+        },
+        {
+          "id": "marcelo",
+          "nombre": "Marcelo",
+          "posicion": "LI",
+          "dorsal": 12,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 8.2, "importancia": 8, "comparacion": 8.8, "titulos": 9.3 },
+          "justificacion": "Desequilibrio por la izquierda; salió y marcó en la final."
+        },
+        {
+          "id": "luka-modric",
+          "nombre": "Luka Modrić",
+          "posicion": "MC",
+          "dorsal": 19,
+          "nacionalidad": "Croacia",
+          "valoracion": { "rendimiento": 9.2, "importancia": 9.2, "comparacion": 9.3, "titulos": 9.5 },
+          "justificacion": "Manejó el ritmo del equipo y sacó el córner del gol de Ramos."
+        },
+        {
+          "id": "xabi-alonso",
+          "nombre": "Xabi Alonso",
+          "posicion": "MCD",
+          "dorsal": 14,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.9, "comparacion": 9, "titulos": 9.3 },
+          "justificacion": "Orden, colocación y pase largo por delante de la defensa."
+        },
+        {
+          "id": "angel-di-maria",
+          "nombre": "Ángel Di María",
+          "posicion": "MC",
+          "dorsal": 22,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 9.1, "importancia": 9, "comparacion": 9, "titulos": 9.6 },
+          "justificacion": "Su mejor año, reconvertido en interior; el mejor jugador de la final."
+        },
+        {
+          "id": "gareth-bale",
+          "nombre": "Gareth Bale",
+          "posicion": "ED",
+          "dorsal": 11,
+          "nacionalidad": "Gales",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.5, "comparacion": 9, "titulos": 9.6 },
+          "justificacion": "Goles decisivos en las finales de Copa y de Liga de Campeones."
+        },
+        {
+          "id": "karim-benzema",
+          "nombre": "Karim Benzema",
+          "posicion": "DC",
+          "dorsal": 9,
+          "nacionalidad": "Francia",
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.7, "comparacion": 9, "titulos": 9.4 },
+          "justificacion": "Gol y juego de equipo para conectar el ataque."
+        },
+        {
+          "id": "cristiano-ronaldo",
+          "nombre": "Cristiano Ronaldo",
+          "posicion": "EI",
+          "dorsal": 7,
+          "nacionalidad": "Portugal",
+          "valoracion": { "rendimiento": 9.9, "importancia": 9.9, "comparacion": 10, "titulos": 10 },
+          "justificacion": "Récord de 17 goles en la Liga de Campeones y Balón de Oro 2014."
+        },
+        {
+          "id": "diego-lopez",
+          "nombre": "Diego López",
+          "posicion": "POR",
+          "dorsal": 25,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.3, "importancia": 8, "comparacion": 8, "titulos": 9 },
+          "justificacion": "Portero titular en la Liga, sobrio y seguro."
+        },
+        {
+          "id": "raphael-varane",
+          "nombre": "Raphaël Varane",
+          "posicion": "DFC",
+          "dorsal": 2,
+          "nacionalidad": "Francia",
+          "valoracion": { "rendimiento": 8, "importancia": 7.4, "comparacion": 8.2, "titulos": 9.2 },
+          "justificacion": "Titular en la final, tras un año con problemas de rodilla."
+        },
+        {
+          "id": "fabio-coentrao",
+          "nombre": "Fábio Coentrão",
+          "posicion": "LI",
+          "dorsal": 5,
+          "nacionalidad": "Portugal",
+          "valoracion": { "rendimiento": 8, "importancia": 7.4, "comparacion": 7.9, "titulos": 9.2 },
+          "justificacion": "Gran tramo final, titular en las eliminatorias europeas."
+        },
+        {
+          "id": "isco",
+          "nombre": "Isco",
+          "posicion": "MCO",
+          "dorsal": 23,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 8.1, "importancia": 7.6, "comparacion": 7.8, "titulos": 9.2 },
+          "justificacion": "Talento entre líneas en su primer año; revulsivo en la final."
+        },
+        {
+          "id": "alvaro-morata",
+          "nombre": "Álvaro Morata",
+          "posicion": "DC",
+          "dorsal": 21,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.5, "importancia": 6.9, "comparacion": 7.1, "titulos": 9 },
+          "justificacion": "Goles desde el banquillo."
+        },
+        {
+          "id": "jese",
+          "nombre": "Jesé Rodríguez",
+          "nombreCampo": "Jesé",
+          "posicion": "EI",
+          "dorsal": 20,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.8, "importancia": 7, "comparacion": 7.2, "titulos": 8.9 },
+          "justificacion": "Aparición brillante, frenada por una grave lesión de rodilla."
+        },
+        {
+          "id": "sami-khedira",
+          "nombre": "Sami Khedira",
+          "posicion": "MC",
+          "dorsal": 6,
+          "nacionalidad": "Alemania",
+          "valoracion": { "rendimiento": 7.4, "importancia": 7, "comparacion": 7.9, "titulos": 9.1 },
+          "justificacion": "Una lesión larga le apartó casi todo el año, pero llegó a la final."
+        },
+        {
+          "id": "asier-illarramendi",
+          "nombre": "Asier Illarramendi",
+          "posicion": "MC",
+          "dorsal": 24,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.2, "importancia": 6.8, "comparacion": 7, "titulos": 8.9 },
+          "justificacion": "Centrocampista de rotación en su primer año."
+        },
+        {
+          "id": "alvaro-arbeloa",
+          "nombre": "Álvaro Arbeloa",
+          "posicion": "LD",
+          "dorsal": 17,
+          "nacionalidad": "España",
+          "valoracion": { "rendimiento": 7.4, "importancia": 7, "comparacion": 7.2, "titulos": 9 },
+          "justificacion": "Lateral defensivo y cumplidor."
+        },
+        {
+          "id": "casemiro",
+          "nombre": "Casemiro",
+          "posicion": "MCD",
+          "dorsal": 16,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 7, "importancia": 6.2, "comparacion": 6.8, "titulos": 8.9 },
+          "justificacion": "Joven con pocos minutos, pero útil en Dortmund."
+        }
+      ]
+    },
+    {
+      "id": "milan-2006-07",
+      "club": "AC Milan",
+      "nombreCorto": "Milan",
+      "siglas": "MIL",
+      "pais": "Italia",
+      "colores": ["#c8102e", "#15151a", "#ffffff"],
+      "patron": "rayas",
+      "temporada": "2006-07",
+      "entrenador": "Carlo Ancelotti",
+      "formacion": "4-3-2-1",
+      "titulos": [
+        "Liga de Campeones"
+      ],
+      "verificacion": {
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2006%E2%80%9307_AC_Milan_season"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+      },
+      "once": [
+        "dida",
+        "massimo-oddo",
+        "alessandro-nesta",
+        "paolo-maldini",
+        "marek-jankulovski",
+        "gennaro-gattuso",
+        "andrea-pirlo",
+        "massimo-ambrosini",
+        "clarence-seedorf",
+        "kaka",
+        "filippo-inzaghi"
+      ],
+      "plantilla": [
+        {
+          "id": "dida",
+          "nombre": "Dida",
+          "posicion": "POR",
+          "dorsal": 1,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 8.1, "importancia": 8.2, "comparacion": 8.3, "titulos": 8.9 },
+          "justificacion": "Año irregular, pero seguro en los partidos decisivos de Europa."
+        },
+        {
+          "id": "massimo-oddo",
+          "nombre": "Massimo Oddo",
+          "posicion": "LD",
+          "dorsal": 44,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 7.8, "importancia": 7.6, "comparacion": 7.9, "titulos": 8.8 },
+          "justificacion": "Llegó en invierno y se quedó con la banda derecha."
+        },
+        {
+          "id": "alessandro-nesta",
+          "nombre": "Alessandro Nesta",
+          "posicion": "DFC",
+          "dorsal": 13,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 8.8, "importancia": 8.8, "comparacion": 9.4, "titulos": 9 },
+          "justificacion": "Volvió de una lesión para dominar la fase final europea."
+        },
+        {
+          "id": "paolo-maldini",
+          "nombre": "Paolo Maldini",
+          "posicion": "DFC",
+          "dorsal": 3,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 8.7, "importancia": 9, "comparacion": 9.2, "titulos": 9.1 },
+          "justificacion": "Capitán eterno, que levantó la copa a los 38 años."
+        },
+        {
+          "id": "marek-jankulovski",
+          "nombre": "Marek Jankulovski",
+          "posicion": "LI",
+          "dorsal": 18,
+          "nacionalidad": "República Checa",
+          "valoracion": { "rendimiento": 8, "importancia": 7.9, "comparacion": 7.9, "titulos": 8.8 },
+          "justificacion": "Recorrido y regularidad por la izquierda."
+        },
+        {
+          "id": "gennaro-gattuso",
+          "nombre": "Gennaro Gattuso",
+          "posicion": "MC",
+          "dorsal": 8,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 8.9, "importancia": 9, "comparacion": 9.1, "titulos": 8.9 },
+          "justificacion": "Energía y marca para liberar a los talentos."
+        },
+        {
+          "id": "andrea-pirlo",
+          "nombre": "Andrea Pirlo",
+          "posicion": "MCD",
+          "dorsal": 21,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 9.1, "importancia": 9.4, "comparacion": 9.6, "titulos": 9.1 },
+          "justificacion": "Organizó todo el juego desde atrás; suya fue la falta del primer gol de la final."
+        },
+        {
+          "id": "massimo-ambrosini",
+          "nombre": "Massimo Ambrosini",
+          "posicion": "MC",
+          "dorsal": 23,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 8.2, "importancia": 8, "comparacion": 8.1, "titulos": 8.8 },
+          "justificacion": "Trabajo, juego aéreo y llegada."
+        },
+        {
+          "id": "clarence-seedorf",
+          "nombre": "Clarence Seedorf",
+          "posicion": "MCO",
+          "dorsal": 10,
+          "nacionalidad": "Países Bajos",
+          "valoracion": { "rendimiento": 9, "importancia": 9.1, "comparacion": 9.2, "titulos": 9.1 },
+          "justificacion": "Decisivo en las eliminatorias contra el Bayern y el Manchester United."
+        },
+        {
+          "id": "kaka",
+          "nombre": "Kaká",
+          "posicion": "MCO",
+          "dorsal": 22,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 9.9, "importancia": 10, "comparacion": 10, "titulos": 9.9 },
+          "justificacion": "Máximo goleador de la Liga de Campeones y Balón de Oro 2007."
+        },
+        {
+          "id": "filippo-inzaghi",
+          "nombre": "Filippo Inzaghi",
+          "posicion": "DC",
+          "dorsal": 9,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 8.4, "importancia": 8.4, "comparacion": 8.5, "titulos": 9.5 },
+          "justificacion": "Pocos goles en la liga, pero los dos de la final de Atenas."
+        },
+        {
+          "id": "ronaldo-nazario",
+          "nombre": "Ronaldo Nazário",
+          "nombreCampo": "Ronaldo",
+          "posicion": "DC",
+          "dorsal": 99,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 8, "importancia": 7.2, "comparacion": 8.2, "titulos": 7.8 },
+          "justificacion": "Llegó en invierno y marcó en la liga, pero no podía jugar en Europa."
+        },
+        {
+          "id": "alberto-gilardino",
+          "nombre": "Alberto Gilardino",
+          "posicion": "DC",
+          "dorsal": 11,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 8, "importancia": 7.8, "comparacion": 7.9, "titulos": 8.7 },
+          "justificacion": "Delantero habitual que marcó en la semifinal contra el United."
+        },
+        {
+          "id": "cafu",
+          "nombre": "Cafu",
+          "posicion": "LD",
+          "dorsal": 2,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 7.4, "importancia": 7, "comparacion": 7.6, "titulos": 8.6 },
+          "justificacion": "Veterano de mucha categoría, con menos ritmo."
+        },
+        {
+          "id": "kakha-kaladze",
+          "nombre": "Kakha Kaladze",
+          "posicion": "DFC",
+          "dorsal": 4,
+          "nacionalidad": "Georgia",
+          "valoracion": { "rendimiento": 7.9, "importancia": 7.6, "comparacion": 7.6, "titulos": 8.7 },
+          "justificacion": "Central y lateral fiable durante todo el curso."
+        },
+        {
+          "id": "serginho",
+          "nombre": "Serginho",
+          "posicion": "LI",
+          "dorsal": 27,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 7.1, "importancia": 6.5, "comparacion": 7.1, "titulos": 8.5 },
+          "justificacion": "Velocidad por la izquierda, muy limitado por las lesiones."
+        },
+        {
+          "id": "giuseppe-favalli",
+          "nombre": "Giuseppe Favalli",
+          "posicion": "LI",
+          "dorsal": 19,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 7.1, "importancia": 6.7, "comparacion": 6.8, "titulos": 8.5 },
+          "justificacion": "Defensa veterano que cubría varios puestos."
+        },
+        {
+          "id": "cristian-brocchi",
+          "nombre": "Cristian Brocchi",
+          "posicion": "MC",
+          "dorsal": 32,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 7.1, "importancia": 6.7, "comparacion": 6.8, "titulos": 8.5 },
+          "justificacion": "Centrocampista trabajador de la rotación."
+        },
+        {
+          "id": "yoann-gourcuff",
+          "nombre": "Yoann Gourcuff",
+          "posicion": "MCO",
+          "dorsal": 20,
+          "nacionalidad": "Francia",
+          "valoracion": { "rendimiento": 6.9, "importancia": 6.4, "comparacion": 6.8, "titulos": 8.4 },
+          "justificacion": "Joven con talento y minutos sueltos."
+        },
+        {
+          "id": "zeljko-kalac",
+          "nombre": "Željko Kalac",
+          "posicion": "POR",
+          "dorsal": 16,
+          "nacionalidad": "Australia",
+          "valoracion": { "rendimiento": 7.1, "importancia": 6.7, "comparacion": 6.5, "titulos": 8.5 },
+          "justificacion": "Portero suplente que respondió cuando faltó Dida."
+        }
+      ]
+    },
+    {
+      "id": "inter-2009-10",
+      "club": "Inter de Milán",
+      "nombreCorto": "Inter",
+      "siglas": "INT",
+      "pais": "Italia",
+      "colores": ["#0b4ea2", "#101218", "#ffffff"],
+      "patron": "rayas",
+      "temporada": "2009-10",
+      "entrenador": "José Mourinho",
+      "formacion": "4-2-3-1",
+      "titulos": [
+        "Serie A",
+        "Copa de Italia",
+        "Liga de Campeones"
+      ],
+      "verificacion": {
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Inter_Milan_season"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+      },
+      "once": [
+        "julio-cesar",
+        "maicon",
+        "lucio",
+        "walter-samuel",
+        "cristian-chivu",
+        "javier-zanetti",
+        "esteban-cambiasso",
+        "samuel-etoo",
+        "wesley-sneijder",
+        "goran-pandev",
+        "diego-milito"
+      ],
+      "plantilla": [
+        {
+          "id": "julio-cesar",
+          "nombre": "Júlio César",
+          "posicion": "POR",
+          "dorsal": 12,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 9.2, "importancia": 9.1, "comparacion": 9.6, "titulos": 9.9 },
+          "justificacion": "Uno de los mejores porteros del mundo; memorable parada a Messi en el Camp Nou."
+        },
+        {
+          "id": "maicon",
+          "nombre": "Maicon",
+          "posicion": "LD",
+          "dorsal": 13,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 9.4, "importancia": 9.2, "comparacion": 9.9, "titulos": 9.8 },
+          "justificacion": "Potencia, goles y asistencias; el mejor lateral derecho del año."
+        },
+        {
+          "id": "lucio",
+          "nombre": "Lúcio",
+          "posicion": "DFC",
+          "dorsal": 6,
+          "nacionalidad": "Brasil",
+          "valoracion": { "rendimiento": 9.2, "importancia": 9.2, "comparacion": 9.5, "titulos": 9.8 },
+          "justificacion": "Líder de la defensa e imponente ante los mejores delanteros."
+        },
+        {
+          "id": "walter-samuel",
+          "nombre": "Walter Samuel",
+          "posicion": "DFC",
+          "dorsal": 25,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 9.1, "importancia": 9, "comparacion": 9.3, "titulos": 9.8 },
+          "justificacion": "Marcaje y contundencia; formó con Lúcio una pareja casi perfecta."
+        },
+        {
+          "id": "cristian-chivu",
+          "nombre": "Cristian Chivu",
+          "posicion": "LI",
+          "dorsal": 26,
+          "nacionalidad": "Rumanía",
+          "valoracion": { "rendimiento": 7.9, "importancia": 7.7, "comparacion": 7.9, "titulos": 9.5 },
+          "justificacion": "Volvió de una grave lesión en la cabeza y fue titular en la final."
+        },
+        {
+          "id": "javier-zanetti",
+          "nombre": "Javier Zanetti",
+          "posicion": "MC",
+          "dorsal": 4,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 9, "importancia": 9.3, "comparacion": 9.2, "titulos": 9.9 },
+          "justificacion": "Capitán inagotable, igual de bueno de lateral que en el medio."
+        },
+        {
+          "id": "esteban-cambiasso",
+          "nombre": "Esteban Cambiasso",
+          "posicion": "MC",
+          "dorsal": 19,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 9.1, "importancia": 9.2, "comparacion": 9.3, "titulos": 9.8 },
+          "justificacion": "Colocación e inteligencia; el equilibrio de todo el equipo."
+        },
+        {
+          "id": "samuel-etoo",
+          "nombre": "Samuel Eto'o",
+          "posicion": "ED",
+          "dorsal": 9,
+          "nacionalidad": "Camerún",
+          "valoracion": { "rendimiento": 8.8, "importancia": 8.9, "comparacion": 9.3, "titulos": 9.8 },
+          "justificacion": "Se sacrificó en la banda y dio la victoria en Stamford Bridge."
+        },
+        {
+          "id": "wesley-sneijder",
+          "nombre": "Wesley Sneijder",
+          "posicion": "MCO",
+          "dorsal": 10,
+          "nacionalidad": "Países Bajos",
+          "valoracion": { "rendimiento": 9.6, "importancia": 9.6, "comparacion": 9.6, "titulos": 10 },
+          "justificacion": "El cerebro del triplete: último pase, disparo y balón parado."
+        },
+        {
+          "id": "goran-pandev",
+          "nombre": "Goran Pandev",
+          "posicion": "EI",
+          "dorsal": 27,
+          "nacionalidad": "Macedonia del Norte",
+          "valoracion": { "rendimiento": 8, "importancia": 7.8, "comparacion": 7.9, "titulos": 9.5 },
+          "justificacion": "Llegó en invierno y encajó al momento en el ataque."
+        },
+        {
+          "id": "diego-milito",
+          "nombre": "Diego Milito",
+          "posicion": "DC",
+          "dorsal": 22,
+          "nacionalidad": "Argentina",
+          "valoracion": { "rendimiento": 9.6, "importancia": 9.7, "comparacion": 9.5, "titulos": 10 },
+          "justificacion": "Goleador en los tres títulos y autor de los dos goles de la final de Madrid."
+        },
+        {
+          "id": "thiago-motta",
+          "nombre": "Thiago Motta",
+          "posicion": "MC",
+          "dorsal": 8,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 8.3, "importancia": 8.1, "comparacion": 8.2, "titulos": 9.6 },
+          "justificacion": "Titular habitual en el medio; la sanción le dejó sin final."
+        },
+        {
+          "id": "dejan-stankovic",
+          "nombre": "Dejan Stanković",
+          "posicion": "MC",
+          "dorsal": 5,
+          "nacionalidad": "Serbia",
+          "valoracion": { "rendimiento": 8.2, "importancia": 7.9, "comparacion": 8.1, "titulos": 9.6 },
+          "justificacion": "Llegada y disparo, con mucho peso en la rotación."
+        },
+        {
+          "id": "mario-balotelli",
+          "nombre": "Mario Balotelli",
+          "posicion": "DC",
+          "dorsal": 45,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 7.9, "importancia": 7.3, "comparacion": 7.8, "titulos": 9.3 },
+          "justificacion": "Talento enorme y carácter difícil; marcó goles útiles en la liga."
+        },
+        {
+          "id": "sulley-muntari",
+          "nombre": "Sulley Muntari",
+          "posicion": "MC",
+          "dorsal": 11,
+          "nacionalidad": "Ghana",
+          "valoracion": { "rendimiento": 7.4, "importancia": 7, "comparacion": 7.2, "titulos": 9.2 },
+          "justificacion": "Fuerza y trabajo desde el banquillo."
+        },
+        {
+          "id": "ivan-cordoba",
+          "nombre": "Iván Córdoba",
+          "posicion": "DFC",
+          "dorsal": 2,
+          "nacionalidad": "Colombia",
+          "valoracion": { "rendimiento": 7.6, "importancia": 7.2, "comparacion": 7.3, "titulos": 9.3 },
+          "justificacion": "Central rápido y veterano de la casa."
+        },
+        {
+          "id": "marco-materazzi",
+          "nombre": "Marco Materazzi",
+          "posicion": "DFC",
+          "dorsal": 23,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 7.1, "importancia": 6.8, "comparacion": 6.9, "titulos": 9.2 },
+          "justificacion": "Experiencia y peso en el vestuario."
+        },
+        {
+          "id": "davide-santon",
+          "nombre": "Davide Santon",
+          "posicion": "LI",
+          "dorsal": 39,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 6.8, "importancia": 6.3, "comparacion": 6.6, "titulos": 9 },
+          "justificacion": "Lateral joven, frenado por las lesiones."
+        },
+        {
+          "id": "ricardo-quaresma",
+          "nombre": "Ricardo Quaresma",
+          "posicion": "ED",
+          "dorsal": 7,
+          "nacionalidad": "Portugal",
+          "valoracion": { "rendimiento": 6.3, "importancia": 5.9, "comparacion": 6.5, "titulos": 8.8 },
+          "justificacion": "No encontró su sitio y tuvo pocos minutos."
+        },
+        {
+          "id": "francesco-toldo",
+          "nombre": "Francesco Toldo",
+          "posicion": "POR",
+          "dorsal": 1,
+          "nacionalidad": "Italia",
+          "valoracion": { "rendimiento": 6.8, "importancia": 6.3, "comparacion": 6.4, "titulos": 9 },
+          "justificacion": "Portero suplente en su última temporada."
+        }
+      ]
+    }
+  ]
+}

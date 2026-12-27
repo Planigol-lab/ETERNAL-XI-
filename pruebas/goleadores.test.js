@@ -5,7 +5,7 @@ import { crearAzar, crearMotor, goleadoresPartido, goleadoresSimulacion, simular
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
-const equipos = leerTodos().map(prepararEquipo);
+const equipos = leerTodos().map((e) => prepararEquipo(e));
 const [a, b] = equipos;
 const motor = crearMotor(CONFIG.motor);
 const parametros = CONFIG.motor.goleadores;

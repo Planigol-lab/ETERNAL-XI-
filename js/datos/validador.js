@@ -32,14 +32,15 @@ export function validarEquipo(e) {
   if (!e || typeof e !== 'object') return ['Hay un equipo vacío.'];
 
   if (!ID.test(e.id ?? '')) falla('el id solo puede tener minúsculas, números y guiones');
-  for (const campo of ['club', 'nombreCorto', 'siglas', 'pais', 'entrenador']) if (!texto(e[campo])) falla(`falta "${campo}"`);
+  for (const [campo, nombre] of [['club', 'el club'], ['nombreCorto', 'el nombre corto'], ['siglas', 'las siglas'], ['pais', 'el país'], ['entrenador', 'el entrenador']]) if (!texto(e[campo])) falla(`rellena ${nombre}`);
   const temporada = validarTemporada(e.temporada);
   if (temporada) falla(temporada);
   if (!Array.isArray(e.colores) || e.colores.length < 2 || !e.colores.every((c) => COLOR.test(c))) falla('necesita al menos dos colores como #a50044');
   if (!Array.isArray(e.titulos) || !e.titulos.every(texto)) falla('"titulos" debe ser una lista de textos (puede estar vacía)');
 
   const v = e.verificacion;
-  if (!['verificado', 'pendiente'].includes(v?.estado)) falla('la verificación debe ser "verificado" o "pendiente"');
+  if (!['verificado', 'pendiente', 'propio'].includes(v?.estado)) falla('la verificación debe ser "verificado" o "pendiente"');
+  else if (!Array.isArray(v.fuentes) || !v.fuentes.every((f) => f?.url?.startsWith('https://')) || typeof v.nota !== 'string') falla('la verificación necesita "fuentes" y "nota"');
   else if (v.estado === 'verificado' && !v.fuentes?.length) falla('está "verificado" pero no indica ninguna fuente');
 
   const plantilla = Array.isArray(e.plantilla) ? e.plantilla : [];
@@ -50,7 +51,7 @@ export function validarEquipo(e) {
   for (const j of plantilla) {
     const quien = j.nombre || j.id || 'jugador sin nombre';
     if (!ID.test(j.id ?? '')) falla(`${quien}: id no válido`);
-    for (const campo of ['nombre', 'nacionalidad', 'justificacion']) if (!texto(j[campo])) falla(`${quien}: falta "${campo}"`);
+    for (const [campo, nombre] of [['nombre', 'el nombre'], ['nacionalidad', 'la nacionalidad'], ['justificacion', 'el comentario de la nota']]) if (!texto(j[campo])) falla(`${quien}: rellena ${nombre}`);
     if (!Object.hasOwn(POSICIONES, j.posicion)) falla(`${quien}: posición "${j.posicion}" desconocida`);
     if (j.dorsal != null && (!Number.isInteger(j.dorsal) || j.dorsal < 1 || j.dorsal > 99)) falla(`${quien}: dorsal no válido`);
     if (j.valoracion) {

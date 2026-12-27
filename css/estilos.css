@@ -196,3 +196,22 @@ tbody small { display: block; font-weight: 400; color: var(--suave); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .credito { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: var(--panel); }
 .credito .avatar { width: 56px; height: 56px; }
+.escudo.propio { object-fit: contain; }
+.titulo-accion { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.titulo-accion h1 { margin: 0; } .titulo-accion .boton { width: auto; min-height: 44px; margin: 0; }
+textarea { font: inherit; color: inherit; display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1.5px solid var(--linea); border-radius: 11px; background: var(--panel); font-weight: 400; resize: vertical; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.dos .campo-form { margin: 0; } .dos .boton { margin: 0; padding: 8px; }
+input[type=color] { height: 48px; padding: 5px; }
+input[type=range]:not([type=checkbox]) { min-height: 44px; padding: 0; border: 0; background: none; accent-color: var(--acento); }
+.deslizador { display: grid; grid-template-columns: 1fr auto; margin-top: 12px; font-weight: 600; }
+.deslizador input { grid-column: 1 / -1; } .deslizador small { color: var(--suave); }
+.hoja { max-height: calc(100dvh - env(safe-area-inset-top) - 24px); overflow-y: auto; overscroll-behavior: contain; }
+.hoja .fila { background: var(--fondo); }
+.hoja h3 { margin-bottom: 10px; }
+.hoja .lista { margin-bottom: 12px; margin-top: 10px; }
+.hoja .segmentos + div, .hoja [data-directa] { margin-top: 12px; }
+.hoja [data-criterios] { margin-bottom: 14px; }
+.recorte { display: block; width: min(280px, 100%); margin: 0 auto 14px; border-radius: 50%; touch-action: none; cursor: grab; }
+section.panel + section.panel { margin-top: 16px; }
+.error ul { margin: 6px 0 0; padding-left: 20px; }

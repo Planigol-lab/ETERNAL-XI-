@@ -27,7 +27,6 @@
 - Nada de escudos oficiales ni fotos con derechos. Imágenes del usuario: solo en su dispositivo.
 
 ## Especificación pendiente
-- **Fase 2:** Barcelona 2010-11 y 2014-15; Real Madrid 2001-02 y 2013-14; Milan 2006-07; Inter 2009-10; Manchester United 2007-08; Chelsea 2004-05; Bayern 2012-13 y 2019-20; Liverpool 2018-19; Manchester City 2022-23. Editor: cambiar notas, 11 y formación, crear equipos, restaurar originales. Imágenes desde el dispositivo; pantalla de créditos si se usan fotos libres (autor, licencia, enlace).
 - **Fase 3, torneos:** nombre y N equipos (mínimo 2). Liguilla, eliminatorias, o grupos + eliminatorias. Editable: grupos, clasificados, mejores terceros, ida o ida y vuelta, puntos, desempates, final única, tercer puesto. Sorteo aleatorio, por bombos según nota o manual. Exenciones a los mejores, explicadas. Bloquear configuraciones imposibles. Avanzar por partido, jornada o hasta el final. Calendario, clasificación, cuadro y podio. Varios torneos, duplicar, historial. Probar con 2, 3, 5, 8, 16 y 20 equipos.
 - **Fase 4, apuestas:** 1.000 monedas ficticias, reiniciable; nada de dinero real. Mercados como módulos (nombre, opciones, probabilidad, resolución): 1X2, campeón, finalista, tercer puesto (solo si se juega), clasificado de grupo. Cuota = 1 / (prob × (1 + margen)), mínimo 1,01, margen 5 % editable. Con varios ganadores, probabilidad de cada opción por separado. Cuotas de torneo: 10.000 simulaciones sin bloquear la pantalla, recalculadas tras cada partido. Cuota fijada al apostar; cierre antes del partido o si ya está decidido. No apostar más del saldo ni pagar dos veces. Historial y balance.
 - **Fase 5:** pulido, PWA instalable, más equipos.
@@ -37,6 +36,8 @@
 - Goleadores (pedidos por el usuario tras la fase 1): `js/motor/goleadores.js`, con azar propio para no cambiar los resultados de una semilla. Solo marcan titulares; no hay cambios ni penaltis en juego. El mercado de apuestas de goleador sigue siendo futuro.
 - Fotos: `datos/fotos.json` (id de jugador -> archivo, autor, licencia, enlace) e `imagenes/jugadores/`. Solo licencia libre; pantalla `#/creditos`. Todo equipo nuevo debe intentar traer las suyas. Cómo: API de en.wikipedia.org (`pageimages`, luego `imageinfo` con `extmetadata` y `iiurlwidth=500`, en lotes de 50), descargar solo la miniatura `thumburl` (nunca originales, Wikimedia lo pide), 1 por segundo y esperando si da 429; recortar la cara con OpenCV a 192x192 y revisar todas a ojo. Sin autor conocido, no se usa.
 - Web: https://planigol-lab.github.io/ETERNAL-XI-/ (distingue mayúsculas).
-- Fase 1 construida. Falta el visto bueno del usuario.
-- Los 4 equipos están verificados con Wikipedia (dorsales, plantilla, entrenador y títulos). Truco: leer la página normal con curl y una petición cada vez; si responde 429, esperar.
+- Fase 1 aprobada. Fase 2 construida; falta el visto bueno del usuario para empezar la 3.
+- Editor: `js/interfaz/vistas/editor.js` (pantallas) y `js/datos/mis-equipos.js` (lógica). Los originales no se tocan: `almacen.datos.misEquipos[id]` guarda una copia completa que los sustituye; restaurar = borrarla. Verificación de lo propio: `estado: "propio"`.
+- Imágenes del usuario: IndexedDB (`js/guardado/imagenes.js`), claves `idEquipo` (escudo) e `idEquipo/idJugador`. Van dentro de la copia de seguridad.
+- Los 16 equipos están verificados con Wikipedia (dorsales, plantilla, entrenador y títulos). Truco: leer la página normal con curl y una petición cada vez; si responde 429, esperar.
 - Publicación: GitHub Pages lo activa el usuario a mano (la sesión no tiene permiso para hacerlo).

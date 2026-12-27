@@ -7,7 +7,7 @@ import { validarEquipos } from '../js/datos/validador.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
 const crudos = leerTodos();
-const equipos = crudos.map(prepararEquipo);
+const equipos = crudos.map((e) => prepararEquipo(e));
 const alterado = (cambio) => { const e = structuredClone(crudos[0]); cambio(e); return validarEquipos([e]).join('\n'); };
 
 test('los equipos incluidos pasan el validador', () => assert.deepEqual(validarEquipos(crudos), []));
@@ -57,8 +57,13 @@ test('el buscador entiende años, acentos y jugadores', () => {
   const ids = (f) => filtrarEquipos(equipos, f).map((e) => e.id);
   assert.deepEqual(ids({ texto: 'Barcelona 2009' }), ['barcelona-2008-09']);
   assert.deepEqual(ids({ texto: 'barcelona 2008' }), []);
-  assert.equal(ids({ texto: 'barça' }).length, 2);
-  assert.deepEqual(ids({ texto: 'modric' }), ['real-madrid-2016-17']);
-  assert.equal(ids({ pais: 'España' }).length, 3);
+  assert.equal(ids({ texto: 'barça' }).length, 4);
+  assert.deepEqual(ids({ texto: 'modric', orden: 'temporada' }), ['real-madrid-2016-17', 'real-madrid-2013-14']);
+  assert.equal(ids({ pais: 'España' }).length, 7);
   assert.equal(ids({ notaMinima: 9.9 }).length, 0);
+});
+
+test('están los 16 equipos iniciales y ninguno oficial está marcado como propio', () => {
+  assert.equal(crudos.length, 16);
+  assert.ok(crudos.every((e) => e.verificacion.estado !== 'propio'));
 });

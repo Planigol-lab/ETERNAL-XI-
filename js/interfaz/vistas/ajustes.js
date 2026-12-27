@@ -10,7 +10,7 @@ const PARAMETROS = [
 const comoTexto = (n) => String(n).replace('.', ',');
 
 export function ajustes(raiz, contexto) {
-  const { almacen, configMotor, aplicarTema, recargar } = contexto;
+  const { almacen, imagenes, configMotor, aplicarTema, recargar } = contexto;
   const valores = configMotor().resultado;
   const { tema } = almacen.datos.ajustes;
   raiz.innerHTML = `
@@ -20,7 +20,7 @@ export function ajustes(raiz, contexto) {
       <div class="segmentos" role="group" aria-label="Aspecto">${[['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']].map(([v, t]) => `<button data-tema-elegido="${v}" aria-pressed="${v === tema}">${t}</button>`).join('')}</div>
     </section>
     <section class="panel"><h2>Copia de seguridad</h2>
-      <p>Tus datos se guardan solo en este dispositivo. Guarda una copia de vez en cuando.</p>
+      <p>Tus equipos, imágenes, partidos y ajustes se guardan solo en este dispositivo, y Safari puede borrarlos si pasas muchos días sin entrar. Guarda una copia después de editar.</p>
       <button class="boton" data-exportar>Exportar copia</button>
       <label class="boton">Importar copia<input type="file" accept="application/json,.json" data-importar class="oculto"></label>
       <button class="boton peligro" data-borrar>Borrar mis datos</button>
@@ -82,7 +82,7 @@ export function ajustes(raiz, contexto) {
 
   raiz.querySelector('[data-exportar]').addEventListener('click', async () => {
     const nombre = `eternal-xi-${new Date().toISOString().slice(0, 10)}.json`;
-    const archivo = new File([almacen.exportar()], nombre, { type: 'application/json' });
+    const archivo = new File([almacen.exportar(Object.fromEntries(imagenes.mapa))], nombre, { type: 'application/json' });
     // En iPhone se abre el menú Compartir, desde donde se puede guardar en Archivos.
     if (navigator.canShare?.({ files: [archivo] })) {
       try {
@@ -103,16 +103,29 @@ export function ajustes(raiz, contexto) {
     ev.target.value = '';
     if (!archivo || !confirm('La copia sustituirá los datos actuales de este dispositivo. ¿Continuar?')) return;
     try {
-      almacen.importar(await archivo.text());
+      const copia = almacen.leerCopia(await archivo.text());
+      const antes = almacen.datos;
+      if (!almacen.guardar(copia.datos)) throw new Error('No hay espacio para guardar la copia en este dispositivo.');
+      try {
+        await imagenes.sustituir(copia.imagenes);
+      } catch (e) {
+        almacen.guardar(antes);
+        throw e;
+      }
       recargar();
       avisar('Copia importada.');
     } catch (e) {
       avisar(e.message);
     }
   });
-  raiz.querySelector('[data-borrar]').addEventListener('click', () => {
-    if (!confirm('Se borrarán tus ajustes y partidos de este dispositivo. No se puede deshacer. ¿Borrar?')) return;
-    avisar(almacen.borrar() ? 'Datos borrados.' : 'No se han podido borrar los datos.');
+  raiz.querySelector('[data-borrar]').addEventListener('click', async () => {
+    if (!confirm('Se borrarán tus equipos, imágenes, partidos y ajustes de este dispositivo. No se puede deshacer. ¿Borrar?')) return;
+    try {
+      await imagenes.sustituir({});
+      avisar(almacen.borrar() ? 'Datos borrados.' : 'No se han podido borrar los datos.');
+    } catch {
+      avisar('No se han podido borrar los datos.');
+    }
     recargar();
   });
 }

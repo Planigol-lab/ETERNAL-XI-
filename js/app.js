@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
-import { cargarEquipos } from './datos/equipos.js';
+import { cargarOriginales, montarEquipos } from './datos/equipos.js';
 import { crearAlmacen } from './guardado/almacen.js';
+import { abrirImagenes } from './guardado/imagenes.js';
 import { crearMotor, validarMotor } from './motor/index.js';
 import { avisar, esc } from './interfaz/util.js';
 import { inicio } from './interfaz/vistas/inicio.js';
@@ -9,9 +10,10 @@ import { equipo } from './interfaz/vistas/equipo.js';
 import { caraACara } from './interfaz/vistas/cara-a-cara.js';
 import { torneos, apuestas } from './interfaz/vistas/proximamente.js';
 import { creditos } from './interfaz/vistas/creditos.js';
+import { crear, editar } from './interfaz/vistas/editor.js';
 import { ajustes } from './interfaz/vistas/ajustes.js';
 
-const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, torneos, apuestas, ajustes, creditos };
+const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, torneos, apuestas, ajustes, creditos, crear, editar };
 const raiz = document.getElementById('vista');
 
 // Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
@@ -37,13 +39,15 @@ const contexto = {
   motor: () => crearMotor(configMotor()),
   crearMotorCon: (cambios) => crearMotor(mezclar(cambios)),
   aplicarTema: () => { document.documentElement.dataset.tema = almacen.datos.ajustes.tema; },
-  recargar: () => { contexto.aplicarTema(); mostrar(); },
+  // Tras guardar equipos o imágenes, rehace la lista que ven todas las pantallas.
+  actualizarEquipos: () => { contexto.equipos = montarEquipos(contexto.originales, almacen.datos.misEquipos, contexto.imagenes.mapa); },
+  recargar: () => { contexto.actualizarEquipos(); contexto.aplicarTema(); mostrar(); },
 };
 
 function mostrar() {
   const [, nombre = 'inicio', parametro] = location.hash.split('/');
   const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
-  const seccion = clave === 'equipo' ? 'equipos' : clave;
+  const seccion = ['equipo', 'crear', 'editar'].includes(clave) ? 'equipos' : clave;
   document.querySelectorAll('.navegacion a').forEach((a) => {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -64,7 +68,8 @@ document.addEventListener('error', (ev) => { if (ev.target.matches?.('.avatar im
 async function arrancar() {
   contexto.aplicarTema();
   try {
-    contexto.equipos = await cargarEquipos(leerJson);
+    [contexto.originales, contexto.imagenes] = await Promise.all([cargarOriginales(leerJson), abrirImagenes()]);
+    contexto.actualizarEquipos();
   } catch (e) {
     raiz.innerHTML = `<div class="vacio"><h1>No se han podido cargar los equipos</h1><p>Comprueba la conexión y vuelve a intentarlo.</p><p class="ayuda">${esc(e.message)}</p><button class="boton principal">Reintentar</button></div>`;
     raiz.querySelector('button').addEventListener('click', arrancar);

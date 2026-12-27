@@ -9,4 +9,4 @@ if (errores.length) {
   console.error(`✗ ${errores.length} errores:\n${errores.map((e) => `  - ${e}`).join('\n')}`);
   process.exit(1);
 }
-for (const e of equipos.map(prepararEquipo)) console.log(`✓ ${e.nombre.padEnd(24)} ${e.nota.toFixed(3)}  ${e.verificacion.estado}`);
+for (const e of equipos.map((e) => prepararEquipo(e))) console.log(`✓ ${e.nombre.padEnd(24)} ${e.nota.toFixed(3)}  ${e.verificacion.estado}`);
