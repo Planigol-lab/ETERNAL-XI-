@@ -16,4 +16,7 @@ test('cada foto existe, es de licencia libre y tiene autor y enlace', () => {
   }
   const usados = new Set(Object.values(fotos).map((f) => f.archivo));
   if (existsSync(carpeta)) for (const f of readdirSync(carpeta)) assert.ok(usados.has(f), `${f} no tiene créditos`);
+  // Cada foto tiene su figura sin fondo para el campo, y no sobra ninguna.
+  const figuras = readdirSync(new URL('../imagenes/figuras/', import.meta.url));
+  assert.deepEqual(figuras.sort(), [...usados].map((a) => a.replace(/\.\w+$/, '.webp')).sort());
 });
