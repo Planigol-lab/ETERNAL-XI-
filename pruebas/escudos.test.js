@@ -23,10 +23,11 @@ test('cada equipo lleva el escudo de su temporada y la imagen del usuario se res
   const lista = montarEquipos({ crudos: leerTodos(), fotos: {}, escudos }, {}, new Map([['milan-2006-07', 'mia']]));
   const de = (id) => lista.find((e) => e.id === id);
   assert.equal(de('bayern-2012-13').escudo.archivo, 'bayern-2002.png');
+  assert.equal(de('bayern-2000-01').escudo.archivo, 'bayern-1996.png');
   assert.equal(de('bayern-2019-20').escudo.archivo, 'bayern-2017.png');
   assert.equal(de('inter-2009-10').escudo.archivo, 'inter-2007.png');
   assert.equal(de('milan-2006-07').imagen, 'mia');
-  assert.equal(de('chelsea-2004-05').escudo.archivo, 'chelsea.png');
+  assert.equal(de('chelsea-2004-05').escudo.archivo, 'chelsea-leon.png');
   assert.ok(lista.every((e) => e.escudo), 'todos los equipos originales tienen escudo');
 });
 
