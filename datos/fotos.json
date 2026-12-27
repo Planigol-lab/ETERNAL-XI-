@@ -1,0 +1,499 @@
+{
+ "adriano": {
+  "archivo": "adriano.jpg",
+  "autor": "Илья Хохолов",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:DK-Beshiktash_(1).jpg"
+ },
+ "alvaro-morata": {
+  "archivo": "alvaro-morata.jpg",
+  "autor": "Biso",
+  "licencia": "CC BY 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:%C3%81lvaro_Morata_in_2025.jpg"
+ },
+ "andres-iniesta": {
+  "archivo": "andres-iniesta.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_(cropped).jpg"
+ },
+ "arda-turan": {
+  "archivo": "arda-turan.jpg",
+  "autor": "ФК \"Карпати\" Львів",
+  "licencia": "CC BY 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%B4%D0%B0_%D0%A2%D1%83%D1%80%D0%B0%D0%BD_(cropped).webp"
+ },
+ "ashley-cole": {
+  "archivo": "ashley-cole.jpg",
+  "autor": "Stanislav Vedmid",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:ACole.JPG"
+ },
+ "bojan-krkic": {
+  "archivo": "bojan-krkic.jpg",
+  "autor": "Jordan Beard",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Photo_of_Bojan_Krkic.jpg"
+ },
+ "carles-puyol": {
+  "archivo": "carles-puyol.jpg",
+  "autor": "Pedro J Pacheco",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Premios_Goya_2020_-_Carles_Pujol.jpg"
+ },
+ "casemiro": {
+  "archivo": "casemiro.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Casemiro_Brazil_V_Morocco_13_June_2026-76_(cropped).jpg"
+ },
+ "claudio-bravo": {
+  "archivo": "claudio-bravo.jpg",
+  "autor": "Fanny Schertzer",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Claudio_Bravo_Footballteam_of_Chile_-_Spain_vs._Chile,_10th_September_2013_(cropped).jpg"
+ },
+ "cristiano-ronaldo": {
+  "archivo": "cristiano-ronaldo.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"
+ },
+ "dani-alves": {
+  "archivo": "dani-alves.jpg",
+  "autor": "Palácio do Planalto from Brasilia, Brasil",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:07_07_2019_Final_da_Copa_Am%C3%A9rica_2019_(48226649586)_(cropped).jpg"
+ },
+ "dani-carvajal": {
+  "archivo": "dani-carvajal.jpg",
+  "autor": "Rolandhino1",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Dani_Carvajal_10_(cropped).jpg"
+ },
+ "danilo": {
+  "archivo": "danilo.jpg",
+  "autor": "YantsImages",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Danilo_and_Bilal_El_Khannouss_at_2026_FIFA_World_Cup_by_YantsImages_(cropped).jpg"
+ },
+ "dennis-bergkamp": {
+  "archivo": "dennis-bergkamp.jpg",
+  "autor": "Kieran Clarke",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Dennis_Bergkamp_2014_(cropped).jpg"
+ },
+ "eidur-gudjohnsen": {
+  "archivo": "eidur-gudjohnsen.jpg",
+  "autor": "Светлана Бекетова",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Ei%C3%B0ur_Gu%C3%B0johnsen_2018.jpg"
+ },
+ "eric-abidal": {
+  "archivo": "eric-abidal.jpg",
+  "autor": "Mutari 16:30, 5 March 2008 (UTC)",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:%C3%89ric_Abidal_-_001.jpg"
+ },
+ "fredrik-ljungberg": {
+  "archivo": "fredrik-ljungberg.jpg",
+  "autor": "Ludovic Péron",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Football_against_poverty_2014_-_Fredrik_Ljungberg.jpg"
+ },
+ "gael-clichy": {
+  "archivo": "gael-clichy.jpg",
+  "autor": "Stuart Grout from Manchester, UK",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Gael_Clichy,_Premier_League_parade_11-12_(cropped).jpg"
+ },
+ "gareth-bale": {
+  "archivo": "gareth-bale.jpg",
+  "autor": "حسین ظهروند",
+  "licencia": "CC BY 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_(32)_(cropped).jpg"
+ },
+ "gerard-pique": {
+  "archivo": "gerard-pique.jpg",
+  "autor": "Дмитрий Неймырок",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Gerard_Piqu%C3%A9_Euro_2012_vs_France_01.jpg"
+ },
+ "gilberto-silva": {
+  "archivo": "gilberto-silva.jpg",
+  "autor": "Web Summit",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:2021_-_Press_conferences_SM7_0168_(51649502936)_(cropped).jpg"
+ },
+ "isco": {
+  "archivo": "isco.jpg",
+  "autor": "Антон Зайцев",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Liver-RM_(5)_(cropped).jpg"
+ },
+ "ivan-rakitic": {
+  "archivo": "ivan-rakitic.jpg",
+  "autor": "Дмитрий Пукалик",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Ivan_Rakiti%C4%87_2020_(cropped).jpg"
+ },
+ "james-rodriguez": {
+  "archivo": "james-rodriguez.jpg",
+  "autor": "jmmuguerza",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Argentina_-_Colombia_2022_(28)_(cropped_2).jpg"
+ },
+ "javier-mascherano": {
+  "archivo": "javier-mascherano.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Javier_Mascherano_NE_Revolution_Inter_Miami_7.9.25-040_(cropped).jpg"
+ },
+ "jens-lehmann": {
+  "archivo": "jens-lehmann.jpg",
+  "autor": "Sven Mandel",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jens_Lehmann_-_2019202184453_2019-07-21_Champions_for_Charity_-_3017_-_B70I3052_(cropped).jpg"
+ },
+ "jeremy-mathieu": {
+  "archivo": "jeremy-mathieu.jpg",
+  "autor": "Lucio fr – Luc-Éric Manneville",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:J%C3%A9r%C3%A9my_Mathieu_2008-10-04.jpg"
+ },
+ "jordi-alba": {
+  "archivo": "jordi-alba.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jordi_Alba_NE_Revolution_Inter_Miami_7.9.25-047_(cropped).jpg"
+ },
+ "jose-antonio-reyes": {
+  "archivo": "jose-antonio-reyes.jpg",
+  "autor": "Вячеслав Евдокимов",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sevillia-Zenit_(2).jpg"
+ },
+ "karim-benzema": {
+  "archivo": "karim-benzema.jpg",
+  "autor": "Real Madrid",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Karim_Benzema_wearing_Real_Madrid_home_kit_2021-2022.jpg"
+ },
+ "keylor-navas": {
+  "archivo": "keylor-navas.jpg",
+  "autor": "Антон Зайцев",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Keylor_Navas_2018_(cropped).jpg"
+ },
+ "kiko-casilla": {
+  "archivo": "kiko-casilla.jpg",
+  "autor": "Giovanni Batista Rodriguez from España",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Kiko_Casilla_2015_(cropped).jpg"
+ },
+ "kolo-toure": {
+  "archivo": "kolo-toure.jpg",
+  "autor": "Ailura",
+  "licencia": "CC BY-SA 3.0 at",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Kolo_Toure_8932.JPG"
+ },
+ "lauren": {
+  "archivo": "lauren.jpg",
+  "autor": "Chensiyuan",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:1_Laureano_Bisan_Etam%C3%A9-Mayer_(cropped).jpg"
+ },
+ "lionel-messi": {
+  "archivo": "lionel-messi.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+ },
+ "lucas-vazquez": {
+  "archivo": "lucas-vazquez.jpg",
+  "autor": "Fuguito",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Lucas-V%C3%A1zquez-2025-2.jpg"
+ },
+ "luis-suarez": {
+  "archivo": "luis-suarez.jpg",
+  "autor": "The White House",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_2026_(cropped).jpg"
+ },
+ "luka-modric": {
+  "archivo": "luka-modric.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg"
+ },
+ "marc-andre-ter-stegen": {
+  "archivo": "marc-andre-ter-stegen.jpg",
+  "autor": "Government of Catalonia",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Marc-Andre_Ter_Stegen_ACCI_FCBARCELONA_Turisme_Catalunya_gira_pretemporada_CATPRESS.jpg"
+ },
+ "marc-bartra": {
+  "archivo": "marc-bartra.jpg",
+  "autor": "Gabriel Corbacho",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Marc_Bartra,_durante_un_encuentro_con_el_Real_Betis_Balompi%C3%A9_(cropped).jpg"
+ },
+ "marcelo": {
+  "archivo": "marcelo.jpg",
+  "autor": "Fotografías Archimadrid.es",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Marcelo_Vieira_in_2022.jpg"
+ },
+ "marco-asensio": {
+  "archivo": "marco-asensio.jpg",
+  "autor": "User:Zafer",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Marco_Asensio_10_Fenerbah%C3%A7e_20260805_(4)_(cropped).JPG"
+ },
+ "martin-caceres": {
+  "archivo": "martin-caceres.jpg",
+  "autor": "jikatu",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Mart%C3%ADn_C%C3%A1ceres_against_Chile.jpg"
+ },
+ "martin-keown": {
+  "archivo": "martin-keown.jpg",
+  "autor": "Ronnie Macdonald",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Martin_Keown_2015.jpg"
+ },
+ "mateo-kovacic": {
+  "archivo": "mateo-kovacic.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Mateo_Kovacic_Croatia_v_Portugal_2_July_2026-132.jpg"
+ },
+ "munir-el-haddadi": {
+  "archivo": "munir-el-haddadi.jpg",
+  "autor": "حسین ظهروند = Hossein Zohrevand",
+  "licencia": "CC BY 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Munir_El_Haddadi_-_31_Oct_2025.jpg"
+ },
+ "nacho": {
+  "archivo": "nacho.jpg",
+  "autor": "Fotografías Archimadrid.es",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Nacho_Fern%C3%A1ndez_-_Ofrenda_de_la_Liga_y_la_Champions-56-L.Mill%C3%A1n_(52109788795)_(cropped).jpg"
+ },
+ "neymar": {
+  "archivo": "neymar.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"
+ },
+ "nwankwo-kanu": {
+  "archivo": "nwankwo-kanu.jpg",
+  "autor": "Original: Chensiyuan / Derivative work: Danyele",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:1_nwankwo_kanu_2017_(edited).jpg"
+ },
+ "patrick-vieira": {
+  "archivo": "patrick-vieira.jpg",
+  "autor": "Simon Heseltine",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Patrick_Vieira_NYCFC_(cropped).JPG"
+ },
+ "pepe": {
+  "archivo": "pepe.jpg",
+  "autor": "Анна Нэсси",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Pepe_2018.jpg"
+ },
+ "pinto": {
+  "archivo": "pinto.jpg",
+  "autor": "Castroquini",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:2012_2013_-_13_Pinto_(cropped).jpg"
+ },
+ "rafael-marquez": {
+  "archivo": "rafael-marquez.jpg",
+  "autor": "Presidencia de la República Mexicana",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Rafael_M%C3%A1rquez_2014.jpg"
+ },
+ "rafinha": {
+  "archivo": "rafinha.jpg",
+  "autor": "Fernando Frazão/Agência Brasil",
+  "licencia": "CC BY 3.0 br",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Brasil_conquista_primeiro_ouro_ol%C3%ADmpico_nos_penaltis_1039259-20082016-_mg_4209_(cropped).jpg"
+ },
+ "raphael-varane": {
+  "archivo": "raphael-varane.jpg",
+  "autor": "Антон Зайцев",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Liver-RM_(8)_(Varane).jpg"
+ },
+ "ray-parlour": {
+  "archivo": "ray-parlour.jpg",
+  "autor": "Wonker",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Ray_Parlour.jpg"
+ },
+ "robert-pires": {
+  "archivo": "robert-pires.jpg",
+  "autor": "Doha Stadium Plus Qatar",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Robert_Pires_2011.jpg"
+ },
+ "samuel-etoo": {
+  "archivo": "samuel-etoo.jpg",
+  "autor": "BACHELOR45",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sammuel_Eto%27o_Fils_02.jpg"
+ },
+ "sergi-roberto": {
+  "archivo": "sergi-roberto.jpg",
+  "autor": "הגמל התימני",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sergi_Roberto_2019_03_17_1.jpg"
+ },
+ "sergio-busquets": {
+  "archivo": "sergio-busquets.jpg",
+  "autor": "Bryan Berlin",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sergio_Busquets_NYCFC_Miami_24_Sep_2025-020_(cropped).jpg"
+ },
+ "sergio-ramos": {
+  "archivo": "sergio-ramos.jpg",
+  "autor": "Real Madrid",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sergio_Ramos_Interview_2021_(cropped).jpg"
+ },
+ "seydou-keita": {
+  "archivo": "seydou-keita.jpg",
+  "autor": "Shay",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "origen": "https://commons.wikimedia.org/wiki/File:Keita_August_2008_Joan_Gamper_Trophy.jpg"
+ },
+ "sol-campbell": {
+  "archivo": "sol-campbell.jpg",
+  "autor": "Web Summit",
+  "licencia": "CC BY 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sol_Campbell_(54921202604)_(cropped).jpg"
+ },
+ "sylvain-wiltord": {
+  "archivo": "sylvain-wiltord.jpg",
+  "autor": "Pymouss44",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sylvain_Wiltord_Rennes_081229.jpg"
+ },
+ "sylvinho": {
+  "archivo": "sylvinho.jpg",
+  "autor": "Steffen Prößdorf",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sylvinho,_20191002_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Olympique_Lyonnais_by_Stepro_StP_0050-2.jpg"
+ },
+ "thierry-henry": {
+  "archivo": "thierry-henry.jpg",
+  "autor": "Web Summit",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Thierry_Henry_(51649035951)_(cropped).jpg"
+ },
+ "thomas-vermaelen": {
+  "archivo": "thomas-vermaelen.jpg",
+  "autor": "Кирилл Венедиктов",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Thomas_Vermaelen_2018.jpg"
+ },
+ "toni-kroos": {
+  "archivo": "toni-kroos.jpg",
+  "autor": "Real Madrid (YouTube)",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Toni_Kroos_Real_Madrid_2021.jpg"
+ },
+ "victor-valdes": {
+  "archivo": "victor-valdes.jpg",
+  "autor": "EarthDark (obra propia, usuario de Wikimedia Commons)",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:V%C3%ADctor_Vald%C3%A9s_(2010).jpg"
+ },
+ "xavi": {
+  "archivo": "xavi.jpg",
+  "autor": "Meysam Mehabadi",
+  "licencia": "CC BY 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Xavi,_Persepolis_vs._Al_Sadd,_20190520_02_(cropped).jpg"
+ },
+ "yaya-toure": {
+  "archivo": "yaya-toure.jpg",
+  "autor": "Puma",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Yaya_Tour%C3%A9_(cropped).jpg"
+ }
+}

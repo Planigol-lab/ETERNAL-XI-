@@ -33,8 +33,13 @@ export const CONFIG = {
       pesoCalidad: 0.6,   // 0 = moneda al aire, 1 = toda la ventaja del mejor
       probSegundoGol: 0.25,
     },
+    goleadores: {
+      // Facilidad para marcar según el puesto. 0 = nunca marca.
+      pesoPosicion: { POR: 0, DFC: 0.9, LD: 0.8, LI: 0.8, MCD: 1.2, MC: 2.5, MD: 4, MI: 4, MCO: 5, ED: 7.5, EI: 7.5, DC: 10 },
+      pesoNota: 0.35, // cuánto ayuda a marcar tener mejor nota
+    },
     penaltis: { acierto: 0.76, pesoCalidad: 0.3, rondas: 5 },
   },
 
-  caraACara: { simulaciones: [100, 1000, 10000], simulacionesPorDefecto: 1000, historialMaximo: 20 },
+  caraACara: { simulaciones: [100, 1000, 10000], simulacionesPorDefecto: 1000, historialMaximo: 20, maximosGoleadores: 6 },
 };

@@ -33,9 +33,10 @@ function iniciales(nombre) {
   return (partes.length > 1 ? partes[0][0] + partes.at(-1)[0] : nombre.slice(0, 2)).toUpperCase();
 }
 
+// Foto si la hay; si no (o si no carga), se ven las iniciales de debajo.
 export function avatar(jugador, equipo) {
   const [c1, c2] = equipo.colores;
-  return `<span class="avatar" style="background:${c1};color:${colorTexto(c1)};border-color:${c2}" aria-hidden="true">${esc(iniciales(jugador.nombre))}</span>`;
+  return `<span class="avatar" style="background:${c1};color:${colorTexto(c1)};border-color:${c2}" aria-hidden="true">${esc(iniciales(jugador.nombre))}${jugador.foto ? `<img src="imagenes/jugadores/${esc(jugador.foto.archivo)}" alt="" loading="lazy">` : ''}</span>`;
 }
 
 const nombreEnCampo = (j) => {
@@ -66,6 +67,20 @@ export function filaEquipo(e) {
   return `<li><a class="fila" href="#/equipo/${esc(e.id)}">${escudo(e, 42)}
     <span class="fila-texto"><b>${esc(e.nombreCorto)}</b><small>${esc(e.temporada)} · ${esc(e.entrenador)}</small></span>
     <span class="nota">${nota3(e.nota)}</span></a></li>`;
+}
+
+// Goles de un partido, cada equipo en su lado, agrupados por jugador: "Messi 12', 70'".
+export function listaGoles(goles, a, b) {
+  if (!goles.length) return '';
+  const columna = (lado, equipo) => {
+    const porJugador = new Map();
+    for (const g of goles) if (g.lado === lado) porJugador.set(g.id, [...(porJugador.get(g.id) ?? []), g]);
+    return `<ul class="${lado}" aria-label="Goles de ${esc(equipo.nombre)}">${[...porJugador].map(([id, suyos]) => {
+      const j = equipo.plantilla.find((x) => x.id === id);
+      return `<li>${avatar(j, equipo)}<span><b>${esc(nombreEnCampo(j))}</b><small>${suyos.map((g) => `${g.minuto}'`).join(', ')}</small></span></li>`;
+    }).join('')}</ul>`;
+  };
+  return `<div class="goles-partido">${columna('a', a)}${columna('b', b)}</div>`;
 }
 
 export function marcador(partido, a, b) {

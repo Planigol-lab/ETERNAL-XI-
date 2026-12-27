@@ -8,9 +8,10 @@ import { equipos } from './interfaz/vistas/equipos.js';
 import { equipo } from './interfaz/vistas/equipo.js';
 import { caraACara } from './interfaz/vistas/cara-a-cara.js';
 import { torneos, apuestas } from './interfaz/vistas/proximamente.js';
+import { creditos } from './interfaz/vistas/creditos.js';
 import { ajustes } from './interfaz/vistas/ajustes.js';
 
-const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, torneos, apuestas, ajustes };
+const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, torneos, apuestas, ajustes, creditos };
 const raiz = document.getElementById('vista');
 
 // Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
@@ -56,6 +57,9 @@ async function leerJson(ruta) {
   if (!r.ok) throw new Error(`No se ha podido descargar ${ruta}.`);
   return r.json();
 }
+
+// Si una foto no carga, se quita y quedan las iniciales.
+document.addEventListener('error', (ev) => { if (ev.target.matches?.('.avatar img')) ev.target.remove(); }, true);
 
 async function arrancar() {
   contexto.aplicarTema();

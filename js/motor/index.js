@@ -4,11 +4,13 @@
 //   probabilidades(equipoA, equipoB, { campo })            -> { a, empate, b }  (suman 1)
 //   jugar(equipoA, equipoB, { azar, campo, eliminatoria }) -> { resultado, golesA, golesB, prorroga, penaltis, ganador }
 //   desempatar(equipoA, equipoB, { azar, campo })          -> { prorroga, penaltis, ganador }
+// Los goleadores se sortean aparte (goleadores.js) a partir del marcador, así que valen para cualquier motor.
 // "campo" vale 'neutral', 'a' o 'b'. Los equipos llegan enteros (nota, once, plantilla...).
 import { crearMotorV1, validarParametros as validarV1 } from './motor-v1.js';
 import { crearAzar } from './aleatorio.js';
 
 export { crearAzar, nuevaSemilla } from './aleatorio.js';
+export { goleadoresPartido, goleadoresSimulacion } from './goleadores.js';
 
 const MOTORES = { v1: { crear: crearMotorV1, validar: validarV1 } };
 
@@ -41,6 +43,8 @@ export function simularMuchos(motor, a, b, { veces, semilla, campo }) {
     cuenta,
     real: { a: cuenta.a / veces, empate: cuenta.empate / veces, b: cuenta.b / veces },
     teorico: motor.probabilidades(a, b, { campo }),
+    totalGolesA: golesA,
+    totalGolesB: golesB,
     mediaGolesA: golesA / veces,
     mediaGolesB: golesB / veces,
     marcadores: [...marcadores].map(([marcador, n]) => ({ marcador, frecuencia: n / veces }))

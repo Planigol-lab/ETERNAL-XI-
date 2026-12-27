@@ -1,9 +1,11 @@
 # Eternal XI
 
+**Abrir la app:** https://planigol-lab.github.io/ETERNAL-XI-/
+
 Web app para enfrentar equipos históricos de fútbol desde el año 2000. Funciona en el navegador del iPhone y el iPad, sin servidor, y guarda los datos solo en el dispositivo.
 
 ## Estado
-- **Fase 1, construida:** 4 equipos, fichas con once ideal, notas explicadas, buscador, cara a cara, simulador, ajustes del motor y copia de seguridad.
+- **Fase 1, construida:** 4 equipos, fichas con once ideal, notas explicadas, buscador, cara a cara, goleadores, simulador, fotos de jugadores con sus créditos, ajustes del motor y copia de seguridad.
 - Fase 2: los 16 equipos, el editor y las imágenes propias.
 - Fase 3: torneos. Fase 4: apuestas ficticias. Fase 5: pulido, instalación (PWA) y más equipos.
 

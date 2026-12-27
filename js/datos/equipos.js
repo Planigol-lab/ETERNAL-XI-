@@ -2,8 +2,8 @@
 import { notaDesdeValoracion, notaEquipo } from './notas.js';
 import { validarEquipos } from './validador.js';
 
-export function prepararEquipo(crudo) {
-  const plantilla = crudo.plantilla.map((j) => ({ ...j, nota: j.nota ?? notaDesdeValoracion(j.valoracion) }));
+export function prepararEquipo(crudo, fotos = {}) {
+  const plantilla = crudo.plantilla.map((j) => ({ ...j, foto: fotos[j.id] ?? null, nota: j.nota ?? notaDesdeValoracion(j.valoracion) }));
   const porId = new Map(plantilla.map((j) => [j.id, j]));
   const titulares = crudo.once.map((id) => porId.get(id));
   const suplentes = plantilla.filter((j) => !crudo.once.includes(j.id)).sort((a, b) => b.nota - a.nota);
@@ -23,7 +23,9 @@ export async function cargarEquipos(leerJson) {
   const crudos = (await Promise.all(tandas.map((t) => leerJson(`datos/tandas/${t}`)))).flatMap((t) => t.equipos);
   const errores = validarEquipos(crudos);
   if (errores.length) throw new Error(`Los datos de equipos tienen errores: ${errores.join(' · ')}`);
-  return crudos.map(prepararEquipo);
+  // Sin fotos la app funciona igual: se ven las iniciales.
+  const fotos = await leerJson('datos/fotos.json').catch(() => ({}));
+  return crudos.map((e) => prepararEquipo(e, fotos));
 }
 
 const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

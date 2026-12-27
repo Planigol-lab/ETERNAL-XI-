@@ -1,7 +1,7 @@
 import { CONFIG } from '../../config.js';
-import { crearAzar, nuevaSemilla, simularMuchos } from '../../motor/index.js';
+import { crearAzar, goleadoresPartido, goleadoresSimulacion, nuevaSemilla, simularMuchos } from '../../motor/index.js';
 import { esc, nota3, decimal, porcentaje, entero, avisar } from '../util.js';
-import { escudo, marcador } from '../componentes.js';
+import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 
 export function caraACara(raiz, { equipos, almacen, motor }) {
   const porNota = [...equipos].sort((x, y) => y.nota - x.nota);
@@ -99,7 +99,8 @@ export function caraACara(raiz, { equipos, almacen, motor }) {
     const [a, b] = [equipo('a'), equipo('b')];
     const semilla = leerSemilla();
     const p = motor().jugar(a, b, { azar: crearAzar(semilla), campo: estado.campo, eliminatoria: estado.eliminatoria });
-    partido.innerHTML = `${marcador(p, a, b)}<p class="ayuda">Semilla: ${esc(semilla)}</p>`;
+    const goles = goleadoresPartido(p, a, b, { semilla, parametros: CONFIG.motor.goleadores });
+    partido.innerHTML = `${marcador(p, a, b)}${listaGoles(goles, a, b)}<p class="ayuda">Semilla: ${esc(semilla)}</p>`;
     const registro = { fecha: new Date().toISOString(), a: a.id, b: b.id, golesA: p.golesA, golesB: p.golesB, prorroga: p.prorroga, penaltis: p.penaltis, campo: estado.campo, semilla };
     if (!almacen.guardar({ historial: [registro, ...almacen.datos.historial].slice(0, CONFIG.caraACara.historialMaximo) })) {
       avisar('No se ha podido guardar el partido en este dispositivo.');
@@ -111,6 +112,12 @@ export function caraACara(raiz, { equipos, almacen, motor }) {
     const [a, b] = [equipo('a'), equipo('b')];
     const semilla = leerSemilla();
     const r = simularMuchos(motor(), a, b, { veces: estado.veces, semilla, campo: estado.campo });
+    const maximos = goleadoresSimulacion(r, a, b, { semilla, parametros: CONFIG.motor.goleadores, cuantos: CONFIG.caraACara.maximosGoleadores });
+    const filaGoleador = (g) => {
+      const e = g.lado === 'a' ? a : b;
+      const j = e.plantilla.find((x) => x.id === g.id);
+      return `<li>${avatar(j, e)}<span class="fila-texto"><b>${esc(j.nombre)}</b><small>${esc(e.nombre)}</small></span><span class="goles"><b>${entero(g.goles)}</b><small>${decimal(g.media)} por partido</small></span></li>`;
+    };
     const signo = (x) => `${x >= 0 ? '+' : '−'}${decimal(Math.abs(x) * 100, 1)}`;
     simulacion.innerHTML = `
       <table><thead><tr><th scope="col">Resultado</th><th scope="col">Real</th><th scope="col">Teórico</th><th scope="col">Dif.</th></tr></thead><tbody>
@@ -119,6 +126,8 @@ export function caraACara(raiz, { equipos, almacen, motor }) {
       <p>Media de goles: <b>${decimal(r.mediaGolesA)}</b> a <b>${decimal(r.mediaGolesB)}</b></p>
       <h3>Marcadores más repetidos</h3>
       <ul class="marcadores">${r.marcadores.map((m) => `<li><b>${m.marcador}</b><small>${porcentaje(m.frecuencia)}</small></li>`).join('')}</ul>
+      <h3>Máximos goleadores</h3>
+      <ol class="goleadores">${maximos.map(filaGoleador).join('')}</ol>
       <p class="ayuda">Semilla: ${esc(semilla)}. Cuantos más partidos simules, más se acerca lo real a lo teórico.</p>`;
   });
 

@@ -1,6 +1,6 @@
 // Cada puesto: [demarcación, x, y] en % del campo. y = 0 es la portería rival.
 // El primer puesto es siempre el portero. El orden es el mismo que el del "once".
-const POR = ['POR', 50, 91];
+const POR = ['POR', 50, 89];
 const DEFENSA4 = [['LD', 87, 69], ['DFC', 63, 74], ['DFC', 37, 74], ['LI', 13, 69]];
 const DEFENSA3 = [['DFC', 76, 73], ['DFC', 50, 76], ['DFC', 24, 73]];
 
