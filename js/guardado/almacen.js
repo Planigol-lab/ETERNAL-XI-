@@ -1,23 +1,27 @@
 // Ajustes, partidos y equipos propios: todo lo que se guarda como texto en el dispositivo pasa por aquí.
 // Las imágenes van aparte, en imagenes.js, porque ocupan más.
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 2;
+export const VERSION_DATOS = 3;
 
-const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {} }, caraACara: {}, historial: [], misEquipos: {} });
+const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {} }, caraACara: {}, historial: [], misEquipos: {}, torneos: [] });
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 // Convierte datos de versiones anteriores al formato actual, sin perder nada.
 function migrar(d) {
-  if (esObjeto(d) && d.version === 1) return { ...d, version: 2, misEquipos: {} };
-  return d;
+  if (!esObjeto(d)) return d;
+  let r = d;
+  if (r.version === 1) r = { ...r, version: 2, misEquipos: {} };
+  if (r.version === 2) r = { ...r, version: 3, torneos: [] };
+  return r;
 }
 
 function esValido(d) {
   return esObjeto(d) && d.version === VERSION_DATOS && esObjeto(d.ajustes) && esObjeto(d.ajustes.motor)
     && ['auto', 'claro', 'oscuro'].includes(d.ajustes.tema)
     && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido)
-    && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto);
+    && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto)
+    && Array.isArray(d.torneos) && d.torneos.every((t) => esObjeto(t) && typeof t.id === 'string' && typeof t.nombre === 'string');
 }
 
 const esPartido = (p) => esObjeto(p) && [p.fecha, p.a, p.b, p.semilla].every((v) => typeof v === 'string')

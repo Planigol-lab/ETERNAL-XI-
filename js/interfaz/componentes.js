@@ -85,6 +85,9 @@ export function listaGoles(goles, a, b) {
   return `<div class="goles-partido">${columna('a', a)}${columna('b', b)}</div>`;
 }
 
+// Con guion que no se parte, para que "2009-10" no quede en dos líneas.
+const sinCorte = (nombre) => esc(nombre.replaceAll('-', '\u2011'));
+
 export function marcador(partido, a, b) {
   const extra = [];
   if (partido.prorroga) {
@@ -93,8 +96,8 @@ export function marcador(partido, a, b) {
   }
   if (partido.penaltis) extra.push(`Penaltis: ${partido.penaltis.a}-${partido.penaltis.b}`);
   if (extra.length && partido.ganador) extra.push(`Pasa ${(partido.ganador === 'a' ? a : b).nombre}`);
-  return `<div class="marcador"><div>${escudo(a, 44)}<span>${esc(a.nombre)}</span></div>
+  return `<div class="marcador"><div>${escudo(a, 44)}<span>${sinCorte(a.nombre)}</span></div>
     <strong>${partido.golesA}<span aria-hidden="true">-</span>${partido.golesB}</strong>
-    <div>${escudo(b, 44)}<span>${esc(b.nombre)}</span></div></div>
+    <div>${escudo(b, 44)}<span>${sinCorte(b.nombre)}</span></div></div>
     ${extra.length ? `<p class="desenlace">${extra.map(esc).join('<br>')}</p>` : ''}`;
 }

@@ -20,7 +20,7 @@ export function ajustes(raiz, contexto) {
       <div class="segmentos" role="group" aria-label="Aspecto">${[['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']].map(([v, t]) => `<button data-tema-elegido="${v}" aria-pressed="${v === tema}">${t}</button>`).join('')}</div>
     </section>
     <section class="panel"><h2>Copia de seguridad</h2>
-      <p>Tus equipos, imágenes, partidos y ajustes se guardan solo en este dispositivo, y Safari puede borrarlos si pasas muchos días sin entrar. Guarda una copia después de editar.</p>
+      <p>Tus equipos, imágenes, torneos, partidos y ajustes se guardan solo en este dispositivo, y Safari puede borrarlos si pasas muchos días sin entrar. Guarda una copia después de editar.</p>
       <button class="boton" data-exportar>Exportar copia</button>
       <label class="boton">Importar copia<input type="file" accept="application/json,.json" data-importar class="oculto"></label>
       <button class="boton peligro" data-borrar>Borrar mis datos</button>
@@ -120,7 +120,7 @@ export function ajustes(raiz, contexto) {
     }
   });
   raiz.querySelector('[data-borrar]').addEventListener('click', async () => {
-    if (!confirm('Se borrarán tus equipos, imágenes, partidos y ajustes de este dispositivo. No se puede deshacer. ¿Borrar?')) return;
+    if (!confirm('Se borrarán tus equipos, imágenes, torneos, partidos y ajustes de este dispositivo. No se puede deshacer. ¿Borrar?')) return;
     try {
       await imagenes.sustituir({});
       avisar(almacen.borrar() ? 'Datos borrados.' : 'No se han podido borrar los datos.');

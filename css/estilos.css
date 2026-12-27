@@ -218,3 +218,55 @@ section.panel + section.panel { margin-top: 16px; }
 .lista + h2 { margin-top: 24px; }
 .acciones { display: flex; gap: 8px; margin-top: 8px; }
 .acciones .boton { width: auto; min-height: 44px; margin: 0; padding: 6px 14px; }
+
+/* Torneos */
+button:disabled { cursor: default; } .boton:disabled { opacity: .45; } .boton-icono:disabled { opacity: .3; }
+.titulo-accion .boton { flex: none; }
+progress { appearance: none; width: 100%; height: 8px; border: 0; border-radius: 4px; overflow: hidden; background: var(--linea); }
+progress::-webkit-progress-bar { background: var(--linea); } progress::-webkit-progress-value { background: var(--acento); } progress::-moz-progress-bar { background: var(--acento); }
+.fila-torneo progress { width: 70px; } .fila-torneo small b { display: inline; color: var(--texto); }
+.rotulo { margin: 14px 0 6px; font-weight: 600; }
+.elegir { max-height: 420px; margin-top: 12px; overflow-y: auto; overscroll-behavior: contain; gap: 0; }
+.elegir .fila { min-height: 54px; padding: 6px 4px; border-radius: 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
+.elegir input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--acento); }
+.interruptor small { display: block; font-weight: 400; color: var(--suave); }
+#opciones .interruptor { margin-top: 12px; } #opciones .segmentos + h2, #opciones details + h2 { margin-top: 22px; }
+.dos .campo-form { display: flex; flex-direction: column; justify-content: space-between; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.orden { margin: 0; padding: 0; list-style: none; }
+.orden li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--linea); }
+fieldset { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; display: grid; gap: 8px; } legend { padding: 0 0 6px; font-weight: 700; } fieldset .ayuda { margin: 0; }
+.resumen p:last-child { margin: 0; } ul.error { margin: 0; padding-left: 20px; }
+.avanzar { grid-auto-columns: 1fr; margin: 10px 0 22px; } .avanzar .boton:only-child { grid-column: 1 / -1; }
+#ultimo:not(:empty) { margin-bottom: 22px; }
+.pestanas { margin-bottom: 16px; background: var(--panel); } .pestanas button { padding: 6px 2px; }
+.jornada { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; } .jornada select { font-weight: 600; }
+.partido { display: grid; grid-template-columns: 1fr auto 46px auto 1fr; align-items: center; gap: 4px 7px; width: 100%; min-height: 56px; padding: 8px 10px; border: 0; border-radius: 12px; background: var(--panel); color: var(--texto); }
+.partido > span:first-child { text-align: right; } .partido > .nombre-equipo:nth-last-child(1), .partido > .nombre-equipo { overflow-wrap: anywhere; } .partido > :nth-child(5) { text-align: left; }
+.partido b { font: 800 1.35rem/1 var(--titulares); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.partido > small { grid-column: 1 / -1; color: var(--suave); }
+.nombre-equipo { font-weight: 600; font-size: .92rem; line-height: 1.2; } .nombre-equipo small { display: inline-block; font-weight: 400; color: var(--suave); }
+.por-decidir { color: var(--suave); font-size: .85rem; }
+.hueco { display: inline-block; flex: none; border: 1.5px dashed var(--linea); border-radius: 50%; }
+.clasificacion { margin: 0; } .clasificacion .ancho { display: none; }
+.clasificacion td:first-child { width: 26px; padding-left: 4px; text-align: left; color: var(--suave); } .clasificacion th:first-child { text-align: left; }
+.clasificacion th:nth-child(2) { text-align: left; white-space: normal; }
+.clasificacion abbr { text-decoration: none; } .equipo-tabla { display: flex; align-items: center; gap: 8px; }
+.pasa td:first-child { box-shadow: inset 4px 0 var(--acento); padding-left: 10px; color: var(--acento); font-weight: 800; }
+.grupos { display: grid; gap: 14px; } .grupos .panel { margin: 0 0 14px; } .grupos .panel + .panel { margin-top: 0; } .grupos { gap: 0 14px; }
+.cuadro { display: flex; gap: 14px; margin: 0 -16px; padding: 0 16px 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 16px; }
+.cuadro section { flex: none; display: flex; flex-direction: column; width: min(236px, 72vw); margin: 0; scroll-snap-align: start; }
+.cuadro h2 { font-size: 1.1rem; } .cuadro section > div { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 10px; }
+.cruce { display: grid; gap: 7px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: var(--panel); color: var(--texto); text-align: left; }
+.cruce div { display: flex; align-items: center; gap: 8px; min-height: 26px; } .cruce div > span:nth-child(2) { flex: 1; min-width: 0; }
+.cruce b { font: 800 1.2rem/1 var(--titulares); } .cruce > small { color: var(--suave); }
+.cruce .pierde > * { opacity: .55; } .cruce .gana b { color: var(--acento); }
+.tercero { margin-top: 20px; max-width: 320px; }
+.podio { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end; margin: 0 0 22px; padding: 0; list-style: none; text-align: center; }
+.podio li { display: grid; gap: 8px; } .podio li > div { display: grid; justify-items: center; gap: 3px; line-height: 1.2; } .podio li small { color: var(--suave); }
+.podio li > span { display: grid; place-items: center; border-radius: 10px 10px 0 0; background: var(--panel); font: 700 1rem/1.1 var(--titulares); height: 54px; }
+.podio .p1 > span { height: 92px; background: var(--acento); color: var(--sobre-acento); font-size: 1.25rem; } .podio .p3 > span { height: 38px; font-size: .9rem; }
+.podio li:only-child, .podio .p2:first-child { grid-column: 1; } .podio .p1 { grid-column: 2; } .podio .p3 { grid-column: 3; }
+.normas { margin: 24px 0 4px; } .notas-torneo { columns: 2; margin: 0; padding: 0; list-style: none; font-size: .9rem; }
+.previa { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 14px 0 16px; text-align: center; } .previa div { display: grid; justify-items: center; gap: 4px; } .previa span, .previa small { color: var(--suave); }
+@media (min-width: 740px) { .clasificacion .ancho { display: table-cell; } .grupos { grid-template-columns: 1fr 1fr; } .grupos .ancho { display: none; } .avanzar { max-width: 520px; } }

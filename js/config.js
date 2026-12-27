@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.2.0' },
+  app: { nombre: 'Eternal XI', version: '0.3.0' },
 
   notas: {
     minima: 1,
@@ -42,4 +42,17 @@ export const CONFIG = {
   },
 
   caraACara: { simulaciones: [100, 1000, 10000], simulacionesPorDefecto: 1000, historialMaximo: 20, maximosGoleadores: 6 },
+
+  torneos: {
+    minimoEquipos: 2,
+    maximoEquipos: 64,
+    maximosGoleadores: 20,
+    // Valores con los que empieza un torneo nuevo.
+    porDefecto: {
+      vueltasLiga: 1, vueltasCopa: 1, finalUnica: true, tercerPuesto: false, ventajaCampo: false, sorteo: 'azar',
+      puntos: { victoria: 3, empate: 1, derrota: 0 },
+      desempates: ['diferencia', 'goles', 'directo', 'victorias'],
+      grupos: 2, clasificados: 2, terceros: 0,
+    },
+  },
 };
