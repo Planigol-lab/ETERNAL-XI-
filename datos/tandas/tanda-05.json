@@ -1,0 +1,2733 @@
+{
+ "equipos": [
+  {
+   "id": "bayern-2000-01",
+   "club": "Bayern de Múnich",
+   "nombreCorto": "Bayern",
+   "siglas": "BAY",
+   "pais": "Alemania",
+   "colores": [
+    "#dc052d",
+    "#ffffff",
+    "#0066b2"
+   ],
+   "patron": "liso",
+   "temporada": "2000-01",
+   "entrenador": "Ottmar Hitzfeld",
+   "formacion": "3-4-1-2",
+   "titulos": [
+    "Bundesliga",
+    "Liga de Campeones",
+    "Copa de la Liga alemana"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_FC_Bayern_Munich_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "oliver-kahn",
+    "samuel-kuffour",
+    "patrik-andersson",
+    "thomas-linke",
+    "willy-sagnol",
+    "jens-jeremies",
+    "stefan-effenberg",
+    "bixente-lizarazu",
+    "mehmet-scholl",
+    "hasan-salihamidzic",
+    "giovane-elber"
+   ],
+   "plantilla": [
+    {
+     "id": "oliver-kahn",
+     "nombre": "Oliver Kahn",
+     "nombreCampo": "Kahn",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.8,
+      "importancia": 9.9,
+      "comparacion": 9.9,
+      "titulos": 10
+     },
+     "justificacion": "Tres penaltis parados en la tanda de la final de la Champions: leyenda."
+    },
+    {
+     "id": "samuel-kuffour",
+     "nombre": "Samuel Kuffour",
+     "nombreCampo": "Kuffour",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Ghana",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.6,
+      "titulos": 9.6
+     },
+     "justificacion": "Fuerza y rapidez para tapar cualquier hueco."
+    },
+    {
+     "id": "patrik-andersson",
+     "nombre": "Patrik Andersson",
+     "nombreCampo": "P. Andersson",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Suecia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.8,
+      "comparacion": 8.5,
+      "titulos": 9.7
+     },
+     "justificacion": "Su gol en el último suspiro en Hamburgo dio la liga."
+    },
+    {
+     "id": "thomas-linke",
+     "nombre": "Thomas Linke",
+     "nombreCampo": "Linke",
+     "posicion": "DFC",
+     "dorsal": 25,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.2,
+      "titulos": 9.6
+     },
+     "justificacion": "Marcador sobrio, titular en casi toda la Champions."
+    },
+    {
+     "id": "willy-sagnol",
+     "nombre": "Willy Sagnol",
+     "nombreCampo": "Sagnol",
+     "posicion": "MD",
+     "dorsal": 2,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.3,
+      "titulos": 9.5
+     },
+     "justificacion": "Centros con mucho veneno en su primer año."
+    },
+    {
+     "id": "jens-jeremies",
+     "nombre": "Jens Jeremies",
+     "nombreCampo": "Jeremies",
+     "posicion": "MCD",
+     "dorsal": 16,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.6,
+      "comparacion": 8.3,
+      "titulos": 9.5
+     },
+     "justificacion": "El trabajador del centro, con gol al Real Madrid en la semifinal."
+    },
+    {
+     "id": "stefan-effenberg",
+     "nombre": "Stefan Effenberg",
+     "nombreCampo": "Effenberg",
+     "posicion": "MC",
+     "dorsal": 11,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.6,
+      "comparacion": 9.1,
+      "titulos": 9.8
+     },
+     "justificacion": "El capitán y la personalidad del equipo, marcó de penalti en la final."
+    },
+    {
+     "id": "bixente-lizarazu",
+     "nombre": "Bixente Lizarazu",
+     "nombreCampo": "Lizarazu",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.6,
+      "comparacion": 9,
+      "titulos": 9.6
+     },
+     "justificacion": "Carrera y colmillo por la banda izquierda."
+    },
+    {
+     "id": "mehmet-scholl",
+     "nombre": "Mehmet Scholl",
+     "nombreCampo": "Scholl",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 8.8,
+      "titulos": 9.5
+     },
+     "justificacion": "Nueve goles en liga y cinco en Champions: su mejor versión."
+    },
+    {
+     "id": "hasan-salihamidzic",
+     "nombre": "Hasan Salihamidžić",
+     "nombreCampo": "Salihamidžić",
+     "posicion": "MD",
+     "dorsal": 20,
+     "nacionalidad": "Bosnia y Herzegovina",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.4,
+      "comparacion": 8,
+      "titulos": 9.5
+     },
+     "justificacion": "Comodín inagotable, titular en casi todos los partidos europeos."
+    },
+    {
+     "id": "giovane-elber",
+     "nombre": "Giovane Élber",
+     "nombreCampo": "Élber",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.1,
+      "comparacion": 8.8,
+      "titulos": 9.6
+     },
+     "justificacion": "15 goles en liga y 6 en Champions, dos de ellos claves ante el Madrid."
+    },
+    {
+     "id": "carsten-jancker",
+     "nombre": "Carsten Jancker",
+     "nombreCampo": "Jancker",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 7.6,
+      "titulos": 9.3
+     },
+     "justificacion": "Un tanque: 12 goles en liga."
+    },
+    {
+     "id": "owen-hargreaves",
+     "nombre": "Owen Hargreaves",
+     "posicion": "MC",
+     "dorsal": 23,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 9.4
+     },
+     "justificacion": "Con 20 años jugó una semifinal y una final memorables."
+    },
+    {
+     "id": "paulo-sergio",
+     "nombre": "Paulo Sérgio",
+     "posicion": "ED",
+     "dorsal": 13,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 7.6,
+      "titulos": 9.3
+     },
+     "justificacion": "Su gol en Old Trafford encarriló los cuartos de final."
+    },
+    {
+     "id": "thorsten-fink",
+     "nombre": "Thorsten Fink",
+     "nombreCampo": "Fink",
+     "posicion": "MC",
+     "dorsal": 17,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.5,
+      "comparacion": 7.3,
+      "titulos": 9.2
+     },
+     "justificacion": "Centrocampista sencillo y fiable."
+    },
+    {
+     "id": "ciriaco-sforza",
+     "nombre": "Ciriaco Sforza",
+     "nombreCampo": "Sforza",
+     "posicion": "MC",
+     "dorsal": 10,
+     "nacionalidad": "Suiza",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.3,
+      "comparacion": 7.4,
+      "titulos": 9.2
+     },
+     "justificacion": "Pausa y experiencia en la rotación."
+    },
+    {
+     "id": "roque-santa-cruz",
+     "nombre": "Roque Santa Cruz",
+     "nombreCampo": "Santa Cruz",
+     "posicion": "DC",
+     "dorsal": 24,
+     "nacionalidad": "Paraguay",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7,
+      "comparacion": 7.2,
+      "titulos": 9.1
+     },
+     "justificacion": "Delantero de 19 años con cinco goles en liga."
+    },
+    {
+     "id": "alexander-zickler",
+     "nombre": "Alexander Zickler",
+     "nombreCampo": "Zickler",
+     "posicion": "DC",
+     "dorsal": 21,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7,
+      "titulos": 9.1
+     },
+     "justificacion": "Velocidad desde el banquillo, marcó en la tanda de la final."
+    },
+    {
+     "id": "michael-tarnat",
+     "nombre": "Michael Tarnat",
+     "nombreCampo": "Tarnat",
+     "posicion": "LI",
+     "dorsal": 18,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.2,
+      "comparacion": 7.1,
+      "titulos": 9.1
+     },
+     "justificacion": "Zurda potente y relevo de Lizarazu."
+    },
+    {
+     "id": "bernd-dreher",
+     "nombre": "Bernd Dreher",
+     "nombreCampo": "Dreher",
+     "posicion": "POR",
+     "dorsal": 22,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 6.3,
+      "importancia": 5.8,
+      "comparacion": 6,
+      "titulos": 8.8
+     },
+     "justificacion": "Suplente veterano de Kahn."
+    }
+   ]
+  },
+  {
+   "id": "roma-2000-01",
+   "club": "AS Roma",
+   "nombreCorto": "Roma",
+   "siglas": "ROM",
+   "pais": "Italia",
+   "colores": [
+    "#8e1f2f",
+    "#f0bc42",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2000-01",
+   "entrenador": "Fabio Capello",
+   "formacion": "3-4-1-2",
+   "titulos": [
+    "Serie A"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_AS_Roma_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "francesco-antonioli",
+    "jonathan-zebina",
+    "walter-samuel",
+    "antonio-carlos-zago",
+    "cafu",
+    "damiano-tommasi",
+    "cristiano-zanetti",
+    "vincent-candela",
+    "francesco-totti",
+    "gabriel-batistuta",
+    "marco-delvecchio"
+   ],
+   "plantilla": [
+    {
+     "id": "francesco-antonioli",
+     "nombre": "Francesco Antonioli",
+     "nombreCampo": "Antonioli",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 8,
+      "comparacion": 7.8,
+      "titulos": 8.7
+     },
+     "justificacion": "Portero titular del campeón, sobrio y seguro."
+    },
+    {
+     "id": "jonathan-zebina",
+     "nombre": "Jonathan Zebina",
+     "nombreCampo": "Zebina",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 7.8,
+      "titulos": 8.6
+     },
+     "justificacion": "Velocidad y potencia con 22 años."
+    },
+    {
+     "id": "walter-samuel",
+     "nombre": "Walter Samuel",
+     "posicion": "DFC",
+     "dorsal": 19,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.1,
+      "comparacion": 9,
+      "titulos": 8.9
+     },
+     "justificacion": "Se ganó el apodo de \"El Muro\" desde su primer año en Italia."
+    },
+    {
+     "id": "antonio-carlos-zago",
+     "nombre": "Antônio Carlos Zago",
+     "nombreCampo": "Zago",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.2,
+      "comparacion": 8,
+      "titulos": 8.6
+     },
+     "justificacion": "Experiencia y pase en una defensa muy física."
+    },
+    {
+     "id": "cafu",
+     "nombre": "Cafu",
+     "posicion": "MD",
+     "dorsal": 2,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9,
+      "comparacion": 9.4,
+      "titulos": 8.9
+     },
+     "justificacion": "Dueño de la banda derecha, como siempre."
+    },
+    {
+     "id": "damiano-tommasi",
+     "nombre": "Damiano Tommasi",
+     "nombreCampo": "Tommasi",
+     "posicion": "MC",
+     "dorsal": 17,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.9,
+      "comparacion": 8.3,
+      "titulos": 8.8
+     },
+     "justificacion": "El corazón del equipo: corría por todos y jugó los 34 partidos."
+    },
+    {
+     "id": "cristiano-zanetti",
+     "nombre": "Cristiano Zanetti",
+     "nombreCampo": "C. Zanetti",
+     "posicion": "MC",
+     "dorsal": 4,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 7.8,
+      "titulos": 8.6
+     },
+     "justificacion": "Equilibrio y pase corto junto a Tommasi."
+    },
+    {
+     "id": "vincent-candela",
+     "nombre": "Vincent Candela",
+     "nombreCampo": "Candela",
+     "posicion": "MI",
+     "dorsal": 32,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.7,
+      "titulos": 8.8
+     },
+     "justificacion": "Técnica y centros por la izquierda en su mejor año."
+    },
+    {
+     "id": "francesco-totti",
+     "nombre": "Francesco Totti",
+     "nombreCampo": "Totti",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.8,
+      "comparacion": 9.5,
+      "titulos": 9.1
+     },
+     "justificacion": "El capitán y el símbolo: 13 goles y el talento que ganó la liga."
+    },
+    {
+     "id": "gabriel-batistuta",
+     "nombre": "Gabriel Batistuta",
+     "nombreCampo": "Batistuta",
+     "posicion": "DC",
+     "dorsal": 18,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 9.4,
+      "titulos": 9
+     },
+     "justificacion": "20 goles en liga: el fichaje que dio el título."
+    },
+    {
+     "id": "marco-delvecchio",
+     "nombre": "Marco Delvecchio",
+     "nombreCampo": "Delvecchio",
+     "posicion": "DC",
+     "dorsal": 24,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.9,
+      "comparacion": 7.6,
+      "titulos": 8.6
+     },
+     "justificacion": "Delantero generoso que trabajaba para los demás."
+    },
+    {
+     "id": "vincenzo-montella",
+     "nombre": "Vincenzo Montella",
+     "nombreCampo": "Montella",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.5,
+      "comparacion": 8.7,
+      "titulos": 8.8
+     },
+     "justificacion": "13 goles aunque muchas veces salía desde el banquillo."
+    },
+    {
+     "id": "emerson-ferreira",
+     "nombre": "Emerson Ferreira",
+     "nombreCampo": "Emerson",
+     "posicion": "MC",
+     "dorsal": 11,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 7.8,
+      "comparacion": 8.6,
+      "titulos": 8.6
+     },
+     "justificacion": "Volvió de una lesión grave y mandó en el tramo final."
+    },
+    {
+     "id": "hidetoshi-nakata",
+     "nombre": "Hidetoshi Nakata",
+     "nombreCampo": "Nakata",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "Japón",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.6,
+      "comparacion": 8,
+      "titulos": 8.6
+     },
+     "justificacion": "Su golazo cambió el partido clave en el campo de la Juventus."
+    },
+    {
+     "id": "aldair",
+     "nombre": "Aldair",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.7,
+      "comparacion": 8,
+      "titulos": 8.6
+     },
+     "justificacion": "Leyenda del club, ya con 35 años."
+    },
+    {
+     "id": "marcos-assuncao",
+     "nombre": "Marcos Assunção",
+     "nombreCampo": "Assunção",
+     "posicion": "MC",
+     "dorsal": 5,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 7.3,
+      "titulos": 8.4
+     },
+     "justificacion": "Especialista en faltas."
+    },
+    {
+     "id": "amedeo-mangone",
+     "nombre": "Amedeo Mangone",
+     "nombreCampo": "Mangone",
+     "posicion": "DFC",
+     "dorsal": 28,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 6.8,
+      "titulos": 8.3
+     },
+     "justificacion": "Central de recambio."
+    },
+    {
+     "id": "gianni-guigou",
+     "nombre": "Gianni Guigou",
+     "nombreCampo": "Guigou",
+     "posicion": "MI",
+     "dorsal": 25,
+     "nacionalidad": "Uruguay",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.6,
+      "comparacion": 6.7,
+      "titulos": 8.3
+     },
+     "justificacion": "Relevo de Candela en la banda."
+    },
+    {
+     "id": "cristiano-lupatelli",
+     "nombre": "Cristiano Lupatelli",
+     "nombreCampo": "Lupatelli",
+     "posicion": "POR",
+     "dorsal": 22,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 6.8,
+      "titulos": 8.3
+     },
+     "justificacion": "Ocho partidos de liga cuando faltó Antonioli."
+    },
+    {
+     "id": "abel-balbo",
+     "nombre": "Abel Balbo",
+     "nombreCampo": "Balbo",
+     "posicion": "DC",
+     "dorsal": 21,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 6.3,
+      "importancia": 6,
+      "comparacion": 6.6,
+      "titulos": 8.2
+     },
+     "justificacion": "Regresó para ayudar en su último año."
+    }
+   ]
+  },
+  {
+   "id": "milan-2002-03",
+   "club": "AC Milan",
+   "nombreCorto": "Milan",
+   "siglas": "MIL",
+   "pais": "Italia",
+   "colores": [
+    "#c8102e",
+    "#15151a",
+    "#ffffff"
+   ],
+   "patron": "rayas",
+   "temporada": "2002-03",
+   "entrenador": "Carlo Ancelotti",
+   "formacion": "4-3-1-2",
+   "titulos": [
+    "Liga de Campeones",
+    "Copa de Italia"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2002%E2%80%9303_AC_Milan_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "dida",
+    "dario-simic",
+    "alessandro-nesta",
+    "paolo-maldini",
+    "kakha-kaladze",
+    "gennaro-gattuso",
+    "andrea-pirlo",
+    "clarence-seedorf",
+    "rui-costa",
+    "andriy-shevchenko",
+    "filippo-inzaghi"
+   ],
+   "plantilla": [
+    {
+     "id": "dida",
+     "nombre": "Dida",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.2,
+      "comparacion": 9,
+      "titulos": 9.7
+     },
+     "justificacion": "Tres penaltis parados a la Juventus en la final de Mánchester."
+    },
+    {
+     "id": "dario-simic",
+     "nombre": "Dario Šimić",
+     "nombreCampo": "Šimić",
+     "posicion": "LD",
+     "dorsal": 14,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.7,
+      "comparacion": 7.6,
+      "titulos": 9
+     },
+     "justificacion": "Lateral serio, titular en casi toda la liga."
+    },
+    {
+     "id": "alessandro-nesta",
+     "nombre": "Alessandro Nesta",
+     "posicion": "DFC",
+     "dorsal": 13,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.4,
+      "comparacion": 9.8,
+      "titulos": 9.6
+     },
+     "justificacion": "El defensa más elegante del mundo en su primer año en Milán."
+    },
+    {
+     "id": "paolo-maldini",
+     "nombre": "Paolo Maldini",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.7,
+      "comparacion": 9.7,
+      "titulos": 9.7
+     },
+     "justificacion": "Levantó la Copa de Europa como capitán, 40 años después de su padre."
+    },
+    {
+     "id": "kakha-kaladze",
+     "nombre": "Kakha Kaladze",
+     "posicion": "LI",
+     "dorsal": 4,
+     "nacionalidad": "Georgia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.1,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "Defensa fuerte que cubría toda la izquierda."
+    },
+    {
+     "id": "gennaro-gattuso",
+     "nombre": "Gennaro Gattuso",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9.1,
+      "comparacion": 8.6,
+      "titulos": 9.3
+     },
+     "justificacion": "Coraje y robos para que otros jugaran."
+    },
+    {
+     "id": "andrea-pirlo",
+     "nombre": "Andrea Pirlo",
+     "posicion": "MCD",
+     "dorsal": 21,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.2,
+      "comparacion": 9.1,
+      "titulos": 9.4
+     },
+     "justificacion": "Nueve goles y el invento de jugar por delante de la defensa."
+    },
+    {
+     "id": "clarence-seedorf",
+     "nombre": "Clarence Seedorf",
+     "posicion": "MC",
+     "dorsal": 20,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.8,
+      "comparacion": 8.9,
+      "titulos": 9.5
+     },
+     "justificacion": "Tercera Champions con un tercer club distinto."
+    },
+    {
+     "id": "rui-costa",
+     "nombre": "Rui Costa",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.8,
+      "comparacion": 9,
+      "titulos": 9.3
+     },
+     "justificacion": "El último pase del equipo durante todo el año."
+    },
+    {
+     "id": "andriy-shevchenko",
+     "nombre": "Andriy Shevchenko",
+     "nombreCampo": "Shevchenko",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "Ucrania",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 9.1,
+      "comparacion": 9.4,
+      "titulos": 9.6
+     },
+     "justificacion": "Volvió de una lesión y marcó el penalti que ganó la Champions."
+    },
+    {
+     "id": "filippo-inzaghi",
+     "nombre": "Filippo Inzaghi",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.3,
+      "comparacion": 8.9,
+      "titulos": 9.5
+     },
+     "justificacion": "17 goles en liga y 12 en Europa: siempre en el sitio justo."
+    },
+    {
+     "id": "massimo-ambrosini",
+     "nombre": "Massimo Ambrosini",
+     "posicion": "MC",
+     "dorsal": 23,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 7.7,
+      "titulos": 9
+     },
+     "justificacion": "Llegada y juego aéreo como primer cambio."
+    },
+    {
+     "id": "rivaldo",
+     "nombre": "Rivaldo",
+     "posicion": "MCO",
+     "dorsal": 11,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.3,
+      "comparacion": 8.5,
+      "titulos": 9
+     },
+     "justificacion": "Cinco goles en liga, lejos de su mejor nivel."
+    },
+    {
+     "id": "alessandro-costacurta",
+     "nombre": "Alessandro Costacurta",
+     "nombreCampo": "Costacurta",
+     "posicion": "DFC",
+     "dorsal": 19,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8,
+      "comparacion": 7.9,
+      "titulos": 9.3
+     },
+     "justificacion": "A los 37 años fue titular en la final de la Champions."
+    },
+    {
+     "id": "jon-dahl-tomasson",
+     "nombre": "Jon Dahl Tomasson",
+     "nombreCampo": "Tomasson",
+     "posicion": "DC",
+     "dorsal": 15,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 7.5,
+      "titulos": 9
+     },
+     "justificacion": "Decisivo en los minutos finales contra el Ajax."
+    },
+    {
+     "id": "serginho",
+     "nombre": "Serginho",
+     "posicion": "MI",
+     "dorsal": 27,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.5,
+      "comparacion": 7.6,
+      "titulos": 9.1
+     },
+     "justificacion": "Velocidad por la izquierda, marcó en la tanda de la final."
+    },
+    {
+     "id": "cristian-brocchi",
+     "nombre": "Cristian Brocchi",
+     "posicion": "MC",
+     "dorsal": 32,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.7,
+      "comparacion": 6.7,
+      "titulos": 8.7
+     },
+     "justificacion": "Esfuerzo asegurado en la rotación."
+    },
+    {
+     "id": "martin-laursen",
+     "nombre": "Martin Laursen",
+     "nombreCampo": "Laursen",
+     "posicion": "DFC",
+     "dorsal": 24,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.7,
+      "comparacion": 7,
+      "titulos": 8.7
+     },
+     "justificacion": "Central de recambio."
+    },
+    {
+     "id": "fernando-redondo",
+     "nombre": "Fernando Redondo",
+     "nombreCampo": "Redondo",
+     "posicion": "MCD",
+     "dorsal": 5,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.7,
+      "comparacion": 7.6,
+      "titulos": 8.7
+     },
+     "justificacion": "Clase intacta tras más de dos años lesionado."
+    },
+    {
+     "id": "christian-abbiati",
+     "nombre": "Christian Abbiati",
+     "nombreCampo": "Abbiati",
+     "posicion": "POR",
+     "dorsal": 18,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.1,
+      "comparacion": 7.6,
+      "titulos": 8.9
+     },
+     "justificacion": "Portero de la Copa y de parte de la Champions."
+    }
+   ]
+  },
+  {
+   "id": "liverpool-2004-05",
+   "club": "Liverpool",
+   "nombreCorto": "Liverpool",
+   "siglas": "LIV",
+   "pais": "Inglaterra",
+   "colores": [
+    "#b80f22",
+    "#f6eb61",
+    "#00a398"
+   ],
+   "patron": "liso",
+   "temporada": "2004-05",
+   "entrenador": "Rafa Benítez",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Liga de Campeones"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Liverpool_F.C._season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "jerzy-dudek",
+    "steve-finnan",
+    "jamie-carragher",
+    "sami-hyypia",
+    "djimi-traore",
+    "xabi-alonso",
+    "dietmar-hamann",
+    "luis-garcia-sanz",
+    "steven-gerrard",
+    "john-arne-riise",
+    "milan-baros"
+   ],
+   "plantilla": [
+    {
+     "id": "jerzy-dudek",
+     "nombre": "Jerzy Dudek",
+     "nombreCampo": "Dudek",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Polonia",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.5,
+      "comparacion": 8,
+      "titulos": 9.7
+     },
+     "justificacion": "El héroe de Estambul: doble parada a Shevchenko y dos penaltis."
+    },
+    {
+     "id": "steve-finnan",
+     "nombre": "Steve Finnan",
+     "nombreCampo": "Finnan",
+     "posicion": "LD",
+     "dorsal": 3,
+     "nacionalidad": "Irlanda",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8,
+      "comparacion": 7.9,
+      "titulos": 9.3
+     },
+     "justificacion": "Lateral fiable en los partidos importantes."
+    },
+    {
+     "id": "jamie-carragher",
+     "nombre": "Jamie Carragher",
+     "nombreCampo": "Carragher",
+     "posicion": "DFC",
+     "dorsal": 23,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.3,
+      "comparacion": 8.7,
+      "titulos": 9.6
+     },
+     "justificacion": "Jugó 56 partidos y terminó la final con calambres."
+    },
+    {
+     "id": "sami-hyypia",
+     "nombre": "Sami Hyypiä",
+     "nombreCampo": "Hyypiä",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Finlandia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.8,
+      "comparacion": 8.6,
+      "titulos": 9.4
+     },
+     "justificacion": "Dominio por alto y un gol a la Juventus en cuartos."
+    },
+    {
+     "id": "djimi-traore",
+     "nombre": "Djimi Traoré",
+     "nombreCampo": "D. Traoré",
+     "posicion": "LI",
+     "dorsal": 21,
+     "nacionalidad": "Malí",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.2,
+      "comparacion": 7,
+      "titulos": 9.1
+     },
+     "justificacion": "Sufrió, pero salvó un gol bajo palos en la final."
+    },
+    {
+     "id": "xabi-alonso",
+     "nombre": "Xabi Alonso",
+     "posicion": "MC",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 8.7,
+      "titulos": 9.5
+     },
+     "justificacion": "Dirección de juego en su primer año y el 3-3 de Estambul."
+    },
+    {
+     "id": "dietmar-hamann",
+     "nombre": "Dietmar Hamann",
+     "nombreCampo": "Hamann",
+     "posicion": "MC",
+     "dorsal": 16,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.4,
+      "comparacion": 8.2,
+      "titulos": 9.5
+     },
+     "justificacion": "Su entrada en el descanso cambió la final."
+    },
+    {
+     "id": "luis-garcia-sanz",
+     "nombre": "Luis García",
+     "posicion": "ED",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.1,
+      "titulos": 9.4
+     },
+     "justificacion": "Cinco goles en la Champions, casi todos decisivos."
+    },
+    {
+     "id": "steven-gerrard",
+     "nombre": "Steven Gerrard",
+     "nombreCampo": "Gerrard",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.8,
+      "comparacion": 9.4,
+      "titulos": 9.8
+     },
+     "justificacion": "El capitán que empezó la remontada y nunca dejó de creer."
+    },
+    {
+     "id": "john-arne-riise",
+     "nombre": "John Arne Riise",
+     "nombreCampo": "Riise",
+     "posicion": "MI",
+     "dorsal": 6,
+     "nacionalidad": "Noruega",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.3,
+      "comparacion": 8,
+      "titulos": 9.3
+     },
+     "justificacion": "57 partidos y un cañón en la pierna izquierda."
+    },
+    {
+     "id": "milan-baros",
+     "nombre": "Milan Baroš",
+     "nombreCampo": "Baroš",
+     "posicion": "DC",
+     "dorsal": 5,
+     "nacionalidad": "República Checa",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.9,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "13 goles y mucho trabajo arriba."
+    },
+    {
+     "id": "vladimir-smicer",
+     "nombre": "Vladimír Šmicer",
+     "nombreCampo": "Šmicer",
+     "posicion": "MD",
+     "dorsal": 11,
+     "nacionalidad": "República Checa",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7,
+      "comparacion": 7.1,
+      "titulos": 9.4
+     },
+     "justificacion": "Marcó el 3-2 en la final, en su último partido con el club."
+    },
+    {
+     "id": "harry-kewell",
+     "nombre": "Harry Kewell",
+     "nombreCampo": "Kewell",
+     "posicion": "EI",
+     "dorsal": 7,
+     "nacionalidad": "Australia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7.2,
+      "comparacion": 7.8,
+      "titulos": 9.1
+     },
+     "justificacion": "Año difícil por las lesiones."
+    },
+    {
+     "id": "djibril-cisse",
+     "nombre": "Djibril Cissé",
+     "nombreCampo": "Cissé",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.9,
+      "titulos": 9.1
+     },
+     "justificacion": "Volvió de una rotura de pierna y acertó su penalti en la final."
+    },
+    {
+     "id": "igor-biscan",
+     "nombre": "Igor Bišćan",
+     "nombreCampo": "Bišćan",
+     "posicion": "MC",
+     "dorsal": 25,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.2,
+      "comparacion": 7,
+      "titulos": 9
+     },
+     "justificacion": "Sorprendente en las eliminatorias de la Champions."
+    },
+    {
+     "id": "stephen-warnock",
+     "nombre": "Stephen Warnock",
+     "nombreCampo": "Warnock",
+     "posicion": "LI",
+     "dorsal": 28,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.4,
+      "comparacion": 6.5,
+      "titulos": 8.8
+     },
+     "justificacion": "Lateral de la cantera."
+    },
+    {
+     "id": "antonio-nunez",
+     "nombre": "Antonio Núñez",
+     "nombreCampo": "Núñez",
+     "posicion": "MD",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.5,
+      "importancia": 6.2,
+      "comparacion": 6.4,
+      "titulos": 8.7
+     },
+     "justificacion": "Llegó del Real Madrid y tuvo un papel secundario."
+    },
+    {
+     "id": "florent-sinama-pongolle",
+     "nombre": "Florent Sinama Pongolle",
+     "nombreCampo": "Sinama Pongolle",
+     "posicion": "DC",
+     "dorsal": 24,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.5,
+      "comparacion": 6.6,
+      "titulos": 8.8
+     },
+     "justificacion": "Un gol clave contra el Olympiacos."
+    },
+    {
+     "id": "fernando-morientes",
+     "nombre": "Fernando Morientes",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 8,
+      "titulos": 8.3
+     },
+     "justificacion": "Llegó en enero y no podía jugar la Champions."
+    },
+    {
+     "id": "chris-kirkland",
+     "nombre": "Chris Kirkland",
+     "nombreCampo": "Kirkland",
+     "posicion": "POR",
+     "dorsal": 22,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.5,
+      "comparacion": 6.9,
+      "titulos": 8.6
+     },
+     "justificacion": "Titular en otoño hasta que se lesionó."
+    }
+   ]
+  },
+  {
+   "id": "lyon-2005-06",
+   "club": "Olympique de Lyon",
+   "nombreCorto": "Lyon",
+   "siglas": "LYO",
+   "pais": "Francia",
+   "colores": [
+    "#1a2f7a",
+    "#da1a32",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2005-06",
+   "entrenador": "Gérard Houllier",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Ligue 1",
+    "Supercopa de Francia"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2005%E2%80%9306_Olympique_Lyonnais_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "gregory-coupet",
+    "anthony-reveillere",
+    "cris",
+    "claudio-cacapa",
+    "eric-abidal",
+    "juninho-pernambucano",
+    "mahamadou-diarra",
+    "tiago-mendes",
+    "sylvain-wiltord",
+    "fred",
+    "florent-malouda"
+   ],
+   "plantilla": [
+    {
+     "id": "gregory-coupet",
+     "nombre": "Grégory Coupet",
+     "nombreCampo": "Coupet",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.1,
+      "comparacion": 8.9,
+      "titulos": 8.7
+     },
+     "justificacion": "Uno de los mejores porteros de Europa de esos años."
+    },
+    {
+     "id": "anthony-reveillere",
+     "nombre": "Anthony Réveillère",
+     "nombreCampo": "Réveillère",
+     "posicion": "LD",
+     "dorsal": 12,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 7.7,
+      "titulos": 8.4
+     },
+     "justificacion": "Regularidad en el lateral derecho."
+    },
+    {
+     "id": "cris",
+     "nombre": "Cris",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.7,
+      "comparacion": 8.4,
+      "titulos": 8.6
+     },
+     "justificacion": "Duro, dominante y con cuatro goles entre liga y Europa."
+    },
+    {
+     "id": "claudio-cacapa",
+     "nombre": "Cláudio Caçapa",
+     "nombreCampo": "Caçapa",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.5,
+      "comparacion": 8,
+      "titulos": 8.5
+     },
+     "justificacion": "El capitán y jefe del vestuario."
+    },
+    {
+     "id": "eric-abidal",
+     "nombre": "Éric Abidal",
+     "posicion": "LI",
+     "dorsal": 20,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8,
+      "comparacion": 8.3,
+      "titulos": 8.4
+     },
+     "justificacion": "Potencia y seguridad en cuanto dejó atrás la lesión."
+    },
+    {
+     "id": "juninho-pernambucano",
+     "nombre": "Juninho Pernambucano",
+     "nombreCampo": "Juninho",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.7,
+      "comparacion": 9.4,
+      "titulos": 8.9
+     },
+     "justificacion": "Uno de los mejores lanzadores de faltas de la historia: nueve goles en liga."
+    },
+    {
+     "id": "mahamadou-diarra",
+     "nombre": "Mahamadou Diarra",
+     "nombreCampo": "M. Diarra",
+     "posicion": "MCD",
+     "dorsal": 7,
+     "nacionalidad": "Malí",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9,
+      "comparacion": 8.8,
+      "titulos": 8.7
+     },
+     "justificacion": "Un muro delante de la defensa."
+    },
+    {
+     "id": "tiago-mendes",
+     "nombre": "Tiago Mendes",
+     "nombreCampo": "Tiago",
+     "posicion": "MC",
+     "dorsal": 21,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Llegada y control del juego en su primer año."
+    },
+    {
+     "id": "sylvain-wiltord",
+     "nombre": "Sylvain Wiltord",
+     "posicion": "ED",
+     "dorsal": 22,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.3,
+      "titulos": 8.6
+     },
+     "justificacion": "12 goles en liga con oficio de campeón."
+    },
+    {
+     "id": "fred",
+     "nombre": "Fred",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.5,
+      "comparacion": 8.4,
+      "titulos": 8.6
+     },
+     "justificacion": "14 goles en liga nada más llegar de Brasil."
+    },
+    {
+     "id": "florent-malouda",
+     "nombre": "Florent Malouda",
+     "nombreCampo": "Malouda",
+     "posicion": "EI",
+     "dorsal": 10,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.7,
+      "titulos": 8.6
+     },
+     "justificacion": "Regate y centros: se ganó el puesto en la final del Mundial."
+    },
+    {
+     "id": "john-carew",
+     "nombre": "John Carew",
+     "nombreCampo": "Carew",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Noruega",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.9,
+      "comparacion": 7.8,
+      "titulos": 8.4
+     },
+     "justificacion": "Cuatro goles en la Champions con su corpachón."
+    },
+    {
+     "id": "sidney-govou",
+     "nombre": "Sidney Govou",
+     "nombreCampo": "Govou",
+     "posicion": "ED",
+     "dorsal": 14,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 7.8,
+      "titulos": 8.4
+     },
+     "justificacion": "Velocidad y trabajo, siempre en la rotación."
+    },
+    {
+     "id": "karim-benzema",
+     "nombre": "Karim Benzema",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.5,
+      "comparacion": 7.2,
+      "titulos": 8.1
+     },
+     "justificacion": "Con 18 años ya marcaba en liga y en Champions."
+    },
+    {
+     "id": "hatem-ben-arfa",
+     "nombre": "Hatem Ben Arfa",
+     "nombreCampo": "Ben Arfa",
+     "posicion": "ED",
+     "dorsal": 18,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 6.9,
+      "titulos": 8
+     },
+     "justificacion": "Un talento de 18 años que empezaba."
+    },
+    {
+     "id": "benoit-pedretti",
+     "nombre": "Benoît Pedretti",
+     "nombreCampo": "Pedretti",
+     "posicion": "MC",
+     "dorsal": 26,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.2,
+      "titulos": 8.2
+     },
+     "justificacion": "Buen pie en la rotación del centro."
+    },
+    {
+     "id": "francois-clerc",
+     "nombre": "François Clerc",
+     "nombreCampo": "Clerc",
+     "posicion": "LD",
+     "dorsal": 31,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7,
+      "titulos": 8.2
+     },
+     "justificacion": "Canterano que acabó peleando el puesto."
+    },
+    {
+     "id": "patrick-muller",
+     "nombre": "Patrick Müller",
+     "nombreCampo": "P. Müller",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Suiza",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.2,
+      "comparacion": 7.4,
+      "titulos": 8.3
+     },
+     "justificacion": "Central serio con 12 partidos de liga."
+    },
+    {
+     "id": "jeremy-berthod",
+     "nombre": "Jérémy Berthod",
+     "nombreCampo": "Berthod",
+     "posicion": "LI",
+     "dorsal": 23,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 6.8,
+      "titulos": 8.2
+     },
+     "justificacion": "Cubrió el lateral mientras faltó Abidal."
+    },
+    {
+     "id": "remy-vercoutre",
+     "nombre": "Rémy Vercoutre",
+     "nombreCampo": "Vercoutre",
+     "posicion": "POR",
+     "dorsal": 30,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.2,
+      "comparacion": 6.5,
+      "titulos": 8
+     },
+     "justificacion": "Suplente de Coupet."
+    }
+   ]
+  },
+  {
+   "id": "ajax-2018-19",
+   "club": "Ajax",
+   "nombreCorto": "Ajax",
+   "siglas": "AJA",
+   "pais": "Países Bajos",
+   "colores": [
+    "#d2122e",
+    "#ffffff",
+    "#15151a"
+   ],
+   "patron": "mangas",
+   "temporada": "2018-19",
+   "entrenador": "Erik ten Hag",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Eredivisie",
+    "Copa de los Países Bajos"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_AFC_Ajax_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "andre-onana",
+    "noussair-mazraoui",
+    "matthijs-de-ligt",
+    "daley-blind",
+    "nicolas-tagliafico",
+    "lasse-schone",
+    "frenkie-de-jong",
+    "hakim-ziyech",
+    "donny-van-de-beek",
+    "david-neres",
+    "dusan-tadic"
+   ],
+   "plantilla": [
+    {
+     "id": "andre-onana",
+     "nombre": "André Onana",
+     "nombreCampo": "Onana",
+     "posicion": "POR",
+     "dorsal": 24,
+     "nacionalidad": "Camerún",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.6,
+      "titulos": 8.8
+     },
+     "justificacion": "Juego de pies y paradas en la gran aventura europea."
+    },
+    {
+     "id": "noussair-mazraoui",
+     "nombre": "Noussair Mazraoui",
+     "nombreCampo": "Mazraoui",
+     "posicion": "LD",
+     "dorsal": 12,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.2,
+      "comparacion": 8.2,
+      "titulos": 8.7
+     },
+     "justificacion": "Lateral con alma de centrocampista."
+    },
+    {
+     "id": "matthijs-de-ligt",
+     "nombre": "Matthijs de Ligt",
+     "nombreCampo": "De Ligt",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.6,
+      "comparacion": 9.2,
+      "titulos": 9
+     },
+     "justificacion": "Capitán con 19 años, su cabezazo eliminó a la Juventus."
+    },
+    {
+     "id": "daley-blind",
+     "nombre": "Daley Blind",
+     "nombreCampo": "Blind",
+     "posicion": "DFC",
+     "dorsal": 17,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.8,
+      "comparacion": 8.4,
+      "titulos": 8.8
+     },
+     "justificacion": "Salida de balón y colocación perfectas."
+    },
+    {
+     "id": "nicolas-tagliafico",
+     "nombre": "Nicolás Tagliafico",
+     "nombreCampo": "Tagliafico",
+     "posicion": "LI",
+     "dorsal": 31,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.5,
+      "comparacion": 8.5,
+      "titulos": 8.8
+     },
+     "justificacion": "Garra y tres goles en Europa."
+    },
+    {
+     "id": "lasse-schone",
+     "nombre": "Lasse Schöne",
+     "nombreCampo": "Schöne",
+     "posicion": "MC",
+     "dorsal": 20,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.4,
+      "comparacion": 8.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Veterano fino, su falta en el Bernabéu fue el 1-4."
+    },
+    {
+     "id": "frenkie-de-jong",
+     "nombre": "Frenkie de Jong",
+     "nombreCampo": "F. de Jong",
+     "posicion": "MC",
+     "dorsal": 21,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.5,
+      "comparacion": 9.3,
+      "titulos": 9
+     },
+     "justificacion": "Conducía el balón como si tuviera todo el tiempo del mundo."
+    },
+    {
+     "id": "hakim-ziyech",
+     "nombre": "Hakim Ziyech",
+     "nombreCampo": "Ziyech",
+     "posicion": "ED",
+     "dorsal": 22,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.1,
+      "comparacion": 8.9,
+      "titulos": 8.9
+     },
+     "justificacion": "16 goles en liga y una zurda que lo inventaba todo."
+    },
+    {
+     "id": "donny-van-de-beek",
+     "nombre": "Donny van de Beek",
+     "nombreCampo": "Van de Beek",
+     "posicion": "MCO",
+     "dorsal": 6,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.5,
+      "titulos": 8.8
+     },
+     "justificacion": "Llegada al área y gol en Londres en la semifinal."
+    },
+    {
+     "id": "david-neres",
+     "nombre": "David Neres",
+     "nombreCampo": "Neres",
+     "posicion": "EI",
+     "dorsal": 7,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.3,
+      "comparacion": 8.2,
+      "titulos": 8.7
+     },
+     "justificacion": "Desborde alegre y goles al Madrid y a la Juventus."
+    },
+    {
+     "id": "dusan-tadic",
+     "nombre": "Dušan Tadić",
+     "nombreCampo": "Tadić",
+     "posicion": "DC",
+     "dorsal": 10,
+     "nacionalidad": "Serbia",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.6,
+      "comparacion": 9.1,
+      "titulos": 9
+     },
+     "justificacion": "28 goles en liga y un partido perfecto en el Bernabéu."
+    },
+    {
+     "id": "klaas-jan-huntelaar",
+     "nombre": "Klaas-Jan Huntelaar",
+     "nombreCampo": "Huntelaar",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 7.8,
+      "titulos": 8.7
+     },
+     "justificacion": "16 goles en liga saliendo muchas veces desde el banquillo."
+    },
+    {
+     "id": "kasper-dolberg",
+     "nombre": "Kasper Dolberg",
+     "nombreCampo": "Dolberg",
+     "posicion": "DC",
+     "dorsal": 25,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 7.5,
+      "titulos": 8.6
+     },
+     "justificacion": "11 goles en liga."
+    },
+    {
+     "id": "joel-veltman",
+     "nombre": "Joël Veltman",
+     "nombreCampo": "Veltman",
+     "posicion": "LD",
+     "dorsal": 3,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 7.4,
+      "titulos": 8.5
+     },
+     "justificacion": "Recuperado de una lesión grave, útil en el tramo final."
+    },
+    {
+     "id": "zakaria-labyad",
+     "nombre": "Zakaria Labyad",
+     "nombreCampo": "Labyad",
+     "posicion": "MCO",
+     "dorsal": 19,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 6.8,
+      "titulos": 8.3
+     },
+     "justificacion": "Goles sobre todo en la Copa."
+    },
+    {
+     "id": "rasmus-kristensen",
+     "nombre": "Rasmus Kristensen",
+     "nombreCampo": "Kristensen",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.5,
+      "comparacion": 6.7,
+      "titulos": 8.2
+     },
+     "justificacion": "Alternativa en el lateral."
+    },
+    {
+     "id": "maximilian-wober",
+     "nombre": "Maximilian Wöber",
+     "nombreCampo": "Wöber",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Austria",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 6.7,
+      "titulos": 8
+     },
+     "justificacion": "Jugó la primera mitad de la temporada."
+    },
+    {
+     "id": "dani-de-wit",
+     "nombre": "Dani de Wit",
+     "nombreCampo": "De Wit",
+     "posicion": "MCO",
+     "dorsal": 30,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 6.4,
+      "importancia": 6,
+      "comparacion": 6.1,
+      "titulos": 8
+     },
+     "justificacion": "Canterano con pocos minutos."
+    },
+    {
+     "id": "perr-schuurs",
+     "nombre": "Perr Schuurs",
+     "nombreCampo": "Schuurs",
+     "posicion": "DFC",
+     "dorsal": 27,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 6.5,
+      "importancia": 6.1,
+      "comparacion": 6.4,
+      "titulos": 8
+     },
+     "justificacion": "Central joven con presencia en la Copa."
+    },
+    {
+     "id": "kostas-lamprou",
+     "nombre": "Kostas Lamprou",
+     "nombreCampo": "Lamprou",
+     "posicion": "POR",
+     "dorsal": 26,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 6.4,
+      "importancia": 5.9,
+      "comparacion": 6.2,
+      "titulos": 8
+     },
+     "justificacion": "Suplente de Onana."
+    }
+   ]
+  },
+  {
+   "id": "napoles-2022-23",
+   "club": "SSC Nápoles",
+   "nombreCorto": "Nápoles",
+   "siglas": "NAP",
+   "pais": "Italia",
+   "colores": [
+    "#12a0d7",
+    "#ffffff",
+    "#0b2a5b"
+   ],
+   "patron": "liso",
+   "temporada": "2022-23",
+   "entrenador": "Luciano Spalletti",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Serie A"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_SSC_Napoli_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "alex-meret",
+    "giovanni-di-lorenzo",
+    "amir-rrahmani",
+    "kim-min-jae",
+    "mario-rui",
+    "andre-frank-zambo-anguissa",
+    "stanislav-lobotka",
+    "piotr-zielinski",
+    "hirving-lozano",
+    "victor-osimhen",
+    "khvicha-kvaratskhelia"
+   ],
+   "plantilla": [
+    {
+     "id": "alex-meret",
+     "nombre": "Alex Meret",
+     "nombreCampo": "Meret",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Callado y seguro: 34 partidos de liga."
+    },
+    {
+     "id": "giovanni-di-lorenzo",
+     "nombre": "Giovanni Di Lorenzo",
+     "nombreCampo": "Di Lorenzo",
+     "posicion": "LD",
+     "dorsal": 22,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.3,
+      "comparacion": 9,
+      "titulos": 8.9
+     },
+     "justificacion": "El capitán, incansable en ataque y en defensa."
+    },
+    {
+     "id": "amir-rrahmani",
+     "nombre": "Amir Rrahmani",
+     "nombreCampo": "Rrahmani",
+     "posicion": "DFC",
+     "dorsal": 13,
+     "nacionalidad": "Kosovo",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.1,
+      "titulos": 8.7
+     },
+     "justificacion": "El complemento ideal de Kim."
+    },
+    {
+     "id": "kim-min-jae",
+     "nombre": "Kim Min-jae",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Corea del Sur",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.2,
+      "comparacion": 9.2,
+      "titulos": 9
+     },
+     "justificacion": "Mejor defensa de la Serie A en su único año en Nápoles."
+    },
+    {
+     "id": "mario-rui",
+     "nombre": "Mário Rui",
+     "posicion": "LI",
+     "dorsal": 6,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8,
+      "comparacion": 7.9,
+      "titulos": 8.7
+     },
+     "justificacion": "Centros precisos y mucho carácter."
+    },
+    {
+     "id": "andre-frank-zambo-anguissa",
+     "nombre": "André-Frank Zambo Anguissa",
+     "nombreCampo": "Anguissa",
+     "posicion": "MC",
+     "dorsal": 99,
+     "nacionalidad": "Camerún",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.6,
+      "titulos": 8.8
+     },
+     "justificacion": "Potencia y criterio en 36 partidos de liga."
+    },
+    {
+     "id": "stanislav-lobotka",
+     "nombre": "Stanislav Lobotka",
+     "nombreCampo": "Lobotka",
+     "posicion": "MCD",
+     "dorsal": 68,
+     "nacionalidad": "Eslovaquia",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.3,
+      "comparacion": 8.9,
+      "titulos": 8.9
+     },
+     "justificacion": "El pequeño director que nunca perdía el balón."
+    },
+    {
+     "id": "piotr-zielinski",
+     "nombre": "Piotr Zieliński",
+     "nombreCampo": "Zieliński",
+     "posicion": "MC",
+     "dorsal": 20,
+     "nacionalidad": "Polonia",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 8.6,
+      "titulos": 8.8
+     },
+     "justificacion": "Dos piernas igual de buenas y cuatro goles en Champions."
+    },
+    {
+     "id": "hirving-lozano",
+     "nombre": "Hirving Lozano",
+     "nombreCampo": "Lozano",
+     "posicion": "ED",
+     "dorsal": 11,
+     "nacionalidad": "México",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 7.8,
+      "titulos": 8.6
+     },
+     "justificacion": "Carreras y trabajo por la derecha."
+    },
+    {
+     "id": "victor-osimhen",
+     "nombre": "Victor Osimhen",
+     "nombreCampo": "Osimhen",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Nigeria",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.6,
+      "comparacion": 9.4,
+      "titulos": 9.2
+     },
+     "justificacion": "Máximo goleador de la Serie A con 26 tantos."
+    },
+    {
+     "id": "khvicha-kvaratskhelia",
+     "nombre": "Khvicha Kvaratskhelia",
+     "nombreCampo": "Kvaratskhelia",
+     "posicion": "EI",
+     "dorsal": 77,
+     "nacionalidad": "Georgia",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.4,
+      "comparacion": 9.2,
+      "titulos": 9.2
+     },
+     "justificacion": "Mejor jugador del campeonato: 12 goles y regates de otra época."
+    },
+    {
+     "id": "matteo-politano",
+     "nombre": "Matteo Politano",
+     "nombreCampo": "Politano",
+     "posicion": "ED",
+     "dorsal": 21,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 7.6,
+      "titulos": 8.6
+     },
+     "justificacion": "Zurda para entrar desde la derecha."
+    },
+    {
+     "id": "eljif-elmas",
+     "nombre": "Eljif Elmas",
+     "nombreCampo": "Elmas",
+     "posicion": "MC",
+     "dorsal": 7,
+     "nacionalidad": "Macedonia del Norte",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.7,
+      "comparacion": 7.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Seis goles en liga saliendo casi siempre desde el banquillo."
+    },
+    {
+     "id": "giacomo-raspadori",
+     "nombre": "Giacomo Raspadori",
+     "nombreCampo": "Raspadori",
+     "posicion": "DC",
+     "dorsal": 81,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.5,
+      "comparacion": 7.6,
+      "titulos": 8.6
+     },
+     "justificacion": "Su gol en el campo de la Juventus casi sentenció la liga."
+    },
+    {
+     "id": "giovanni-simeone",
+     "nombre": "Giovanni Simeone",
+     "nombreCampo": "Simeone",
+     "posicion": "DC",
+     "dorsal": 18,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.4,
+      "comparacion": 7.4,
+      "titulos": 8.6
+     },
+     "justificacion": "Goles importantes en muy pocos minutos."
+    },
+    {
+     "id": "mathias-olivera",
+     "nombre": "Mathías Olivera",
+     "nombreCampo": "Olivera",
+     "posicion": "LI",
+     "dorsal": 17,
+     "nacionalidad": "Uruguay",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 7.6,
+      "titulos": 8.5
+     },
+     "justificacion": "Repartió la banda con Mário Rui."
+    },
+    {
+     "id": "juan-jesus",
+     "nombre": "Juan Jesus",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.2,
+      "comparacion": 7.1,
+      "titulos": 8.4
+     },
+     "justificacion": "Central veterano de confianza."
+    },
+    {
+     "id": "tanguy-ndombele",
+     "nombre": "Tanguy Ndombele",
+     "nombreCampo": "Ndombele",
+     "posicion": "MC",
+     "dorsal": 91,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 7.2,
+      "titulos": 8.3
+     },
+     "justificacion": "Clase para los finales de partido."
+    },
+    {
+     "id": "leo-ostigard",
+     "nombre": "Leo Østigård",
+     "nombreCampo": "Østigård",
+     "posicion": "DFC",
+     "dorsal": 55,
+     "nacionalidad": "Noruega",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.5,
+      "comparacion": 6.6,
+      "titulos": 8.2
+     },
+     "justificacion": "Fuerte por alto cuando le tocó jugar."
+    },
+    {
+     "id": "pierluigi-gollini",
+     "nombre": "Pierluigi Gollini",
+     "nombreCampo": "Gollini",
+     "posicion": "POR",
+     "dorsal": 95,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.3,
+      "comparacion": 6.8,
+      "titulos": 8.2
+     },
+     "justificacion": "Cuatro partidos de liga como suplente de Meret."
+    }
+   ]
+  },
+  {
+   "id": "bayer-leverkusen-2023-24",
+   "club": "Bayer Leverkusen",
+   "nombreCorto": "Leverkusen",
+   "siglas": "LEV",
+   "pais": "Alemania",
+   "colores": [
+    "#e32221",
+    "#15151a",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2023-24",
+   "entrenador": "Xabi Alonso",
+   "formacion": "3-2-4-1",
+   "titulos": [
+    "Bundesliga",
+    "Copa de Alemania"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Bayer_04_Leverkusen_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "lukas-hradecky",
+    "odilon-kossounou",
+    "jonathan-tah",
+    "edmond-tapsoba",
+    "granit-xhaka",
+    "exequiel-palacios",
+    "jeremie-frimpong",
+    "jonas-hofmann",
+    "florian-wirtz",
+    "alex-grimaldo",
+    "victor-boniface"
+   ],
+   "plantilla": [
+    {
+     "id": "lukas-hradecky",
+     "nombre": "Lukas Hradecky",
+     "nombreCampo": "Hradecky",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Finlandia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.9,
+      "comparacion": 8.3,
+      "titulos": 9.1
+     },
+     "justificacion": "El capitán de la primera liga invicta de la historia de Alemania."
+    },
+    {
+     "id": "odilon-kossounou",
+     "nombre": "Odilon Kossounou",
+     "nombreCampo": "Kossounou",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Costa de Marfil",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.1,
+      "comparacion": 8.1,
+      "titulos": 9
+     },
+     "justificacion": "Rapidez para defender con mucho campo detrás."
+    },
+    {
+     "id": "jonathan-tah",
+     "nombre": "Jonathan Tah",
+     "nombreCampo": "Tah",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 9,
+      "titulos": 9.2
+     },
+     "justificacion": "Líder de la defensa y seis goles entre liga y Copa."
+    },
+    {
+     "id": "edmond-tapsoba",
+     "nombre": "Edmond Tapsoba",
+     "nombreCampo": "Tapsoba",
+     "posicion": "DFC",
+     "dorsal": 12,
+     "nacionalidad": "Burkina Faso",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 8.5,
+      "titulos": 9.1
+     },
+     "justificacion": "Salida limpia por la izquierda de la zaga."
+    },
+    {
+     "id": "granit-xhaka",
+     "nombre": "Granit Xhaka",
+     "nombreCampo": "Xhaka",
+     "posicion": "MCD",
+     "dorsal": 34,
+     "nacionalidad": "Suiza",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.6,
+      "comparacion": 9.1,
+      "titulos": 9.4
+     },
+     "justificacion": "El fichaje que cambió al equipo, su golazo ganó la Copa."
+    },
+    {
+     "id": "exequiel-palacios",
+     "nombre": "Exequiel Palacios",
+     "nombreCampo": "Palacios",
+     "posicion": "MCD",
+     "dorsal": 25,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.4,
+      "titulos": 9
+     },
+     "justificacion": "Presión y pase vertical."
+    },
+    {
+     "id": "jeremie-frimpong",
+     "nombre": "Jeremie Frimpong",
+     "nombreCampo": "Frimpong",
+     "posicion": "ED",
+     "dorsal": 30,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9,
+      "comparacion": 8.9,
+      "titulos": 9.1
+     },
+     "justificacion": "Nueve goles en liga desde la banda."
+    },
+    {
+     "id": "jonas-hofmann",
+     "nombre": "Jonas Hofmann",
+     "nombreCampo": "Hofmann",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.1,
+      "titulos": 9
+     },
+     "justificacion": "Inteligencia entre líneas."
+    },
+    {
+     "id": "florian-wirtz",
+     "nombre": "Florian Wirtz",
+     "nombreCampo": "Wirtz",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.7,
+      "comparacion": 9.4,
+      "titulos": 9.5
+     },
+     "justificacion": "Mejor jugador de la Bundesliga y triplete el día del título."
+    },
+    {
+     "id": "alex-grimaldo",
+     "nombre": "Álex Grimaldo",
+     "nombreCampo": "Grimaldo",
+     "posicion": "EI",
+     "dorsal": 20,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.3,
+      "comparacion": 9.2,
+      "titulos": 9.3
+     },
+     "justificacion": "Diez goles en liga y faltas perfectas: un lateral único."
+    },
+    {
+     "id": "victor-boniface",
+     "nombre": "Victor Boniface",
+     "nombreCampo": "Boniface",
+     "posicion": "DC",
+     "dorsal": 22,
+     "nacionalidad": "Nigeria",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.5,
+      "titulos": 9
+     },
+     "justificacion": "14 goles en liga aunque se perdió parte del año por lesión."
+    },
+    {
+     "id": "patrik-schick",
+     "nombre": "Patrik Schick",
+     "nombreCampo": "Schick",
+     "posicion": "DC",
+     "dorsal": 14,
+     "nacionalidad": "República Checa",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 7.9,
+      "comparacion": 8.1,
+      "titulos": 8.9
+     },
+     "justificacion": "Goles en los minutos finales, como los de la remontada al Qarabağ."
+    },
+    {
+     "id": "robert-andrich",
+     "nombre": "Robert Andrich",
+     "nombreCampo": "Andrich",
+     "posicion": "MCD",
+     "dorsal": 8,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.1,
+      "comparacion": 8,
+      "titulos": 8.9
+     },
+     "justificacion": "Carácter y disparo lejano."
+    },
+    {
+     "id": "josip-stanisic",
+     "nombre": "Josip Stanišić",
+     "nombreCampo": "Stanišić",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.9,
+      "comparacion": 7.9,
+      "titulos": 8.9
+     },
+     "justificacion": "Marcó al Bayern, el club que lo había cedido."
+    },
+    {
+     "id": "piero-hincapie",
+     "nombre": "Piero Hincapié",
+     "nombreCampo": "Hincapié",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Ecuador",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.9,
+      "comparacion": 8,
+      "titulos": 8.9
+     },
+     "justificacion": "Zurdo agresivo, casi un titular más."
+    },
+    {
+     "id": "amine-adli",
+     "nombre": "Amine Adli",
+     "nombreCampo": "Adli",
+     "posicion": "EI",
+     "dorsal": 21,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 8.8
+     },
+     "justificacion": "Cinco goles en la Copa."
+    },
+    {
+     "id": "nathan-tella",
+     "nombre": "Nathan Tella",
+     "nombreCampo": "Tella",
+     "posicion": "ED",
+     "dorsal": 19,
+     "nacionalidad": "Nigeria",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.3,
+      "comparacion": 7.2,
+      "titulos": 8.7
+     },
+     "justificacion": "Velocidad y cinco goles en liga."
+    },
+    {
+     "id": "adam-hlozek",
+     "nombre": "Adam Hložek",
+     "nombreCampo": "Hložek",
+     "posicion": "DC",
+     "dorsal": 23,
+     "nacionalidad": "República Checa",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.1,
+      "titulos": 8.6
+     },
+     "justificacion": "Delantero para todo en la rotación."
+    },
+    {
+     "id": "borja-iglesias",
+     "nombre": "Borja Iglesias",
+     "nombreCampo": "B. Iglesias",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.4,
+      "importancia": 6.1,
+      "comparacion": 6.8,
+      "titulos": 8.4
+     },
+     "justificacion": "Cedido en invierno, con pocos minutos."
+    },
+    {
+     "id": "matej-kovar",
+     "nombre": "Matěj Kovář",
+     "nombreCampo": "Kovář",
+     "posicion": "POR",
+     "dorsal": 17,
+     "nacionalidad": "República Checa",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 8.9
+     },
+     "justificacion": "Portero en Europa y en la Copa ganada."
+    }
+   ]
+  }
+ ]
+}

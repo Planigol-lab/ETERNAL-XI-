@@ -1,3 +1,4 @@
+import { instalada } from '../instalar.js';
 import { esc } from '../util.js';
 import { filaEquipo } from '../componentes.js';
 import { estaTerminado, filaTorneo } from './torneos.js';
@@ -15,7 +16,7 @@ export function inicio(raiz, { equipos, almacen }) {
         <span class="nombre">Bergkamp</span><span class="nombre">Ronaldo</span>
       </div>
       <div class="portada-texto"><h1>¿Quién ganaría?</h1>
-        <p>Los grandes equipos desde el año 2000, por fin en el mismo campo.</p>
+        <p>Los grandes clubes y selecciones desde el año 2000, por fin en el mismo campo.</p>
         <div class="acciones"><a class="boton principal" href="#/cara-a-cara">Jugar un cara a cara</a><a class="boton" href="#/torneos">Torneos</a></div></div>
     </section>
     ${enJuego.length ? `<section><h2>Torneos en juego</h2><ul class="lista">${enJuego.map((t) => filaTorneo(t, equipos)).join('')}</ul></section>` : ''}
@@ -28,5 +29,6 @@ export function inicio(raiz, { equipos, almacen }) {
         return `<li class="resultado"><span>${esc(x?.nombre ?? 'Equipo eliminado')}</span><b>${golesA}-${golesB}</b><span>${esc(y?.nombre ?? 'Equipo eliminado')}</span>${extra ? `<small>${esc(extra.trim())}</small>` : ''}</li>`;
       }).join('')}</ul>` : '<p class="vacio">Todavía no has jugado ningún partido.</p>'}
     </section>
-    <section><h2>Mejores equipos</h2><ul class="lista">${mejores.slice(0, 5).map(filaEquipo).join('')}</ul></section>`;
+    <section><h2>Mejores equipos</h2><ul class="lista">${mejores.slice(0, 5).map(filaEquipo).join('')}</ul></section>
+    ${instalada() ? '' : '<p class="ayuda"><a href="#/ajustes">Instala Eternal XI en tu pantalla de inicio</a> y juega sin internet.</p>'}`;
 }

@@ -18,7 +18,8 @@ function repetidos(lista) {
   return [...new Set(lista.filter((v, i) => lista.indexOf(v) !== i))];
 }
 
-function validarTemporada(t) {
+function validarTemporada({ temporada: t, tipo }) {
+  if (tipo === 'seleccion') return /^\d{4}$/.test(t ?? '') && Number(t) >= CONFIG.equipos.primerAnio ? null : `el año "${t}" de una selección debe escribirse como 2010 y no ser anterior a ${CONFIG.equipos.primerAnio}`;
   const m = /^(\d{4})-(\d{2})$/.exec(t ?? '');
   if (!m) return `la temporada "${t}" debe escribirse como 2008-09`;
   if ((Number(m[1]) + 1) % 100 !== Number(m[2])) return `la temporada "${t}" no son dos años seguidos`;
@@ -33,7 +34,8 @@ export function validarEquipo(e) {
 
   if (!ID.test(e.id ?? '')) falla('el id solo puede tener minúsculas, números y guiones');
   for (const [campo, nombre] of [['club', 'el club'], ['nombreCorto', 'el nombre corto'], ['siglas', 'las siglas'], ['pais', 'el país'], ['entrenador', 'el entrenador']]) if (!texto(e[campo])) falla(`rellena ${nombre}`);
-  const temporada = validarTemporada(e.temporada);
+  const temporada = validarTemporada(e);
+  if (e.tipo != null && e.tipo !== 'seleccion') falla('"tipo" solo puede ser "seleccion"; los clubes no lo llevan');
   if (temporada) falla(temporada);
   if (!Array.isArray(e.colores) || e.colores.length < 2 || !e.colores.every((c) => COLOR.test(c))) falla('necesita al menos dos colores como #a50044');
   if (!Array.isArray(e.titulos) || !e.titulos.every(texto)) falla('"titulos" debe ser una lista de textos (puede estar vacía)');

@@ -13,7 +13,7 @@ test('una edición sustituye al original sin tocarlo, y al quitarla vuelve', () 
   const editado = structuredClone(primero);
   editado.plantilla[0].nota = 5;
   const lista = combinarEquipos(originales, { [primero.id]: editado });
-  assert.equal(lista.length, 16);
+  assert.equal(lista.length, originales.length);
   assert.equal(lista[0].origen, 'editado');
   assert.ok(prepararEquipo(lista[0]).nota < prepararEquipo(primero).nota);
   assert.equal(primero.plantilla[0].nota, undefined);
@@ -23,7 +23,7 @@ test('una edición sustituye al original sin tocarlo, y al quitarla vuelve', () 
 test('un equipo guardado que esté roto se ignora y la app sigue', () => {
   for (const roto of [{}, { id: primero.id }, { ...primero, plantilla: [null] }, { ...primero, once: [] }]) {
     const lista = combinarEquipos(originales, { [primero.id]: roto, otro: { id: 'otro' } });
-    assert.equal(lista.length, 16);
+    assert.equal(lista.length, originales.length);
     assert.equal(lista[0].origen, 'original');
   }
 });

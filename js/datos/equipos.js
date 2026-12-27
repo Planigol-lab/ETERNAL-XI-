@@ -22,7 +22,7 @@ export function prepararEquipo(crudo, fotos = {}, imagenes = new Map(), escudos 
     titulares,
     suplentes,
     nota: notaEquipo(titulares),
-    anio: Number(crudo.temporada.slice(0, 4)) + 1, // "Barcelona 2009" = 2008-09
+    anio: Number(crudo.temporada.slice(0, 4)) + (crudo.tipo === 'seleccion' ? 0 : 1), // "Barcelona 2009" = 2008-09
     nombre: `${crudo.nombreCorto} ${crudo.temporada}`,
   };
 }
@@ -45,9 +45,10 @@ export function montarEquipos({ crudos, fotos, escudos }, misEquipos, imagenes) 
 
 const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-export function filtrarEquipos(equipos, { texto = '', club = '', temporada = '', pais = '', notaMinima = 0, orden = 'nota' } = {}) {
+export function filtrarEquipos(equipos, { texto = '', tipo = '', club = '', temporada = '', pais = '', notaMinima = 0, orden = 'nota' } = {}) {
   const palabras = normalizar(texto).split(/\s+/).filter(Boolean);
   const lista = equipos.filter((e) => {
+    if (tipo && (e.tipo ?? 'club') !== tipo) return false;
     if (club && e.club !== club) return false;
     if (temporada && e.temporada !== temporada) return false;
     if (pais && e.pais !== pais) return false;

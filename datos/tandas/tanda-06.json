@@ -1,0 +1,3225 @@
+{
+ "equipos": [
+  {
+   "id": "francia-2000",
+   "tipo": "seleccion",
+   "club": "Francia",
+   "nombreCorto": "Francia",
+   "siglas": "FRA",
+   "pais": "Francia",
+   "colores": [
+    "#1f3a93",
+    "#ffffff",
+    "#d7263d"
+   ],
+   "patron": "liso",
+   "temporada": "2000",
+   "entrenador": "Roger Lemerre",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Eurocopa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2000_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2000_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "fabien-barthez",
+    "lilian-thuram",
+    "marcel-desailly",
+    "laurent-blanc",
+    "bixente-lizarazu",
+    "patrick-vieira",
+    "didier-deschamps",
+    "youri-djorkaeff",
+    "zinedine-zidane",
+    "christophe-dugarry",
+    "thierry-henry"
+   ],
+   "plantilla": [
+    {
+     "id": "fabien-barthez",
+     "nombre": "Fabien Barthez",
+     "nombreCampo": "Barthez",
+     "posicion": "POR",
+     "dorsal": 16,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9,
+      "comparacion": 9,
+      "titulos": 9.6
+     },
+     "justificacion": "Reflejos y mucha personalidad en la portería."
+    },
+    {
+     "id": "lilian-thuram",
+     "nombre": "Lilian Thuram",
+     "nombreCampo": "Thuram",
+     "posicion": "LD",
+     "dorsal": 15,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.1,
+      "comparacion": 9.5,
+      "titulos": 9.7
+     },
+     "justificacion": "Casi imposible de superar en la banda derecha."
+    },
+    {
+     "id": "marcel-desailly",
+     "nombre": "Marcel Desailly",
+     "nombreCampo": "Desailly",
+     "posicion": "DFC",
+     "dorsal": 8,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 9.5,
+      "titulos": 9.8
+     },
+     "justificacion": "Fuerza y colocación en una pareja de centrales histórica."
+    },
+    {
+     "id": "laurent-blanc",
+     "nombre": "Laurent Blanc",
+     "nombreCampo": "Blanc",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 9.3,
+      "titulos": 9.7
+     },
+     "justificacion": "Elegancia para sacar el balón, se despidió como campeón."
+    },
+    {
+     "id": "bixente-lizarazu",
+     "nombre": "Bixente Lizarazu",
+     "nombreCampo": "Lizarazu",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.8,
+      "comparacion": 9.1,
+      "titulos": 9.6
+     },
+     "justificacion": "Ida y vuelta constante por la izquierda."
+    },
+    {
+     "id": "patrick-vieira",
+     "nombre": "Patrick Vieira",
+     "posicion": "MC",
+     "dorsal": 4,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.1,
+      "comparacion": 9.3,
+      "titulos": 9.7
+     },
+     "justificacion": "Zancada y robo en el centro del campo."
+    },
+    {
+     "id": "didier-deschamps",
+     "nombre": "Didier Deschamps",
+     "nombreCampo": "Deschamps",
+     "posicion": "MC",
+     "dorsal": 7,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 9.3,
+      "comparacion": 8.6,
+      "titulos": 9.7
+     },
+     "justificacion": "El capitán que ordenaba al equipo."
+    },
+    {
+     "id": "youri-djorkaeff",
+     "nombre": "Youri Djorkaeff",
+     "nombreCampo": "Djorkaeff",
+     "posicion": "ED",
+     "dorsal": 6,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.7,
+      "titulos": 9.5
+     },
+     "justificacion": "Su gol tumbó a España en cuartos de final."
+    },
+    {
+     "id": "zinedine-zidane",
+     "nombre": "Zinedine Zidane",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.9,
+      "importancia": 10,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "El mejor jugador del torneo, en el punto más alto de su carrera."
+    },
+    {
+     "id": "christophe-dugarry",
+     "nombre": "Christophe Dugarry",
+     "nombreCampo": "Dugarry",
+     "posicion": "EI",
+     "dorsal": 21,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8,
+      "comparacion": 7.8,
+      "titulos": 9.4
+     },
+     "justificacion": "Trabajo para que brillaran los demás."
+    },
+    {
+     "id": "thierry-henry",
+     "nombre": "Thierry Henry",
+     "posicion": "DC",
+     "dorsal": 12,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 9.2,
+      "titulos": 9.7
+     },
+     "justificacion": "Máximo goleador de Francia en el torneo con tres tantos."
+    },
+    {
+     "id": "david-trezeguet",
+     "nombre": "David Trezeguet",
+     "nombreCampo": "Trezeguet",
+     "posicion": "DC",
+     "dorsal": 20,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.4,
+      "comparacion": 8.4,
+      "titulos": 9.8
+     },
+     "justificacion": "El gol de oro de la final contra Italia."
+    },
+    {
+     "id": "sylvain-wiltord",
+     "nombre": "Sylvain Wiltord",
+     "posicion": "MD",
+     "dorsal": 13,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8,
+      "comparacion": 8,
+      "titulos": 9.7
+     },
+     "justificacion": "Empató la final en el último minuto."
+    },
+    {
+     "id": "robert-pires",
+     "nombre": "Robert Pirès",
+     "posicion": "MI",
+     "dorsal": 11,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8,
+      "comparacion": 8.4,
+      "titulos": 9.6
+     },
+     "justificacion": "Dio el pase del gol de oro."
+    },
+    {
+     "id": "emmanuel-petit",
+     "nombre": "Emmanuel Petit",
+     "nombreCampo": "Petit",
+     "posicion": "MC",
+     "dorsal": 17,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.1,
+      "comparacion": 8.6,
+      "titulos": 9.4
+     },
+     "justificacion": "Zurda y equilibrio cuando le tocó jugar."
+    },
+    {
+     "id": "nicolas-anelka",
+     "nombre": "Nicolas Anelka",
+     "nombreCampo": "Anelka",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8.2,
+      "titulos": 9.2
+     },
+     "justificacion": "Velocidad en varios partidos del torneo."
+    },
+    {
+     "id": "christian-karembeu",
+     "nombre": "Christian Karembeu",
+     "nombreCampo": "Karembeu",
+     "posicion": "MD",
+     "dorsal": 19,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 7.6,
+      "titulos": 9.2
+     },
+     "justificacion": "Energía en la rotación."
+    },
+    {
+     "id": "johan-micoud",
+     "nombre": "Johan Micoud",
+     "nombreCampo": "Micoud",
+     "posicion": "MCO",
+     "dorsal": 14,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7,
+      "comparacion": 7.6,
+      "titulos": 9.1
+     },
+     "justificacion": "Calidad a la sombra de Zidane."
+    },
+    {
+     "id": "frank-leboeuf",
+     "nombre": "Frank Lebœuf",
+     "nombreCampo": "Lebœuf",
+     "posicion": "DFC",
+     "dorsal": 18,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.3,
+      "comparacion": 7.8,
+      "titulos": 9.2
+     },
+     "justificacion": "Central suplente de primer nivel."
+    },
+    {
+     "id": "vincent-candela",
+     "nombre": "Vincent Candela",
+     "nombreCampo": "Candela",
+     "posicion": "LI",
+     "dorsal": 2,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.3,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "Relevo de Lizarazu."
+    },
+    {
+     "id": "bernard-lama",
+     "nombre": "Bernard Lama",
+     "nombreCampo": "Lama",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.8,
+      "comparacion": 7.5,
+      "titulos": 9
+     },
+     "justificacion": "Jugó contra los Países Bajos en la fase de grupos."
+    }
+   ]
+  },
+  {
+   "id": "brasil-2002",
+   "tipo": "seleccion",
+   "club": "Brasil",
+   "nombreCorto": "Brasil",
+   "siglas": "BRA",
+   "pais": "Brasil",
+   "colores": [
+    "#f7d117",
+    "#0a8f4d",
+    "#1f3a93"
+   ],
+   "patron": "liso",
+   "temporada": "2002",
+   "entrenador": "Luiz Felipe Scolari",
+   "formacion": "3-4-1-2",
+   "titulos": [
+    "Copa del Mundo"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "marcos",
+    "lucio",
+    "edmilson",
+    "roque-junior",
+    "cafu",
+    "gilberto-silva",
+    "kleberson",
+    "roberto-carlos",
+    "ronaldinho",
+    "rivaldo",
+    "ronaldo-nazario"
+   ],
+   "plantilla": [
+    {
+     "id": "marcos",
+     "nombre": "Marcos",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.8,
+      "comparacion": 8.7,
+      "titulos": 9.7
+     },
+     "justificacion": "Dos paradas enormes en la final contra Alemania."
+    },
+    {
+     "id": "lucio",
+     "nombre": "Lúcio",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.9,
+      "titulos": 9.6
+     },
+     "justificacion": "Potencia y salidas con el balón desde atrás."
+    },
+    {
+     "id": "edmilson",
+     "nombre": "Edmílson",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.6,
+      "comparacion": 8.4,
+      "titulos": 9.6
+     },
+     "justificacion": "Defensa y centrocampista a la vez, marcó de chilena a Costa Rica."
+    },
+    {
+     "id": "roque-junior",
+     "nombre": "Roque Júnior",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.3,
+      "comparacion": 8,
+      "titulos": 9.5
+     },
+     "justificacion": "Su mejor torneo, muy sólido en la final."
+    },
+    {
+     "id": "cafu",
+     "nombre": "Cafu",
+     "posicion": "MD",
+     "dorsal": 2,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.6,
+      "comparacion": 9.6,
+      "titulos": 9.9
+     },
+     "justificacion": "El capitán: tercera final de un Mundial seguida."
+    },
+    {
+     "id": "gilberto-silva",
+     "nombre": "Gilberto Silva",
+     "nombreCampo": "Gilberto",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.9,
+      "comparacion": 8.6,
+      "titulos": 9.6
+     },
+     "justificacion": "El que limpiaba todo para que jugaran los de arriba."
+    },
+    {
+     "id": "kleberson",
+     "nombre": "Kléberson",
+     "posicion": "MC",
+     "dorsal": 15,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 7.9,
+      "titulos": 9.5
+     },
+     "justificacion": "Creció durante el torneo y dio una asistencia en la final."
+    },
+    {
+     "id": "roberto-carlos",
+     "nombre": "Roberto Carlos",
+     "nombreCampo": "Roberto Carlos",
+     "posicion": "MI",
+     "dorsal": 6,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.1,
+      "comparacion": 9.8,
+      "titulos": 9.8
+     },
+     "justificacion": "Zurda de otro mundo y un golazo de falta a China."
+    },
+    {
+     "id": "ronaldinho",
+     "nombre": "Ronaldinho",
+     "posicion": "MCO",
+     "dorsal": 11,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9,
+      "comparacion": 9.3,
+      "titulos": 9.8
+     },
+     "justificacion": "Inolvidable contra Inglaterra, con una falta por la escuadra."
+    },
+    {
+     "id": "rivaldo",
+     "nombre": "Rivaldo",
+     "posicion": "DC",
+     "dorsal": 10,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.7,
+      "comparacion": 9.5,
+      "titulos": 9.9
+     },
+     "justificacion": "Marcó en los cinco primeros partidos y fue el socio perfecto de Ronaldo."
+    },
+    {
+     "id": "ronaldo-nazario",
+     "nombre": "Ronaldo Nazário",
+     "nombreCampo": "Ronaldo",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 10,
+      "importancia": 10,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "Ocho goles, Bota de Oro y los dos de la final tras dos años de lesiones."
+    },
+    {
+     "id": "denilson",
+     "nombre": "Denílson",
+     "posicion": "EI",
+     "dorsal": 17,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 7.9,
+      "titulos": 9.3
+     },
+     "justificacion": "Regates para dormir los partidos."
+    },
+    {
+     "id": "juninho-paulista",
+     "nombre": "Juninho Paulista",
+     "posicion": "MCO",
+     "dorsal": 19,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 7.7,
+      "titulos": 9.3
+     },
+     "justificacion": "Titular en la primera parte del torneo."
+    },
+    {
+     "id": "ricardinho",
+     "nombre": "Ricardinho",
+     "posicion": "MC",
+     "dorsal": 7,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.2,
+      "titulos": 9.1
+     },
+     "justificacion": "Convocado a última hora por la lesión de Emerson."
+    },
+    {
+     "id": "juliano-belletti",
+     "nombre": "Juliano Belletti",
+     "nombreCampo": "Belletti",
+     "posicion": "LD",
+     "dorsal": 13,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.8,
+      "comparacion": 7.6,
+      "titulos": 9.1
+     },
+     "justificacion": "Suplente de Cafu."
+    },
+    {
+     "id": "junior",
+     "nombre": "Júnior",
+     "posicion": "LI",
+     "dorsal": 16,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.2,
+      "comparacion": 7.6,
+      "titulos": 9.2
+     },
+     "justificacion": "Marcó a Costa Rica cuando le tocó jugar."
+    },
+    {
+     "id": "edilson-da-silva",
+     "nombre": "Edílson",
+     "posicion": "DC",
+     "dorsal": 20,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.2,
+      "comparacion": 7.6,
+      "titulos": 9.2
+     },
+     "justificacion": "Delantero rápido, titular en la semifinal."
+    },
+    {
+     "id": "luizao",
+     "nombre": "Luizão",
+     "posicion": "DC",
+     "dorsal": 21,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.4,
+      "titulos": 9.1
+     },
+     "justificacion": "Provocó un penalti clave ante Turquía en el debut."
+    },
+    {
+     "id": "anderson-polga",
+     "nombre": "Ânderson Polga",
+     "nombreCampo": "Polga",
+     "posicion": "DFC",
+     "dorsal": 14,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.8,
+      "comparacion": 7,
+      "titulos": 9.1
+     },
+     "justificacion": "Central joven que jugó en la fase de grupos."
+    },
+    {
+     "id": "kaka",
+     "nombre": "Kaká",
+     "posicion": "MCO",
+     "dorsal": 23,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.3,
+      "comparacion": 7.2,
+      "titulos": 9
+     },
+     "justificacion": "Con 20 años vivió su primer Mundial."
+    },
+    {
+     "id": "dida",
+     "nombre": "Dida",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 6.6,
+      "comparacion": 8.2,
+      "titulos": 9
+     },
+     "justificacion": "Suplente de Marcos."
+    }
+   ]
+  },
+  {
+   "id": "italia-2006",
+   "tipo": "seleccion",
+   "club": "Italia",
+   "nombreCorto": "Italia",
+   "siglas": "ITA",
+   "pais": "Italia",
+   "colores": [
+    "#1d5fbf",
+    "#ffffff",
+    "#0a8f4d"
+   ],
+   "patron": "liso",
+   "temporada": "2006",
+   "entrenador": "Marcello Lippi",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Copa del Mundo"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "gianluigi-buffon",
+    "gianluca-zambrotta",
+    "fabio-cannavaro",
+    "marco-materazzi",
+    "fabio-grosso",
+    "gennaro-gattuso",
+    "andrea-pirlo",
+    "mauro-camoranesi",
+    "francesco-totti",
+    "simone-perrotta",
+    "luca-toni"
+   ],
+   "plantilla": [
+    {
+     "id": "gianluigi-buffon",
+     "nombre": "Gianluigi Buffon",
+     "nombreCampo": "Buffon",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.9,
+      "importancia": 9.8,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "Solo dos goles encajados en todo el Mundial, ninguno de un rival en jugada."
+    },
+    {
+     "id": "gianluca-zambrotta",
+     "nombre": "Gianluca Zambrotta",
+     "nombreCampo": "Zambrotta",
+     "posicion": "LD",
+     "dorsal": 19,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9,
+      "comparacion": 9.3,
+      "titulos": 9.7
+     },
+     "justificacion": "Gol a Ucrania y entrega total en las dos bandas."
+    },
+    {
+     "id": "fabio-cannavaro",
+     "nombre": "Fabio Cannavaro",
+     "nombreCampo": "Cannavaro",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 10,
+      "importancia": 10,
+      "comparacion": 9.9,
+      "titulos": 10
+     },
+     "justificacion": "Un Mundial perfecto como capitán que le dio el Balón de Oro."
+    },
+    {
+     "id": "marco-materazzi",
+     "nombre": "Marco Materazzi",
+     "posicion": "DFC",
+     "dorsal": 23,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 8.6,
+      "titulos": 9.9
+     },
+     "justificacion": "Entró por Nesta, marcó en la final y no falló su penalti."
+    },
+    {
+     "id": "fabio-grosso",
+     "nombre": "Fabio Grosso",
+     "nombreCampo": "Grosso",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.2,
+      "comparacion": 8.6,
+      "titulos": 9.9
+     },
+     "justificacion": "Gol a Alemania en la prórroga y el penalti que dio el título."
+    },
+    {
+     "id": "gennaro-gattuso",
+     "nombre": "Gennaro Gattuso",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.3,
+      "comparacion": 9.2,
+      "titulos": 9.7
+     },
+     "justificacion": "El guardián del centro del campo."
+    },
+    {
+     "id": "andrea-pirlo",
+     "nombre": "Andrea Pirlo",
+     "posicion": "MC",
+     "dorsal": 21,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.6,
+      "comparacion": 9.6,
+      "titulos": 9.9
+     },
+     "justificacion": "Mejor jugador de la final y autor de un pase mágico a Grosso."
+    },
+    {
+     "id": "mauro-camoranesi",
+     "nombre": "Mauro Camoranesi",
+     "nombreCampo": "Camoranesi",
+     "posicion": "ED",
+     "dorsal": 16,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.4,
+      "titulos": 9.5
+     },
+     "justificacion": "Regate y disciplina por la derecha."
+    },
+    {
+     "id": "francesco-totti",
+     "nombre": "Francesco Totti",
+     "nombreCampo": "Totti",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.9,
+      "comparacion": 9.2,
+      "titulos": 9.6
+     },
+     "justificacion": "Llegó con una placa en el tobillo y marcó el penalti ante Australia."
+    },
+    {
+     "id": "simone-perrotta",
+     "nombre": "Simone Perrotta",
+     "nombreCampo": "Perrotta",
+     "posicion": "MI",
+     "dorsal": 20,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.3,
+      "comparacion": 8,
+      "titulos": 9.5
+     },
+     "justificacion": "Trabajo silencioso en los siete partidos."
+    },
+    {
+     "id": "luca-toni",
+     "nombre": "Luca Toni",
+     "nombreCampo": "Toni",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.7,
+      "comparacion": 8.8,
+      "titulos": 9.5
+     },
+     "justificacion": "Doblete a Ucrania y pelea constante arriba."
+    },
+    {
+     "id": "alessandro-del-piero",
+     "nombre": "Alessandro Del Piero",
+     "nombreCampo": "Del Piero",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.2,
+      "comparacion": 8.9,
+      "titulos": 9.8
+     },
+     "justificacion": "Cerró la semifinal contra Alemania con un golazo."
+    },
+    {
+     "id": "alberto-gilardino",
+     "nombre": "Alberto Gilardino",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8,
+      "comparacion": 8.3,
+      "titulos": 9.4
+     },
+     "justificacion": "Gol a Estados Unidos y pase del 0-2 en Dortmund."
+    },
+    {
+     "id": "daniele-de-rossi",
+     "nombre": "Daniele De Rossi",
+     "nombreCampo": "De Rossi",
+     "posicion": "MC",
+     "dorsal": 4,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.5,
+      "comparacion": 8.3,
+      "titulos": 9.5
+     },
+     "justificacion": "Expulsado al principio, volvió en la final y marcó su penalti."
+    },
+    {
+     "id": "vincenzo-iaquinta",
+     "nombre": "Vincenzo Iaquinta",
+     "nombreCampo": "Iaquinta",
+     "posicion": "DC",
+     "dorsal": 15,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.5,
+      "comparacion": 7.7,
+      "titulos": 9.3
+     },
+     "justificacion": "Gol a Ghana en el debut."
+    },
+    {
+     "id": "alessandro-nesta",
+     "nombre": "Alessandro Nesta",
+     "posicion": "DFC",
+     "dorsal": 13,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 7.8,
+      "comparacion": 9.5,
+      "titulos": 9.4
+     },
+     "justificacion": "Una lesión lo apartó en el tercer partido."
+    },
+    {
+     "id": "filippo-inzaghi",
+     "nombre": "Filippo Inzaghi",
+     "posicion": "DC",
+     "dorsal": 18,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.1,
+      "comparacion": 8.3,
+      "titulos": 9.3
+     },
+     "justificacion": "Un partido y un gol, a la República Checa."
+    },
+    {
+     "id": "andrea-barzagli",
+     "nombre": "Andrea Barzagli",
+     "nombreCampo": "Barzagli",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.2,
+      "comparacion": 7.9,
+      "titulos": 9.2
+     },
+     "justificacion": "Cumplió contra Australia y Ucrania."
+    },
+    {
+     "id": "massimo-oddo",
+     "nombre": "Massimo Oddo",
+     "posicion": "LD",
+     "dorsal": 22,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 7.7,
+      "titulos": 9.1
+     },
+     "justificacion": "Suplente en el lateral derecho."
+    },
+    {
+     "id": "cristian-zaccardo",
+     "nombre": "Cristian Zaccardo",
+     "nombreCampo": "Zaccardo",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.6,
+      "comparacion": 7.2,
+      "titulos": 9
+     },
+     "justificacion": "Titular al principio del torneo."
+    },
+    {
+     "id": "angelo-peruzzi",
+     "nombre": "Angelo Peruzzi",
+     "nombreCampo": "Peruzzi",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.3,
+      "comparacion": 7.9,
+      "titulos": 9
+     },
+     "justificacion": "Suplente de lujo de Buffon."
+    }
+   ]
+  },
+  {
+   "id": "espana-2010",
+   "tipo": "seleccion",
+   "club": "España",
+   "nombreCorto": "España",
+   "siglas": "ESP",
+   "pais": "España",
+   "colores": [
+    "#c60b1e",
+    "#ffc400",
+    "#0b2a5b"
+   ],
+   "patron": "liso",
+   "temporada": "2010",
+   "entrenador": "Vicente del Bosque",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Copa del Mundo"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "iker-casillas",
+    "sergio-ramos",
+    "gerard-pique",
+    "carles-puyol",
+    "joan-capdevila",
+    "sergio-busquets",
+    "xabi-alonso",
+    "pedro",
+    "xavi",
+    "andres-iniesta",
+    "david-villa"
+   ],
+   "plantilla": [
+    {
+     "id": "iker-casillas",
+     "nombre": "Iker Casillas",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.7,
+      "importancia": 9.8,
+      "comparacion": 9.7,
+      "titulos": 10
+     },
+     "justificacion": "Guante de Oro y la parada a Robben que valió un Mundial."
+    },
+    {
+     "id": "sergio-ramos",
+     "nombre": "Sergio Ramos",
+     "posicion": "LD",
+     "dorsal": 15,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 8.9,
+      "comparacion": 9.3,
+      "titulos": 9.7
+     },
+     "justificacion": "Un puñal por la derecha en los siete partidos."
+    },
+    {
+     "id": "gerard-pique",
+     "nombre": "Gerard Piqué",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 9.2,
+      "titulos": 9.7
+     },
+     "justificacion": "Ni un gol encajado en las eliminatorias."
+    },
+    {
+     "id": "carles-puyol",
+     "nombre": "Carles Puyol",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.5,
+      "comparacion": 9.4,
+      "titulos": 9.9
+     },
+     "justificacion": "Su cabezazo a Alemania metió a España en la final."
+    },
+    {
+     "id": "joan-capdevila",
+     "nombre": "Joan Capdevila",
+     "nombreCampo": "Capdevila",
+     "posicion": "LI",
+     "dorsal": 11,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.4,
+      "comparacion": 8.2,
+      "titulos": 9.5
+     },
+     "justificacion": "El titular más discreto y uno de los más regulares."
+    },
+    {
+     "id": "sergio-busquets",
+     "nombre": "Sergio Busquets",
+     "posicion": "MC",
+     "dorsal": 16,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 9.1,
+      "titulos": 9.7
+     },
+     "justificacion": "Siempre bien colocado, con solo 21 años."
+    },
+    {
+     "id": "xabi-alonso",
+     "nombre": "Xabi Alonso",
+     "posicion": "MC",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 9.3,
+      "titulos": 9.7
+     },
+     "justificacion": "Pase largo y equilibrio, aguantó una patada tremenda en la final."
+    },
+    {
+     "id": "pedro",
+     "nombre": "Pedro Rodríguez",
+     "nombreCampo": "Pedro",
+     "posicion": "ED",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.2,
+      "comparacion": 8.5,
+      "titulos": 9.5
+     },
+     "justificacion": "Se ganó el puesto en la semifinal y la final."
+    },
+    {
+     "id": "xavi",
+     "nombre": "Xavi",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.8,
+      "importancia": 10,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "El dueño del balón durante todo el torneo."
+    },
+    {
+     "id": "andres-iniesta",
+     "nombre": "Andrés Iniesta",
+     "posicion": "EI",
+     "dorsal": 6,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.8,
+      "importancia": 9.9,
+      "comparacion": 9.8,
+      "titulos": 10
+     },
+     "justificacion": "El gol del minuto 116 que hizo campeona a España."
+    },
+    {
+     "id": "david-villa",
+     "nombre": "David Villa",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.7,
+      "importancia": 9.7,
+      "comparacion": 9.5,
+      "titulos": 9.9
+     },
+     "justificacion": "Cinco goles, decisivos ante Portugal y Paraguay."
+    },
+    {
+     "id": "cesc-fabregas",
+     "nombre": "Cesc Fàbregas",
+     "nombreCampo": "Cesc",
+     "posicion": "MC",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.2,
+      "comparacion": 9,
+      "titulos": 9.7
+     },
+     "justificacion": "Salió en la final y dio el pase del gol."
+    },
+    {
+     "id": "fernando-torres",
+     "nombre": "Fernando Torres",
+     "nombreCampo": "F. Torres",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.4,
+      "comparacion": 8.8,
+      "titulos": 9.4
+     },
+     "justificacion": "Llegó justo de forma tras una lesión."
+    },
+    {
+     "id": "jesus-navas",
+     "nombre": "Jesús Navas",
+     "nombreCampo": "J. Navas",
+     "posicion": "ED",
+     "dorsal": 22,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 8.2,
+      "titulos": 9.5
+     },
+     "justificacion": "Revulsivo: la jugada del gol empezó en sus pies."
+    },
+    {
+     "id": "david-silva",
+     "nombre": "David Silva",
+     "nombreCampo": "Silva",
+     "posicion": "MCO",
+     "dorsal": 21,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.2,
+      "comparacion": 8.7,
+      "titulos": 9.3
+     },
+     "justificacion": "Titular en el debut y con pocos minutos después."
+    },
+    {
+     "id": "fernando-llorente",
+     "nombre": "Fernando Llorente",
+     "nombreCampo": "Llorente",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.2,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "Cambió el partido de octavos contra Portugal."
+    },
+    {
+     "id": "carlos-marchena",
+     "nombre": "Carlos Marchena",
+     "nombreCampo": "Marchena",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 7.8,
+      "titulos": 9.1
+     },
+     "justificacion": "Veterano que ayudó a cerrar partidos."
+    },
+    {
+     "id": "juan-mata",
+     "nombre": "Juan Mata",
+     "nombreCampo": "Mata",
+     "posicion": "MCO",
+     "dorsal": 13,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.5,
+      "comparacion": 8.1,
+      "titulos": 9
+     },
+     "justificacion": "Un rato contra Honduras en su primer gran torneo."
+    },
+    {
+     "id": "alvaro-arbeloa",
+     "nombre": "Álvaro Arbeloa",
+     "posicion": "LD",
+     "dorsal": 17,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 7.6,
+      "titulos": 9
+     },
+     "justificacion": "Suplente de Ramos."
+    },
+    {
+     "id": "victor-valdes",
+     "nombre": "Víctor Valdés",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.1,
+      "comparacion": 8.7,
+      "titulos": 9
+     },
+     "justificacion": "Sin minutos, pero en un gran momento con el Barcelona."
+    },
+    {
+     "id": "pepe-reina",
+     "nombre": "Pepe Reina",
+     "nombreCampo": "Reina",
+     "posicion": "POR",
+     "dorsal": 23,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.4,
+      "comparacion": 8.5,
+      "titulos": 9
+     },
+     "justificacion": "Sin minutos y pieza clave del vestuario."
+    }
+   ]
+  },
+  {
+   "id": "espana-2012",
+   "tipo": "seleccion",
+   "club": "España",
+   "nombreCorto": "España",
+   "siglas": "ESP",
+   "pais": "España",
+   "colores": [
+    "#c60b1e",
+    "#ffc400",
+    "#0b2a5b"
+   ],
+   "patron": "liso",
+   "temporada": "2012",
+   "entrenador": "Vicente del Bosque",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Eurocopa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2012_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2012_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "iker-casillas",
+    "alvaro-arbeloa",
+    "gerard-pique",
+    "sergio-ramos",
+    "jordi-alba",
+    "xavi",
+    "sergio-busquets",
+    "xabi-alonso",
+    "david-silva",
+    "cesc-fabregas",
+    "andres-iniesta"
+   ],
+   "plantilla": [
+    {
+     "id": "iker-casillas",
+     "nombre": "Iker Casillas",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.6,
+      "comparacion": 9.7,
+      "titulos": 9.8
+     },
+     "justificacion": "Un solo gol encajado en toda la Eurocopa."
+    },
+    {
+     "id": "alvaro-arbeloa",
+     "nombre": "Álvaro Arbeloa",
+     "posicion": "LD",
+     "dorsal": 17,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8,
+      "comparacion": 7.8,
+      "titulos": 9.3
+     },
+     "justificacion": "Lateral prudente que equilibraba al equipo."
+    },
+    {
+     "id": "gerard-pique",
+     "nombre": "Gerard Piqué",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.1,
+      "comparacion": 9.1,
+      "titulos": 9.6
+     },
+     "justificacion": "Seguridad en los seis partidos."
+    },
+    {
+     "id": "sergio-ramos",
+     "nombre": "Sergio Ramos",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.4,
+      "comparacion": 9.4,
+      "titulos": 9.7
+     },
+     "justificacion": "De central fue un muro, marcó a lo Panenka a Portugal."
+    },
+    {
+     "id": "jordi-alba",
+     "nombre": "Jordi Alba",
+     "posicion": "LI",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 8.9,
+      "comparacion": 9,
+      "titulos": 9.7
+     },
+     "justificacion": "Una revelación, con un golazo a la carrera en la final."
+    },
+    {
+     "id": "xavi",
+     "nombre": "Xavi",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.6,
+      "comparacion": 9.8,
+      "titulos": 9.8
+     },
+     "justificacion": "Dos asistencias en la final contra Italia."
+    },
+    {
+     "id": "sergio-busquets",
+     "nombre": "Sergio Busquets",
+     "posicion": "MCD",
+     "dorsal": 16,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.3,
+      "comparacion": 9.4,
+      "titulos": 9.6
+     },
+     "justificacion": "El orden de un equipo que no soltaba el balón."
+    },
+    {
+     "id": "xabi-alonso",
+     "nombre": "Xabi Alonso",
+     "posicion": "MC",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.2,
+      "comparacion": 9.3,
+      "titulos": 9.6
+     },
+     "justificacion": "Doblete a Francia el día de sus 100 partidos."
+    },
+    {
+     "id": "david-silva",
+     "nombre": "David Silva",
+     "nombreCampo": "Silva",
+     "posicion": "ED",
+     "dorsal": 21,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.2,
+      "comparacion": 9.1,
+      "titulos": 9.8
+     },
+     "justificacion": "Abrió la final de cabeza y repartió asistencias."
+    },
+    {
+     "id": "cesc-fabregas",
+     "nombre": "Cesc Fàbregas",
+     "nombreCampo": "Cesc",
+     "posicion": "DC",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 9,
+      "titulos": 9.7
+     },
+     "justificacion": "Delantero sin serlo: gol a Italia y penalti decisivo ante Portugal."
+    },
+    {
+     "id": "andres-iniesta",
+     "nombre": "Andrés Iniesta",
+     "posicion": "EI",
+     "dorsal": 6,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.9,
+      "importancia": 9.9,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "Mejor jugador de la Eurocopa."
+    },
+    {
+     "id": "fernando-torres",
+     "nombre": "Fernando Torres",
+     "nombreCampo": "F. Torres",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.2,
+      "comparacion": 8.5,
+      "titulos": 9.7
+     },
+     "justificacion": "Bota de Oro con tres goles y uno en la final."
+    },
+    {
+     "id": "jesus-navas",
+     "nombre": "Jesús Navas",
+     "nombreCampo": "J. Navas",
+     "posicion": "ED",
+     "dorsal": 22,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.6,
+      "comparacion": 8,
+      "titulos": 9.3
+     },
+     "justificacion": "Gol a Croacia para asegurar el primer puesto."
+    },
+    {
+     "id": "pedro",
+     "nombre": "Pedro Rodríguez",
+     "nombreCampo": "Pedro",
+     "posicion": "ED",
+     "dorsal": 7,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.4,
+      "comparacion": 8.4,
+      "titulos": 9.2
+     },
+     "justificacion": "Aire fresco en la prórroga de la semifinal."
+    },
+    {
+     "id": "juan-mata",
+     "nombre": "Juan Mata",
+     "nombreCampo": "Mata",
+     "posicion": "MCO",
+     "dorsal": 13,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.3,
+      "comparacion": 8.7,
+      "titulos": 9.6
+     },
+     "justificacion": "Salió al final de la final y marcó el cuarto."
+    },
+    {
+     "id": "santi-cazorla",
+     "nombre": "Santi Cazorla",
+     "nombreCampo": "Cazorla",
+     "posicion": "MCO",
+     "dorsal": 20,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7,
+      "comparacion": 8.5,
+      "titulos": 9.2
+     },
+     "justificacion": "Calidad en los minutos finales."
+    },
+    {
+     "id": "alvaro-negredo",
+     "nombre": "Álvaro Negredo",
+     "nombreCampo": "Negredo",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.7,
+      "comparacion": 7.8,
+      "titulos": 9
+     },
+     "justificacion": "Titular por sorpresa en la semifinal."
+    },
+    {
+     "id": "raul-albiol",
+     "nombre": "Raúl Albiol",
+     "nombreCampo": "Albiol",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.4,
+      "comparacion": 7.7,
+      "titulos": 9
+     },
+     "justificacion": "Central suplente."
+    },
+    {
+     "id": "javi-martinez",
+     "nombre": "Javi Martínez",
+     "posicion": "MC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 8.2,
+      "titulos": 9
+     },
+     "justificacion": "Alternativa en el centro, con pocos minutos."
+    },
+    {
+     "id": "fernando-llorente",
+     "nombre": "Fernando Llorente",
+     "nombreCampo": "Llorente",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 8.2,
+      "titulos": 9
+     },
+     "justificacion": "Gran año en Bilbao, pero sin minutos en el torneo."
+    },
+    {
+     "id": "pepe-reina",
+     "nombre": "Pepe Reina",
+     "nombreCampo": "Reina",
+     "posicion": "POR",
+     "dorsal": 23,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.4,
+      "comparacion": 8.3,
+      "titulos": 8.9
+     },
+     "justificacion": "Tercer gran torneo ganado como suplente de Casillas."
+    }
+   ]
+  },
+  {
+   "id": "alemania-2014",
+   "tipo": "seleccion",
+   "club": "Alemania",
+   "nombreCorto": "Alemania",
+   "siglas": "ALE",
+   "pais": "Alemania",
+   "colores": [
+    "#ffffff",
+    "#15151a",
+    "#d7263d"
+   ],
+   "patron": "liso",
+   "temporada": "2014",
+   "entrenador": "Joachim Löw",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Copa del Mundo"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "manuel-neuer",
+    "philipp-lahm",
+    "jerome-boateng",
+    "mats-hummels",
+    "benedikt-howedes",
+    "sami-khedira",
+    "bastian-schweinsteiger",
+    "toni-kroos",
+    "thomas-muller",
+    "miroslav-klose",
+    "mesut-ozil"
+   ],
+   "plantilla": [
+    {
+     "id": "manuel-neuer",
+     "nombre": "Manuel Neuer",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.8,
+      "importancia": 9.7,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "Guante de Oro y portero líbero en el partido contra Argelia."
+    },
+    {
+     "id": "philipp-lahm",
+     "nombre": "Philipp Lahm",
+     "posicion": "LD",
+     "dorsal": 16,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.7,
+      "comparacion": 9.7,
+      "titulos": 9.9
+     },
+     "justificacion": "El capitán, igual de bueno en el centro que en la banda."
+    },
+    {
+     "id": "jerome-boateng",
+     "nombre": "Jérôme Boateng",
+     "posicion": "DFC",
+     "dorsal": 20,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.3,
+      "comparacion": 9.3,
+      "titulos": 9.8
+     },
+     "justificacion": "Su partido en la final fue una exhibición."
+    },
+    {
+     "id": "mats-hummels",
+     "nombre": "Mats Hummels",
+     "nombreCampo": "Hummels",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.3,
+      "comparacion": 9.4,
+      "titulos": 9.8
+     },
+     "justificacion": "Dos goles de cabeza, uno para eliminar a Francia."
+    },
+    {
+     "id": "benedikt-howedes",
+     "nombre": "Benedikt Höwedes",
+     "nombreCampo": "Höwedes",
+     "posicion": "LI",
+     "dorsal": 4,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.2,
+      "comparacion": 8,
+      "titulos": 9.4
+     },
+     "justificacion": "Central colocado de lateral que jugó todos los minutos."
+    },
+    {
+     "id": "sami-khedira",
+     "nombre": "Sami Khedira",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 8.9,
+      "titulos": 9.5
+     },
+     "justificacion": "Llegó tras una lesión grave y arrasó en el 1-7."
+    },
+    {
+     "id": "bastian-schweinsteiger",
+     "nombre": "Bastian Schweinsteiger",
+     "nombreCampo": "Schweinsteiger",
+     "posicion": "MCD",
+     "dorsal": 7,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.6,
+      "comparacion": 9.4,
+      "titulos": 9.8
+     },
+     "justificacion": "Acabó la final con la cara ensangrentada y sin rendirse."
+    },
+    {
+     "id": "toni-kroos",
+     "nombre": "Toni Kroos",
+     "posicion": "MC",
+     "dorsal": 18,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.5,
+      "comparacion": 9.6,
+      "titulos": 9.9
+     },
+     "justificacion": "Dos goles en dos minutos a Brasil y mando absoluto."
+    },
+    {
+     "id": "thomas-muller",
+     "nombre": "Thomas Müller",
+     "posicion": "ED",
+     "dorsal": 13,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.6,
+      "comparacion": 9.4,
+      "titulos": 9.9
+     },
+     "justificacion": "Cinco goles, con triplete a Portugal en el debut."
+    },
+    {
+     "id": "miroslav-klose",
+     "nombre": "Miroslav Klose",
+     "nombreCampo": "Klose",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.9,
+      "comparacion": 8.8,
+      "titulos": 9.9
+     },
+     "justificacion": "Se convirtió en el máximo goleador de la historia de los Mundiales."
+    },
+    {
+     "id": "mesut-ozil",
+     "nombre": "Mesut Özil",
+     "nombreCampo": "Özil",
+     "posicion": "EI",
+     "dorsal": 8,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 9.3,
+      "titulos": 9.6
+     },
+     "justificacion": "Pase fino y gol a Argelia en la prórroga."
+    },
+    {
+     "id": "mario-gotze",
+     "nombre": "Mario Götze",
+     "nombreCampo": "Götze",
+     "posicion": "MCO",
+     "dorsal": 19,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.4,
+      "comparacion": 8.7,
+      "titulos": 10
+     },
+     "justificacion": "El gol que ganó la final, en el minuto 113."
+    },
+    {
+     "id": "andre-schurrle",
+     "nombre": "André Schürrle",
+     "nombreCampo": "Schürrle",
+     "posicion": "EI",
+     "dorsal": 9,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.5,
+      "comparacion": 8.4,
+      "titulos": 9.7
+     },
+     "justificacion": "Tres goles desde el banquillo y el centro del gol de la final."
+    },
+    {
+     "id": "per-mertesacker",
+     "nombre": "Per Mertesacker",
+     "nombreCampo": "Mertesacker",
+     "posicion": "DFC",
+     "dorsal": 17,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 8.4,
+      "titulos": 9.4
+     },
+     "justificacion": "Titular hasta los octavos de final."
+    },
+    {
+     "id": "christoph-kramer",
+     "nombre": "Christoph Kramer",
+     "nombreCampo": "Kramer",
+     "posicion": "MC",
+     "dorsal": 23,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 7.4,
+      "titulos": 9.2
+     },
+     "justificacion": "Titular por sorpresa en la final, hasta que un golpe lo dejó aturdido."
+    },
+    {
+     "id": "lukas-podolski",
+     "nombre": "Lukas Podolski",
+     "nombreCampo": "Podolski",
+     "posicion": "EI",
+     "dorsal": 10,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.9,
+      "comparacion": 8.1,
+      "titulos": 9.2
+     },
+     "justificacion": "Pocos minutos y mucho ánimo."
+    },
+    {
+     "id": "shkodran-mustafi",
+     "nombre": "Shkodran Mustafi",
+     "nombreCampo": "Mustafi",
+     "posicion": "DFC",
+     "dorsal": 21,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.7,
+      "comparacion": 7.2,
+      "titulos": 9
+     },
+     "justificacion": "Jugó de lateral hasta lesionarse en octavos."
+    },
+    {
+     "id": "julian-draxler",
+     "nombre": "Julian Draxler",
+     "nombreCampo": "Draxler",
+     "posicion": "MCO",
+     "dorsal": 14,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 7.8,
+      "titulos": 9
+     },
+     "justificacion": "Unos minutos en la semifinal con 20 años."
+    },
+    {
+     "id": "kevin-grosskreutz",
+     "nombre": "Kevin Großkreutz",
+     "nombreCampo": "Großkreutz",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 6.6,
+      "importancia": 6.2,
+      "comparacion": 7.3,
+      "titulos": 8.9
+     },
+     "justificacion": "No llegó a jugar."
+    },
+    {
+     "id": "matthias-ginter",
+     "nombre": "Matthias Ginter",
+     "nombreCampo": "Ginter",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 6.5,
+      "importancia": 6.1,
+      "comparacion": 7,
+      "titulos": 8.9
+     },
+     "justificacion": "El más joven de la defensa, sin minutos."
+    },
+    {
+     "id": "roman-weidenfeller",
+     "nombre": "Roman Weidenfeller",
+     "nombreCampo": "Weidenfeller",
+     "posicion": "POR",
+     "dorsal": 22,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.2,
+      "comparacion": 8.1,
+      "titulos": 8.9
+     },
+     "justificacion": "Suplente de Neuer."
+    }
+   ]
+  },
+  {
+   "id": "francia-2018",
+   "tipo": "seleccion",
+   "club": "Francia",
+   "nombreCorto": "Francia",
+   "siglas": "FRA",
+   "pais": "Francia",
+   "colores": [
+    "#1f3a93",
+    "#ffffff",
+    "#d7263d"
+   ],
+   "patron": "liso",
+   "temporada": "2018",
+   "entrenador": "Didier Deschamps",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Copa del Mundo"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "hugo-lloris",
+    "benjamin-pavard",
+    "raphael-varane",
+    "samuel-umtiti",
+    "lucas-hernandez",
+    "paul-pogba",
+    "ngolo-kante",
+    "kylian-mbappe",
+    "antoine-griezmann",
+    "blaise-matuidi",
+    "olivier-giroud"
+   ],
+   "plantilla": [
+    {
+     "id": "hugo-lloris",
+     "nombre": "Hugo Lloris",
+     "nombreCampo": "Lloris",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.2,
+      "comparacion": 9.1,
+      "titulos": 9.6
+     },
+     "justificacion": "El capitán, con una parada enorme ante Uruguay."
+    },
+    {
+     "id": "benjamin-pavard",
+     "nombre": "Benjamin Pavard",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.4,
+      "comparacion": 8.3,
+      "titulos": 9.6
+     },
+     "justificacion": "Su volea a Argentina fue el gol del torneo."
+    },
+    {
+     "id": "raphael-varane",
+     "nombre": "Raphaël Varane",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.5,
+      "comparacion": 9.6,
+      "titulos": 9.9
+     },
+     "justificacion": "Impecable atrás y con gol en cuartos, ese año ganó también la Champions."
+    },
+    {
+     "id": "samuel-umtiti",
+     "nombre": "Samuel Umtiti",
+     "nombreCampo": "Umtiti",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.9,
+      "comparacion": 9,
+      "titulos": 9.7
+     },
+     "justificacion": "Su cabezazo a Bélgica llevó a Francia a la final."
+    },
+    {
+     "id": "lucas-hernandez",
+     "nombre": "Lucas Hernández",
+     "posicion": "LI",
+     "dorsal": 21,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.6,
+      "comparacion": 8.5,
+      "titulos": 9.6
+     },
+     "justificacion": "Un lateral agotador para cualquier rival."
+    },
+    {
+     "id": "paul-pogba",
+     "nombre": "Paul Pogba",
+     "nombreCampo": "Pogba",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 9.4,
+      "titulos": 9.8
+     },
+     "justificacion": "Líder del vestuario y gol en la final."
+    },
+    {
+     "id": "ngolo-kante",
+     "nombre": "N'Golo Kanté",
+     "nombreCampo": "Kanté",
+     "posicion": "MC",
+     "dorsal": 13,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.5,
+      "comparacion": 9.7,
+      "titulos": 9.7
+     },
+     "justificacion": "Estaba en todas partes."
+    },
+    {
+     "id": "kylian-mbappe",
+     "nombre": "Kylian Mbappé",
+     "nombreCampo": "Mbappé",
+     "posicion": "ED",
+     "dorsal": 10,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.7,
+      "importancia": 9.6,
+      "comparacion": 9.6,
+      "titulos": 10
+     },
+     "justificacion": "Cuatro goles con 19 años, uno de ellos en la final."
+    },
+    {
+     "id": "antoine-griezmann",
+     "nombre": "Antoine Griezmann",
+     "nombreCampo": "Griezmann",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.7,
+      "comparacion": 9.5,
+      "titulos": 9.9
+     },
+     "justificacion": "Cuatro goles y el cerebro del ataque campeón."
+    },
+    {
+     "id": "blaise-matuidi",
+     "nombre": "Blaise Matuidi",
+     "nombreCampo": "Matuidi",
+     "posicion": "MI",
+     "dorsal": 14,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.5,
+      "comparacion": 8.5,
+      "titulos": 9.5
+     },
+     "justificacion": "Centrocampista en la banda para equilibrar al equipo."
+    },
+    {
+     "id": "olivier-giroud",
+     "nombre": "Olivier Giroud",
+     "nombreCampo": "Giroud",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8.5,
+      "comparacion": 8.4,
+      "titulos": 9.5
+     },
+     "justificacion": "No marcó, pero abrió espacios para todos."
+    },
+    {
+     "id": "ousmane-dembele",
+     "nombre": "Ousmane Dembélé",
+     "nombreCampo": "Dembélé",
+     "posicion": "EI",
+     "dorsal": 11,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 8.1,
+      "titulos": 9.2
+     },
+     "justificacion": "Empezó de titular y acabó de suplente."
+    },
+    {
+     "id": "corentin-tolisso",
+     "nombre": "Corentin Tolisso",
+     "posicion": "MC",
+     "dorsal": 12,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.9,
+      "titulos": 9.2
+     },
+     "justificacion": "Útil cuando faltó Matuidi."
+    },
+    {
+     "id": "nabil-fekir",
+     "nombre": "Nabil Fekir",
+     "nombreCampo": "Fekir",
+     "posicion": "MCO",
+     "dorsal": 18,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 8.2,
+      "titulos": 9.2
+     },
+     "justificacion": "Entró en casi todos los partidos, también en la final."
+    },
+    {
+     "id": "steven-nzonzi",
+     "nombre": "Steven Nzonzi",
+     "nombreCampo": "Nzonzi",
+     "posicion": "MCD",
+     "dorsal": 15,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.3,
+      "comparacion": 7.9,
+      "titulos": 9.3
+     },
+     "justificacion": "Entró en la final por Kanté y puso orden."
+    },
+    {
+     "id": "thomas-lemar",
+     "nombre": "Thomas Lemar",
+     "nombreCampo": "Lemar",
+     "posicion": "EI",
+     "dorsal": 8,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.5,
+      "comparacion": 7.8,
+      "titulos": 9
+     },
+     "justificacion": "Jugó contra Dinamarca."
+    },
+    {
+     "id": "presnel-kimpembe",
+     "nombre": "Presnel Kimpembe",
+     "nombreCampo": "Kimpembe",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.7,
+      "comparacion": 7.8,
+      "titulos": 9
+     },
+     "justificacion": "Titular contra Dinamarca."
+    },
+    {
+     "id": "djibril-sidibe",
+     "nombre": "Djibril Sidibé",
+     "nombreCampo": "Sidibé",
+     "posicion": "LD",
+     "dorsal": 19,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.5,
+      "comparacion": 7.5,
+      "titulos": 9
+     },
+     "justificacion": "Una lesión le hizo perder el puesto."
+    },
+    {
+     "id": "florian-thauvin",
+     "nombre": "Florian Thauvin",
+     "nombreCampo": "Thauvin",
+     "posicion": "ED",
+     "dorsal": 20,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.2,
+      "comparacion": 8.1,
+      "titulos": 9
+     },
+     "justificacion": "Un gran año en Marsella y apenas unos minutos en Rusia."
+    },
+    {
+     "id": "steve-mandanda",
+     "nombre": "Steve Mandanda",
+     "nombreCampo": "Mandanda",
+     "posicion": "POR",
+     "dorsal": 16,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.4,
+      "comparacion": 7.7,
+      "titulos": 9
+     },
+     "justificacion": "Debutó en un Mundial con 33 años."
+    }
+   ]
+  },
+  {
+   "id": "argentina-2022",
+   "tipo": "seleccion",
+   "club": "Argentina",
+   "nombreCorto": "Argentina",
+   "siglas": "ARG",
+   "pais": "Argentina",
+   "colores": [
+    "#75aadb",
+    "#ffffff",
+    "#f6b40e"
+   ],
+   "patron": "rayas",
+   "temporada": "2022",
+   "entrenador": "Lionel Scaloni",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Copa del Mundo",
+    "Finalissima"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "emiliano-martinez",
+    "nahuel-molina",
+    "cristian-romero",
+    "nicolas-otamendi",
+    "nicolas-tagliafico",
+    "rodrigo-de-paul",
+    "enzo-fernandez",
+    "alexis-mac-allister",
+    "lionel-messi",
+    "julian-alvarez",
+    "angel-di-maria"
+   ],
+   "plantilla": [
+    {
+     "id": "emiliano-martinez",
+     "nombre": "Emiliano Martínez",
+     "nombreCampo": "Dibu Martínez",
+     "posicion": "POR",
+     "dorsal": 23,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.7,
+      "comparacion": 9.4,
+      "titulos": 10
+     },
+     "justificacion": "Héroe en dos tandas y la parada a Kolo Muani en el último minuto."
+    },
+    {
+     "id": "nahuel-molina",
+     "nombre": "Nahuel Molina",
+     "nombreCampo": "Molina",
+     "posicion": "LD",
+     "dorsal": 26,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.2,
+      "comparacion": 8.2,
+      "titulos": 9.5
+     },
+     "justificacion": "Gol a los Países Bajos tras un pase imposible de Messi."
+    },
+    {
+     "id": "cristian-romero",
+     "nombre": "Cristian Romero",
+     "nombreCampo": "Romero",
+     "posicion": "DFC",
+     "dorsal": 13,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9,
+      "comparacion": 9.2,
+      "titulos": 9.7
+     },
+     "justificacion": "Agresivo y dominante en la defensa."
+    },
+    {
+     "id": "nicolas-otamendi",
+     "nombre": "Nicolás Otamendi",
+     "nombreCampo": "Otamendi",
+     "posicion": "DFC",
+     "dorsal": 19,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.2,
+      "comparacion": 8.9,
+      "titulos": 9.7
+     },
+     "justificacion": "El veterano que jugó todos los minutos."
+    },
+    {
+     "id": "nicolas-tagliafico",
+     "nombre": "Nicolás Tagliafico",
+     "nombreCampo": "Tagliafico",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.3,
+      "titulos": 9.5
+     },
+     "justificacion": "Titular en la semifinal y en la final."
+    },
+    {
+     "id": "rodrigo-de-paul",
+     "nombre": "Rodrigo De Paul",
+     "nombreCampo": "De Paul",
+     "posicion": "MC",
+     "dorsal": 7,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 9.2,
+      "comparacion": 8.7,
+      "titulos": 9.6
+     },
+     "justificacion": "El motor y el guardaespaldas de Messi."
+    },
+    {
+     "id": "enzo-fernandez",
+     "nombre": "Enzo Fernández",
+     "nombreCampo": "Enzo",
+     "posicion": "MCD",
+     "dorsal": 24,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.2,
+      "comparacion": 9.1,
+      "titulos": 9.8
+     },
+     "justificacion": "Mejor jugador joven del torneo, empezó como suplente."
+    },
+    {
+     "id": "alexis-mac-allister",
+     "nombre": "Alexis Mac Allister",
+     "nombreCampo": "Mac Allister",
+     "posicion": "MC",
+     "dorsal": 20,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.1,
+      "comparacion": 8.9,
+      "titulos": 9.7
+     },
+     "justificacion": "Gol a Polonia y asistencia en el segundo tanto de la final."
+    },
+    {
+     "id": "lionel-messi",
+     "nombre": "Lionel Messi",
+     "posicion": "ED",
+     "dorsal": 10,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 10,
+      "importancia": 10,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "Siete goles, dos en la final, y Balón de Oro del Mundial: la copa que le faltaba."
+    },
+    {
+     "id": "julian-alvarez",
+     "nombre": "Julián Álvarez",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.2,
+      "comparacion": 9,
+      "titulos": 9.8
+     },
+     "justificacion": "Cuatro goles, con doblete a Croacia en la semifinal."
+    },
+    {
+     "id": "angel-di-maria",
+     "nombre": "Ángel Di María",
+     "nombreCampo": "Di María",
+     "posicion": "EI",
+     "dorsal": 11,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.9,
+      "comparacion": 9.1,
+      "titulos": 9.9
+     },
+     "justificacion": "Una final para la historia: gol y penalti provocado."
+    },
+    {
+     "id": "lautaro-martinez",
+     "nombre": "Lautaro Martínez",
+     "nombreCampo": "Lautaro",
+     "posicion": "DC",
+     "dorsal": 22,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.7,
+      "comparacion": 8.7,
+      "titulos": 9.4
+     },
+     "justificacion": "Marcó el penalti decisivo contra los Países Bajos."
+    },
+    {
+     "id": "leandro-paredes",
+     "nombre": "Leandro Paredes",
+     "nombreCampo": "Paredes",
+     "posicion": "MCD",
+     "dorsal": 5,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 8.1,
+      "titulos": 9.4
+     },
+     "justificacion": "Aportó pausa y acertó sus dos penaltis en las tandas."
+    },
+    {
+     "id": "marcos-acuna",
+     "nombre": "Marcos Acuña",
+     "nombreCampo": "Acuña",
+     "posicion": "LI",
+     "dorsal": 8,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.1,
+      "comparacion": 8.1,
+      "titulos": 9.4
+     },
+     "justificacion": "Empuje por la izquierda, repartiéndose el puesto con Tagliafico."
+    },
+    {
+     "id": "lisandro-martinez",
+     "nombre": "Lisandro Martínez",
+     "nombreCampo": "Lisandro",
+     "posicion": "DFC",
+     "dorsal": 25,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.7,
+      "comparacion": 8.7,
+      "titulos": 9.4
+     },
+     "justificacion": "Bloqueo salvador ante Australia y mucha presencia."
+    },
+    {
+     "id": "gonzalo-montiel",
+     "nombre": "Gonzalo Montiel",
+     "nombreCampo": "Montiel",
+     "posicion": "LD",
+     "dorsal": 4,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.6,
+      "comparacion": 7.6,
+      "titulos": 9.9
+     },
+     "justificacion": "El penalti que hizo campeona a Argentina."
+    },
+    {
+     "id": "paulo-dybala",
+     "nombre": "Paulo Dybala",
+     "nombreCampo": "Dybala",
+     "posicion": "MCO",
+     "dorsal": 21,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 8.5,
+      "titulos": 9.4
+     },
+     "justificacion": "Entró en la final para la tanda y no falló."
+    },
+    {
+     "id": "exequiel-palacios",
+     "nombre": "Exequiel Palacios",
+     "nombreCampo": "Palacios",
+     "posicion": "MC",
+     "dorsal": 14,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.7,
+      "comparacion": 7.7,
+      "titulos": 9.1
+     },
+     "justificacion": "Minutos sueltos en el centro del campo."
+    },
+    {
+     "id": "guido-rodriguez",
+     "nombre": "Guido Rodríguez",
+     "nombreCampo": "Guido",
+     "posicion": "MCD",
+     "dorsal": 18,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.7,
+      "comparacion": 7.7,
+      "titulos": 9.1
+     },
+     "justificacion": "Titular contra México."
+    },
+    {
+     "id": "papu-gomez",
+     "nombre": "Papu Gómez",
+     "posicion": "MI",
+     "dorsal": 17,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.9,
+      "comparacion": 7.6,
+      "titulos": 9.1
+     },
+     "justificacion": "Titular en el debut y en octavos."
+    },
+    {
+     "id": "franco-armani",
+     "nombre": "Franco Armani",
+     "nombreCampo": "Armani",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.1,
+      "comparacion": 7.4,
+      "titulos": 9
+     },
+     "justificacion": "Suplente del Dibu."
+    }
+   ]
+  },
+  {
+   "id": "espana-2026",
+   "tipo": "seleccion",
+   "club": "España",
+   "nombreCorto": "España",
+   "siglas": "ESP",
+   "pais": "España",
+   "colores": [
+    "#c60b1e",
+    "#ffc400",
+    "#0b2a5b"
+   ],
+   "patron": "liso",
+   "temporada": "2026",
+   "entrenador": "Luis de la Fuente",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Copa del Mundo"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "unai-simon",
+    "pedro-porro",
+    "pau-cubarsi",
+    "aymeric-laporte",
+    "marc-cucurella",
+    "rodri",
+    "fabian-ruiz",
+    "lamine-yamal",
+    "dani-olmo",
+    "alex-baena",
+    "mikel-oyarzabal"
+   ],
+   "plantilla": [
+    {
+     "id": "unai-simon",
+     "nombre": "Unai Simón",
+     "posicion": "POR",
+     "dorsal": 23,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 9.1,
+      "titulos": 9.9
+     },
+     "justificacion": "Guante de Oro del Mundial."
+    },
+    {
+     "id": "pedro-porro",
+     "nombre": "Pedro Porro",
+     "nombreCampo": "Porro",
+     "posicion": "LD",
+     "dorsal": 12,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.7,
+      "comparacion": 8.8,
+      "titulos": 9.6
+     },
+     "justificacion": "Marcó el segundo gol a Francia en la semifinal."
+    },
+    {
+     "id": "pau-cubarsi",
+     "nombre": "Pau Cubarsí",
+     "nombreCampo": "Cubarsí",
+     "posicion": "DFC",
+     "dorsal": 22,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.3,
+      "comparacion": 9.1,
+      "titulos": 9.9
+     },
+     "justificacion": "Mejor jugador joven del Mundial con solo 19 años."
+    },
+    {
+     "id": "aymeric-laporte",
+     "nombre": "Aymeric Laporte",
+     "posicion": "DFC",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9,
+      "comparacion": 8.7,
+      "titulos": 9.6
+     },
+     "justificacion": "La experiencia y la zurda de la defensa campeona."
+    },
+    {
+     "id": "marc-cucurella",
+     "nombre": "Marc Cucurella",
+     "nombreCampo": "Cucurella",
+     "posicion": "LI",
+     "dorsal": 24,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.9,
+      "comparacion": 9,
+      "titulos": 9.6
+     },
+     "justificacion": "Titular fijo e incansable por toda la banda."
+    },
+    {
+     "id": "rodri",
+     "nombre": "Rodri",
+     "posicion": "MC",
+     "dorsal": 16,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.7,
+      "importancia": 9.9,
+      "comparacion": 9.8,
+      "titulos": 10
+     },
+     "justificacion": "Capitán y Balón de Oro del torneo."
+    },
+    {
+     "id": "fabian-ruiz",
+     "nombre": "Fabián Ruiz",
+     "nombreCampo": "Fabián",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.8,
+      "comparacion": 9,
+      "titulos": 9.6
+     },
+     "justificacion": "Gol a Bélgica en cuartos y titular en la final."
+    },
+    {
+     "id": "lamine-yamal",
+     "nombre": "Lamine Yamal",
+     "posicion": "ED",
+     "dorsal": 19,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 9.7,
+      "titulos": 9.7
+     },
+     "justificacion": "El desborde del equipo, marcó a Arabia Saudí."
+    },
+    {
+     "id": "dani-olmo",
+     "nombre": "Dani Olmo",
+     "nombreCampo": "Olmo",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.9,
+      "titulos": 9.5
+     },
+     "justificacion": "Encontró huecos entre líneas en todas las eliminatorias."
+    },
+    {
+     "id": "alex-baena",
+     "nombre": "Álex Baena",
+     "nombreCampo": "Baena",
+     "posicion": "EI",
+     "dorsal": 15,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.5,
+      "titulos": 9.5
+     },
+     "justificacion": "Su gol a Uruguay dio el primer puesto del grupo."
+    },
+    {
+     "id": "mikel-oyarzabal",
+     "nombre": "Mikel Oyarzabal",
+     "nombreCampo": "Oyarzabal",
+     "posicion": "DC",
+     "dorsal": 21,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.2,
+      "comparacion": 8.7,
+      "titulos": 9.7
+     },
+     "justificacion": "Doblete a Arabia Saudí y penalti marcado a Francia en la semifinal."
+    },
+    {
+     "id": "ferran-torres",
+     "nombre": "Ferran Torres",
+     "nombreCampo": "Ferran",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.6,
+      "comparacion": 8.5,
+      "titulos": 10
+     },
+     "justificacion": "El gol que ganó el Mundial, en el minuto 106."
+    },
+    {
+     "id": "mikel-merino",
+     "nombre": "Mikel Merino",
+     "nombreCampo": "Merino",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.6,
+      "titulos": 9.7
+     },
+     "justificacion": "Goles en los últimos minutos para eliminar a Portugal y a Bélgica."
+    },
+    {
+     "id": "pedri",
+     "nombre": "Pedri",
+     "posicion": "MC",
+     "dorsal": 20,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.4,
+      "comparacion": 9.4,
+      "titulos": 9.5
+     },
+     "justificacion": "Calidad para cambiar los partidos, de titular o de suplente."
+    },
+    {
+     "id": "nico-williams",
+     "nombre": "Nico Williams",
+     "posicion": "EI",
+     "dorsal": 17,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8.8,
+      "titulos": 9.3
+     },
+     "justificacion": "Velocidad fresca en los finales de partido."
+    },
+    {
+     "id": "marcos-llorente",
+     "nombre": "Marcos Llorente",
+     "nombreCampo": "M. Llorente",
+     "posicion": "LD",
+     "dorsal": 5,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8.1,
+      "titulos": 9.2
+     },
+     "justificacion": "Titular en el lateral en la fase de grupos."
+    },
+    {
+     "id": "martin-zubimendi",
+     "nombre": "Martín Zubimendi",
+     "nombreCampo": "Zubimendi",
+     "posicion": "MCD",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 8.8,
+      "titulos": 9.3
+     },
+     "justificacion": "Relevo de Rodri, entró en la final."
+    },
+    {
+     "id": "eric-garcia",
+     "nombre": "Eric García",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.2,
+      "comparacion": 8.2,
+      "titulos": 9.3
+     },
+     "justificacion": "Salió en la final para ayudar a cerrar el título."
+    },
+    {
+     "id": "gavi",
+     "nombre": "Gavi",
+     "posicion": "MC",
+     "dorsal": 9,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 8.2,
+      "titulos": 9.1
+     },
+     "justificacion": "Energía pura, fue titular en el debut."
+    },
+    {
+     "id": "yeremy-pino",
+     "nombre": "Yéremy Pino",
+     "posicion": "ED",
+     "dorsal": 11,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 7.7,
+      "titulos": 9
+     },
+     "justificacion": "Minutos en la fase de grupos."
+    },
+    {
+     "id": "alex-grimaldo",
+     "nombre": "Álex Grimaldo",
+     "nombreCampo": "Grimaldo",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 8.5,
+      "titulos": 9
+     },
+     "justificacion": "Alternativa de primer nivel a Cucurella."
+    },
+    {
+     "id": "borja-iglesias",
+     "nombre": "Borja Iglesias",
+     "nombreCampo": "B. Iglesias",
+     "posicion": "DC",
+     "dorsal": 26,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.4,
+      "comparacion": 7.3,
+      "titulos": 8.9
+     },
+     "justificacion": "Delantero de recambio."
+    },
+    {
+     "id": "david-raya",
+     "nombre": "David Raya",
+     "nombreCampo": "Raya",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.4,
+      "comparacion": 9.1,
+      "titulos": 9
+     },
+     "justificacion": "Un portero de élite como suplente."
+    }
+   ]
+  }
+ ]
+}

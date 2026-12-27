@@ -68,7 +68,7 @@ export function crearMotorV1(parametros) {
       tabla[a > b ? 'a' : a < b ? 'b' : 'empate'].push({ a, b, peso: pa * pb });
     }));
     for (const lista of Object.values(tabla)) lista.total = lista.reduce((s, o) => s + o.peso, 0);
-    if (tablas.size > 500) tablas.clear();
+    if (tablas.size > 5000) tablas.clear(); // caben todas las parejas de una liguilla de 64 equipos
     tablas.set(d, tabla);
     return tabla;
   }

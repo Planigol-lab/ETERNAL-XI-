@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.4.0' },
+  app: { nombre: 'Eternal XI', version: '0.5.0' },
 
   notas: {
     minima: 1,
@@ -50,6 +50,8 @@ export const CONFIG = {
     margenMaximo: 0.5,
     cuotaMinima: 1.01,
     simulaciones: 10000, // torneos simulados para calcular las cuotas
+    simulacionesMinimas: 1000,
+    maximoPartidos: 5e6, // en torneos enormes se simulan menos torneos para no pasar de estos partidos
     importesRapidos: [10, 50, 100],
   },
 

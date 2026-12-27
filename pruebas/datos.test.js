@@ -59,11 +59,24 @@ test('el buscador entiende años, acentos y jugadores', () => {
   assert.deepEqual(ids({ texto: 'barcelona 2008' }), []);
   assert.equal(ids({ texto: 'barça' }).length, 4);
   assert.deepEqual(ids({ texto: 'modric', orden: 'temporada' }), ['real-madrid-2016-17', 'real-madrid-2013-14']);
-  assert.equal(ids({ pais: 'España' }).length, 7);
+  assert.equal(ids({ pais: 'España' }).length, 13);
+  assert.deepEqual(ids({ texto: 'españa 2010' }), ['espana-2010']);
+  assert.equal(ids({ tipo: 'seleccion' }).length, 9);
+  assert.equal(ids({ tipo: 'club' }).length, equipos.length - 9);
   assert.equal(ids({ notaMinima: 9.9 }).length, 0);
 });
 
-test('están los 16 equipos iniciales y ninguno oficial está marcado como propio', () => {
-  assert.equal(crudos.length, 16);
+test('una selección lleva un solo año y un club, dos', () => {
+  const seleccion = (cambio) => { const e = structuredClone(crudos.find((x) => x.id === 'brasil-2002')); cambio(e); return validarEquipos([e]).join('\n'); };
+  assert.equal(seleccion(() => {}), '');
+  assert.notEqual(seleccion((e) => { e.temporada = '2001-02'; }), '');
+  assert.notEqual(seleccion((e) => { e.temporada = '1970'; }), '');
+  assert.notEqual(seleccion((e) => { delete e.tipo; }), '');
+  assert.notEqual(seleccion((e) => { e.tipo = 'otra'; }), '');
+  assert.equal(equipos.find((e) => e.id === 'brasil-2002').anio, 2002);
+});
+
+test('están los 41 equipos y ninguno oficial está marcado como propio', () => {
+  assert.equal(crudos.length, 41);
   assert.ok(crudos.every((e) => e.verificacion.estado !== 'propio'));
 });

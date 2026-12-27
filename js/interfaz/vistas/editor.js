@@ -17,6 +17,7 @@ const temporadas = Array.from({ length: 28 }, (_, i) => {
   const inicio = CONFIG.equipos.primerAnio - 1 + i;
   return `${inicio}-${String((inicio + 1) % 100).padStart(2, '0')}`;
 }).reverse();
+const anios = temporadas.map((t) => String(Number(t.slice(0, 4)) + 1));
 const opciones = (lista, elegida) => lista.map(([v, t]) => `<option value="${esc(v)}"${v === elegida ? ' selected' : ''}>${esc(t)}</option>`).join('');
 
 const original = (contexto, id) => contexto.originales.crudos.find((e) => e.id === id);
@@ -98,15 +99,16 @@ export function editar(raiz, contexto, id) {
   function pintarDatos() {
     const e = borrador.equipo;
     const entrada = (nombre, etiqueta, maximo) => `<label class="campo-form">${etiqueta}<input name="${nombre}" value="${esc(e[nombre])}" maxlength="${maximo}"></label>`;
-    $('#datos').innerHTML = `${entrada('club', 'Club', 40)}${entrada('nombreCorto', 'Nombre corto', 24)}${entrada('siglas', 'Siglas del escudo', 4)}
-      <label class="campo-form">Temporada<select name="temporada">${opciones(temporadas.map((t) => [t, t]), e.temporada)}</select></label>
+    $('#datos').innerHTML = `<label class="campo-form">Tipo<select name="tipo">${opciones([['club', 'Club'], ['seleccion', 'Selección']], e.tipo ?? 'club')}</select></label>
+      ${entrada('club', e.tipo ? 'Selección' : 'Club', 40)}${entrada('nombreCorto', 'Nombre corto', 24)}${entrada('siglas', 'Siglas del escudo', 4)}
+      <label class="campo-form">${e.tipo ? 'Año' : 'Temporada'}<select name="temporada">${opciones((e.tipo ? anios : temporadas).map((t) => [t, t]), e.temporada)}</select></label>
       ${entrada('pais', 'País', 30)}${entrada('entrenador', 'Entrenador', 40)}
       <div class="dos"><label class="campo-form">Color 1<input type="color" name="color0" value="${esc(e.colores[0])}"></label><label class="campo-form">Color 2<input type="color" name="color1" value="${esc(e.colores[1])}"></label></div>
       <label class="campo-form">Dibujo del escudo<select name="patron">${opciones(Object.entries(PATRONES), e.patron)}</select></label>
-      <label class="campo-form">Títulos de la temporada<textarea name="titulos" rows="4" maxlength="600">${esc(e.titulos.join('\n'))}</textarea><small>Uno por línea.</small></label>
+      <label class="campo-form">Títulos<textarea name="titulos" rows="4" maxlength="600">${esc(e.titulos.join('\n'))}</textarea><small>Uno por línea.</small></label>
       <label class="boton">Poner escudo solo a este equipo<input type="file" accept="image/*" class="oculto" data-escudo></label>
       ${verImagenes().get(id) ? '<button type="button" class="boton" data-quitar-escudo>Quitar escudo de este equipo</button>' : ''}
-      <a class="boton" href="#/escudos">Poner escudo a todo el club</a>`;
+      <a class="boton" href="#/escudos">Poner escudo a todas sus temporadas</a>`;
   }
   $('#datos').addEventListener('submit', (ev) => ev.preventDefault());
   $('#datos').addEventListener('input', (ev) => {
@@ -115,8 +117,15 @@ export function editar(raiz, contexto, id) {
     const e = { ...borrador.equipo };
     if (name === 'titulos') e.titulos = value.split('\n').map((t) => t.trim()).filter(Boolean);
     else if (name.startsWith('color')) e.colores = e.colores.map((c, i) => (i === Number(name.at(-1)) ? value : c));
-    else e[name] = value.trimStart();
+    else if (name === 'tipo') {
+      // Un club lleva temporada (2009-10) y una selección, un año (2010).
+      const i = Math.max(0, (e.tipo ? anios : temporadas).indexOf(e.temporada));
+      if (value === 'seleccion') e.tipo = value;
+      else delete e.tipo;
+      e.temporada = (e.tipo ? anios : temporadas)[i];
+    } else e[name] = value.trimStart();
     cambiar(e);
+    if (name === 'tipo') { pintarDatos(); $('[name=tipo]').focus({ preventScroll: true }); }
   });
   $('#datos').addEventListener('change', async (ev) => {
     if (!ev.target.matches('[data-escudo]') || !ev.target.files[0]) return;

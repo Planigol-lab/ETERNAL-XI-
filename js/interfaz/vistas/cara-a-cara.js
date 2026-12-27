@@ -17,7 +17,8 @@ export function caraACara(raiz, { equipos, almacen, motor }) {
   if (!estado.b || estado.b === estado.a) estado.b = porNota.find((e) => e.id !== estado.a).id;
   const equipo = (lado) => equipos.find((e) => e.id === estado[lado]);
 
-  const clubes = [...new Set(equipos.map((e) => e.club))].sort((x, y) => x.localeCompare(y, 'es'));
+  const seleccion = new Set(equipos.filter((e) => e.tipo === 'seleccion').map((e) => e.club));
+  const clubes = [...new Set(equipos.map((e) => e.club))].sort((x, y) => seleccion.has(x) - seleccion.has(y) || x.localeCompare(y, 'es'));
   const opciones = clubes.map((c) => `<optgroup label="${esc(c)}">${equipos.filter((e) => e.club === c).sort((x, y) => x.anio - y.anio)
     .map((e) => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('')}</optgroup>`).join('');
 

@@ -134,3 +134,12 @@ test('las cuotas no cambian al volver a entrar y sí tras jugar un partido', asy
   assert.notDeepEqual(despues, una);
   assert.deepEqual(await calcularCuotas(t), una);
 });
+
+test('las cuotas de un torneo normal usan 10.000 simulaciones y las de uno enorme, menos', async () => {
+  const { simulacionesPara } = await import('../js/apuestas/calculo.js');
+  const todos = leerTodos().map((e) => prepararEquipo(e));
+  const con = (n, cambios) => simulacionesPara(crearTorneo({ id: 't', nombre: 'x', creado: 'x', semilla: 's', config: { ...configInicial(), ...cambios }, equipos: todos.slice(0, n), configMotor: CONFIG.motor }));
+  assert.equal(con(16, { formato: 'liga', vueltasLiga: 2 }), 10000);
+  assert.equal(con(41, { formato: 'copa' }), 10000);
+  assert.ok(con(41, { formato: 'liga', vueltasLiga: 2 }) < 4000);
+});

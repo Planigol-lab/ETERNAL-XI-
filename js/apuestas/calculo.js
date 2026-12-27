@@ -1,7 +1,7 @@
 // Simula el torneo sin bloquear la pantalla: en un hilo aparte o, si el navegador no puede, a trocitos.
 import { CONFIG } from '../config.js';
 import { crearAzar } from '../motor/index.js';
-import { crearSimulador } from '../torneos/index.js';
+import { calcular, crearSimulador } from '../torneos/index.js';
 
 let ultimo = null; // { clave, promesa }
 let hilo = null;
@@ -27,13 +27,19 @@ function enHilo(torneo, veces, semilla) {
   });
 }
 
+export function simulacionesPara(torneo) {
+  const { simulaciones, simulacionesMinimas, maximoPartidos } = CONFIG.apuestas;
+  const pendientes = calcular(torneo).grupos.reduce((s, g) => s + g.partidos.filter((p) => !p.resultado).length, torneo.equipos.length);
+  return Math.max(simulacionesMinimas, Math.min(simulaciones, Math.floor(maximoPartidos / pendientes)));
+}
+
 // Mismo torneo y mismos resultados = mismas cuotas: volver a entrar no las cambia.
 export function calcularCuotas(torneo) {
   const clave = `${torneo.id}|${Object.keys(torneo.resultados).sort().join()}`;
   if (ultimo?.clave === clave) return ultimo.promesa;
   hilo?.terminate(); // se abandona el cálculo anterior: ya no sirve
   hilo = null;
-  const veces = CONFIG.apuestas.simulaciones;
+  const veces = simulacionesPara(torneo);
   const semilla = `cuotas|${clave}`;
   const promesa = (typeof Worker === 'undefined' ? aTrozos(torneo, veces, semilla) : enHilo(torneo, veces, semilla).catch(() => aTrozos(torneo, veces, semilla)));
   ultimo = { clave, promesa };

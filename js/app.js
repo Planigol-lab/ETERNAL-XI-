@@ -3,6 +3,7 @@ import { cargarOriginales, montarEquipos } from './datos/equipos.js';
 import { crearAlmacen } from './guardado/almacen.js';
 import { abrirImagenes } from './guardado/imagenes.js';
 import { crearMotor, validarMotor } from './motor/index.js';
+import { activarSinConexion } from './interfaz/instalar.js';
 import { avisar, esc } from './interfaz/util.js';
 import { inicio } from './interfaz/vistas/inicio.js';
 import { equipos } from './interfaz/vistas/equipos.js';
@@ -83,5 +84,6 @@ async function arrancar() {
   mostrar();
   window.addEventListener('hashchange', () => { mostrar(); window.scrollTo(0, 0); raiz.focus({ preventScroll: true }); });
   if (almacen.aviso) avisar(almacen.aviso);
+  activarSinConexion();
 }
 arrancar();

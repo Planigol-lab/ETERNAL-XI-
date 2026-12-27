@@ -1,5 +1,6 @@
 import { CONFIG } from '../../config.js';
 import { validarMotor } from '../../motor/index.js';
+import { instalada } from '../instalar.js';
 import { esc, avisar, porcentaje } from '../util.js';
 
 const PARAMETROS = [
@@ -19,8 +20,15 @@ export function ajustes(raiz, contexto) {
     <section class="panel"><h2>Aspecto</h2>
       <div class="segmentos" role="group" aria-label="Aspecto">${[['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']].map(([v, t]) => `<button data-tema-elegido="${v}" aria-pressed="${v === tema}">${t}</button>`).join('')}</div>
     </section>
+    ${instalada() ? '' : `<section class="panel" id="instalar"><h2>Instalar en el iPhone o iPad</h2>
+      <p>Tendrás el icono en la pantalla de inicio, a pantalla completa y sin necesitar internet.</p>
+      <ol class="pasos"><li>Si ya tienes torneos o equipos tuyos, toca antes <b>Exportar copia</b> (aquí abajo) y elige <b>Guardar en Archivos</b>.</li>
+        <li>En Safari, toca <b>Compartir</b> (el cuadrado con la flecha hacia arriba; puede estar dentro del botón <b>···</b>).</li>
+        <li>Elige <b>Añadir a pantalla de inicio</b> y toca <b>Añadir</b>.</li>
+        <li>Abre la app desde su icono y, si guardaste una copia, ve a Ajustes y toca <b>Importar copia</b>.</li></ol>
+      <p class="ayuda">La app instalada empieza vacía: el iPhone guarda sus datos aparte de los de Safari.</p></section>`}
     <section class="panel"><h2>Copia de seguridad</h2>
-      <p>Tus equipos, imágenes, torneos, apuestas, partidos y ajustes se guardan solo en este dispositivo, y Safari puede borrarlos si pasas muchos días sin entrar. Guarda una copia después de editar.</p>
+      <p>Tus equipos, imágenes, torneos, apuestas, partidos y ajustes se guardan solo en este dispositivo${instalada() ? '' : ', y Safari puede borrarlos si pasas muchos días sin entrar'}. Guarda una copia después de editar.</p>
       <button class="boton" data-exportar>Exportar copia</button>
       <label class="boton">Importar copia<input type="file" accept="application/json,.json" data-importar class="oculto"></label>
       <button class="boton peligro" data-borrar>Borrar mis datos</button>
@@ -34,9 +42,9 @@ export function ajustes(raiz, contexto) {
         <button type="button" class="boton" data-restaurar>Restaurar originales</button>
       </form>
     </section></div>
-    <a class="boton" href="#/escudos">Escudos de los clubes</a>
+    <a class="boton" href="#/escudos">Escudos de los equipos</a>
     <a class="boton" href="#/creditos">Créditos de las imágenes</a>
-    <p class="ayuda">${esc(CONFIG.app.nombre)} ${esc(CONFIG.app.version)}. App de aficionado, sin relación con ningún club. Las notas son opiniones. Los escudos son marcas de sus clubes.</p>`;
+    <p class="ayuda">${esc(CONFIG.app.nombre)} ${esc(CONFIG.app.version)}. App de aficionado, sin relación con ningún club ni federación. Las notas son opiniones. Los escudos son marcas de sus dueños.</p>`;
 
   raiz.querySelectorAll('[data-tema-elegido]').forEach((x) => x.addEventListener('click', () => {
     almacen.guardar({ ajustes: { ...almacen.datos.ajustes, tema: x.dataset.temaElegido } });

@@ -26,7 +26,7 @@ export function equipo(raiz, { equipos, almacen }, id) {
     <div class="columnas">
       <section><h2>Once ideal <small>${esc(e.formacion)}</small></h2>${campo(e)}<p class="ayuda">Toca a un jugador para ver su nota explicada. <a href="#/creditos">Créditos de las imágenes</a></p></section>
       <div>
-        <section><h2>Títulos de la temporada</h2>${e.titulos.length ? `<ul class="titulos">${e.titulos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="vacio">Sin títulos esta temporada.</p>'}</section>
+        <section><h2>${e.tipo === 'seleccion' ? 'Títulos del año' : 'Títulos de la temporada'}</h2>${e.titulos.length ? `<ul class="titulos">${e.titulos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="vacio">Sin títulos ese año.</p>'}</section>
         <section><h2>Suplentes</h2><ul class="lista">${e.suplentes.map((j) => filaJugador(j, e)).join('')}</ul></section>
       </div>
     </div>

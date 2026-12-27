@@ -6,8 +6,8 @@ import { avisar, esc } from '../util.js';
 // Un escudo por club, que vale para todas sus temporadas.
 export function escudos(raiz, contexto) {
   const { imagenes } = contexto;
-  raiz.innerHTML = `<a class="volver" href="#/equipos">‹ Equipos</a><h1>Escudos de los clubes</h1>
-    <p>Pon la imagen una vez y la llevarán todas las temporadas de ese club. Se queda solo en este dispositivo.</p>
+  raiz.innerHTML = `<a class="volver" href="#/equipos">‹ Equipos</a><h1>Escudos de los equipos</h1>
+    <p>Pon la imagen una vez y la llevarán todas las temporadas de ese club o selección. Se queda solo en este dispositivo.</p>
     <ul class="lista rejilla" id="clubes"></ul>`;
   const lista = raiz.querySelector('#clubes');
 

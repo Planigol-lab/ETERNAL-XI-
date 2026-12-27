@@ -93,7 +93,7 @@ section { margin-bottom: 28px; }
 .resultado small { grid-column: 1 / -1; text-align: center; color: var(--suave); }
 
 .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-.filtros [type=search], .filtros [name=orden] { grid-column: 1 / -1; }
+.filtros [type=search] { grid-column: 1 / -1; }
 input:not([type=checkbox], .oculto), select { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--linea); border-radius: 11px; background: var(--panel); text-overflow: ellipsis; }
 
 .volver { display: inline-block; padding: 6px 12px 12px 0; font-weight: 600; text-decoration: none; }
@@ -198,7 +198,7 @@ tbody small { display: block; font-weight: 400; color: var(--suave); }
   .rejilla { grid-template-columns: 1fr 1fr; }
   .filtros [name=orden] { grid-column: auto; }
   .filtros [type=search] { grid-column: 1 / -1; }
-  .filtros { grid-template-columns: repeat(5, 1fr); }
+  .filtros { grid-template-columns: repeat(3, 1fr); }
   .portada-texto { padding: 28px 32px; }
   .portada .boton { max-width: 340px; }
   .ficha-equipo { grid-template-columns: auto 1fr auto; }
@@ -229,7 +229,7 @@ input[type=range]:not([type=checkbox]) { min-height: 44px; padding: 0; border: 0
 section.panel + section.panel { margin-top: 16px; }
 .error ul { margin: 6px 0 0; padding-left: 20px; }
 .lista + h2 { margin-top: 24px; }
-.acciones { display: flex; gap: 8px; margin-top: 8px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .acciones .boton { width: auto; min-height: 44px; margin: 0; padding: 6px 14px; }
 
 /* Torneos */
@@ -318,3 +318,7 @@ fieldset { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; display: grid;
 details.panel { margin-top: 0; } .hoja .premio { margin: 14px 0 0; } .boton.apostar { margin: -12px 0 22px; }
 @media (min-width: 740px) { .boton.apostar { max-width: 520px; } .partido-cuotas { border: 0; } }
 @media (min-width: 740px) { .mercado .rejilla { column-gap: 32px; } }
+
+.version-nueva { position: fixed; z-index: 8; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 78px); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 8px 8px 16px; border: 1px solid var(--linea); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 24px #0004; font-weight: 600; }
+.version-nueva .boton { width: auto; margin: 0; }
+.pasos { padding-left: 22px; } .pasos li { margin: 8px 0; }

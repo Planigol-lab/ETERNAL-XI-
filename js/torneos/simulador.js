@@ -22,6 +22,15 @@ export function crearSimulador(torneo) {
     completo: g.completo,
     partidos: g.partidos.map((p) => ({ a: indice.get(p.a), b: indice.get(p.b), campo: p.campo, fijo: Boolean(p.resultado), ga: p.resultado?.golesA ?? 0, gb: p.resultado?.golesB ?? 0 })),
   }));
+  // Partidos de cada pareja: el enfrentamiento directo los consulta sin recorrer el grupo entero.
+  for (const g of grupos) {
+    g.entre = new Map();
+    for (const p of g.partidos) {
+      const k = Math.min(p.a, p.b) * n + Math.max(p.a, p.b);
+      if (g.entre.has(k)) g.entre.get(k).push(p);
+      else g.entre.set(k, [p]);
+    }
+  }
   const todosCompletos = grupos.every((g) => g.completo);
   const t = { pj: numeros(), puntos: numeros(), diferencia: numeros(), goles: numeros(), victorias: numeros() };
   const mini = numeros();
@@ -34,11 +43,12 @@ export function crearSimulador(torneo) {
       v = mini;
       for (const x of lista) mini[x] = 0;
       const { victoria, empate, derrota } = config.puntos;
-      for (const p of g.partidos) {
-        if (!lista.includes(p.a) || !lista.includes(p.b)) continue;
-        const d = p.ga - p.gb;
-        mini[p.a] += (d > 0 ? victoria : d ? derrota : empate) * 1e6 + d * 1e3 + p.ga;
-        mini[p.b] += (d < 0 ? victoria : d ? derrota : empate) * 1e6 - d * 1e3 + p.gb;
+      for (let i = 1; i < lista.length; i++) for (let j = 0; j < i; j++) {
+        for (const p of g.entre.get(Math.min(lista[i], lista[j]) * n + Math.max(lista[i], lista[j])) ?? []) {
+          const d = p.ga - p.gb;
+          mini[p.a] += (d > 0 ? victoria : d ? derrota : empate) * 1e6 + d * 1e3 + p.ga;
+          mini[p.b] += (d < 0 ? victoria : d ? derrota : empate) * 1e6 - d * 1e3 + p.gb;
+        }
       }
     }
     lista.sort((x, y) => v[y] - v[x]);

@@ -33,7 +33,7 @@ export function crearTorneoVista(raiz, contexto, idDuplicado) {
       <section class="panel"><label class="campo-form">Nombre<input id="nombre" maxlength="40" autocomplete="off" value="${esc(b.nombre)}"></label>
         <h2>Formato</h2><div id="formato"></div></section>
       <section class="panel"><h2>Equipos <small id="cuantos"></small></h2>
-        <div class="acciones"><button type="button" class="boton" data-todos>Todos</button><button type="button" class="boton" data-ninguno>Ninguno</button></div>
+        <div class="acciones">${[['todos', 'Todos'], ['ninguno', 'Ninguno'], ['clubes', 'Solo clubes'], ['selecciones', 'Solo selecciones']].map(([v, t]) => `<button type="button" class="boton" data-grupo="${v}">${t}</button>`).join('')}</div>
         <ul class="lista elegir" id="equipos"></ul></section>
     </div><div>
       <section class="panel" id="opciones"></section>
@@ -121,8 +121,8 @@ export function crearTorneoVista(raiz, contexto, idDuplicado) {
     pintar();
   });
   const elegirTodos = (ids) => { b.ids = ids; pintarEquipos(); pintar(); };
-  $('[data-todos]').addEventListener('click', () => elegirTodos(porNota.slice(0, CONFIG.torneos.maximoEquipos).map((e) => e.id)));
-  $('[data-ninguno]').addEventListener('click', () => elegirTodos([]));
+  const GRUPOS = { todos: () => true, ninguno: () => false, clubes: (e) => e.tipo !== 'seleccion', selecciones: (e) => e.tipo === 'seleccion' };
+  raiz.querySelectorAll('[data-grupo]').forEach((x) => x.addEventListener('click', () => elegirTodos(porNota.filter(GRUPOS[x.dataset.grupo]).slice(0, CONFIG.torneos.maximoEquipos).map((e) => e.id))));
 
   const cambios = raiz.querySelector('.columnas');
   cambios.addEventListener('click', (ev) => {
