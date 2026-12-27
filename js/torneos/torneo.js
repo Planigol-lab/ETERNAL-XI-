@@ -60,7 +60,7 @@ function crearCruce(torneo, clave, a, b, { exento = false, vueltas = 1, titulo }
 }
 
 // Primera ronda a partir de los clasificados, del mejor al peor. Con lista vacía deja los huecos por decidir.
-function crucesDesdeGrupos(clasificados, total) {
+export function crucesDesdeGrupos(clasificados, total) {
   const parejas = tamanoCuadro(total) / 2;
   const libres = numeroExentos(total);
   const rival = new Map(); // cabeza -> puesto del rival
@@ -113,10 +113,13 @@ function calcularCuadro(torneo, primeros) {
   return { rondas, tercero, jornadas };
 }
 
+// Número fijo de cada equipo para el último desempate.
+export const lotesDesempate = (torneo) => new Map(torneo.equipos.map((e) => [e.id, crearAzar(`${torneo.semilla}|desempate|${e.id}`)()]));
+
 // Fotografía completa del torneo a partir de sus resultados.
 export function calcular(torneo) {
   const { config, sorteo, resultados, equipos } = torneo;
-  const lotes = new Map(equipos.map((e) => [e.id, crearAzar(`${torneo.semilla}|desempate|${e.id}`)()]));
+  const lotes = lotesDesempate(torneo);
   const lote = (id) => lotes.get(id);
   const jornadas = [];
   let grupos = [];
@@ -138,7 +141,7 @@ export function calcular(torneo) {
       });
       const completo = partidos.every((p) => p.resultado);
       const tabla = clasificar(ids, partidos, config, lote).map((f) => ({ ...f, porSorteo: completo && Boolean(f.porSorteo) }));
-      return { nombre, tabla, completo };
+      return { nombre, tabla, completo, equipos: ids, partidos };
     });
   }
   if (config.formato !== 'liga') {

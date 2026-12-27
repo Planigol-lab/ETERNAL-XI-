@@ -1,6 +1,7 @@
 import { CONFIG } from '../../config.js';
-import { crearMotor } from '../../motor/index.js';
+import { anular, crearContexto, liquidar, mercadoPorId, ofrecer } from '../../apuestas/index.js';
 import { DESEMPATES, FORMATOS, SORTEOS, calcular, estadisticasTorneo, explicar, golesPartido, jugarJornada, jugarPartido, jugarTodo, ordinal } from '../../torneos/index.js';
+import { abrirBoleto, avisarCierre, botonCuota } from '../boleto.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisar, decimal, esc, nota3, porcentaje } from '../util.js';
 import { equipoTorneo } from './torneos.js';
@@ -16,8 +17,10 @@ export function torneo(raiz, contexto, id) {
     return;
   }
   const eliminar = () => {
-    if (!confirm('Se borrará este torneo con todos sus resultados. No se puede deshacer. ¿Eliminar?')) return;
-    if (almacen.guardar({ torneos: almacen.datos.torneos.filter((t) => t.id !== id) })) location.hash = '#/torneos';
+    const { apuestas, torneos } = almacen.datos;
+    const abiertas = apuestas.lista.some((a) => a.torneo === id && a.estado === 'abierta');
+    if (!confirm(`Se borrará este torneo con todos sus resultados.${abiertas ? ' Se te devolverán las monedas de sus apuestas en juego.' : ''} No se puede deshacer. ¿Eliminar?`)) return;
+    if (almacen.guardar({ torneos: torneos.filter((t) => t.id !== id), apuestas: anular(apuestas, id) })) location.hash = '#/torneos';
     else avisar('No se ha podido eliminar.');
   };
   let t = leer();
@@ -82,7 +85,8 @@ export function torneo(raiz, contexto, id) {
     const quedan = j.partidos.filter((p) => !p.resultado).length;
     $('#cabecera').innerHTML = `<p class="cuenta">${esc(FORMATOS[formato])} · ${esc(j.titulo)} · ${e.jugados} de ${e.total} partidos</p><progress value="${e.jugados}" max="${e.total}" aria-label="Partidos jugados"></progress>
       <button class="boton principal" data-avanzar="partido">Jugar siguiente partido</button>
-      <div class="dos avanzar">${quedan > 1 ? `<button class="boton" data-avanzar="jornada">Jugar ${/^Jornada/.test(j.titulo) ? 'la jornada' : 'la ronda'}</button>` : ''}<button class="boton" data-avanzar="todo">Hasta el final</button></div>`;
+      <div class="dos avanzar">${quedan > 1 ? `<button class="boton" data-avanzar="jornada">Jugar ${/^Jornada/.test(j.titulo) ? 'la jornada' : 'la ronda'}</button>` : ''}<button class="boton" data-avanzar="todo">Hasta el final</button></div>
+      <a class="boton apostar" href="#/apuestas/${esc(id)}">Apostar en este torneo</a>`;
   }
 
   // --- Partidos ---
@@ -182,12 +186,20 @@ export function torneo(raiz, contexto, id) {
     if (p.resultado) hoja.innerHTML = `<h2>${esc(titulo)}</h2>${acta(p)}`;
     else {
       const [a, b] = [mapa.get(p.a), mapa.get(p.b)];
-      const x = crearMotor(t.motor).probabilidades(a, b, { campo: p.campo });
+      const ctx = crearContexto(t, null, e);
+      const mercado = mercadoPorId('resultado');
+      const trio = mercado.opciones(ctx).filter((o) => o.partido === idPartido).map((o) => ({ o, oferta: ofrecer(ctx, mercado, o, almacen.datos.apuestas.margen) }));
+      const x = ctx.motor.probabilidades(a, b, { campo: p.campo });
       hoja.innerHTML = `<h2>${esc(titulo)}</h2><div class="previa"><div>${escudo(a, 56)}<b>${esc(a.nombre)}</b><small>${nota3(a.nota)}</small></div><span>contra</span><div>${escudo(b, 56)}<b>${esc(b.nombre)}</b><small>${nota3(b.nota)}</small></div></div>
         ${p.vuelta && p.idaResultado ? `<p class="desenlace">Ida: ${esc(b.nombre)} ${p.idaResultado.golesA}-${p.idaResultado.golesB} ${esc(a.nombre)}</p>` : ''}
         <div class="barra-1x2" aria-hidden="true"><i class="a" style="flex:${x.a}"></i><i class="x" style="flex:${x.empate}"></i><i class="b" style="flex:${x.b}"></i></div>
         <dl class="valores-1x2"><div class="a"><dt>Gana</dt><dd>${porcentaje(x.a)}</dd></div><div class="x"><dt>Empate</dt><dd>${porcentaje(x.empate)}</dd></div><div class="b"><dt>Gana</dt><dd>${porcentaje(x.b)}</dd></div></dl>
+        <p class="rotulo">Apostar al resultado a los 90 minutos</p><div class="trio">${trio.map(({ o, oferta }, i) => botonCuota(oferta, `data-apostar="${i}"`, ['1', 'X', '2'][i], o.texto)).join('')}</div>
         ${jornada === e.actual ? '<button class="boton principal" data-jugar-este>Jugar este partido</button>' : '<p class="ayuda">Antes hay que terminar la jornada anterior.</p>'}`;
+      hoja.querySelectorAll('[data-apostar]').forEach((boton) => boton.addEventListener('click', () => {
+        const { o, oferta } = trio[boton.dataset.apostar];
+        abrirBoleto(contexto, ctx, mercado, o, oferta, () => {});
+      }));
     }
     hoja.insertAdjacentHTML('beforeend', '<button class="boton" data-cerrar>Cerrar</button>');
     hoja.querySelector('[data-cerrar]').addEventListener('click', () => hoja.close());
@@ -201,15 +213,19 @@ export function torneo(raiz, contexto, id) {
   // --- Avanzar ---
   function avanzar(nuevo, unPartido = null) {
     const jornada = e.actual;
-    if (!almacen.guardar({ torneos: almacen.datos.torneos.map((x) => (x.id === id ? nuevo : x)) })) {
+    const estado = calcular(nuevo);
+    // El resultado y el cobro se guardan juntos.
+    const { apuestas, cerradas } = liquidar(almacen.datos.apuestas, crearContexto(nuevo, null, estado));
+    if (!almacen.guardar({ torneos: almacen.datos.torneos.map((x) => (x.id === id ? nuevo : x)), apuestas })) {
       avisar('No hay espacio para guardar el resultado en este dispositivo.');
       return false;
     }
     t = nuevo;
-    e = calcular(t);
+    e = estado;
     visto.jornada = e.terminado && !unPartido ? e.jornadas.length - 1 : jornada;
     visto.ultimo = unPartido;
     pintar();
+    avisarCierre(cerradas);
     return true;
   }
 

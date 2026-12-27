@@ -1,9 +1,12 @@
 // Ajustes, partidos y equipos propios: todo lo que se guarda como texto en el dispositivo pasa por aquí.
 // Las imágenes van aparte, en imagenes.js, porque ocupan más.
-const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 3;
+import { CONFIG } from '../config.js';
 
-const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {} }, caraACara: {}, historial: [], misEquipos: {}, torneos: [] });
+const CLAVE = 'eternal-xi';
+export const VERSION_DATOS = 4;
+
+export const apuestasIniciales = () => ({ saldoInicial: CONFIG.apuestas.saldoInicial, margen: CONFIG.apuestas.margen, lista: [] });
+const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {} }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales() });
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -13,6 +16,7 @@ function migrar(d) {
   let r = d;
   if (r.version === 1) r = { ...r, version: 2, misEquipos: {} };
   if (r.version === 2) r = { ...r, version: 3, torneos: [] };
+  if (r.version === 3) r = { ...r, version: 4, apuestas: apuestasIniciales() };
   return r;
 }
 
@@ -21,9 +25,14 @@ function esValido(d) {
     && ['auto', 'claro', 'oscuro'].includes(d.ajustes.tema)
     && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido)
     && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto)
-    && Array.isArray(d.torneos) && d.torneos.every((t) => esObjeto(t) && typeof t.id === 'string' && typeof t.nombre === 'string');
+    && Array.isArray(d.torneos) && d.torneos.every((t) => esObjeto(t) && typeof t.id === 'string' && typeof t.nombre === 'string')
+    && esObjeto(d.apuestas) && Number.isInteger(d.apuestas.saldoInicial) && d.apuestas.margen >= 0 && d.apuestas.margen <= CONFIG.apuestas.margenMaximo
+    && Array.isArray(d.apuestas.lista) && d.apuestas.lista.every(esApuesta);
 }
 
+const esApuesta = (a) => esObjeto(a) && [a.id, a.torneo, a.mercado, a.seleccion, a.texto].every((v) => typeof v === 'string')
+  && Number.isInteger(a.importe) && a.importe > 0 && a.cuota >= 1 && Number.isInteger(a.pago) && a.pago >= 0
+  && ['abierta', 'ganada', 'perdida', 'anulada'].includes(a.estado);
 const esPartido = (p) => esObjeto(p) && [p.fecha, p.a, p.b, p.semilla].every((v) => typeof v === 'string')
   && Number.isInteger(p.golesA) && Number.isInteger(p.golesB)
   && [p.prorroga, p.penaltis].every((x) => x === null || (esObjeto(x) && Number.isInteger(x.a) && Number.isInteger(x.b)));

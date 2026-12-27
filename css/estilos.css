@@ -281,3 +281,27 @@ fieldset { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; display: grid;
 #contenido .goleadores { margin-top: 0; } #contenido .columnas { margin-top: 0; }
 @media (min-width: 740px) { .premios div { grid-template-columns: auto 1fr; align-items: center; } #contenido > .panel { margin-bottom: 20px; } }
 @media (min-width: 740px) { .columnas > section.panel + section.panel { margin-top: 0; } }
+
+/* Apuestas */
+.saldo { padding: 20px 18px; border-radius: 18px; color: #fff; text-align: center; background: repeating-linear-gradient(180deg, var(--cesped) 0 44px, var(--cesped-2) 44px 88px); margin-bottom: 12px; }
+.saldo p { margin: 0; font-weight: 600; } .saldo strong { display: block; font: 800 3.8rem/1.1 var(--titulares); font-variant-numeric: tabular-nums; }
+.boleto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px; text-align: center; } .boleto.panel { margin-bottom: 28px; }
+.boleto dt { font-size: .85rem; color: var(--suave); } .boleto dd { margin: 0; font: 800 1.5rem/1.2 var(--titulares); font-variant-numeric: tabular-nums; }
+.mas { color: var(--acento); } .menos { color: var(--alerta); }
+.cuota { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 76px; min-height: 48px; padding: 5px 10px; border: 1.5px solid var(--linea); border-radius: 11px; background: var(--fondo); color: var(--texto); }
+.cuota b { font: 800 1.2rem/1.1 var(--titulares); font-variant-numeric: tabular-nums; color: var(--acento); } .cuota small { color: var(--suave); } .cuota:disabled b { color: var(--suave); }
+.cuota[data-mia] { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .trio .cuota { min-width: 0; }
+.mercado { margin: 0 0 14px; } .mercado summary { padding: 0; color: var(--texto); min-height: 44px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+.mercado summary::-webkit-details-marker { display: none; } .mercado summary::after { content: "+"; font: 700 1.7rem/1 var(--titulares); color: var(--acento); } .mercado[open] summary::after { content: "−"; }
+.mercado summary h2 { margin: 0; } .mercado .ayuda { margin: 2px 0 10px; }
+.opciones { margin: 0; padding: 0; list-style: none; } .opciones li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--linea); } .opciones li > span { flex: 1; min-width: 0; font-weight: 600; } .opciones small, .partido-cuotas p small { font-weight: 400; color: var(--suave); }
+.partido-cuotas { padding: 6px 0 10px; border-bottom: 1px solid var(--linea); } .partido-cuotas p { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 7px; margin-bottom: 8px; font-size: .92rem; }
+.calculando { color: var(--suave); }
+.apuesta { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border-left: 5px solid var(--empate); }
+.apuesta.ganada { border-color: var(--acento); } .apuesta.perdida { border-color: var(--alerta); }
+.apuesta > div { min-width: 0; } .apuesta small { display: block; color: var(--suave); } .apuesta span { flex: none; text-align: right; } .apuesta span b { font: 800 1.3rem/1.1 var(--titulares); }
+.ganada span b { color: var(--acento); } .perdida span b { color: var(--alerta); }
+details.panel { margin-top: 0; } .hoja .premio { margin: 14px 0 0; } .boton.apostar { margin: -12px 0 22px; }
+@media (min-width: 740px) { .boton.apostar { max-width: 520px; } .partido-cuotas { border: 0; } }
+@media (min-width: 740px) { .mercado .rejilla { column-gap: 32px; } }

@@ -11,7 +11,7 @@ import { caraACara } from './interfaz/vistas/cara-a-cara.js';
 import { torneos } from './interfaz/vistas/torneos.js';
 import { torneo } from './interfaz/vistas/torneo.js';
 import { crearTorneoVista } from './interfaz/vistas/crear-torneo.js';
-import { apuestas } from './interfaz/vistas/proximamente.js';
+import { apuestas } from './interfaz/vistas/apuestas.js';
 import { creditos } from './interfaz/vistas/creditos.js';
 import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';

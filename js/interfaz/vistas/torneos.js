@@ -15,7 +15,7 @@ export function equipoTorneo(torneo, id, equipos) {
   return { ...e, titulares, plantilla: titulares, escudo: vivo?.escudo ?? null, imagen: vivo?.imagen ?? null };
 }
 
-export function filaTorneo(t, equipos) {
+export function filaTorneo(t, equipos, enlace = `#/torneo/${t.id}`) {
   let detalle;
   let lado = '';
   try {
@@ -32,7 +32,7 @@ export function filaTorneo(t, equipos) {
   } catch {
     detalle = 'No se puede leer. Entra para eliminarlo.';
   }
-  return `<li><a class="fila fila-torneo" href="#/torneo/${esc(t.id)}"><span class="fila-texto"><b>${esc(t.nombre)}</b><small>${detalle}</small></span>${lado}</a></li>`;
+  return `<li><a class="fila fila-torneo" href="${esc(enlace)}"><span class="fila-texto"><b>${esc(t.nombre)}</b><small>${detalle}</small></span>${lado}</a></li>`;
 }
 
 export const estaTerminado = (t) => { try { return calcular(t).terminado; } catch { return true; } };

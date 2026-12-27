@@ -7,8 +7,9 @@ Web app para enfrentar equipos históricos de fútbol desde el año 2000. Funcio
 ## Estado
 - **Fase 1, aprobada:** fichas con once ideal, notas explicadas, buscador, cara a cara, goleadores, simulador, fotos con sus créditos, ajustes del motor y copia de seguridad.
 - **Fase 2, aprobada:** los 16 equipos, editor de equipos y jugadores, equipos propios e imágenes desde el dispositivo.
-- **Fase 3, construida:** torneos de liguilla, eliminatorias o grupos con eliminatorias, con sorteo al azar, por bombos o manual, calendario, clasificación, cuadro, podio, máximo goleador, trofeo Zamora, estadísticas e historial.
-- Fase 4: apuestas ficticias. Fase 5: pulido, instalación (PWA) y más equipos.
+- **Fase 3, aprobada:** torneos de liguilla, eliminatorias o grupos con eliminatorias, con sorteo al azar, por bombos o manual, calendario, clasificación, cuadro, podio, máximo goleador, trofeo Zamora, estadísticas e historial.
+- **Fase 4, construida:** apuestas con monedas ficticias (1X2, campeón, finalista, tercer puesto y clasificado de grupo), con cuotas calculadas al simular el torneo 10.000 veces.
+- Fase 5: pulido, instalación (PWA) y más equipos.
 
 ## Notas
 Cada jugador recibe de 1 a 10 en cuatro criterios: rendimiento (40 %), importancia en el equipo (25 %), nivel frente a los mejores de su puesto (20 %) y títulos y premios (15 %). La nota del equipo es la media de sus 11 titulares. Son valoraciones propias, no datos oficiales.
@@ -26,9 +27,12 @@ Para añadir una tanda: crear `datos/tandas/tanda-NN.json` con el mismo formato 
 | `js/datos/` | Notas, formaciones, buscador y validador |
 | `js/motor/` | Motor de partidos, sustituible |
 | `js/torneos/` | Formatos, sorteo, calendario, clasificación y cuadro |
-| `js/apuestas/` | Fase 4 |
+| `js/apuestas/` | Cuotas, cuentas y mercados, uno por archivo |
 | `js/guardado/` | Datos del dispositivo y copias |
 | `js/interfaz/` | Pantallas |
 | `pruebas/` | Pruebas automáticas (`npm test`) |
 
 App de aficionado, sin relación con ningún club. Los escudos reales son solo los de dominio público (Milan, Inter y Bayern) y siguen siendo marcas de sus clubes; el resto son dibujos genéricos propios.
+
+
+Las apuestas son un juego con monedas ficticias: no hay dinero real, pagos, premios ni compra de monedas.

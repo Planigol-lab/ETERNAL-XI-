@@ -45,7 +45,7 @@ test('los datos de la versión 1 se conservan al actualizar la app', () => {
   m.setItem('eternal-xi', JSON.stringify(v1));
   const a = crearAlmacen(m);
   assert.equal(a.aviso, null);
-  assert.deepEqual(a.datos, { ...v1, version: 3, misEquipos: {}, torneos: [] });
+  assert.deepEqual(a.datos, { ...v1, version: 4, misEquipos: {}, torneos: [], apuestas: { saldoInicial: 1000, margen: 0.05, lista: [] } });
   assert.deepEqual(a.leerCopia(JSON.stringify({ app: 'eternal-xi', datos: v1 })).datos.historial, [partido]);
 });
 
