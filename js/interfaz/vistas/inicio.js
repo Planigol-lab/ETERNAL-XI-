@@ -1,19 +1,22 @@
 import { esc } from '../util.js';
-import { escudo, filaEquipo } from '../componentes.js';
+import { filaEquipo } from '../componentes.js';
 import { estaTerminado, filaTorneo } from './torneos.js';
 
 export function inicio(raiz, { equipos, almacen }) {
   const mejores = [...equipos].sort((x, y) => y.nota - x.nota);
-  const [a, b] = mejores;
   const recientes = almacen.datos.historial.slice(0, 5);
   const porId = new Map(equipos.map((e) => [e.id, e]));
   const enJuego = almacen.datos.torneos.filter((t) => !estaTerminado(t)).slice(0, 3);
   raiz.innerHTML = `
     <section class="portada">
-      <h1>¿Quién ganaría?</h1>
-      <p>Los grandes equipos desde el año 2000, por fin en el mismo campo.</p>
-      <div class="duelo">${escudo(a, 72)}<span>${esc(a.nombre)}</span><em>contra</em><span>${esc(b.nombre)}</span>${escudo(b, 72)}</div>
-      <a class="boton principal" href="#/cara-a-cara">Jugar un cara a cara</a>
+      <div class="cartel" role="img" aria-label="Ilustración de Dennis Bergkamp y Ronaldo Nazario frente a frente">
+        <div class="mitad izquierda"><img src="imagenes/portada/bergkamp.webp" alt=""></div>
+        <div class="mitad derecha"><img src="imagenes/portada/ronaldo.webp" alt=""></div>
+        <span class="nombre">Bergkamp</span><span class="nombre">Ronaldo</span>
+      </div>
+      <div class="portada-texto"><h1>¿Quién ganaría?</h1>
+        <p>Los grandes equipos desde el año 2000, por fin en el mismo campo.</p>
+        <div class="acciones"><a class="boton principal" href="#/cara-a-cara">Jugar un cara a cara</a><a class="boton" href="#/torneos">Torneos</a></div></div>
     </section>
     ${enJuego.length ? `<section><h2>Torneos en juego</h2><ul class="lista">${enJuego.map((t) => filaTorneo(t, equipos)).join('')}</ul></section>` : ''}
     <section><h2>Últimos partidos</h2>
