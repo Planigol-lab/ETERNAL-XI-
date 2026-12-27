@@ -33,7 +33,7 @@ export function crearTorneoVista(raiz, contexto, idDuplicado) {
       <section class="panel"><label class="campo-form">Nombre<input id="nombre" maxlength="40" autocomplete="off" value="${esc(b.nombre)}"></label>
         <h2>Formato</h2><div id="formato"></div></section>
       <section class="panel"><h2>Equipos <small id="cuantos"></small></h2>
-        <div class="acciones">${[['todos', 'Todos'], ['ninguno', 'Ninguno'], ['clubes', 'Solo clubes'], ['selecciones', 'Solo selecciones']].map(([v, t]) => `<button type="button" class="boton" data-grupo="${v}">${t}</button>`).join('')}</div>
+        <div class="acciones">${[['todos', 'Todos'], ['ninguno', 'Ninguno'], ...(todos.some((e) => e.tipo === 'seleccion') ? [['clubes', 'Solo clubes'], ['selecciones', 'Solo selecciones']] : [])].map(([v, t]) => `<button type="button" class="boton" data-grupo="${v}">${t}</button>`).join('')}</div>
         <ul class="lista elegir" id="equipos"></ul></section>
     </div><div>
       <section class="panel" id="opciones"></section>

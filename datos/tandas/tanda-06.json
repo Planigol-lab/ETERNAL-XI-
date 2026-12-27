@@ -1,2962 +1,134 @@
 {
  "equipos": [
   {
-   "id": "francia-2000",
-   "tipo": "seleccion",
-   "club": "Francia",
-   "nombreCorto": "Francia",
-   "siglas": "FRA",
-   "pais": "Francia",
-   "colores": [
-    "#1f3a93",
-    "#ffffff",
-    "#d7263d"
-   ],
-   "patron": "liso",
-   "temporada": "2000",
-   "entrenador": "Roger Lemerre",
-   "formacion": "4-2-3-1",
-   "titulos": [
-    "Eurocopa"
-   ],
-   "verificacion": {
-    "estado": "verificado",
-    "fuentes": [
-     {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2000_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2000_final"
-     }
-    ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
-   },
-   "once": [
-    "fabien-barthez",
-    "lilian-thuram",
-    "marcel-desailly",
-    "laurent-blanc",
-    "bixente-lizarazu",
-    "patrick-vieira",
-    "didier-deschamps",
-    "youri-djorkaeff",
-    "zinedine-zidane",
-    "christophe-dugarry",
-    "thierry-henry"
-   ],
-   "plantilla": [
-    {
-     "id": "fabien-barthez",
-     "nombre": "Fabien Barthez",
-     "nombreCampo": "Barthez",
-     "posicion": "POR",
-     "dorsal": 16,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.9,
-      "importancia": 9,
-      "comparacion": 9,
-      "titulos": 9.6
-     },
-     "justificacion": "Reflejos y mucha personalidad en la portería."
-    },
-    {
-     "id": "lilian-thuram",
-     "nombre": "Lilian Thuram",
-     "nombreCampo": "Thuram",
-     "posicion": "LD",
-     "dorsal": 15,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.1,
-      "comparacion": 9.5,
-      "titulos": 9.7
-     },
-     "justificacion": "Casi imposible de superar en la banda derecha."
-    },
-    {
-     "id": "marcel-desailly",
-     "nombre": "Marcel Desailly",
-     "nombreCampo": "Desailly",
-     "posicion": "DFC",
-     "dorsal": 8,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.4,
-      "comparacion": 9.5,
-      "titulos": 9.8
-     },
-     "justificacion": "Fuerza y colocación en una pareja de centrales histórica."
-    },
-    {
-     "id": "laurent-blanc",
-     "nombre": "Laurent Blanc",
-     "nombreCampo": "Blanc",
-     "posicion": "DFC",
-     "dorsal": 5,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.3,
-      "comparacion": 9.3,
-      "titulos": 9.7
-     },
-     "justificacion": "Elegancia para sacar el balón, se despidió como campeón."
-    },
-    {
-     "id": "bixente-lizarazu",
-     "nombre": "Bixente Lizarazu",
-     "nombreCampo": "Lizarazu",
-     "posicion": "LI",
-     "dorsal": 3,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.9,
-      "importancia": 8.8,
-      "comparacion": 9.1,
-      "titulos": 9.6
-     },
-     "justificacion": "Ida y vuelta constante por la izquierda."
-    },
-    {
-     "id": "patrick-vieira",
-     "nombre": "Patrick Vieira",
-     "posicion": "MC",
-     "dorsal": 4,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.1,
-      "comparacion": 9.3,
-      "titulos": 9.7
-     },
-     "justificacion": "Zancada y robo en el centro del campo."
-    },
-    {
-     "id": "didier-deschamps",
-     "nombre": "Didier Deschamps",
-     "nombreCampo": "Deschamps",
-     "posicion": "MC",
-     "dorsal": 7,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.6,
-      "importancia": 9.3,
-      "comparacion": 8.6,
-      "titulos": 9.7
-     },
-     "justificacion": "El capitán que ordenaba al equipo."
-    },
-    {
-     "id": "youri-djorkaeff",
-     "nombre": "Youri Djorkaeff",
-     "nombreCampo": "Djorkaeff",
-     "posicion": "ED",
-     "dorsal": 6,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.6,
-      "importancia": 8.5,
-      "comparacion": 8.7,
-      "titulos": 9.5
-     },
-     "justificacion": "Su gol tumbó a España en cuartos de final."
-    },
-    {
-     "id": "zinedine-zidane",
-     "nombre": "Zinedine Zidane",
-     "posicion": "MCO",
-     "dorsal": 10,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.9,
-      "importancia": 10,
-      "comparacion": 10,
-      "titulos": 10
-     },
-     "justificacion": "El mejor jugador del torneo, en el punto más alto de su carrera."
-    },
-    {
-     "id": "christophe-dugarry",
-     "nombre": "Christophe Dugarry",
-     "nombreCampo": "Dugarry",
-     "posicion": "EI",
-     "dorsal": 21,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8,
-      "importancia": 8,
-      "comparacion": 7.8,
-      "titulos": 9.4
-     },
-     "justificacion": "Trabajo para que brillaran los demás."
-    },
-    {
-     "id": "thierry-henry",
-     "nombre": "Thierry Henry",
-     "posicion": "DC",
-     "dorsal": 12,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.2,
-      "comparacion": 9.2,
-      "titulos": 9.7
-     },
-     "justificacion": "Máximo goleador de Francia en el torneo con tres tantos."
-    },
-    {
-     "id": "david-trezeguet",
-     "nombre": "David Trezeguet",
-     "nombreCampo": "Trezeguet",
-     "posicion": "DC",
-     "dorsal": 20,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.5,
-      "importancia": 8.4,
-      "comparacion": 8.4,
-      "titulos": 9.8
-     },
-     "justificacion": "El gol de oro de la final contra Italia."
-    },
-    {
-     "id": "sylvain-wiltord",
-     "nombre": "Sylvain Wiltord",
-     "posicion": "MD",
-     "dorsal": 13,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.1,
-      "importancia": 8,
-      "comparacion": 8,
-      "titulos": 9.7
-     },
-     "justificacion": "Empató la final en el último minuto."
-    },
-    {
-     "id": "robert-pires",
-     "nombre": "Robert Pirès",
-     "posicion": "MI",
-     "dorsal": 11,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.2,
-      "importancia": 8,
-      "comparacion": 8.4,
-      "titulos": 9.6
-     },
-     "justificacion": "Dio el pase del gol de oro."
-    },
-    {
-     "id": "emmanuel-petit",
-     "nombre": "Emmanuel Petit",
-     "nombreCampo": "Petit",
-     "posicion": "MC",
-     "dorsal": 17,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.3,
-      "importancia": 8.1,
-      "comparacion": 8.6,
-      "titulos": 9.4
-     },
-     "justificacion": "Zurda y equilibrio cuando le tocó jugar."
-    },
-    {
-     "id": "nicolas-anelka",
-     "nombre": "Nicolas Anelka",
-     "nombreCampo": "Anelka",
-     "posicion": "DC",
-     "dorsal": 9,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.8,
-      "importancia": 7.6,
-      "comparacion": 8.2,
-      "titulos": 9.2
-     },
-     "justificacion": "Velocidad en varios partidos del torneo."
-    },
-    {
-     "id": "christian-karembeu",
-     "nombre": "Christian Karembeu",
-     "nombreCampo": "Karembeu",
-     "posicion": "MD",
-     "dorsal": 19,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.4,
-      "importancia": 7.1,
-      "comparacion": 7.6,
-      "titulos": 9.2
-     },
-     "justificacion": "Energía en la rotación."
-    },
-    {
-     "id": "johan-micoud",
-     "nombre": "Johan Micoud",
-     "nombreCampo": "Micoud",
-     "posicion": "MCO",
-     "dorsal": 14,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.4,
-      "importancia": 7,
-      "comparacion": 7.6,
-      "titulos": 9.1
-     },
-     "justificacion": "Calidad a la sombra de Zidane."
-    },
-    {
-     "id": "frank-leboeuf",
-     "nombre": "Frank Lebœuf",
-     "nombreCampo": "Lebœuf",
-     "posicion": "DFC",
-     "dorsal": 18,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.3,
-      "comparacion": 7.8,
-      "titulos": 9.2
-     },
-     "justificacion": "Central suplente de primer nivel."
-    },
-    {
-     "id": "vincent-candela",
-     "nombre": "Vincent Candela",
-     "nombreCampo": "Candela",
-     "posicion": "LI",
-     "dorsal": 2,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.7,
-      "importancia": 7.3,
-      "comparacion": 8,
-      "titulos": 9.2
-     },
-     "justificacion": "Relevo de Lizarazu."
-    },
-    {
-     "id": "bernard-lama",
-     "nombre": "Bernard Lama",
-     "nombreCampo": "Lama",
-     "posicion": "POR",
-     "dorsal": 1,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.3,
-      "importancia": 6.8,
-      "comparacion": 7.5,
-      "titulos": 9
-     },
-     "justificacion": "Jugó contra los Países Bajos en la fase de grupos."
-    }
-   ]
-  },
-  {
-   "id": "brasil-2002",
-   "tipo": "seleccion",
-   "club": "Brasil",
-   "nombreCorto": "Brasil",
-   "siglas": "BRA",
-   "pais": "Brasil",
-   "colores": [
-    "#f7d117",
-    "#0a8f4d",
-    "#1f3a93"
-   ],
-   "patron": "liso",
-   "temporada": "2002",
-   "entrenador": "Luiz Felipe Scolari",
-   "formacion": "3-4-1-2",
-   "titulos": [
-    "Copa del Mundo"
-   ],
-   "verificacion": {
-    "estado": "verificado",
-    "fuentes": [
-     {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_final"
-     }
-    ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
-   },
-   "once": [
-    "marcos",
-    "lucio",
-    "edmilson",
-    "roque-junior",
-    "cafu",
-    "gilberto-silva",
-    "kleberson",
-    "roberto-carlos",
-    "ronaldinho",
-    "rivaldo",
-    "ronaldo-nazario"
-   ],
-   "plantilla": [
-    {
-     "id": "marcos",
-     "nombre": "Marcos",
-     "posicion": "POR",
-     "dorsal": 1,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 8.9,
-      "importancia": 8.8,
-      "comparacion": 8.7,
-      "titulos": 9.7
-     },
-     "justificacion": "Dos paradas enormes en la final contra Alemania."
-    },
-    {
-     "id": "lucio",
-     "nombre": "Lúcio",
-     "posicion": "DFC",
-     "dorsal": 3,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 8.8,
-      "importancia": 8.8,
-      "comparacion": 8.9,
-      "titulos": 9.6
-     },
-     "justificacion": "Potencia y salidas con el balón desde atrás."
-    },
-    {
-     "id": "edmilson",
-     "nombre": "Edmílson",
-     "posicion": "DFC",
-     "dorsal": 5,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 8.6,
-      "importancia": 8.6,
-      "comparacion": 8.4,
-      "titulos": 9.6
-     },
-     "justificacion": "Defensa y centrocampista a la vez, marcó de chilena a Costa Rica."
-    },
-    {
-     "id": "roque-junior",
-     "nombre": "Roque Júnior",
-     "nombreCampo": "Roque Júnior",
-     "posicion": "DFC",
-     "dorsal": 4,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 8.3,
-      "importancia": 8.3,
-      "comparacion": 8,
-      "titulos": 9.5
-     },
-     "justificacion": "Su mejor torneo, muy sólido en la final."
-    },
-    {
-     "id": "cafu",
-     "nombre": "Cafu",
-     "posicion": "MD",
-     "dorsal": 2,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.6,
-      "comparacion": 9.6,
-      "titulos": 9.9
-     },
-     "justificacion": "El capitán: tercera final de un Mundial seguida."
-    },
-    {
-     "id": "gilberto-silva",
-     "nombre": "Gilberto Silva",
-     "nombreCampo": "Gilberto",
-     "posicion": "MC",
-     "dorsal": 8,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 8.9,
-      "importancia": 8.9,
-      "comparacion": 8.6,
-      "titulos": 9.6
-     },
-     "justificacion": "El que limpiaba todo para que jugaran los de arriba."
-    },
-    {
-     "id": "kleberson",
-     "nombre": "Kléberson",
-     "posicion": "MC",
-     "dorsal": 15,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 8.3,
-      "comparacion": 7.9,
-      "titulos": 9.5
-     },
-     "justificacion": "Creció durante el torneo y dio una asistencia en la final."
-    },
-    {
-     "id": "roberto-carlos",
-     "nombre": "Roberto Carlos",
-     "nombreCampo": "Roberto Carlos",
-     "posicion": "MI",
-     "dorsal": 6,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.1,
-      "comparacion": 9.8,
-      "titulos": 9.8
-     },
-     "justificacion": "Zurda de otro mundo y un golazo de falta a China."
-    },
-    {
-     "id": "ronaldinho",
-     "nombre": "Ronaldinho",
-     "posicion": "MCO",
-     "dorsal": 11,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9,
-      "comparacion": 9.3,
-      "titulos": 9.8
-     },
-     "justificacion": "Inolvidable contra Inglaterra, con una falta por la escuadra."
-    },
-    {
-     "id": "rivaldo",
-     "nombre": "Rivaldo",
-     "posicion": "DC",
-     "dorsal": 10,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 9.6,
-      "importancia": 9.7,
-      "comparacion": 9.5,
-      "titulos": 9.9
-     },
-     "justificacion": "Marcó en los cinco primeros partidos y fue el socio perfecto de Ronaldo."
-    },
-    {
-     "id": "ronaldo-nazario",
-     "nombre": "Ronaldo Nazário",
-     "nombreCampo": "Ronaldo",
-     "posicion": "DC",
-     "dorsal": 9,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 10,
-      "importancia": 10,
-      "comparacion": 10,
-      "titulos": 10
-     },
-     "justificacion": "Ocho goles, Bota de Oro y los dos de la final tras dos años de lesiones."
-    },
-    {
-     "id": "denilson",
-     "nombre": "Denílson",
-     "posicion": "EI",
-     "dorsal": 17,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.8,
-      "importancia": 7.6,
-      "comparacion": 7.9,
-      "titulos": 9.3
-     },
-     "justificacion": "Regates para dormir los partidos."
-    },
-    {
-     "id": "juninho-paulista",
-     "nombre": "Juninho Paulista",
-     "nombreCampo": "Juninho Paulista",
-     "posicion": "MCO",
-     "dorsal": 19,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.9,
-      "importancia": 7.8,
-      "comparacion": 7.7,
-      "titulos": 9.3
-     },
-     "justificacion": "Titular en la primera parte del torneo."
-    },
-    {
-     "id": "ricardinho",
-     "nombre": "Ricardinho",
-     "posicion": "MC",
-     "dorsal": 7,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.3,
-      "importancia": 7,
-      "comparacion": 7.2,
-      "titulos": 9.1
-     },
-     "justificacion": "Convocado a última hora por la lesión de Emerson."
-    },
-    {
-     "id": "juliano-belletti",
-     "nombre": "Juliano Belletti",
-     "nombreCampo": "Belletti",
-     "posicion": "LD",
-     "dorsal": 13,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.2,
-      "importancia": 6.8,
-      "comparacion": 7.6,
-      "titulos": 9.1
-     },
-     "justificacion": "Suplente de Cafu."
-    },
-    {
-     "id": "junior",
-     "nombre": "Júnior",
-     "posicion": "LI",
-     "dorsal": 16,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.2,
-      "comparacion": 7.6,
-      "titulos": 9.2
-     },
-     "justificacion": "Marcó a Costa Rica cuando le tocó jugar."
-    },
-    {
-     "id": "edilson-da-silva",
-     "nombre": "Edílson",
-     "posicion": "DC",
-     "dorsal": 20,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.5,
-      "importancia": 7.2,
-      "comparacion": 7.6,
-      "titulos": 9.2
-     },
-     "justificacion": "Delantero rápido, titular en la semifinal."
-    },
-    {
-     "id": "luizao",
-     "nombre": "Luizão",
-     "posicion": "DC",
-     "dorsal": 21,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.3,
-      "importancia": 7,
-      "comparacion": 7.4,
-      "titulos": 9.1
-     },
-     "justificacion": "Provocó un penalti clave ante Turquía en el debut."
-    },
-    {
-     "id": "anderson-polga",
-     "nombre": "Ânderson Polga",
-     "nombreCampo": "Polga",
-     "posicion": "DFC",
-     "dorsal": 14,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.2,
-      "importancia": 6.8,
-      "comparacion": 7,
-      "titulos": 9.1
-     },
-     "justificacion": "Central joven que jugó en la fase de grupos."
-    },
-    {
-     "id": "kaka",
-     "nombre": "Kaká",
-     "posicion": "MCO",
-     "dorsal": 23,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 6.8,
-      "importancia": 6.3,
-      "comparacion": 7.2,
-      "titulos": 9
-     },
-     "justificacion": "Con 20 años vivió su primer Mundial."
-    },
-    {
-     "id": "dida",
-     "nombre": "Dida",
-     "posicion": "POR",
-     "dorsal": 12,
-     "nacionalidad": "Brasil",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 6.6,
-      "comparacion": 8.2,
-      "titulos": 9
-     },
-     "justificacion": "Suplente de Marcos."
-    }
-   ]
-  },
-  {
-   "id": "italia-2006",
-   "tipo": "seleccion",
-   "club": "Italia",
-   "nombreCorto": "Italia",
-   "siglas": "ITA",
-   "pais": "Italia",
-   "colores": [
-    "#1d5fbf",
-    "#ffffff",
-    "#0a8f4d"
-   ],
-   "patron": "liso",
-   "temporada": "2006",
-   "entrenador": "Marcello Lippi",
-   "formacion": "4-2-3-1",
-   "titulos": [
-    "Copa del Mundo"
-   ],
-   "verificacion": {
-    "estado": "verificado",
-    "fuentes": [
-     {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final"
-     }
-    ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
-   },
-   "once": [
-    "gianluigi-buffon",
-    "gianluca-zambrotta",
-    "fabio-cannavaro",
-    "marco-materazzi",
-    "fabio-grosso",
-    "gennaro-gattuso",
-    "andrea-pirlo",
-    "mauro-camoranesi",
-    "francesco-totti",
-    "simone-perrotta",
-    "luca-toni"
-   ],
-   "plantilla": [
-    {
-     "id": "gianluigi-buffon",
-     "nombre": "Gianluigi Buffon",
-     "nombreCampo": "Buffon",
-     "posicion": "POR",
-     "dorsal": 1,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 9.9,
-      "importancia": 9.8,
-      "comparacion": 10,
-      "titulos": 10
-     },
-     "justificacion": "Solo dos goles encajados en todo el Mundial, ninguno de un rival en jugada."
-    },
-    {
-     "id": "gianluca-zambrotta",
-     "nombre": "Gianluca Zambrotta",
-     "nombreCampo": "Zambrotta",
-     "posicion": "LD",
-     "dorsal": 19,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9,
-      "comparacion": 9.3,
-      "titulos": 9.7
-     },
-     "justificacion": "Gol a Ucrania y entrega total en las dos bandas."
-    },
-    {
-     "id": "fabio-cannavaro",
-     "nombre": "Fabio Cannavaro",
-     "nombreCampo": "Cannavaro",
-     "posicion": "DFC",
-     "dorsal": 5,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 10,
-      "importancia": 10,
-      "comparacion": 9.9,
-      "titulos": 10
-     },
-     "justificacion": "Un Mundial perfecto como capitán que le dio el Balón de Oro."
-    },
-    {
-     "id": "marco-materazzi",
-     "nombre": "Marco Materazzi",
-     "posicion": "DFC",
-     "dorsal": 23,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 9,
-      "importancia": 9,
-      "comparacion": 8.6,
-      "titulos": 9.9
-     },
-     "justificacion": "Entró por Nesta, marcó en la final y no falló su penalti."
-    },
-    {
-     "id": "fabio-grosso",
-     "nombre": "Fabio Grosso",
-     "nombreCampo": "Grosso",
-     "posicion": "LI",
-     "dorsal": 3,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 9.2,
-      "comparacion": 8.6,
-      "titulos": 9.9
-     },
-     "justificacion": "Gol a Alemania en la prórroga y el penalti que dio el título."
-    },
-    {
-     "id": "gennaro-gattuso",
-     "nombre": "Gennaro Gattuso",
-     "posicion": "MC",
-     "dorsal": 8,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.3,
-      "comparacion": 9.2,
-      "titulos": 9.7
-     },
-     "justificacion": "El guardián del centro del campo."
-    },
-    {
-     "id": "andrea-pirlo",
-     "nombre": "Andrea Pirlo",
-     "posicion": "MC",
-     "dorsal": 21,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 9.6,
-      "importancia": 9.6,
-      "comparacion": 9.6,
-      "titulos": 9.9
-     },
-     "justificacion": "Mejor jugador de la final y autor de un pase mágico a Grosso."
-    },
-    {
-     "id": "mauro-camoranesi",
-     "nombre": "Mauro Camoranesi",
-     "nombreCampo": "Camoranesi",
-     "posicion": "ED",
-     "dorsal": 16,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 8.3,
-      "comparacion": 8.4,
-      "titulos": 9.5
-     },
-     "justificacion": "Regate y disciplina por la derecha."
-    },
-    {
-     "id": "francesco-totti",
-     "nombre": "Francesco Totti",
-     "nombreCampo": "Totti",
-     "posicion": "MCO",
-     "dorsal": 10,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 8.8,
-      "importancia": 8.9,
-      "comparacion": 9.2,
-      "titulos": 9.6
-     },
-     "justificacion": "Llegó con una placa en el tobillo y marcó el penalti ante Australia."
-    },
-    {
-     "id": "simone-perrotta",
-     "nombre": "Simone Perrotta",
-     "nombreCampo": "Perrotta",
-     "posicion": "MI",
-     "dorsal": 20,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 8.3,
-      "importancia": 8.3,
-      "comparacion": 8,
-      "titulos": 9.5
-     },
-     "justificacion": "Trabajo silencioso en los siete partidos."
-    },
-    {
-     "id": "luca-toni",
-     "nombre": "Luca Toni",
-     "nombreCampo": "Toni",
-     "posicion": "DC",
-     "dorsal": 9,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 8.6,
-      "importancia": 8.7,
-      "comparacion": 8.8,
-      "titulos": 9.5
-     },
-     "justificacion": "Doblete a Ucrania y pelea constante arriba."
-    },
-    {
-     "id": "alessandro-del-piero",
-     "nombre": "Alessandro Del Piero",
-     "nombreCampo": "Del Piero",
-     "posicion": "DC",
-     "dorsal": 7,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 8.2,
-      "comparacion": 8.9,
-      "titulos": 9.8
-     },
-     "justificacion": "Cerró la semifinal contra Alemania con un golazo."
-    },
-    {
-     "id": "alberto-gilardino",
-     "nombre": "Alberto Gilardino",
-     "posicion": "DC",
-     "dorsal": 11,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 8.1,
-      "importancia": 8,
-      "comparacion": 8.3,
-      "titulos": 9.4
-     },
-     "justificacion": "Gol a Estados Unidos y pase del 0-2 en Dortmund."
-    },
-    {
-     "id": "daniele-de-rossi",
-     "nombre": "Daniele De Rossi",
-     "nombreCampo": "De Rossi",
-     "posicion": "MC",
-     "dorsal": 4,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 7.7,
-      "importancia": 7.5,
-      "comparacion": 8.3,
-      "titulos": 9.5
-     },
-     "justificacion": "Expulsado al principio, volvió en la final y marcó su penalti."
-    },
-    {
-     "id": "vincenzo-iaquinta",
-     "nombre": "Vincenzo Iaquinta",
-     "nombreCampo": "Iaquinta",
-     "posicion": "DC",
-     "dorsal": 15,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 7.7,
-      "importancia": 7.5,
-      "comparacion": 7.7,
-      "titulos": 9.3
-     },
-     "justificacion": "Gol a Ghana en el debut."
-    },
-    {
-     "id": "alessandro-nesta",
-     "nombre": "Alessandro Nesta",
-     "posicion": "DFC",
-     "dorsal": 13,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 7.8,
-      "comparacion": 9.5,
-      "titulos": 9.4
-     },
-     "justificacion": "Una lesión lo apartó en el tercer partido."
-    },
-    {
-     "id": "filippo-inzaghi",
-     "nombre": "Filippo Inzaghi",
-     "posicion": "DC",
-     "dorsal": 18,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.1,
-      "comparacion": 8.3,
-      "titulos": 9.3
-     },
-     "justificacion": "Un partido y un gol, a la República Checa."
-    },
-    {
-     "id": "andrea-barzagli",
-     "nombre": "Andrea Barzagli",
-     "nombreCampo": "Barzagli",
-     "posicion": "DFC",
-     "dorsal": 6,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.2,
-      "comparacion": 7.9,
-      "titulos": 9.2
-     },
-     "justificacion": "Cumplió contra Australia y Ucrania."
-    },
-    {
-     "id": "massimo-oddo",
-     "nombre": "Massimo Oddo",
-     "posicion": "LD",
-     "dorsal": 22,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.6,
-      "comparacion": 7.7,
-      "titulos": 9.1
-     },
-     "justificacion": "Suplente en el lateral derecho."
-    },
-    {
-     "id": "cristian-zaccardo",
-     "nombre": "Cristian Zaccardo",
-     "nombreCampo": "Zaccardo",
-     "posicion": "LD",
-     "dorsal": 2,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 6.8,
-      "importancia": 6.6,
-      "comparacion": 7.2,
-      "titulos": 9
-     },
-     "justificacion": "Titular al principio del torneo."
-    },
-    {
-     "id": "angelo-peruzzi",
-     "nombre": "Angelo Peruzzi",
-     "nombreCampo": "Peruzzi",
-     "posicion": "POR",
-     "dorsal": 12,
-     "nacionalidad": "Italia",
-     "valoracion": {
-      "rendimiento": 7.3,
-      "importancia": 6.3,
-      "comparacion": 7.9,
-      "titulos": 9
-     },
-     "justificacion": "Suplente de lujo de Buffon."
-    }
-   ]
-  },
-  {
-   "id": "espana-2010",
-   "tipo": "seleccion",
-   "club": "España",
-   "nombreCorto": "España",
-   "siglas": "ESP",
+   "id": "barcelona-2026-27",
+   "club": "FC Barcelona",
+   "nombreCorto": "Barcelona",
+   "siglas": "FCB",
    "pais": "España",
    "colores": [
-    "#c60b1e",
-    "#ffc400",
-    "#0b2a5b"
-   ],
-   "patron": "liso",
-   "temporada": "2010",
-   "entrenador": "Vicente del Bosque",
-   "formacion": "4-2-3-1",
-   "titulos": [
-    "Copa del Mundo"
-   ],
-   "verificacion": {
-    "estado": "verificado",
-    "fuentes": [
-     {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_final"
-     }
-    ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
-   },
-   "once": [
-    "iker-casillas",
-    "sergio-ramos",
-    "gerard-pique",
-    "carles-puyol",
-    "joan-capdevila",
-    "sergio-busquets",
-    "xabi-alonso",
-    "pedro",
-    "xavi",
-    "andres-iniesta",
-    "david-villa"
-   ],
-   "plantilla": [
-    {
-     "id": "iker-casillas",
-     "nombre": "Iker Casillas",
-     "posicion": "POR",
-     "dorsal": 1,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.7,
-      "importancia": 9.8,
-      "comparacion": 9.7,
-      "titulos": 10
-     },
-     "justificacion": "Guante de Oro y la parada a Robben que valió un Mundial."
-    },
-    {
-     "id": "sergio-ramos",
-     "nombre": "Sergio Ramos",
-     "posicion": "LD",
-     "dorsal": 15,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 8.9,
-      "comparacion": 9.3,
-      "titulos": 9.7
-     },
-     "justificacion": "Un puñal por la derecha en los siete partidos."
-    },
-    {
-     "id": "gerard-pique",
-     "nombre": "Gerard Piqué",
-     "posicion": "DFC",
-     "dorsal": 3,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.2,
-      "comparacion": 9.2,
-      "titulos": 9.7
-     },
-     "justificacion": "Ni un gol encajado en las eliminatorias."
-    },
-    {
-     "id": "carles-puyol",
-     "nombre": "Carles Puyol",
-     "posicion": "DFC",
-     "dorsal": 5,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.4,
-      "importancia": 9.5,
-      "comparacion": 9.4,
-      "titulos": 9.9
-     },
-     "justificacion": "Su cabezazo a Alemania metió a España en la final."
-    },
-    {
-     "id": "joan-capdevila",
-     "nombre": "Joan Capdevila",
-     "nombreCampo": "Capdevila",
-     "posicion": "LI",
-     "dorsal": 11,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 8.4,
-      "comparacion": 8.2,
-      "titulos": 9.5
-     },
-     "justificacion": "El titular más discreto y uno de los más regulares."
-    },
-    {
-     "id": "sergio-busquets",
-     "nombre": "Sergio Busquets",
-     "posicion": "MC",
-     "dorsal": 16,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.2,
-      "comparacion": 9.1,
-      "titulos": 9.7
-     },
-     "justificacion": "Siempre bien colocado, con solo 21 años."
-    },
-    {
-     "id": "xabi-alonso",
-     "nombre": "Xabi Alonso",
-     "posicion": "MC",
-     "dorsal": 14,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.2,
-      "comparacion": 9.3,
-      "titulos": 9.7
-     },
-     "justificacion": "Pase largo y equilibrio, aguantó una patada tremenda en la final."
-    },
-    {
-     "id": "pedro",
-     "nombre": "Pedro Rodríguez",
-     "nombreCampo": "Pedro",
-     "posicion": "ED",
-     "dorsal": 18,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 8.5,
-      "importancia": 8.2,
-      "comparacion": 8.5,
-      "titulos": 9.5
-     },
-     "justificacion": "Se ganó el puesto en la semifinal y la final."
-    },
-    {
-     "id": "xavi",
-     "nombre": "Xavi",
-     "posicion": "MCO",
-     "dorsal": 8,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.8,
-      "importancia": 10,
-      "comparacion": 10,
-      "titulos": 10
-     },
-     "justificacion": "El dueño del balón durante todo el torneo."
-    },
-    {
-     "id": "andres-iniesta",
-     "nombre": "Andrés Iniesta",
-     "posicion": "EI",
-     "dorsal": 6,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.8,
-      "importancia": 9.9,
-      "comparacion": 9.8,
-      "titulos": 10
-     },
-     "justificacion": "El gol del minuto 116 que hizo campeona a España."
-    },
-    {
-     "id": "david-villa",
-     "nombre": "David Villa",
-     "posicion": "DC",
-     "dorsal": 7,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.7,
-      "importancia": 9.7,
-      "comparacion": 9.5,
-      "titulos": 9.9
-     },
-     "justificacion": "Cinco goles, decisivos ante Portugal y Paraguay."
-    },
-    {
-     "id": "cesc-fabregas",
-     "nombre": "Cesc Fàbregas",
-     "nombreCampo": "Cesc",
-     "posicion": "MC",
-     "dorsal": 10,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 8.5,
-      "importancia": 8.2,
-      "comparacion": 9,
-      "titulos": 9.7
-     },
-     "justificacion": "Salió en la final y dio el pase del gol."
-    },
-    {
-     "id": "fernando-torres",
-     "nombre": "Fernando Torres",
-     "nombreCampo": "F. Torres",
-     "posicion": "DC",
-     "dorsal": 9,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.3,
-      "importancia": 7.4,
-      "comparacion": 8.8,
-      "titulos": 9.4
-     },
-     "justificacion": "Llegó justo de forma tras una lesión."
-    },
-    {
-     "id": "jesus-navas",
-     "nombre": "Jesús Navas",
-     "nombreCampo": "J. Navas",
-     "posicion": "ED",
-     "dorsal": 22,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 8,
-      "importancia": 7.8,
-      "comparacion": 8.2,
-      "titulos": 9.5
-     },
-     "justificacion": "Revulsivo: la jugada del gol empezó en sus pies."
-    },
-    {
-     "id": "david-silva",
-     "nombre": "David Silva",
-     "nombreCampo": "Silva",
-     "posicion": "MCO",
-     "dorsal": 21,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.2,
-      "comparacion": 8.7,
-      "titulos": 9.3
-     },
-     "justificacion": "Titular en el debut y con pocos minutos después."
-    },
-    {
-     "id": "fernando-llorente",
-     "nombre": "Fernando Llorente",
-     "nombreCampo": "Llorente",
-     "posicion": "DC",
-     "dorsal": 19,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.7,
-      "importancia": 7.2,
-      "comparacion": 8,
-      "titulos": 9.2
-     },
-     "justificacion": "Cambió el partido de octavos contra Portugal."
-    },
-    {
-     "id": "carlos-marchena",
-     "nombre": "Carlos Marchena",
-     "nombreCampo": "Marchena",
-     "posicion": "DFC",
-     "dorsal": 4,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.4,
-      "importancia": 7.1,
-      "comparacion": 7.8,
-      "titulos": 9.1
-     },
-     "justificacion": "Veterano que ayudó a cerrar partidos."
-    },
-    {
-     "id": "juan-mata",
-     "nombre": "Juan Mata",
-     "nombreCampo": "Mata",
-     "posicion": "MCO",
-     "dorsal": 13,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 6.9,
-      "importancia": 6.5,
-      "comparacion": 8.1,
-      "titulos": 9
-     },
-     "justificacion": "Un rato contra Honduras en su primer gran torneo."
-    },
-    {
-     "id": "alvaro-arbeloa",
-     "nombre": "Álvaro Arbeloa",
-     "posicion": "LD",
-     "dorsal": 17,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.1,
-      "importancia": 6.8,
-      "comparacion": 7.6,
-      "titulos": 9
-     },
-     "justificacion": "Suplente de Ramos."
-    },
-    {
-     "id": "victor-valdes",
-     "nombre": "Víctor Valdés",
-     "posicion": "POR",
-     "dorsal": 12,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.2,
-      "importancia": 6.1,
-      "comparacion": 8.7,
-      "titulos": 9
-     },
-     "justificacion": "Sin minutos, pero en un gran momento con el Barcelona."
-    },
-    {
-     "id": "pepe-reina",
-     "nombre": "Pepe Reina",
-     "nombreCampo": "Reina",
-     "posicion": "POR",
-     "dorsal": 23,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.1,
-      "importancia": 6.4,
-      "comparacion": 8.5,
-      "titulos": 9
-     },
-     "justificacion": "Sin minutos y pieza clave del vestuario."
-    }
-   ]
-  },
-  {
-   "id": "espana-2012",
-   "tipo": "seleccion",
-   "club": "España",
-   "nombreCorto": "España",
-   "siglas": "ESP",
-   "pais": "España",
-   "colores": [
-    "#c60b1e",
-    "#ffc400",
-    "#0b2a5b"
-   ],
-   "patron": "liso",
-   "temporada": "2012",
-   "entrenador": "Vicente del Bosque",
-   "formacion": "4-3-3",
-   "titulos": [
-    "Eurocopa"
-   ],
-   "verificacion": {
-    "estado": "verificado",
-    "fuentes": [
-     {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2012_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2012_final"
-     }
-    ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
-   },
-   "once": [
-    "iker-casillas",
-    "alvaro-arbeloa",
-    "gerard-pique",
-    "sergio-ramos",
-    "jordi-alba",
-    "xavi",
-    "sergio-busquets",
-    "xabi-alonso",
-    "david-silva",
-    "cesc-fabregas",
-    "andres-iniesta"
-   ],
-   "plantilla": [
-    {
-     "id": "iker-casillas",
-     "nombre": "Iker Casillas",
-     "posicion": "POR",
-     "dorsal": 1,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.6,
-      "importancia": 9.6,
-      "comparacion": 9.7,
-      "titulos": 9.8
-     },
-     "justificacion": "Un solo gol encajado en toda la Eurocopa."
-    },
-    {
-     "id": "alvaro-arbeloa",
-     "nombre": "Álvaro Arbeloa",
-     "posicion": "LD",
-     "dorsal": 17,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 8.1,
-      "importancia": 8,
-      "comparacion": 7.8,
-      "titulos": 9.3
-     },
-     "justificacion": "Lateral prudente que equilibraba al equipo."
-    },
-    {
-     "id": "gerard-pique",
-     "nombre": "Gerard Piqué",
-     "posicion": "DFC",
-     "dorsal": 3,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 9.1,
-      "comparacion": 9.1,
-      "titulos": 9.6
-     },
-     "justificacion": "Seguridad en los seis partidos."
-    },
-    {
-     "id": "sergio-ramos",
-     "nombre": "Sergio Ramos",
-     "posicion": "DFC",
-     "dorsal": 15,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.5,
-      "importancia": 9.4,
-      "comparacion": 9.4,
-      "titulos": 9.7
-     },
-     "justificacion": "De central fue un muro, marcó a lo Panenka a Portugal."
-    },
-    {
-     "id": "jordi-alba",
-     "nombre": "Jordi Alba",
-     "posicion": "LI",
-     "dorsal": 18,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 8.9,
-      "comparacion": 9,
-      "titulos": 9.7
-     },
-     "justificacion": "Una revelación, con un golazo a la carrera en la final."
-    },
-    {
-     "id": "xavi",
-     "nombre": "Xavi",
-     "posicion": "MC",
-     "dorsal": 8,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.4,
-      "importancia": 9.6,
-      "comparacion": 9.8,
-      "titulos": 9.8
-     },
-     "justificacion": "Dos asistencias en la final contra Italia."
-    },
-    {
-     "id": "sergio-busquets",
-     "nombre": "Sergio Busquets",
-     "posicion": "MCD",
-     "dorsal": 16,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.3,
-      "comparacion": 9.4,
-      "titulos": 9.6
-     },
-     "justificacion": "El orden de un equipo que no soltaba el balón."
-    },
-    {
-     "id": "xabi-alonso",
-     "nombre": "Xabi Alonso",
-     "posicion": "MC",
-     "dorsal": 14,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.2,
-      "comparacion": 9.3,
-      "titulos": 9.6
-     },
-     "justificacion": "Doblete a Francia el día de sus 100 partidos."
-    },
-    {
-     "id": "david-silva",
-     "nombre": "David Silva",
-     "nombreCampo": "Silva",
-     "posicion": "ED",
-     "dorsal": 21,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.2,
-      "comparacion": 9.1,
-      "titulos": 9.8
-     },
-     "justificacion": "Abrió la final de cabeza y repartió asistencias."
-    },
-    {
-     "id": "cesc-fabregas",
-     "nombre": "Cesc Fàbregas",
-     "nombreCampo": "Cesc",
-     "posicion": "DC",
-     "dorsal": 10,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9,
-      "importancia": 9,
-      "comparacion": 9,
-      "titulos": 9.7
-     },
-     "justificacion": "Delantero sin serlo: gol a Italia y penalti decisivo ante Portugal."
-    },
-    {
-     "id": "andres-iniesta",
-     "nombre": "Andrés Iniesta",
-     "posicion": "EI",
-     "dorsal": 6,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.9,
-      "importancia": 9.9,
-      "comparacion": 10,
-      "titulos": 10
-     },
-     "justificacion": "Mejor jugador de la Eurocopa."
-    },
-    {
-     "id": "fernando-torres",
-     "nombre": "Fernando Torres",
-     "nombreCampo": "F. Torres",
-     "posicion": "DC",
-     "dorsal": 9,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 8.2,
-      "comparacion": 8.5,
-      "titulos": 9.7
-     },
-     "justificacion": "Bota de Oro con tres goles y uno en la final."
-    },
-    {
-     "id": "jesus-navas",
-     "nombre": "Jesús Navas",
-     "nombreCampo": "J. Navas",
-     "posicion": "ED",
-     "dorsal": 22,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.9,
-      "importancia": 7.6,
-      "comparacion": 8,
-      "titulos": 9.3
-     },
-     "justificacion": "Gol a Croacia para asegurar el primer puesto."
-    },
-    {
-     "id": "pedro",
-     "nombre": "Pedro Rodríguez",
-     "nombreCampo": "Pedro",
-     "posicion": "ED",
-     "dorsal": 7,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.8,
-      "importancia": 7.4,
-      "comparacion": 8.4,
-      "titulos": 9.2
-     },
-     "justificacion": "Aire fresco en la prórroga de la semifinal."
-    },
-    {
-     "id": "juan-mata",
-     "nombre": "Juan Mata",
-     "nombreCampo": "Mata",
-     "posicion": "MCO",
-     "dorsal": 13,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.8,
-      "importancia": 7.3,
-      "comparacion": 8.7,
-      "titulos": 9.6
-     },
-     "justificacion": "Salió al final de la final y marcó el cuarto."
-    },
-    {
-     "id": "santi-cazorla",
-     "nombre": "Santi Cazorla",
-     "nombreCampo": "Cazorla",
-     "posicion": "MCO",
-     "dorsal": 20,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.4,
-      "importancia": 7,
-      "comparacion": 8.5,
-      "titulos": 9.2
-     },
-     "justificacion": "Calidad en los minutos finales."
-    },
-    {
-     "id": "alvaro-negredo",
-     "nombre": "Álvaro Negredo",
-     "nombreCampo": "Negredo",
-     "posicion": "DC",
-     "dorsal": 11,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 6.9,
-      "importancia": 6.7,
-      "comparacion": 7.8,
-      "titulos": 9
-     },
-     "justificacion": "Titular por sorpresa en la semifinal."
-    },
-    {
-     "id": "raul-albiol",
-     "nombre": "Raúl Albiol",
-     "nombreCampo": "Albiol",
-     "posicion": "DFC",
-     "dorsal": 2,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 6.9,
-      "importancia": 6.4,
-      "comparacion": 7.7,
-      "titulos": 9
-     },
-     "justificacion": "Central suplente."
-    },
-    {
-     "id": "javi-martinez",
-     "nombre": "Javi Martínez",
-     "posicion": "MC",
-     "dorsal": 4,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.6,
-      "comparacion": 8.2,
-      "titulos": 9
-     },
-     "justificacion": "Alternativa en el centro, con pocos minutos."
-    },
-    {
-     "id": "fernando-llorente",
-     "nombre": "Fernando Llorente",
-     "nombreCampo": "Llorente",
-     "posicion": "DC",
-     "dorsal": 19,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 6.8,
-      "importancia": 6.4,
-      "comparacion": 8.2,
-      "titulos": 9
-     },
-     "justificacion": "Gran año en Bilbao, pero sin minutos en el torneo."
-    },
-    {
-     "id": "pepe-reina",
-     "nombre": "Pepe Reina",
-     "nombreCampo": "Reina",
-     "posicion": "POR",
-     "dorsal": 23,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.4,
-      "comparacion": 8.3,
-      "titulos": 8.9
-     },
-     "justificacion": "Tercer gran torneo ganado como suplente de Casillas."
-    }
-   ]
-  },
-  {
-   "id": "alemania-2014",
-   "tipo": "seleccion",
-   "club": "Alemania",
-   "nombreCorto": "Alemania",
-   "siglas": "ALE",
-   "pais": "Alemania",
-   "colores": [
-    "#ffffff",
-    "#15151a",
-    "#d7263d"
-   ],
-   "patron": "liso",
-   "temporada": "2014",
-   "entrenador": "Joachim Löw",
-   "formacion": "4-3-3",
-   "titulos": [
-    "Copa del Mundo"
-   ],
-   "verificacion": {
-    "estado": "verificado",
-    "fuentes": [
-     {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final"
-     }
-    ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
-   },
-   "once": [
-    "manuel-neuer",
-    "philipp-lahm",
-    "jerome-boateng",
-    "mats-hummels",
-    "benedikt-howedes",
-    "sami-khedira",
-    "bastian-schweinsteiger",
-    "toni-kroos",
-    "thomas-muller",
-    "miroslav-klose",
-    "mesut-ozil"
-   ],
-   "plantilla": [
-    {
-     "id": "manuel-neuer",
-     "nombre": "Manuel Neuer",
-     "posicion": "POR",
-     "dorsal": 1,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 9.8,
-      "importancia": 9.7,
-      "comparacion": 10,
-      "titulos": 10
-     },
-     "justificacion": "Guante de Oro y portero líbero en el partido contra Argelia."
-    },
-    {
-     "id": "philipp-lahm",
-     "nombre": "Philipp Lahm",
-     "posicion": "LD",
-     "dorsal": 16,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 9.4,
-      "importancia": 9.7,
-      "comparacion": 9.7,
-      "titulos": 9.9
-     },
-     "justificacion": "El capitán, igual de bueno en el centro que en la banda."
-    },
-    {
-     "id": "jerome-boateng",
-     "nombre": "Jérôme Boateng",
-     "posicion": "DFC",
-     "dorsal": 20,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 9.4,
-      "importancia": 9.3,
-      "comparacion": 9.3,
-      "titulos": 9.8
-     },
-     "justificacion": "Su partido en la final fue una exhibición."
-    },
-    {
-     "id": "mats-hummels",
-     "nombre": "Mats Hummels",
-     "nombreCampo": "Hummels",
-     "posicion": "DFC",
-     "dorsal": 5,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 9.4,
-      "importancia": 9.3,
-      "comparacion": 9.4,
-      "titulos": 9.8
-     },
-     "justificacion": "Dos goles de cabeza, uno para eliminar a Francia."
-    },
-    {
-     "id": "benedikt-howedes",
-     "nombre": "Benedikt Höwedes",
-     "nombreCampo": "Höwedes",
-     "posicion": "LI",
-     "dorsal": 4,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 8.2,
-      "importancia": 8.2,
-      "comparacion": 8,
-      "titulos": 9.4
-     },
-     "justificacion": "Central colocado de lateral que jugó todos los minutos."
-    },
-    {
-     "id": "sami-khedira",
-     "nombre": "Sami Khedira",
-     "posicion": "MC",
-     "dorsal": 6,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 8.7,
-      "importancia": 8.6,
-      "comparacion": 8.9,
-      "titulos": 9.5
-     },
-     "justificacion": "Llegó tras una lesión grave y arrasó en el 1-7."
-    },
-    {
-     "id": "bastian-schweinsteiger",
-     "nombre": "Bastian Schweinsteiger",
-     "nombreCampo": "Schweinsteiger",
-     "posicion": "MCD",
-     "dorsal": 7,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 9.4,
-      "importancia": 9.6,
-      "comparacion": 9.4,
-      "titulos": 9.8
-     },
-     "justificacion": "Acabó la final con la cara ensangrentada y sin rendirse."
-    },
-    {
-     "id": "toni-kroos",
-     "nombre": "Toni Kroos",
-     "posicion": "MC",
-     "dorsal": 18,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 9.6,
-      "importancia": 9.5,
-      "comparacion": 9.6,
-      "titulos": 9.9
-     },
-     "justificacion": "Dos goles en dos minutos a Brasil y mando absoluto."
-    },
-    {
-     "id": "thomas-muller",
-     "nombre": "Thomas Müller",
-     "posicion": "ED",
-     "dorsal": 13,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 9.6,
-      "importancia": 9.6,
-      "comparacion": 9.4,
-      "titulos": 9.9
-     },
-     "justificacion": "Cinco goles, con triplete a Portugal en el debut."
-    },
-    {
-     "id": "miroslav-klose",
-     "nombre": "Miroslav Klose",
-     "nombreCampo": "Klose",
-     "posicion": "DC",
-     "dorsal": 11,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 8.8,
-      "importancia": 8.9,
-      "comparacion": 8.8,
-      "titulos": 9.9
-     },
-     "justificacion": "Se convirtió en el máximo goleador de la historia de los Mundiales."
-    },
-    {
-     "id": "mesut-ozil",
-     "nombre": "Mesut Özil",
-     "nombreCampo": "Özil",
-     "posicion": "EI",
-     "dorsal": 8,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 8.8,
-      "importancia": 8.8,
-      "comparacion": 9.3,
-      "titulos": 9.6
-     },
-     "justificacion": "Pase fino y gol a Argelia en la prórroga."
-    },
-    {
-     "id": "mario-gotze",
-     "nombre": "Mario Götze",
-     "nombreCampo": "Götze",
-     "posicion": "MCO",
-     "dorsal": 19,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 8.3,
-      "importancia": 8.4,
-      "comparacion": 8.7,
-      "titulos": 10
-     },
-     "justificacion": "El gol que ganó la final, en el minuto 113."
-    },
-    {
-     "id": "andre-schurrle",
-     "nombre": "André Schürrle",
-     "nombreCampo": "Schürrle",
-     "posicion": "EI",
-     "dorsal": 9,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 8.7,
-      "importancia": 8.5,
-      "comparacion": 8.4,
-      "titulos": 9.7
-     },
-     "justificacion": "Tres goles desde el banquillo y el centro del gol de la final."
-    },
-    {
-     "id": "per-mertesacker",
-     "nombre": "Per Mertesacker",
-     "nombreCampo": "Mertesacker",
-     "posicion": "DFC",
-     "dorsal": 17,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 8,
-      "importancia": 7.9,
-      "comparacion": 8.4,
-      "titulos": 9.4
-     },
-     "justificacion": "Titular hasta los octavos de final."
-    },
-    {
-     "id": "christoph-kramer",
-     "nombre": "Christoph Kramer",
-     "nombreCampo": "Kramer",
-     "posicion": "MC",
-     "dorsal": 23,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.8,
-      "comparacion": 7.4,
-      "titulos": 9.2
-     },
-     "justificacion": "Titular por sorpresa en la final, hasta que un golpe lo dejó aturdido."
-    },
-    {
-     "id": "lukas-podolski",
-     "nombre": "Lukas Podolski",
-     "nombreCampo": "Podolski",
-     "posicion": "EI",
-     "dorsal": 10,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.9,
-      "comparacion": 8.1,
-      "titulos": 9.2
-     },
-     "justificacion": "Pocos minutos y mucho ánimo."
-    },
-    {
-     "id": "shkodran-mustafi",
-     "nombre": "Shkodran Mustafi",
-     "nombreCampo": "Mustafi",
-     "posicion": "DFC",
-     "dorsal": 21,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 6.9,
-      "importancia": 6.7,
-      "comparacion": 7.2,
-      "titulos": 9
-     },
-     "justificacion": "Jugó de lateral hasta lesionarse en octavos."
-    },
-    {
-     "id": "julian-draxler",
-     "nombre": "Julian Draxler",
-     "nombreCampo": "Draxler",
-     "posicion": "MCO",
-     "dorsal": 14,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 6.8,
-      "importancia": 6.4,
-      "comparacion": 7.8,
-      "titulos": 9
-     },
-     "justificacion": "Unos minutos en la semifinal con 20 años."
-    },
-    {
-     "id": "kevin-grosskreutz",
-     "nombre": "Kevin Großkreutz",
-     "nombreCampo": "Großkreutz",
-     "posicion": "LD",
-     "dorsal": 2,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 6.6,
-      "importancia": 6.2,
-      "comparacion": 7.3,
-      "titulos": 8.9
-     },
-     "justificacion": "No llegó a jugar."
-    },
-    {
-     "id": "matthias-ginter",
-     "nombre": "Matthias Ginter",
-     "nombreCampo": "Ginter",
-     "posicion": "DFC",
-     "dorsal": 3,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 6.5,
-      "importancia": 6.1,
-      "comparacion": 7,
-      "titulos": 8.9
-     },
-     "justificacion": "El más joven de la defensa, sin minutos."
-    },
-    {
-     "id": "roman-weidenfeller",
-     "nombre": "Roman Weidenfeller",
-     "nombreCampo": "Weidenfeller",
-     "posicion": "POR",
-     "dorsal": 22,
-     "nacionalidad": "Alemania",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.2,
-      "comparacion": 8.1,
-      "titulos": 8.9
-     },
-     "justificacion": "Suplente de Neuer."
-    }
-   ]
-  },
-  {
-   "id": "francia-2018",
-   "tipo": "seleccion",
-   "club": "Francia",
-   "nombreCorto": "Francia",
-   "siglas": "FRA",
-   "pais": "Francia",
-   "colores": [
-    "#1f3a93",
-    "#ffffff",
-    "#d7263d"
-   ],
-   "patron": "liso",
-   "temporada": "2018",
-   "entrenador": "Didier Deschamps",
-   "formacion": "4-2-3-1",
-   "titulos": [
-    "Copa del Mundo"
-   ],
-   "verificacion": {
-    "estado": "verificado",
-    "fuentes": [
-     {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_final"
-     }
-    ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
-   },
-   "once": [
-    "hugo-lloris",
-    "benjamin-pavard",
-    "raphael-varane",
-    "samuel-umtiti",
-    "lucas-hernandez",
-    "paul-pogba",
-    "ngolo-kante",
-    "kylian-mbappe",
-    "antoine-griezmann",
-    "blaise-matuidi",
-    "olivier-giroud"
-   ],
-   "plantilla": [
-    {
-     "id": "hugo-lloris",
-     "nombre": "Hugo Lloris",
-     "nombreCampo": "Lloris",
-     "posicion": "POR",
-     "dorsal": 1,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9,
-      "importancia": 9.2,
-      "comparacion": 9.1,
-      "titulos": 9.6
-     },
-     "justificacion": "El capitán, con una parada enorme ante Uruguay."
-    },
-    {
-     "id": "benjamin-pavard",
-     "nombre": "Benjamin Pavard",
-     "posicion": "LD",
-     "dorsal": 2,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.7,
-      "importancia": 8.4,
-      "comparacion": 8.3,
-      "titulos": 9.6
-     },
-     "justificacion": "Su volea a Argentina fue el gol del torneo."
-    },
-    {
-     "id": "raphael-varane",
-     "nombre": "Raphaël Varane",
-     "posicion": "DFC",
-     "dorsal": 4,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.6,
-      "importancia": 9.5,
-      "comparacion": 9.6,
-      "titulos": 9.9
-     },
-     "justificacion": "Impecable atrás y con gol en cuartos, ese año ganó también la Champions."
-    },
-    {
-     "id": "samuel-umtiti",
-     "nombre": "Samuel Umtiti",
-     "nombreCampo": "Umtiti",
-     "posicion": "DFC",
-     "dorsal": 5,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9,
-      "importancia": 8.9,
-      "comparacion": 9,
-      "titulos": 9.7
-     },
-     "justificacion": "Su cabezazo a Bélgica llevó a Francia a la final."
-    },
-    {
-     "id": "lucas-hernandez",
-     "nombre": "Lucas Hernández",
-     "posicion": "LI",
-     "dorsal": 21,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.8,
-      "importancia": 8.6,
-      "comparacion": 8.5,
-      "titulos": 9.6
-     },
-     "justificacion": "Un lateral agotador para cualquier rival."
-    },
-    {
-     "id": "paul-pogba",
-     "nombre": "Paul Pogba",
-     "nombreCampo": "Pogba",
-     "posicion": "MC",
-     "dorsal": 6,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.4,
-      "comparacion": 9.4,
-      "titulos": 9.8
-     },
-     "justificacion": "Líder del vestuario y gol en la final."
-    },
-    {
-     "id": "ngolo-kante",
-     "nombre": "N'Golo Kanté",
-     "nombreCampo": "Kanté",
-     "posicion": "MC",
-     "dorsal": 13,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.5,
-      "importancia": 9.5,
-      "comparacion": 9.7,
-      "titulos": 9.7
-     },
-     "justificacion": "Estaba en todas partes."
-    },
-    {
-     "id": "kylian-mbappe",
-     "nombre": "Kylian Mbappé",
-     "nombreCampo": "Mbappé",
-     "posicion": "ED",
-     "dorsal": 10,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.7,
-      "importancia": 9.6,
-      "comparacion": 9.6,
-      "titulos": 10
-     },
-     "justificacion": "Cuatro goles con 19 años, uno de ellos en la final."
-    },
-    {
-     "id": "antoine-griezmann",
-     "nombre": "Antoine Griezmann",
-     "nombreCampo": "Griezmann",
-     "posicion": "MCO",
-     "dorsal": 7,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 9.6,
-      "importancia": 9.7,
-      "comparacion": 9.5,
-      "titulos": 9.9
-     },
-     "justificacion": "Cuatro goles y el cerebro del ataque campeón."
-    },
-    {
-     "id": "blaise-matuidi",
-     "nombre": "Blaise Matuidi",
-     "nombreCampo": "Matuidi",
-     "posicion": "MI",
-     "dorsal": 14,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 8.5,
-      "comparacion": 8.5,
-      "titulos": 9.5
-     },
-     "justificacion": "Centrocampista en la banda para equilibrar al equipo."
-    },
-    {
-     "id": "olivier-giroud",
-     "nombre": "Olivier Giroud",
-     "nombreCampo": "Giroud",
-     "posicion": "DC",
-     "dorsal": 9,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 8.1,
-      "importancia": 8.5,
-      "comparacion": 8.4,
-      "titulos": 9.5
-     },
-     "justificacion": "No marcó, pero abrió espacios para todos."
-    },
-    {
-     "id": "ousmane-dembele",
-     "nombre": "Ousmane Dembélé",
-     "nombreCampo": "Dembélé",
-     "posicion": "EI",
-     "dorsal": 11,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.3,
-      "importancia": 7,
-      "comparacion": 8.1,
-      "titulos": 9.2
-     },
-     "justificacion": "Empezó de titular y acabó de suplente."
-    },
-    {
-     "id": "corentin-tolisso",
-     "nombre": "Corentin Tolisso",
-     "posicion": "MC",
-     "dorsal": 12,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.4,
-      "comparacion": 7.9,
-      "titulos": 9.2
-     },
-     "justificacion": "Útil cuando faltó Matuidi."
-    },
-    {
-     "id": "nabil-fekir",
-     "nombre": "Nabil Fekir",
-     "nombreCampo": "Fekir",
-     "posicion": "MCO",
-     "dorsal": 18,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.2,
-      "importancia": 6.9,
-      "comparacion": 8.2,
-      "titulos": 9.2
-     },
-     "justificacion": "Entró en casi todos los partidos, también en la final."
-    },
-    {
-     "id": "steven-nzonzi",
-     "nombre": "Steven Nzonzi",
-     "nombreCampo": "Nzonzi",
-     "posicion": "MCD",
-     "dorsal": 15,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.3,
-      "comparacion": 7.9,
-      "titulos": 9.3
-     },
-     "justificacion": "Entró en la final por Kanté y puso orden."
-    },
-    {
-     "id": "thomas-lemar",
-     "nombre": "Thomas Lemar",
-     "nombreCampo": "Lemar",
-     "posicion": "EI",
-     "dorsal": 8,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 6.9,
-      "importancia": 6.5,
-      "comparacion": 7.8,
-      "titulos": 9
-     },
-     "justificacion": "Jugó contra Dinamarca."
-    },
-    {
-     "id": "presnel-kimpembe",
-     "nombre": "Presnel Kimpembe",
-     "nombreCampo": "Kimpembe",
-     "posicion": "DFC",
-     "dorsal": 3,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7.1,
-      "importancia": 6.7,
-      "comparacion": 7.8,
-      "titulos": 9
-     },
-     "justificacion": "Titular contra Dinamarca."
-    },
-    {
-     "id": "djibril-sidibe",
-     "nombre": "Djibril Sidibé",
-     "nombreCampo": "Sidibé",
-     "posicion": "LD",
-     "dorsal": 19,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 6.8,
-      "importancia": 6.5,
-      "comparacion": 7.5,
-      "titulos": 9
-     },
-     "justificacion": "Una lesión le hizo perder el puesto."
-    },
-    {
-     "id": "florian-thauvin",
-     "nombre": "Florian Thauvin",
-     "nombreCampo": "Thauvin",
-     "posicion": "ED",
-     "dorsal": 20,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 6.7,
-      "importancia": 6.2,
-      "comparacion": 8.1,
-      "titulos": 9
-     },
-     "justificacion": "Un gran año en Marsella y apenas unos minutos en Rusia."
-    },
-    {
-     "id": "steve-mandanda",
-     "nombre": "Steve Mandanda",
-     "nombreCampo": "Mandanda",
-     "posicion": "POR",
-     "dorsal": 16,
-     "nacionalidad": "Francia",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.4,
-      "comparacion": 7.7,
-      "titulos": 9
-     },
-     "justificacion": "Debutó en un Mundial con 33 años."
-    }
-   ]
-  },
-  {
-   "id": "argentina-2022",
-   "tipo": "seleccion",
-   "club": "Argentina",
-   "nombreCorto": "Argentina",
-   "siglas": "ARG",
-   "pais": "Argentina",
-   "colores": [
-    "#75aadb",
-    "#ffffff",
-    "#f6b40e"
+    "#a50044",
+    "#004d98",
+    "#edbb00"
    ],
    "patron": "rayas",
-   "temporada": "2022",
-   "entrenador": "Lionel Scaloni",
-   "formacion": "4-3-3",
-   "titulos": [
-    "Copa del Mundo",
-    "Finalissima"
+   "alias": [
+    "Barça"
    ],
+   "temporada": "2026-27",
+   "entrenador": "Hansi Flick",
+   "formacion": "4-2-3-1",
+   "titulos": [],
    "verificacion": {
     "estado": "verificado",
     "fuentes": [
      {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final"
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Barcelona_season"
      }
     ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. La Liga: 1.º con 51 puntos de 54. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
    },
    "once": [
-    "emiliano-martinez",
-    "nahuel-molina",
-    "cristian-romero",
-    "nicolas-otamendi",
-    "nicolas-tagliafico",
-    "rodrigo-de-paul",
-    "enzo-fernandez",
-    "alexis-mac-allister",
-    "lionel-messi",
-    "julian-alvarez",
-    "angel-di-maria"
+    "joan-garcia",
+    "jules-kounde",
+    "pau-cubarsi",
+    "eric-garcia",
+    "joao-cancelo",
+    "pedri",
+    "rodri",
+    "lamine-yamal",
+    "fermin-lopez",
+    "anthony-gordon",
+    "raphinha"
    ],
    "plantilla": [
     {
-     "id": "emiliano-martinez",
-     "nombre": "Emiliano Martínez",
-     "nombreCampo": "Dibu Martínez",
-     "posicion": "POR",
-     "dorsal": 23,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 9.5,
-      "importancia": 9.7,
-      "comparacion": 9.4,
-      "titulos": 10
-     },
-     "justificacion": "Héroe en dos tandas y la parada a Kolo Muani en el último minuto."
-    },
-    {
-     "id": "nahuel-molina",
-     "nombre": "Nahuel Molina",
-     "nombreCampo": "Molina",
-     "posicion": "LD",
-     "dorsal": 26,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 8.2,
-      "comparacion": 8.2,
-      "titulos": 9.5
-     },
-     "justificacion": "Gol a los Países Bajos tras un pase imposible de Messi."
-    },
-    {
-     "id": "cristian-romero",
-     "nombre": "Cristian Romero",
-     "nombreCampo": "Romero",
-     "posicion": "DFC",
-     "dorsal": 13,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 9,
-      "comparacion": 9.2,
-      "titulos": 9.7
-     },
-     "justificacion": "Agresivo y dominante en la defensa."
-    },
-    {
-     "id": "nicolas-otamendi",
-     "nombre": "Nicolás Otamendi",
-     "nombreCampo": "Otamendi",
-     "posicion": "DFC",
-     "dorsal": 19,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 9.2,
-      "comparacion": 8.9,
-      "titulos": 9.7
-     },
-     "justificacion": "El veterano que jugó todos los minutos."
-    },
-    {
-     "id": "nicolas-tagliafico",
-     "nombre": "Nicolás Tagliafico",
-     "nombreCampo": "Tagliafico",
-     "posicion": "LI",
-     "dorsal": 3,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 8.4,
-      "importancia": 8.3,
-      "comparacion": 8.3,
-      "titulos": 9.5
-     },
-     "justificacion": "Titular en la semifinal y en la final."
-    },
-    {
-     "id": "rodrigo-de-paul",
-     "nombre": "Rodrigo De Paul",
-     "nombreCampo": "De Paul",
-     "posicion": "MC",
-     "dorsal": 7,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 8.8,
-      "importancia": 9.2,
-      "comparacion": 8.7,
-      "titulos": 9.6
-     },
-     "justificacion": "El motor y el guardaespaldas de Messi."
-    },
-    {
-     "id": "enzo-fernandez",
-     "nombre": "Enzo Fernández",
-     "nombreCampo": "Enzo",
-     "posicion": "MCD",
-     "dorsal": 24,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.2,
-      "comparacion": 9.1,
-      "titulos": 9.8
-     },
-     "justificacion": "Mejor jugador joven del torneo, empezó como suplente."
-    },
-    {
-     "id": "alexis-mac-allister",
-     "nombre": "Alexis Mac Allister",
-     "nombreCampo": "Mac Allister",
-     "posicion": "MC",
-     "dorsal": 20,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 9.1,
-      "comparacion": 8.9,
-      "titulos": 9.7
-     },
-     "justificacion": "Gol a Polonia y asistencia en el segundo tanto de la final."
-    },
-    {
-     "id": "lionel-messi",
-     "nombre": "Lionel Messi",
-     "posicion": "ED",
-     "dorsal": 10,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 10,
-      "importancia": 10,
-      "comparacion": 10,
-      "titulos": 10
-     },
-     "justificacion": "Siete goles, dos en la final, y Balón de Oro del Mundial: la copa que le faltaba."
-    },
-    {
-     "id": "julian-alvarez",
-     "nombre": "Julián Álvarez",
-     "posicion": "DC",
-     "dorsal": 9,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.2,
-      "comparacion": 9,
-      "titulos": 9.8
-     },
-     "justificacion": "Cuatro goles, con doblete a Croacia en la semifinal."
-    },
-    {
-     "id": "angel-di-maria",
-     "nombre": "Ángel Di María",
-     "nombreCampo": "Di María",
-     "posicion": "EI",
-     "dorsal": 11,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 8.9,
-      "importancia": 8.9,
-      "comparacion": 9.1,
-      "titulos": 9.9
-     },
-     "justificacion": "Una final para la historia: gol y penalti provocado."
-    },
-    {
-     "id": "lautaro-martinez",
-     "nombre": "Lautaro Martínez",
-     "nombreCampo": "Lautaro",
-     "posicion": "DC",
-     "dorsal": 22,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.7,
-      "comparacion": 8.7,
-      "titulos": 9.4
-     },
-     "justificacion": "Marcó el penalti decisivo contra los Países Bajos."
-    },
-    {
-     "id": "leandro-paredes",
-     "nombre": "Leandro Paredes",
-     "nombreCampo": "Paredes",
-     "posicion": "MCD",
-     "dorsal": 5,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 7.9,
-      "importancia": 7.8,
-      "comparacion": 8.1,
-      "titulos": 9.4
-     },
-     "justificacion": "Aportó pausa y acertó sus dos penaltis en las tandas."
-    },
-    {
-     "id": "marcos-acuna",
-     "nombre": "Marcos Acuña",
-     "nombreCampo": "Acuña",
-     "posicion": "LI",
-     "dorsal": 8,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 8.2,
-      "importancia": 8.1,
-      "comparacion": 8.1,
-      "titulos": 9.4
-     },
-     "justificacion": "Empuje por la izquierda, repartiéndose el puesto con Tagliafico."
-    },
-    {
-     "id": "lisandro-martinez",
-     "nombre": "Lisandro Martínez",
-     "nombreCampo": "Lisandro",
-     "posicion": "DFC",
-     "dorsal": 25,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 8,
-      "importancia": 7.7,
-      "comparacion": 8.7,
-      "titulos": 9.4
-     },
-     "justificacion": "Bloqueo salvador ante Australia y mucha presencia."
-    },
-    {
-     "id": "gonzalo-montiel",
-     "nombre": "Gonzalo Montiel",
-     "nombreCampo": "Montiel",
-     "posicion": "LD",
-     "dorsal": 4,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 7.6,
-      "importancia": 7.6,
-      "comparacion": 7.6,
-      "titulos": 9.9
-     },
-     "justificacion": "El penalti que hizo campeona a Argentina."
-    },
-    {
-     "id": "paulo-dybala",
-     "nombre": "Paulo Dybala",
-     "nombreCampo": "Dybala",
-     "posicion": "MCO",
-     "dorsal": 21,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 7.2,
-      "importancia": 6.9,
-      "comparacion": 8.5,
-      "titulos": 9.4
-     },
-     "justificacion": "Entró en la final para la tanda y no falló."
-    },
-    {
-     "id": "exequiel-palacios",
-     "nombre": "Exequiel Palacios",
-     "nombreCampo": "Palacios",
-     "posicion": "MC",
-     "dorsal": 14,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.7,
-      "comparacion": 7.7,
-      "titulos": 9.1
-     },
-     "justificacion": "Minutos sueltos en el centro del campo."
-    },
-    {
-     "id": "guido-rodriguez",
-     "nombre": "Guido Rodríguez",
-     "nombreCampo": "Guido",
-     "posicion": "MCD",
-     "dorsal": 18,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.7,
-      "comparacion": 7.7,
-      "titulos": 9.1
-     },
-     "justificacion": "Titular contra México."
-    },
-    {
-     "id": "papu-gomez",
-     "nombre": "Papu Gómez",
-     "posicion": "MI",
-     "dorsal": 17,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 7.1,
-      "importancia": 6.9,
-      "comparacion": 7.6,
-      "titulos": 9.1
-     },
-     "justificacion": "Titular en el debut y en octavos."
-    },
-    {
-     "id": "franco-armani",
-     "nombre": "Franco Armani",
-     "nombreCampo": "Armani",
+     "id": "joan-garcia",
+     "nombre": "Joan García",
+     "nombreCampo": "Joan García",
      "posicion": "POR",
      "dorsal": 1,
-     "nacionalidad": "Argentina",
-     "valoracion": {
-      "rendimiento": 6.8,
-      "importancia": 6.1,
-      "comparacion": 7.4,
-      "titulos": 9
-     },
-     "justificacion": "Suplente del Dibu."
-    }
-   ]
-  },
-  {
-   "id": "espana-2026",
-   "tipo": "seleccion",
-   "club": "España",
-   "nombreCorto": "España",
-   "siglas": "ESP",
-   "pais": "España",
-   "colores": [
-    "#c60b1e",
-    "#ffc400",
-    "#0b2a5b"
-   ],
-   "patron": "liso",
-   "temporada": "2026",
-   "entrenador": "Luis de la Fuente",
-   "formacion": "4-2-3-1",
-   "titulos": [
-    "Copa del Mundo"
-   ],
-   "verificacion": {
-    "estado": "verificado",
-    "fuentes": [
-     {
-      "nombre": "Wikipedia, plantillas del torneo",
-      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads"
-     },
-     {
-      "nombre": "Wikipedia, final",
-      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final"
-     }
-    ],
-    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
-   },
-   "once": [
-    "unai-simon",
-    "pedro-porro",
-    "pau-cubarsi",
-    "aymeric-laporte",
-    "marc-cucurella",
-    "rodri",
-    "fabian-ruiz",
-    "lamine-yamal",
-    "dani-olmo",
-    "alex-baena",
-    "mikel-oyarzabal"
-   ],
-   "plantilla": [
-    {
-     "id": "unai-simon",
-     "nombre": "Unai Simón",
-     "posicion": "POR",
-     "dorsal": 23,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.4,
-      "comparacion": 9.1,
-      "titulos": 9.9
+      "rendimiento": 8.7,
+      "importancia": 8.9,
+      "comparacion": 8.6,
+      "titulos": 8.6
      },
-     "justificacion": "Guante de Oro del Mundial."
+     "justificacion": "Portero titular de un equipo que casi siempre gana. Hasta diciembre: 24 partidos."
     },
     {
-     "id": "pedro-porro",
-     "nombre": "Pedro Porro",
-     "nombreCampo": "Porro",
+     "id": "jules-kounde",
+     "nombre": "Jules Koundé",
      "posicion": "LD",
-     "dorsal": 12,
-     "nacionalidad": "España",
+     "dorsal": 23,
+     "nacionalidad": "Francia",
      "valoracion": {
-      "rendimiento": 8.9,
-      "importancia": 8.7,
-      "comparacion": 8.8,
-      "titulos": 9.6
+      "rendimiento": 8.1,
+      "importancia": 8.1,
+      "comparacion": 8.6,
+      "titulos": 8.6
      },
-     "justificacion": "Marcó el segundo gol a Francia en la semifinal."
+     "justificacion": "Lateral fiable, con menos minutos que otros años. Hasta diciembre: 17 partidos y 1 gol."
     },
     {
      "id": "pau-cubarsi",
      "nombre": "Pau Cubarsí",
      "nombreCampo": "Cubarsí",
      "posicion": "DFC",
-     "dorsal": 22,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.3,
-      "comparacion": 9.1,
-      "titulos": 9.9
-     },
-     "justificacion": "Mejor jugador joven del Mundial con solo 19 años."
-    },
-    {
-     "id": "aymeric-laporte",
-     "nombre": "Aymeric Laporte",
-     "posicion": "DFC",
-     "dorsal": 14,
+     "dorsal": 5,
      "nacionalidad": "España",
      "valoracion": {
       "rendimiento": 8.9,
       "importancia": 9,
-      "comparacion": 8.7,
-      "titulos": 9.6
+      "comparacion": 9,
+      "titulos": 8.6
      },
-     "justificacion": "La experiencia y la zurda de la defensa campeona."
+     "justificacion": "El central que ordena la defensa y saca el balón. Hasta diciembre: 19 partidos."
     },
     {
-     "id": "marc-cucurella",
-     "nombre": "Marc Cucurella",
-     "nombreCampo": "Cucurella",
-     "posicion": "LI",
+     "id": "eric-garcia",
+     "nombre": "Eric García",
+     "nombreCampo": "Eric García",
+     "posicion": "DFC",
      "dorsal": 24,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 9,
-      "importancia": 8.9,
-      "comparacion": 9,
-      "titulos": 9.6
+      "rendimiento": 8.5,
+      "importancia": 8.4,
+      "comparacion": 8.3,
+      "titulos": 8.6
      },
-     "justificacion": "Titular fijo e incansable por toda la banda."
+     "justificacion": "Central y comodín, muy regular. Hasta diciembre: 18 partidos y 1 gol."
+    },
+    {
+     "id": "joao-cancelo",
+     "nombre": "João Cancelo",
+     "posicion": "LI",
+     "dorsal": 2,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.4,
+      "comparacion": 8.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Lateral de ataque con ocho asistencias. Hasta diciembre: 21 partidos y 3 goles."
+    },
+    {
+     "id": "pedri",
+     "nombre": "Pedri",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.4,
+      "comparacion": 9.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Marca el ritmo del mejor ataque de Europa. Hasta diciembre: 22 partidos y 1 gol."
     },
     {
      "id": "rodri",
@@ -2965,12 +137,1071 @@
      "dorsal": 16,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 9.7,
-      "importancia": 9.9,
-      "comparacion": 9.8,
-      "titulos": 10
+      "rendimiento": 8.8,
+      "importancia": 8.9,
+      "comparacion": 9.3,
+      "titulos": 8.6
      },
-     "justificacion": "Capitán y Balón de Oro del torneo."
+     "justificacion": "Fichaje de verano que equilibra el centro del campo. Hasta diciembre: 20 partidos y 1 gol."
+    },
+    {
+     "id": "lamine-yamal",
+     "nombre": "Lamine Yamal",
+     "posicion": "ED",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.7,
+      "importancia": 9.7,
+      "comparacion": 9.8,
+      "titulos": 8.6
+     },
+     "justificacion": "Más de un gol y medio por partido entre goles y asistencias. Hasta diciembre: 19 partidos y 15 goles."
+    },
+    {
+     "id": "fermin-lopez",
+     "nombre": "Fermín López",
+     "nombreCampo": "Fermín",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 8.9,
+      "comparacion": 8.8,
+      "titulos": 8.6
+     },
+     "justificacion": "Llega desde atrás y marca como un delantero. Hasta diciembre: 22 partidos y 12 goles."
+    },
+    {
+     "id": "anthony-gordon",
+     "nombre": "Anthony Gordon",
+     "posicion": "EI",
+     "dorsal": 17,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.3,
+      "titulos": 8.6
+     },
+     "justificacion": "Extremo de ida y vuelta en su primer año. Hasta diciembre: 24 partidos y 6 goles."
+    },
+    {
+     "id": "raphinha",
+     "nombre": "Raphinha",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.9,
+      "importancia": 9.8,
+      "comparacion": 9.6,
+      "titulos": 8.6
+     },
+     "justificacion": "El gran goleador de la temporada, con tres tripletes en Liga. Hasta diciembre: 22 partidos y 29 goles."
+    },
+    {
+     "id": "dominik-livakovic",
+     "nombre": "Dominik Livaković",
+     "posicion": "POR",
+     "dorsal": 25,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.2,
+      "comparacion": 7.2,
+      "titulos": 8.6
+     },
+     "justificacion": "Llegó a final de agosto como suplente. Hasta diciembre: 2 partidos."
+    },
+    {
+     "id": "gerard-martin",
+     "nombre": "Gerard Martín",
+     "posicion": "DFC",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8.1,
+      "comparacion": 7.8,
+      "titulos": 8.6
+     },
+     "justificacion": "Defensa zurdo que juega casi siempre. Hasta diciembre: 23 partidos y 1 gol."
+    },
+    {
+     "id": "andreas-christensen",
+     "nombre": "Andreas Christensen",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.8,
+      "titulos": 8.6
+     },
+     "justificacion": "Central de recambio. Hasta diciembre: 10 partidos."
+    },
+    {
+     "id": "xavi-espart",
+     "nombre": "Xavi Espart",
+     "posicion": "LD",
+     "dorsal": 12,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7,
+      "comparacion": 7.1,
+      "titulos": 8.6
+     },
+     "justificacion": "Canterano que ha aprovechado sus minutos. Hasta diciembre: 10 partidos y 2 goles."
+    },
+    {
+     "id": "alejandro-balde",
+     "nombre": "Alejandro Balde",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 7.8,
+      "titulos": 8.6
+     },
+     "justificacion": "Lateral muy rápido, con pocas titularidades. Hasta diciembre: 9 partidos."
+    },
+    {
+     "id": "frenkie-de-jong",
+     "nombre": "Frenkie de Jong",
+     "nombreCampo": "F. de Jong",
+     "posicion": "MC",
+     "dorsal": 21,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 6.9,
+      "comparacion": 8.6,
+      "titulos": 8.6
+     },
+     "justificacion": "Mucha clase, pero ha jugado poco. Hasta diciembre: 7 partidos."
+    },
+    {
+     "id": "gavi",
+     "nombre": "Gavi",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.6,
+      "comparacion": 8.2,
+      "titulos": 8.6
+     },
+     "justificacion": "Energía saliendo desde el banquillo. Hasta diciembre: 18 partidos y 1 gol."
+    },
+    {
+     "id": "dani-olmo",
+     "nombre": "Dani Olmo",
+     "nombreCampo": "Olmo",
+     "posicion": "MCO",
+     "dorsal": 20,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.1,
+      "comparacion": 8.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Mediapunta con seis asistencias. Hasta diciembre: 21 partidos y 2 goles."
+    },
+    {
+     "id": "marc-bernal",
+     "nombre": "Marc Bernal",
+     "posicion": "MCD",
+     "dorsal": 22,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Medio defensivo de la casa. Hasta diciembre: 18 partidos."
+    },
+    {
+     "id": "karim-adeyemi",
+     "nombre": "Karim Adeyemi",
+     "posicion": "EI",
+     "dorsal": 14,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 7.9,
+      "comparacion": 8,
+      "titulos": 8.6
+     },
+     "justificacion": "Velocidad y gol entrando en la rotación. Hasta diciembre: 24 partidos y 7 goles."
+    },
+    {
+     "id": "gabriel-jesus",
+     "nombre": "Gabriel Jesus",
+     "nombreCampo": "G. Jesus",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 7.7,
+      "comparacion": 8,
+      "titulos": 8.6
+     },
+     "justificacion": "Muchos goles para los minutos que juega. Hasta diciembre: 17 partidos y 9 goles."
+    }
+   ]
+  },
+  {
+   "id": "real-madrid-2026-27",
+   "club": "Real Madrid",
+   "nombreCorto": "Real Madrid",
+   "siglas": "RMA",
+   "pais": "España",
+   "colores": [
+    "#ffffff",
+    "#3a3f8f",
+    "#febe10"
+   ],
+   "patron": "liso",
+   "temporada": "2026-27",
+   "entrenador": "José Mourinho",
+   "formacion": "4-2-3-1",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Real_Madrid_CF_season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Segundo en la Liga y líder de la fase de liga de la Champions. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "thibaut-courtois",
+    "denzel-dumfries",
+    "ibrahima-konate",
+    "dean-huijsen",
+    "marc-cucurella",
+    "federico-valverde",
+    "aurelien-tchouameni",
+    "yan-diomande",
+    "jude-bellingham",
+    "vinicius-junior",
+    "kylian-mbappe"
+   ],
+   "plantilla": [
+    {
+     "id": "thibaut-courtois",
+     "nombre": "Thibaut Courtois",
+     "nombreCampo": "Courtois",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 9.5,
+      "titulos": 8
+     },
+     "justificacion": "Seguro bajo palos y titular en los grandes partidos. Hasta diciembre: 23 partidos."
+    },
+    {
+     "id": "denzel-dumfries",
+     "nombre": "Denzel Dumfries",
+     "posicion": "LD",
+     "dorsal": 24,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8,
+      "comparacion": 8.4,
+      "titulos": 8
+     },
+     "justificacion": "Lateral potente que llegó del Inter. Hasta diciembre: 16 partidos y 1 gol."
+    },
+    {
+     "id": "ibrahima-konate",
+     "nombre": "Ibrahima Konaté",
+     "posicion": "DFC",
+     "dorsal": 16,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.7,
+      "titulos": 8
+     },
+     "justificacion": "Fuerza y rapidez en el centro de la defensa. Hasta diciembre: 18 partidos."
+    },
+    {
+     "id": "dean-huijsen",
+     "nombre": "Dean Huijsen",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.5,
+      "titulos": 8
+     },
+     "justificacion": "Central con buena salida de balón. Hasta diciembre: 19 partidos y 1 gol."
+    },
+    {
+     "id": "marc-cucurella",
+     "nombre": "Marc Cucurella",
+     "nombreCampo": "Cucurella",
+     "posicion": "LI",
+     "dorsal": 17,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.6,
+      "comparacion": 8.7,
+      "titulos": 8
+     },
+     "justificacion": "Lateral titular desde que llegó del Chelsea. Hasta diciembre: 23 partidos."
+    },
+    {
+     "id": "federico-valverde",
+     "nombre": "Federico Valverde",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Uruguay",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9.2,
+      "comparacion": 9.3,
+      "titulos": 8
+     },
+     "justificacion": "El capitán: recorre todo el campo. Hasta diciembre: 23 partidos y 4 goles."
+    },
+    {
+     "id": "aurelien-tchouameni",
+     "nombre": "Aurélien Tchouaméni",
+     "posicion": "MC",
+     "dorsal": 14,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.6,
+      "comparacion": 8.8,
+      "titulos": 8
+     },
+     "justificacion": "Protege a la defensa. Hasta diciembre: 17 partidos."
+    },
+    {
+     "id": "yan-diomande",
+     "nombre": "Yan Diomande",
+     "posicion": "ED",
+     "dorsal": 25,
+     "nacionalidad": "Costa de Marfil",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.4,
+      "comparacion": 8.2,
+      "titulos": 8
+     },
+     "justificacion": "Extremo desequilibrante recién llegado. Hasta diciembre: 23 partidos y 5 goles."
+    },
+    {
+     "id": "jude-bellingham",
+     "nombre": "Jude Bellingham",
+     "posicion": "MCO",
+     "dorsal": 5,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.2,
+      "comparacion": 9.4,
+      "titulos": 8
+     },
+     "justificacion": "Medio con llegada y gol. Hasta diciembre: 23 partidos y 9 goles."
+    },
+    {
+     "id": "vinicius-junior",
+     "nombre": "Vinícius Júnior",
+     "nombreCampo": "Vinícius",
+     "posicion": "EI",
+     "dorsal": 7,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.9,
+      "comparacion": 9.3,
+      "titulos": 8
+     },
+     "justificacion": "Siempre peligroso, con menos gol que otros años. Hasta diciembre: 20 partidos y 5 goles."
+    },
+    {
+     "id": "kylian-mbappe",
+     "nombre": "Kylian Mbappé",
+     "nombreCampo": "Mbappé",
+     "posicion": "DC",
+     "dorsal": 10,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.8,
+      "importancia": 9.8,
+      "comparacion": 9.8,
+      "titulos": 8
+     },
+     "justificacion": "Más de un gol por partido. Hasta diciembre: 24 partidos y 25 goles."
+    },
+    {
+     "id": "andriy-lunin",
+     "nombre": "Andriy Lunin",
+     "posicion": "POR",
+     "dorsal": 13,
+     "nacionalidad": "Ucrania",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.4,
+      "comparacion": 7.6,
+      "titulos": 8
+     },
+     "justificacion": "Suplente de garantías. Hasta diciembre: 2 partidos."
+    },
+    {
+     "id": "eder-militao",
+     "nombre": "Éder Militão",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.8,
+      "comparacion": 8.5,
+      "titulos": 8
+     },
+     "justificacion": "Gran central con muy pocos partidos este curso. Hasta diciembre: 5 partidos."
+    },
+    {
+     "id": "trent-alexander-arnold",
+     "nombre": "Trent Alexander-Arnold",
+     "nombreCampo": "Alexander-A.",
+     "posicion": "LD",
+     "dorsal": 12,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8.6,
+      "titulos": 8
+     },
+     "justificacion": "Pase excelente desde el lateral. Hasta diciembre: 12 partidos."
+    },
+    {
+     "id": "alvaro-carreras",
+     "nombre": "Álvaro Carreras",
+     "posicion": "LI",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.3,
+      "comparacion": 7.8,
+      "titulos": 8
+     },
+     "justificacion": "Alternativa en la banda izquierda. Hasta diciembre: 13 partidos y 1 gol."
+    },
+    {
+     "id": "antonio-rudiger",
+     "nombre": "Antonio Rüdiger",
+     "posicion": "DFC",
+     "dorsal": 22,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.8,
+      "comparacion": 8.5,
+      "titulos": 8
+     },
+     "justificacion": "Veterano que además ha marcado tres goles. Hasta diciembre: 13 partidos y 3 goles."
+    },
+    {
+     "id": "eduardo-camavinga",
+     "nombre": "Eduardo Camavinga",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8.1,
+      "comparacion": 8.4,
+      "titulos": 8
+     },
+     "justificacion": "Muy utilizado en el centro del campo. Hasta diciembre: 20 partidos y 1 gol."
+    },
+    {
+     "id": "arda-guler",
+     "nombre": "Arda Güler",
+     "posicion": "MCO",
+     "dorsal": 15,
+     "nacionalidad": "Turquía",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.4,
+      "comparacion": 8.4,
+      "titulos": 8
+     },
+     "justificacion": "Zurda de mucha calidad y gol. Hasta diciembre: 22 partidos y 6 goles."
+    },
+    {
+     "id": "bernardo-silva",
+     "nombre": "Bernardo Silva",
+     "nombreCampo": "Bernardo",
+     "posicion": "MC",
+     "dorsal": 20,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 8.8,
+      "titulos": 8
+     },
+     "justificacion": "Experiencia y buen pase. Hasta diciembre: 20 partidos y 2 goles."
+    },
+    {
+     "id": "brahim-diaz",
+     "nombre": "Brahim Díaz",
+     "nombreCampo": "Brahim",
+     "posicion": "ED",
+     "dorsal": 21,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 7.9,
+      "titulos": 8
+     },
+     "justificacion": "Regate para cambiar partidos desde el banquillo. Hasta diciembre: 13 partidos."
+    },
+    {
+     "id": "carlos-espi",
+     "nombre": "Carlos Espí",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.3,
+      "comparacion": 7.3,
+      "titulos": 8
+     },
+     "justificacion": "Delantero de recambio que cumple con goles. Hasta diciembre: 17 partidos y 6 goles."
+    },
+    {
+     "id": "endrick",
+     "nombre": "Endrick",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.8,
+      "comparacion": 7.8,
+      "titulos": 8
+     },
+     "justificacion": "Joven delantero con pocos minutos. Hasta diciembre: 11 partidos y 1 gol."
+    }
+   ]
+  },
+  {
+   "id": "bayern-2026-27",
+   "club": "Bayern de Múnich",
+   "nombreCorto": "Bayern",
+   "siglas": "BAY",
+   "pais": "Alemania",
+   "colores": [
+    "#dc052d",
+    "#ffffff",
+    "#0066b2"
+   ],
+   "patron": "liso",
+   "temporada": "2026-27",
+   "entrenador": "Vincent Kompany",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Supercopa de Alemania"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Bayern_Munich_season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Supercopa de Alemania ganada; cuarto en la Bundesliga. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "jonas-urbig",
+    "josip-stanisic",
+    "dayot-upamecano",
+    "jonathan-tah",
+    "nathaniel-brown",
+    "joshua-kimmich",
+    "aleksandar-pavlovic",
+    "michael-olise",
+    "lennart-karl",
+    "luis-diaz",
+    "harry-kane"
+   ],
+   "plantilla": [
+    {
+     "id": "jonas-urbig",
+     "nombre": "Jonas Urbig",
+     "posicion": "POR",
+     "dorsal": 40,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.9,
+      "comparacion": 7.7,
+      "titulos": 8
+     },
+     "justificacion": "El portero con más partidos del equipo. Hasta diciembre: 13 partidos."
+    },
+    {
+     "id": "josip-stanisic",
+     "nombre": "Josip Stanišić",
+     "nombreCampo": "Stanišić",
+     "posicion": "LD",
+     "dorsal": 44,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8.2,
+      "comparacion": 7.9,
+      "titulos": 8
+     },
+     "justificacion": "Defensa polivalente que juega casi siempre. Hasta diciembre: 23 partidos."
+    },
+    {
+     "id": "dayot-upamecano",
+     "nombre": "Dayot Upamecano",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 9,
+      "titulos": 8
+     },
+     "justificacion": "Muy rápido al corte y goleador inesperado. Hasta diciembre: 19 partidos y 5 goles."
+    },
+    {
+     "id": "jonathan-tah",
+     "nombre": "Jonathan Tah",
+     "nombreCampo": "Tah",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.6,
+      "comparacion": 8.6,
+      "titulos": 8
+     },
+     "justificacion": "Central fuerte y regular. Hasta diciembre: 19 partidos."
+    },
+    {
+     "id": "nathaniel-brown",
+     "nombre": "Nathaniel Brown",
+     "posicion": "LI",
+     "dorsal": 11,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.3,
+      "comparacion": 8.1,
+      "titulos": 8
+     },
+     "justificacion": "Lateral con gol en su primera temporada en el club. Hasta diciembre: 23 partidos y 5 goles."
+    },
+    {
+     "id": "joshua-kimmich",
+     "nombre": "Joshua Kimmich",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9.2,
+      "comparacion": 9.3,
+      "titulos": 8
+     },
+     "justificacion": "Dirige el juego del equipo. Hasta diciembre: 18 partidos y 2 goles."
+    },
+    {
+     "id": "aleksandar-pavlovic",
+     "nombre": "Aleksandar Pavlović",
+     "posicion": "MC",
+     "dorsal": 45,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.7,
+      "titulos": 8
+     },
+     "justificacion": "Medio de buen pase y con cinco goles. Hasta diciembre: 20 partidos y 5 goles."
+    },
+    {
+     "id": "michael-olise",
+     "nombre": "Michael Olise",
+     "posicion": "ED",
+     "dorsal": 17,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.6,
+      "comparacion": 9.6,
+      "titulos": 8
+     },
+     "justificacion": "El mejor del equipo: goles y asistencias. Hasta diciembre: 20 partidos y 15 goles."
+    },
+    {
+     "id": "lennart-karl",
+     "nombre": "Lennart Karl",
+     "posicion": "MCO",
+     "dorsal": 42,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8,
+      "titulos": 8
+     },
+     "justificacion": "Joven mediapunta con mucho atrevimiento. Hasta diciembre: 22 partidos y 4 goles."
+    },
+    {
+     "id": "luis-diaz",
+     "nombre": "Luis Díaz",
+     "nombreCampo": "Luis Díaz",
+     "posicion": "EI",
+     "dorsal": 14,
+     "nacionalidad": "Colombia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.7,
+      "comparacion": 8.9,
+      "titulos": 8
+     },
+     "justificacion": "Regate y trabajo por la izquierda. Hasta diciembre: 18 partidos y 6 goles."
+    },
+    {
+     "id": "harry-kane",
+     "nombre": "Harry Kane",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.5,
+      "comparacion": 9.6,
+      "titulos": 8
+     },
+     "justificacion": "Marca y también reparte: once asistencias. Hasta diciembre: 16 partidos y 10 goles."
+    },
+    {
+     "id": "manuel-neuer",
+     "nombre": "Manuel Neuer",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.8,
+      "comparacion": 8.5,
+      "titulos": 8
+     },
+     "justificacion": "El capitán, ya compartiendo portería. Hasta diciembre: 9 partidos."
+    },
+    {
+     "id": "sven-ulreich",
+     "nombre": "Sven Ulreich",
+     "posicion": "POR",
+     "dorsal": 26,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6,
+      "comparacion": 6.6,
+      "titulos": 8
+     },
+     "justificacion": "Veterano tercer portero. Hasta diciembre: 4 partidos."
+    },
+    {
+     "id": "kim-min-jae",
+     "nombre": "Kim Min-jae",
+     "nombreCampo": "Min-jae",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Corea del Sur",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 8.4,
+      "titulos": 8
+     },
+     "justificacion": "Central de recambio de primer nivel. Hasta diciembre: 16 partidos."
+    },
+    {
+     "id": "hiroki-ito",
+     "nombre": "Hiroki Itō",
+     "posicion": "DFC",
+     "dorsal": 21,
+     "nacionalidad": "Japón",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7,
+      "comparacion": 7.6,
+      "titulos": 8
+     },
+     "justificacion": "Zurdo útil como central y lateral. Hasta diciembre: 11 partidos y 1 gol."
+    },
+    {
+     "id": "alphonso-davies",
+     "nombre": "Alphonso Davies",
+     "posicion": "LI",
+     "dorsal": 19,
+     "nacionalidad": "Canadá",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.1,
+      "comparacion": 8.7,
+      "titulos": 8
+     },
+     "justificacion": "Una de las bandas más rápidas del mundo. Hasta diciembre: 18 partidos y 3 goles."
+    },
+    {
+     "id": "konrad-laimer",
+     "nombre": "Konrad Laimer",
+     "posicion": "LD",
+     "dorsal": 27,
+     "nacionalidad": "Austria",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8.1,
+      "comparacion": 8.1,
+      "titulos": 8
+     },
+     "justificacion": "Pulmón que cubre varios puestos. Hasta diciembre: 16 partidos y 2 goles."
+    },
+    {
+     "id": "tom-bischof",
+     "nombre": "Tom Bischof",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8,
+      "comparacion": 7.8,
+      "titulos": 8
+     },
+     "justificacion": "Zurdo joven con seis asistencias. Hasta diciembre: 23 partidos y 2 goles."
+    },
+    {
+     "id": "ismael-saibari",
+     "nombre": "Ismael Saibari",
+     "posicion": "MCO",
+     "dorsal": 34,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.7,
+      "comparacion": 8,
+      "titulos": 8
+     },
+     "justificacion": "Mediapunta con llegada. Hasta diciembre: 14 partidos y 3 goles."
+    },
+    {
+     "id": "jamal-musiala",
+     "nombre": "Jamal Musiala",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.3,
+      "comparacion": 9.1,
+      "titulos": 8
+     },
+     "justificacion": "Un genio que apenas ha podido jugar. Hasta diciembre: 6 partidos y 2 goles."
+    },
+    {
+     "id": "serge-gnabry",
+     "nombre": "Serge Gnabry",
+     "posicion": "ED",
+     "dorsal": 7,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.1,
+      "comparacion": 8,
+      "titulos": 8
+     },
+     "justificacion": "Extremo con experiencia y pocos partidos. Hasta diciembre: 9 partidos y 1 gol."
+    }
+   ]
+  },
+  {
+   "id": "psg-2026-27",
+   "club": "Paris Saint-Germain",
+   "nombreCorto": "PSG",
+   "siglas": "PSG",
+   "pais": "Francia",
+   "colores": [
+    "#0b2a5b",
+    "#da291c",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2026-27",
+   "entrenador": "Luis Enrique",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Supercopa de Europa",
+    "Copa Intercontinental"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Paris_Saint-Germain_FC_season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Supercopa de Europa e Intercontinental ganadas; líder de la Ligue 1. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "matvey-safonov",
+    "achraf-hakimi",
+    "marquinhos",
+    "willian-pacho",
+    "nuno-mendes",
+    "joao-neves",
+    "vitinha",
+    "fabian-ruiz",
+    "ousmane-dembele",
+    "ferran-torres",
+    "desire-doue"
+   ],
+   "plantilla": [
+    {
+     "id": "matvey-safonov",
+     "nombre": "Matvey Safonov",
+     "nombreCampo": "Safonov",
+     "posicion": "POR",
+     "dorsal": 39,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.8,
+      "comparacion": 8.4,
+      "titulos": 8.8
+     },
+     "justificacion": "Portero titular en la Liga y en Europa. Hasta diciembre: 23 partidos."
+    },
+    {
+     "id": "achraf-hakimi",
+     "nombre": "Achraf Hakimi",
+     "nombreCampo": "Achraf",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.2,
+      "comparacion": 9.6,
+      "titulos": 8.8
+     },
+     "justificacion": "Ataca y defiende como pocos laterales. Hasta diciembre: 20 partidos y 3 goles."
+    },
+    {
+     "id": "marquinhos",
+     "nombre": "Marquinhos",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.8,
+      "comparacion": 8.8,
+      "titulos": 8.8
+     },
+     "justificacion": "El capitán, con gol a balón parado. Hasta diciembre: 13 partidos y 3 goles."
+    },
+    {
+     "id": "willian-pacho",
+     "nombre": "Willian Pacho",
+     "nombreCampo": "Pacho",
+     "posicion": "DFC",
+     "dorsal": 51,
+     "nacionalidad": "Ecuador",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9,
+      "comparacion": 9,
+      "titulos": 8.8
+     },
+     "justificacion": "Central muy difícil de superar. Hasta diciembre: 20 partidos y 1 gol."
+    },
+    {
+     "id": "nuno-mendes",
+     "nombre": "Nuno Mendes",
+     "posicion": "LI",
+     "dorsal": 25,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 9.4,
+      "titulos": 8.8
+     },
+     "justificacion": "De los mejores laterales izquierdos del mundo. Hasta diciembre: 13 partidos."
+    },
+    {
+     "id": "joao-neves",
+     "nombre": "João Neves",
+     "posicion": "MC",
+     "dorsal": 87,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9,
+      "comparacion": 9.2,
+      "titulos": 8.8
+     },
+     "justificacion": "Recupera y juega sin parar. Hasta diciembre: 18 partidos y 1 gol."
+    },
+    {
+     "id": "vitinha",
+     "nombre": "Vitinha",
+     "posicion": "MCD",
+     "dorsal": 17,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.6,
+      "comparacion": 9.7,
+      "titulos": 8.8
+     },
+     "justificacion": "El cerebro del equipo. Hasta diciembre: 21 partidos y 4 goles."
     },
     {
      "id": "fabian-ruiz",
@@ -2980,232 +1211,617 @@
      "dorsal": 8,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 8.9,
-      "importancia": 8.8,
-      "comparacion": 9,
-      "titulos": 9.6
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 8.8,
+      "titulos": 8.8
      },
-     "justificacion": "Gol a Bélgica en cuartos y titular en la final."
+     "justificacion": "Zurda elegante y cuatro goles en Champions. Hasta diciembre: 18 partidos y 4 goles."
     },
     {
-     "id": "lamine-yamal",
-     "nombre": "Lamine Yamal",
+     "id": "ousmane-dembele",
+     "nombre": "Ousmane Dembélé",
+     "nombreCampo": "Dembélé",
      "posicion": "ED",
-     "dorsal": 19,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.2,
-      "importancia": 9.2,
-      "comparacion": 9.7,
-      "titulos": 9.7
-     },
-     "justificacion": "El desborde del equipo, marcó a Arabia Saudí."
-    },
-    {
-     "id": "dani-olmo",
-     "nombre": "Dani Olmo",
-     "nombreCampo": "Olmo",
-     "posicion": "MCO",
      "dorsal": 10,
-     "nacionalidad": "España",
+     "nacionalidad": "Francia",
      "valoracion": {
-      "rendimiento": 8.8,
-      "importancia": 8.8,
-      "comparacion": 8.9,
-      "titulos": 9.5
-     },
-     "justificacion": "Encontró huecos entre líneas en todas las eliminatorias."
-    },
-    {
-     "id": "alex-baena",
-     "nombre": "Álex Baena",
-     "nombreCampo": "Baena",
-     "posicion": "EI",
-     "dorsal": 15,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 8.6,
-      "importancia": 8.5,
-      "comparacion": 8.5,
-      "titulos": 9.5
-     },
-     "justificacion": "Su gol a Uruguay dio el primer puesto del grupo."
-    },
-    {
-     "id": "mikel-oyarzabal",
-     "nombre": "Mikel Oyarzabal",
-     "nombreCampo": "Oyarzabal",
-     "posicion": "DC",
-     "dorsal": 21,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 9.1,
+      "rendimiento": 9,
       "importancia": 9.2,
-      "comparacion": 8.7,
-      "titulos": 9.7
+      "comparacion": 9.6,
+      "titulos": 8.8
      },
-     "justificacion": "Doblete a Arabia Saudí y penalti marcado a Francia en la semifinal."
+     "justificacion": "Desborde con las dos piernas y gol. Hasta diciembre: 17 partidos y 6 goles."
     },
     {
      "id": "ferran-torres",
      "nombre": "Ferran Torres",
      "nombreCampo": "Ferran",
      "posicion": "DC",
-     "dorsal": 7,
+     "dorsal": 9,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 8.6,
-      "importancia": 8.6,
-      "comparacion": 8.5,
-      "titulos": 10
-     },
-     "justificacion": "El gol que ganó el Mundial, en el minuto 106."
-    },
-    {
-     "id": "mikel-merino",
-     "nombre": "Mikel Merino",
-     "nombreCampo": "Merino",
-     "posicion": "MC",
-     "dorsal": 6,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 8.8,
+      "rendimiento": 9,
       "importancia": 8.7,
       "comparacion": 8.6,
-      "titulos": 9.7
+      "titulos": 8.8
      },
-     "justificacion": "Goles en los últimos minutos para eliminar a Portugal y a Bélgica."
+     "justificacion": "El máximo goleador del equipo. Hasta diciembre: 22 partidos y 11 goles."
     },
     {
-     "id": "pedri",
-     "nombre": "Pedri",
+     "id": "desire-doue",
+     "nombre": "Désiré Doué",
+     "nombreCampo": "Doué",
+     "posicion": "EI",
+     "dorsal": 14,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.8,
+      "comparacion": 9.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Talento joven que decide partidos. Hasta diciembre: 15 partidos y 6 goles."
+    },
+    {
+     "id": "lucas-chevalier",
+     "nombre": "Lucas Chevalier",
+     "posicion": "POR",
+     "dorsal": 30,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.2,
+      "comparacion": 7.7,
+      "titulos": 8.8
+     },
+     "justificacion": "Buen portero sin apenas minutos. Hasta diciembre: 1 partido."
+    },
+    {
+     "id": "illia-zabarnyi",
+     "nombre": "Illia Zabarnyi",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Ucrania",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 7.9,
+      "comparacion": 8.2,
+      "titulos": 8.8
+     },
+     "justificacion": "Central de recambio con tres goles. Hasta diciembre: 14 partidos y 3 goles."
+    },
+    {
+     "id": "lucas-hernandez",
+     "nombre": "Lucas Hernández",
+     "posicion": "DFC",
+     "dorsal": 21,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 8.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Defensa zurdo para dos puestos. Hasta diciembre: 19 partidos y 1 gol."
+    },
+    {
+     "id": "lucas-beraldo",
+     "nombre": "Lucas Beraldo",
+     "nombreCampo": "Beraldo",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.6,
+      "titulos": 8.8
+     },
+     "justificacion": "Central que también ayuda en el medio. Hasta diciembre: 16 partidos y 1 gol."
+    },
+    {
+     "id": "lucas-digne",
+     "nombre": "Lucas Digne",
+     "posicion": "LI",
+     "dorsal": 12,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.8,
+      "comparacion": 7.6,
+      "titulos": 8.8
+     },
+     "justificacion": "Lateral veterano para rotar. Hasta diciembre: 8 partidos."
+    },
+    {
+     "id": "warren-zaire-emery",
+     "nombre": "Warren Zaïre-Emery",
+     "nombreCampo": "Zaïre-Emery",
      "posicion": "MC",
-     "dorsal": 20,
-     "nacionalidad": "España",
+     "dorsal": 33,
+     "nacionalidad": "Francia",
      "valoracion": {
       "rendimiento": 8.6,
-      "importancia": 8.4,
-      "comparacion": 9.4,
-      "titulos": 9.5
+      "importancia": 8.7,
+      "comparacion": 8.7,
+      "titulos": 8.8
      },
-     "justificacion": "Calidad para cambiar los partidos, de titular o de suplente."
+     "justificacion": "Titular muchas veces, en el medio o en el lateral. Hasta diciembre: 22 partidos."
     },
     {
-     "id": "nico-williams",
-     "nombre": "Nico Williams",
-     "posicion": "EI",
-     "dorsal": 17,
+     "id": "senny-mayulu",
+     "nombre": "Senny Mayulu",
+     "nombreCampo": "Mayulu",
+     "posicion": "MC",
+     "dorsal": 24,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8,
+      "comparacion": 8.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Joven de la casa con mucho gol. Hasta diciembre: 16 partidos y 6 goles."
+    },
+    {
+     "id": "dro-fernandez",
+     "nombre": "Dro Fernández",
+     "nombreCampo": "Dro",
+     "posicion": "MC",
+     "dorsal": 27,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 7.8,
-      "importancia": 7.6,
-      "comparacion": 8.8,
-      "titulos": 9.3
+      "rendimiento": 7.4,
+      "importancia": 6.9,
+      "comparacion": 7.3,
+      "titulos": 8.8
      },
-     "justificacion": "Velocidad fresca en los finales de partido."
+     "justificacion": "Promesa que empieza a tener minutos. Hasta diciembre: 13 partidos."
+    },
+    {
+     "id": "maghnes-akliouche",
+     "nombre": "Maghnes Akliouche",
+     "posicion": "MCO",
+     "dorsal": 11,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 8.2,
+      "titulos": 8.8
+     },
+     "justificacion": "Zurdo creativo llegado del Mónaco. Hasta diciembre: 23 partidos y 4 goles."
+    },
+    {
+     "id": "khvicha-kvaratskhelia",
+     "nombre": "Khvicha Kvaratskhelia",
+     "nombreCampo": "Kvaratskhelia",
+     "posicion": "EI",
+     "dorsal": 7,
+     "nacionalidad": "Georgia",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.1,
+      "comparacion": 9.3,
+      "titulos": 8.8
+     },
+     "justificacion": "Regate de lujo, con pocos partidos este curso. Hasta diciembre: 11 partidos y 2 goles."
+    },
+    {
+     "id": "mika-godts",
+     "nombre": "Mika Godts",
+     "posicion": "EI",
+     "dorsal": 22,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.5,
+      "comparacion": 7.8,
+      "titulos": 8.8
+     },
+     "justificacion": "Extremo joven para la rotación. Hasta diciembre: 19 partidos y 2 goles."
+    }
+   ]
+  },
+  {
+   "id": "atletico-madrid-2026-27",
+   "club": "Atlético de Madrid",
+   "nombreCorto": "Atlético",
+   "siglas": "ATM",
+   "pais": "España",
+   "colores": [
+    "#cb3524",
+    "#ffffff",
+    "#1b2a5b"
+   ],
+   "patron": "rayas",
+   "temporada": "2026-27",
+   "entrenador": "Diego Simeone",
+   "formacion": "4-2-3-1",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Atl%C3%A9tico_Madrid_season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Tercero en la Liga. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "jan-oblak",
+    "marcos-llorente",
+    "marc-pubill",
+    "david-hancko",
+    "alex-grimaldo",
+    "pablo-barrios",
+    "koke",
+    "giuliano-simeone",
+    "lee-kang-in",
+    "alex-baena",
+    "julian-alvarez"
+   ],
+   "plantilla": [
+    {
+     "id": "jan-oblak",
+     "nombre": "Jan Oblak",
+     "posicion": "POR",
+     "dorsal": 13,
+     "nacionalidad": "Eslovenia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 9.1,
+      "comparacion": 8.9,
+      "titulos": 7.4
+     },
+     "justificacion": "Lo ha jugado todo en Liga y Champions. Hasta diciembre: 24 partidos."
     },
     {
      "id": "marcos-llorente",
      "nombre": "Marcos Llorente",
      "nombreCampo": "M. Llorente",
      "posicion": "LD",
-     "dorsal": 5,
+     "dorsal": 14,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 7.8,
-      "importancia": 7.6,
-      "comparacion": 8.1,
-      "titulos": 9.2
+      "rendimiento": 8.4,
+      "importancia": 8.7,
+      "comparacion": 8.4,
+      "titulos": 7.4
      },
-     "justificacion": "Titular en el lateral en la fase de grupos."
+     "justificacion": "Físico enorme para toda la banda. Hasta diciembre: 24 partidos y 2 goles."
     },
     {
-     "id": "martin-zubimendi",
-     "nombre": "Martín Zubimendi",
-     "nombreCampo": "Zubimendi",
-     "posicion": "MCD",
+     "id": "marc-pubill",
+     "nombre": "Marc Pubill",
+     "posicion": "DFC",
      "dorsal": 18,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 7.7,
-      "importancia": 7.4,
-      "comparacion": 8.8,
-      "titulos": 9.3
+      "rendimiento": 8.3,
+      "importancia": 8.3,
+      "comparacion": 8.1,
+      "titulos": 7.4
      },
-     "justificacion": "Relevo de Rodri, entró en la final."
+     "justificacion": "Defensa de futuro ya asentado. Hasta diciembre: 20 partidos y 2 goles."
     },
     {
-     "id": "eric-garcia",
-     "nombre": "Eric García",
+     "id": "david-hancko",
+     "nombre": "Dávid Hancko",
      "posicion": "DFC",
-     "dorsal": 4,
-     "nacionalidad": "España",
+     "dorsal": 17,
+     "nacionalidad": "Eslovaquia",
      "valoracion": {
-      "rendimiento": 7.5,
-      "importancia": 7.2,
-      "comparacion": 8.2,
-      "titulos": 9.3
+      "rendimiento": 8.3,
+      "importancia": 8.6,
+      "comparacion": 8.3,
+      "titulos": 7.4
      },
-     "justificacion": "Salió en la final para ayudar a cerrar el título."
-    },
-    {
-     "id": "gavi",
-     "nombre": "Gavi",
-     "posicion": "MC",
-     "dorsal": 9,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.4,
-      "importancia": 7.1,
-      "comparacion": 8.2,
-      "titulos": 9.1
-     },
-     "justificacion": "Energía pura, fue titular en el debut."
-    },
-    {
-     "id": "yeremy-pino",
-     "nombre": "Yéremy Pino",
-     "posicion": "ED",
-     "dorsal": 11,
-     "nacionalidad": "España",
-     "valoracion": {
-      "rendimiento": 7.2,
-      "importancia": 6.9,
-      "comparacion": 7.7,
-      "titulos": 9
-     },
-     "justificacion": "Minutos en la fase de grupos."
+     "justificacion": "Zurdo fijo en la defensa. Hasta diciembre: 24 partidos y 1 gol."
     },
     {
      "id": "alex-grimaldo",
      "nombre": "Álex Grimaldo",
      "nombreCampo": "Grimaldo",
      "posicion": "LI",
-     "dorsal": 3,
+     "dorsal": 22,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9,
+      "comparacion": 9,
+      "titulos": 7.4
+     },
+     "justificacion": "Un lateral que es el máximo goleador del equipo. Hasta diciembre: 23 partidos y 9 goles."
+    },
+    {
+     "id": "pablo-barrios",
+     "nombre": "Pablo Barrios",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.8,
+      "comparacion": 8.6,
+      "titulos": 7.4
+     },
+     "justificacion": "El motor del centro del campo. Hasta diciembre: 21 partidos y 1 gol."
+    },
+    {
+     "id": "koke",
+     "nombre": "Koke",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 8.3,
+      "comparacion": 7.9,
+      "titulos": 7.4
+     },
+     "justificacion": "El capitán pone orden y experiencia. Hasta diciembre: 19 partidos."
+    },
+    {
+     "id": "giuliano-simeone",
+     "nombre": "Giuliano Simeone",
+     "posicion": "ED",
+     "dorsal": 20,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.7,
+      "comparacion": 8.2,
+      "titulos": 7.4
+     },
+     "justificacion": "Trabajo sin descanso y cinco goles. Hasta diciembre: 25 partidos y 5 goles."
+    },
+    {
+     "id": "lee-kang-in",
+     "nombre": "Lee Kang-in",
+     "nombreCampo": "Lee Kang-in",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "Corea del Sur",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.3,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Zurda fina en su primer año en el club. Hasta diciembre: 24 partidos y 3 goles."
+    },
+    {
+     "id": "alex-baena",
+     "nombre": "Álex Baena",
+     "nombreCampo": "Baena",
+     "posicion": "EI",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Pase, disparo y siete goles en Liga. Hasta diciembre: 22 partidos y 7 goles."
+    },
+    {
+     "id": "julian-alvarez",
+     "nombre": "Julián Álvarez",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.7,
+      "comparacion": 9.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Delantero total, con menos gol de lo habitual. Hasta diciembre: 18 partidos y 4 goles."
+    },
+    {
+     "id": "juan-musso",
+     "nombre": "Juan Musso",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.1,
+      "comparacion": 7,
+      "titulos": 7.4
+     },
+     "justificacion": "Suplente de Oblak. Hasta diciembre: 1 partido."
+    },
+    {
+     "id": "cristian-romero",
+     "nombre": "Cristian Romero",
+     "nombreCampo": "Romero",
+     "posicion": "DFC",
+     "dorsal": 21,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.6,
+      "comparacion": 8.7,
+      "titulos": 7.4
+     },
+     "justificacion": "Central de carácter, con pocos partidos aún. Hasta diciembre: 11 partidos y 2 goles."
+    },
+    {
+     "id": "robin-le-normand",
+     "nombre": "Robin Le Normand",
+     "nombreCampo": "Le Normand",
+     "posicion": "DFC",
+     "dorsal": 24,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.7,
+      "comparacion": 8,
+      "titulos": 7.4
+     },
+     "justificacion": "Central fuerte por arriba. Hasta diciembre: 19 partidos y 1 gol."
+    },
+    {
+     "id": "dani-martinez",
+     "nombre": "Dani Martínez",
+     "posicion": "DFC",
+     "dorsal": 30,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.3,
+      "comparacion": 6.4,
+      "titulos": 7.4
+     },
+     "justificacion": "Defensa joven de la casa. Hasta diciembre: 5 partidos."
+    },
+    {
+     "id": "johnny-cardoso",
+     "nombre": "Johnny Cardoso",
+     "posicion": "MC",
+     "dorsal": 5,
+     "nacionalidad": "Estados Unidos",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.7,
+      "comparacion": 7.8,
+      "titulos": 7.4
+     },
+     "justificacion": "Medio de corte y salida. Hasta diciembre: 18 partidos y 1 gol."
+    },
+    {
+     "id": "morten-hjulmand",
+     "nombre": "Morten Hjulmand",
+     "posicion": "MCD",
+     "dorsal": 23,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.8,
+      "comparacion": 8.3,
+      "titulos": 7.4
+     },
+     "justificacion": "Mediocentro de colocación. Hasta diciembre: 19 partidos."
+    },
+    {
+     "id": "rodri-mendoza",
+     "nombre": "Rodri Mendoza",
+     "posicion": "MC",
+     "dorsal": 4,
      "nacionalidad": "España",
      "valoracion": {
       "rendimiento": 7,
-      "importancia": 6.6,
-      "comparacion": 8.5,
-      "titulos": 9
+      "importancia": 6.7,
+      "comparacion": 7.1,
+      "titulos": 7.4
      },
-     "justificacion": "Alternativa de primer nivel a Cucurella."
+     "justificacion": "Joven medio para la rotación. Hasta diciembre: 13 partidos."
     },
     {
-     "id": "borja-iglesias",
-     "nombre": "Borja Iglesias",
-     "nombreCampo": "B. Iglesias",
-     "posicion": "DC",
-     "dorsal": 26,
+     "id": "arnau-ortiz",
+     "nombre": "Arnau Ortiz",
+     "posicion": "EI",
+     "dorsal": 16,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 6.7,
-      "importancia": 6.4,
-      "comparacion": 7.3,
-      "titulos": 8.9
+      "rendimiento": 7.3,
+      "importancia": 6.7,
+      "comparacion": 6.8,
+      "titulos": 7.4
      },
-     "justificacion": "Delantero de recambio."
+     "justificacion": "Cuatro goles en un solo partido de Copa. Hasta diciembre: 11 partidos y 4 goles."
     },
+    {
+     "id": "ademola-lookman",
+     "nombre": "Ademola Lookman",
+     "posicion": "EI",
+     "dorsal": 11,
+     "nacionalidad": "Nigeria",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 8.4,
+      "titulos": 7.4
+     },
+     "justificacion": "Desborde por la izquierda. Hasta diciembre: 15 partidos y 2 goles."
+    },
+    {
+     "id": "jonathan-david",
+     "nombre": "Jonathan David",
+     "posicion": "DC",
+     "dorsal": 15,
+     "nacionalidad": "Canadá",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 8.2,
+      "titulos": 7.4
+     },
+     "justificacion": "Cedido, suma goles sin ser fijo. Hasta diciembre: 19 partidos y 5 goles."
+    },
+    {
+     "id": "alexander-sorloth",
+     "nombre": "Alexander Sørloth",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Noruega",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.5,
+      "comparacion": 7.9,
+      "titulos": 7.4
+     },
+     "justificacion": "Delantero alto con pocos minutos. Hasta diciembre: 8 partidos y 1 gol."
+    }
+   ]
+  },
+  {
+   "id": "arsenal-2026-27",
+   "club": "Arsenal",
+   "nombreCorto": "Arsenal",
+   "siglas": "ARS",
+   "pais": "Inglaterra",
+   "colores": [
+    "#d5001c",
+    "#ffffff",
+    "#0b2a5b"
+   ],
+   "patron": "mangas",
+   "temporada": "2026-27",
+   "entrenador": "Mikel Arteta",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Community Shield"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Arsenal_F.C._season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Community Shield ganada; líder de la Premier League. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "david-raya",
+    "ben-white",
+    "ezri-konsa",
+    "gabriel-magalhaes",
+    "riccardo-calafiori",
+    "declan-rice",
+    "bruno-guimaraes",
+    "bukayo-saka",
+    "martin-odegaard",
+    "christos-tzolis",
+    "kai-havertz"
+   ],
+   "plantilla": [
     {
      "id": "david-raya",
      "nombre": "David Raya",
@@ -3214,12 +1830,1806 @@
      "dorsal": 1,
      "nacionalidad": "España",
      "valoracion": {
-      "rendimiento": 7.2,
-      "importancia": 6.4,
-      "comparacion": 9.1,
-      "titulos": 9
+      "rendimiento": 9,
+      "importancia": 9.2,
+      "comparacion": 9.2,
+      "titulos": 8.5
      },
-     "justificacion": "Un portero de élite como suplente."
+     "justificacion": "Titular en todos los partidos de Liga. Hasta diciembre: 23 partidos."
+    },
+    {
+     "id": "ben-white",
+     "nombre": "Ben White",
+     "posicion": "LD",
+     "dorsal": 4,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 8.2,
+      "titulos": 8.5
+     },
+     "justificacion": "Lateral seguro que juega casi todo. Hasta diciembre: 17 partidos."
+    },
+    {
+     "id": "ezri-konsa",
+     "nombre": "Ezri Konsa",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.4,
+      "titulos": 8.5
+     },
+     "justificacion": "Se adaptó desde el primer día. Hasta diciembre: 21 partidos y 1 gol."
+    },
+    {
+     "id": "gabriel-magalhaes",
+     "nombre": "Gabriel Magalhães",
+     "nombreCampo": "Gabriel",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.3,
+      "comparacion": 9.4,
+      "titulos": 8.5
+     },
+     "justificacion": "El jefe de la defensa. Hasta diciembre: 25 partidos y 2 goles."
+    },
+    {
+     "id": "riccardo-calafiori",
+     "nombre": "Riccardo Calafiori",
+     "posicion": "LI",
+     "dorsal": 33,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.5,
+      "comparacion": 8.6,
+      "titulos": 8.5
+     },
+     "justificacion": "Defensa que aparece en ataque. Hasta diciembre: 18 partidos y 2 goles."
+    },
+    {
+     "id": "declan-rice",
+     "nombre": "Declan Rice",
+     "posicion": "MC",
+     "dorsal": 41,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.4,
+      "comparacion": 9.5,
+      "titulos": 8.5
+     },
+     "justificacion": "El equipo se mueve a su ritmo. Hasta diciembre: 23 partidos y 1 gol."
+    },
+    {
+     "id": "bruno-guimaraes",
+     "nombre": "Bruno Guimarães",
+     "posicion": "MC",
+     "dorsal": 39,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.9,
+      "titulos": 8.5
+     },
+     "justificacion": "Gran fichaje para el centro del campo. Hasta diciembre: 22 partidos y 3 goles."
+    },
+    {
+     "id": "bukayo-saka",
+     "nombre": "Bukayo Saka",
+     "posicion": "ED",
+     "dorsal": 7,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.6,
+      "comparacion": 9.4,
+      "titulos": 8.5
+     },
+     "justificacion": "La estrella de la banda, con menos partidos este curso. Hasta diciembre: 11 partidos y 4 goles."
+    },
+    {
+     "id": "martin-odegaard",
+     "nombre": "Martin Ødegaard",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "Noruega",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.4,
+      "comparacion": 9.2,
+      "titulos": 8.5
+     },
+     "justificacion": "El capitán: ha jugado los 26 partidos. Hasta diciembre: 26 partidos y 8 goles."
+    },
+    {
+     "id": "christos-tzolis",
+     "nombre": "Christos Tzolis",
+     "posicion": "EI",
+     "dorsal": 17,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.9,
+      "comparacion": 7.9,
+      "titulos": 8.5
+     },
+     "justificacion": "Extremo trabajador en su primer año. Hasta diciembre: 19 partidos y 1 gol."
+    },
+    {
+     "id": "kai-havertz",
+     "nombre": "Kai Havertz",
+     "posicion": "DC",
+     "dorsal": 29,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.5,
+      "titulos": 8.5
+     },
+     "justificacion": "Ocho goles y mucho juego de equipo. Hasta diciembre: 22 partidos y 8 goles."
+    },
+    {
+     "id": "kepa-arrizabalaga",
+     "nombre": "Kepa Arrizabalaga",
+     "nombreCampo": "Kepa",
+     "posicion": "POR",
+     "dorsal": 13,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.2,
+      "comparacion": 7.3,
+      "titulos": 8.5
+     },
+     "justificacion": "Portero suplente. Hasta diciembre: 3 partidos."
+    },
+    {
+     "id": "piero-hincapie",
+     "nombre": "Piero Hincapié",
+     "nombreCampo": "Hincapié",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Ecuador",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 8.3,
+      "titulos": 8.5
+     },
+     "justificacion": "Defensa zurdo para dos puestos. Hasta diciembre: 17 partidos y 1 gol."
+    },
+    {
+     "id": "william-saliba",
+     "nombre": "William Saliba",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 6.9,
+      "comparacion": 9.3,
+      "titulos": 8.5
+     },
+     "justificacion": "Uno de los mejores centrales, casi sin jugar este curso. Hasta diciembre: 4 partidos."
+    },
+    {
+     "id": "jurrien-timber",
+     "nombre": "Jurriën Timber",
+     "posicion": "LD",
+     "dorsal": 12,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.9,
+      "comparacion": 8.6,
+      "titulos": 8.5
+     },
+     "justificacion": "Defensa completo que se reparte minutos. Hasta diciembre: 18 partidos y 2 goles."
+    },
+    {
+     "id": "cristhian-mosquera",
+     "nombre": "Cristhian Mosquera",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.7,
+      "comparacion": 7.5,
+      "titulos": 8.5
+     },
+     "justificacion": "Central joven con pocos partidos. Hasta diciembre: 5 partidos."
+    },
+    {
+     "id": "martin-zubimendi",
+     "nombre": "Martín Zubimendi",
+     "nombreCampo": "Zubimendi",
+     "posicion": "MCD",
+     "dorsal": 36,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.2,
+      "comparacion": 8.7,
+      "titulos": 8.5
+     },
+     "justificacion": "Mediocentro de clase, ahora en la rotación. Hasta diciembre: 13 partidos."
+    },
+    {
+     "id": "mikel-merino",
+     "nombre": "Mikel Merino",
+     "nombreCampo": "Merino",
+     "posicion": "MC",
+     "dorsal": 23,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8.1,
+      "titulos": 8.5
+     },
+     "justificacion": "Llegada y juego aéreo. Hasta diciembre: 23 partidos y 1 gol."
+    },
+    {
+     "id": "myles-lewis-skelly",
+     "nombre": "Myles Lewis-Skelly",
+     "posicion": "MC",
+     "dorsal": 49,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 7.8,
+      "titulos": 8.5
+     },
+     "justificacion": "Canterano valiente con el balón. Hasta diciembre: 19 partidos."
+    },
+    {
+     "id": "eberechi-eze",
+     "nombre": "Eberechi Eze",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 8.5,
+      "titulos": 8.5
+     },
+     "justificacion": "Regate y golpeo desde el banquillo. Hasta diciembre: 21 partidos y 4 goles."
+    },
+    {
+     "id": "noni-madueke",
+     "nombre": "Noni Madueke",
+     "posicion": "ED",
+     "dorsal": 20,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 8.1,
+      "titulos": 8.5
+     },
+     "justificacion": "Ha suplido muy bien a Saka. Hasta diciembre: 22 partidos y 4 goles."
+    },
+    {
+     "id": "viktor-gyokeres",
+     "nombre": "Viktor Gyökeres",
+     "posicion": "DC",
+     "dorsal": 14,
+     "nacionalidad": "Suecia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 8.2,
+      "titulos": 8.5
+     },
+     "justificacion": "Delantero potente que alterna titularidad. Hasta diciembre: 22 partidos y 4 goles."
+    },
+    {
+     "id": "max-dowman",
+     "nombre": "Max Dowman",
+     "posicion": "ED",
+     "dorsal": 56,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 6.6,
+      "comparacion": 7.3,
+      "titulos": 8.5
+     },
+     "justificacion": "Una de las grandes promesas inglesas. Hasta diciembre: 11 partidos y 2 goles."
+    }
+   ]
+  },
+  {
+   "id": "manchester-city-2026-27",
+   "club": "Manchester City",
+   "nombreCorto": "Man. City",
+   "siglas": "MCI",
+   "pais": "Inglaterra",
+   "colores": [
+    "#6cabdd",
+    "#1c2c5b",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2026-27",
+   "entrenador": "Enzo Maresca",
+   "formacion": "4-2-3-1",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Manchester_City_F.C._season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Segundo en la Premier League. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "gianluigi-donnarumma",
+    "matheus-nunes",
+    "ruben-dias",
+    "marc-guehi",
+    "josko-gvardiol",
+    "elliot-anderson",
+    "enzo-fernandez",
+    "antoine-semenyo",
+    "rayan-cherki",
+    "jeremy-doku",
+    "erling-haaland"
+   ],
+   "plantilla": [
+    {
+     "id": "gianluigi-donnarumma",
+     "nombre": "Gianluigi Donnarumma",
+     "nombreCampo": "Donnarumma",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 9,
+      "comparacion": 9.4,
+      "titulos": 7.8
+     },
+     "justificacion": "Paradas de las que dan puntos. Hasta diciembre: 24 partidos."
+    },
+    {
+     "id": "matheus-nunes",
+     "nombre": "Matheus Nunes",
+     "posicion": "LD",
+     "dorsal": 27,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 7.9,
+      "titulos": 7.8
+     },
+     "justificacion": "Centrocampista convertido en lateral. Hasta diciembre: 17 partidos."
+    },
+    {
+     "id": "ruben-dias",
+     "nombre": "Rúben Dias",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.8,
+      "comparacion": 8.9,
+      "titulos": 7.8
+     },
+     "justificacion": "Líder de la defensa. Hasta diciembre: 21 partidos."
+    },
+    {
+     "id": "marc-guehi",
+     "nombre": "Marc Guéhi",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.7,
+      "comparacion": 8.7,
+      "titulos": 7.8
+     },
+     "justificacion": "Central rápido y limpio. Hasta diciembre: 23 partidos y 1 gol."
+    },
+    {
+     "id": "josko-gvardiol",
+     "nombre": "Joško Gvardiol",
+     "posicion": "LI",
+     "dorsal": 24,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.8,
+      "comparacion": 9,
+      "titulos": 7.8
+     },
+     "justificacion": "Defensa zurdo muy completo. Hasta diciembre: 23 partidos y 1 gol."
+    },
+    {
+     "id": "elliot-anderson",
+     "nombre": "Elliot Anderson",
+     "posicion": "MC",
+     "dorsal": 5,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 9,
+      "comparacion": 8.8,
+      "titulos": 7.8
+     },
+     "justificacion": "Lo juega todo en el centro del campo. Hasta diciembre: 24 partidos y 2 goles."
+    },
+    {
+     "id": "enzo-fernandez",
+     "nombre": "Enzo Fernández",
+     "nombreCampo": "Enzo",
+     "posicion": "MC",
+     "dorsal": 17,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.7,
+      "comparacion": 8.8,
+      "titulos": 7.8
+     },
+     "justificacion": "Buen pase y cuatro goles. Hasta diciembre: 22 partidos y 4 goles."
+    },
+    {
+     "id": "antoine-semenyo",
+     "nombre": "Antoine Semenyo",
+     "posicion": "ED",
+     "dorsal": 42,
+     "nacionalidad": "Ghana",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.1,
+      "comparacion": 8.4,
+      "titulos": 7.8
+     },
+     "justificacion": "Potencia y disparo por la banda. Hasta diciembre: 17 partidos y 3 goles."
+    },
+    {
+     "id": "rayan-cherki",
+     "nombre": "Rayan Cherki",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 8.9,
+      "comparacion": 8.9,
+      "titulos": 7.8
+     },
+     "justificacion": "El más creativo, con nueve goles. Hasta diciembre: 24 partidos y 9 goles."
+    },
+    {
+     "id": "jeremy-doku",
+     "nombre": "Jérémy Doku",
+     "posicion": "EI",
+     "dorsal": 11,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.9,
+      "titulos": 7.8
+     },
+     "justificacion": "Regateador imparable. Hasta diciembre: 19 partidos y 2 goles."
+    },
+    {
+     "id": "erling-haaland",
+     "nombre": "Erling Haaland",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Noruega",
+     "valoracion": {
+      "rendimiento": 9.7,
+      "importancia": 9.8,
+      "comparacion": 9.7,
+      "titulos": 7.8
+     },
+     "justificacion": "Casi un gol por partido. Hasta diciembre: 23 partidos y 22 goles."
+    },
+    {
+     "id": "geronimo-rulli",
+     "nombre": "Geronimo Rulli",
+     "posicion": "POR",
+     "dorsal": 28,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.1,
+      "comparacion": 7.2,
+      "titulos": 7.8
+     },
+     "justificacion": "Portero de la Copa de la Liga. Hasta diciembre: 3 partidos."
+    },
+    {
+     "id": "abdukodir-khusanov",
+     "nombre": "Abdukodir Khusanov",
+     "posicion": "DFC",
+     "dorsal": 45,
+     "nacionalidad": "Uzbekistán",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.1,
+      "comparacion": 8.2,
+      "titulos": 7.8
+     },
+     "justificacion": "Uno de los centrales más rápidos. Hasta diciembre: 21 partidos."
+    },
+    {
+     "id": "rayan-ait-nouri",
+     "nombre": "Rayan Aït-Nouri",
+     "posicion": "LI",
+     "dorsal": 21,
+     "nacionalidad": "Argelia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.6,
+      "comparacion": 7.8,
+      "titulos": 7.8
+     },
+     "justificacion": "Lateral de ataque con pocos partidos. Hasta diciembre: 5 partidos y 1 gol."
+    },
+    {
+     "id": "rico-lewis",
+     "nombre": "Rico Lewis",
+     "posicion": "LD",
+     "dorsal": 82,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.7,
+      "comparacion": 7.5,
+      "titulos": 7.8
+     },
+     "justificacion": "Canterano que juega de lateral y de medio. Hasta diciembre: 8 partidos y 1 gol."
+    },
+    {
+     "id": "vitor-reis",
+     "nombre": "Vitor Reis",
+     "posicion": "DFC",
+     "dorsal": 22,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.4,
+      "comparacion": 7.3,
+      "titulos": 7.8
+     },
+     "justificacion": "Central joven para la rotación. Hasta diciembre: 5 partidos y 1 gol."
+    },
+    {
+     "id": "ayyoub-bouaddi",
+     "nombre": "Ayyoub Bouaddi",
+     "posicion": "MC",
+     "dorsal": 32,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 8,
+      "titulos": 7.8
+     },
+     "justificacion": "Muy joven y ya importante. Hasta diciembre: 19 partidos y 1 gol."
+    },
+    {
+     "id": "mateo-kovacic",
+     "nombre": "Mateo Kovačić",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.1,
+      "comparacion": 8,
+      "titulos": 7.8
+     },
+     "justificacion": "Medio con oficio. Hasta diciembre: 11 partidos y 1 gol."
+    },
+    {
+     "id": "nico-oreilly",
+     "nombre": "Nico O'Reilly",
+     "posicion": "MC",
+     "dorsal": 33,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.2,
+      "comparacion": 8.2,
+      "titulos": 7.8
+     },
+     "justificacion": "Zurdo para el medio y el lateral. Hasta diciembre: 22 partidos y 1 gol."
+    },
+    {
+     "id": "phil-foden",
+     "nombre": "Phil Foden",
+     "posicion": "MCO",
+     "dorsal": 47,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8,
+      "comparacion": 8.9,
+      "titulos": 7.8
+     },
+     "justificacion": "Mucha calidad entre líneas. Hasta diciembre: 18 partidos y 4 goles."
+    },
+    {
+     "id": "iliman-ndiaye",
+     "nombre": "Iliman Ndiaye",
+     "posicion": "EI",
+     "dorsal": 7,
+     "nacionalidad": "Senegal",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 8,
+      "comparacion": 8,
+      "titulos": 7.8
+     },
+     "justificacion": "Atacante trabajador. Hasta diciembre: 20 partidos y 1 gol."
+    },
+    {
+     "id": "allan",
+     "nombre": "Allan",
+     "posicion": "ED",
+     "dorsal": 37,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.7,
+      "comparacion": 7.2,
+      "titulos": 7.8
+     },
+     "justificacion": "Extremo joven con diez partidos. Hasta diciembre: 10 partidos y 1 gol."
+    }
+   ]
+  },
+  {
+   "id": "manchester-united-2026-27",
+   "club": "Manchester United",
+   "nombreCorto": "Man. United",
+   "siglas": "MUN",
+   "pais": "Inglaterra",
+   "colores": [
+    "#d1121f",
+    "#15151a",
+    "#fbe122"
+   ],
+   "patron": "liso",
+   "temporada": "2026-27",
+   "entrenador": "Mauricio Pochettino",
+   "formacion": "4-2-3-1",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Manchester_United_F.C._season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Decimoséptimo en la Premier League. Empezó Michael Carrick; Pochettino llegó en noviembre. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "senne-lammens",
+    "diogo-dalot",
+    "harry-maguire",
+    "lisandro-martinez",
+    "luke-shaw",
+    "youri-tielemans",
+    "kobbie-mainoo",
+    "amad-diallo",
+    "bruno-fernandes",
+    "matheus-cunha",
+    "bryan-mbeumo"
+   ],
+   "plantilla": [
+    {
+     "id": "senne-lammens",
+     "nombre": "Senne Lammens",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 8.4,
+      "comparacion": 7.9,
+      "titulos": 5
+     },
+     "justificacion": "Mucho trabajo en una mala temporada. Hasta diciembre: 22 partidos."
+    },
+    {
+     "id": "diogo-dalot",
+     "nombre": "Diogo Dalot",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 7.6,
+      "comparacion": 7.5,
+      "titulos": 5
+     },
+     "justificacion": "Lateral cumplidor. Hasta diciembre: 22 partidos."
+    },
+    {
+     "id": "harry-maguire",
+     "nombre": "Harry Maguire",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 7.6,
+      "comparacion": 7.4,
+      "titulos": 5
+     },
+     "justificacion": "Veterano fuerte por arriba. Hasta diciembre: 20 partidos."
+    },
+    {
+     "id": "lisandro-martinez",
+     "nombre": "Lisandro Martínez",
+     "nombreCampo": "Lisandro",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7.6,
+      "comparacion": 8.2,
+      "titulos": 5
+     },
+     "justificacion": "Central zurdo de carácter. Hasta diciembre: 15 partidos y 1 gol."
+    },
+    {
+     "id": "luke-shaw",
+     "nombre": "Luke Shaw",
+     "posicion": "LI",
+     "dorsal": 23,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 7.1,
+      "comparacion": 7.4,
+      "titulos": 5
+     },
+     "justificacion": "Lateral de buen centro. Hasta diciembre: 11 partidos y 1 gol."
+    },
+    {
+     "id": "youri-tielemans",
+     "nombre": "Youri Tielemans",
+     "posicion": "MC",
+     "dorsal": 18,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.7,
+      "comparacion": 8,
+      "titulos": 5
+     },
+     "justificacion": "Pase largo y experiencia. Hasta diciembre: 21 partidos y 1 gol."
+    },
+    {
+     "id": "kobbie-mainoo",
+     "nombre": "Kobbie Mainoo",
+     "posicion": "MC",
+     "dorsal": 37,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.6,
+      "comparacion": 7.9,
+      "titulos": 5
+     },
+     "justificacion": "Canterano con mucha calma. Hasta diciembre: 17 partidos."
+    },
+    {
+     "id": "amad-diallo",
+     "nombre": "Amad Diallo",
+     "nombreCampo": "Amad",
+     "posicion": "ED",
+     "dorsal": 16,
+     "nacionalidad": "Costa de Marfil",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 7.2,
+      "comparacion": 7.9,
+      "titulos": 5
+     },
+     "justificacion": "Zurdo hábil, aún sin goles este curso. Hasta diciembre: 12 partidos."
+    },
+    {
+     "id": "bruno-fernandes",
+     "nombre": "Bruno Fernandes",
+     "nombreCampo": "Bruno F.",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.7,
+      "comparacion": 9.2,
+      "titulos": 5
+     },
+     "justificacion": "El capitán sostiene al equipo con once goles. Hasta diciembre: 22 partidos y 11 goles."
+    },
+    {
+     "id": "matheus-cunha",
+     "nombre": "Matheus Cunha",
+     "posicion": "EI",
+     "dorsal": 10,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8.2,
+      "comparacion": 8.3,
+      "titulos": 5
+     },
+     "justificacion": "De lo poco que ha funcionado arriba. Hasta diciembre: 21 partidos y 6 goles."
+    },
+    {
+     "id": "bryan-mbeumo",
+     "nombre": "Bryan Mbeumo",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "Camerún",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 8.1,
+      "comparacion": 8.2,
+      "titulos": 5
+     },
+     "justificacion": "Delantero trabajador con cinco goles. Hasta diciembre: 23 partidos y 5 goles."
+    },
+    {
+     "id": "karl-darlow",
+     "nombre": "Karl Darlow",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "Gales",
+     "valoracion": {
+      "rendimiento": 6.3,
+      "importancia": 5.5,
+      "comparacion": 6.1,
+      "titulos": 5
+     },
+     "justificacion": "Portero suplente. Hasta diciembre: 1 partido."
+    },
+    {
+     "id": "leny-yoro",
+     "nombre": "Leny Yoro",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 7.2,
+      "comparacion": 7.6,
+      "titulos": 5
+     },
+     "justificacion": "Central joven con dos expulsiones. Hasta diciembre: 16 partidos."
+    },
+    {
+     "id": "matthijs-de-ligt",
+     "nombre": "Matthijs de Ligt",
+     "nombreCampo": "De Ligt",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 8,
+      "titulos": 5
+     },
+     "justificacion": "Gran central con pocos partidos. Hasta diciembre: 6 partidos."
+    },
+    {
+     "id": "noussair-mazraoui",
+     "nombre": "Noussair Mazraoui",
+     "nombreCampo": "Mazraoui",
+     "posicion": "LD",
+     "dorsal": 3,
+     "nacionalidad": "Marruecos",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 7.7,
+      "titulos": 5
+     },
+     "justificacion": "Sirve para los dos laterales. Hasta diciembre: 13 partidos."
+    },
+    {
+     "id": "patrick-dorgu",
+     "nombre": "Patrick Dorgu",
+     "posicion": "LI",
+     "dorsal": 13,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.9,
+      "comparacion": 7.2,
+      "titulos": 5
+     },
+     "justificacion": "Carrilero zurdo de mucho recorrido. Hasta diciembre: 15 partidos y 1 gol."
+    },
+    {
+     "id": "ayden-heaven",
+     "nombre": "Ayden Heaven",
+     "posicion": "DFC",
+     "dorsal": 26,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.6,
+      "comparacion": 6.8,
+      "titulos": 5
+     },
+     "justificacion": "Central joven que se abre paso. Hasta diciembre: 12 partidos."
+    },
+    {
+     "id": "andrey-santos",
+     "nombre": "Andrey Santos",
+     "posicion": "MC",
+     "dorsal": 17,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7.2,
+      "comparacion": 7.6,
+      "titulos": 5
+     },
+     "justificacion": "Medio fuerte y con recorrido. Hasta diciembre: 17 partidos."
+    },
+    {
+     "id": "mason-mount",
+     "nombre": "Mason Mount",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.9,
+      "comparacion": 7.4,
+      "titulos": 5
+     },
+     "justificacion": "Trabajo y algún gol. Hasta diciembre: 16 partidos y 2 goles."
+    },
+    {
+     "id": "carlos-baleba",
+     "nombre": "Carlos Baleba",
+     "posicion": "MCD",
+     "dorsal": 20,
+     "nacionalidad": "Camerún",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.7,
+      "comparacion": 8,
+      "titulos": 5
+     },
+     "justificacion": "Recuperador con pocos partidos. Hasta diciembre: 7 partidos."
+    },
+    {
+     "id": "marcus-rashford",
+     "nombre": "Marcus Rashford",
+     "nombreCampo": "Rashford",
+     "posicion": "EI",
+     "dorsal": 9,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.7,
+      "comparacion": 7.8,
+      "titulos": 5
+     },
+     "justificacion": "Todavía sin marcar este curso. Hasta diciembre: 10 partidos."
+    },
+    {
+     "id": "joshua-zirkzee",
+     "nombre": "Joshua Zirkzee",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.9,
+      "comparacion": 7.2,
+      "titulos": 5
+     },
+     "justificacion": "Delantero de apoyo. Hasta diciembre: 18 partidos y 2 goles."
+    },
+    {
+     "id": "benjamin-sesko",
+     "nombre": "Benjamin Šeško",
+     "posicion": "DC",
+     "dorsal": 30,
+     "nacionalidad": "Eslovenia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 7.8,
+      "titulos": 5
+     },
+     "justificacion": "Rematador con muy pocos minutos. Hasta diciembre: 6 partidos y 2 goles."
+    },
+    {
+     "id": "shea-lacey",
+     "nombre": "Shea Lacey",
+     "posicion": "ED",
+     "dorsal": 31,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 6.5,
+      "titulos": 5
+     },
+     "justificacion": "Canterano que entra desde el banquillo. Hasta diciembre: 12 partidos y 1 gol."
+    }
+   ]
+  },
+  {
+   "id": "como-2026-27",
+   "club": "Como 1907",
+   "nombreCorto": "Como",
+   "siglas": "COM",
+   "pais": "Italia",
+   "colores": [
+    "#1b4f9c",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2026-27",
+   "entrenador": "Cesc Fàbregas",
+   "formacion": "4-2-3-1",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Como_1907_season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Quinto en la Serie A y cuarto en la fase de liga de la Champions. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "jean-butez",
+    "yan-couto",
+    "jacobo-ramon",
+    "trevoh-chalobah",
+    "alex-valle",
+    "maximo-perrone",
+    "lucas-da-cunha",
+    "assane-diao",
+    "nico-paz",
+    "martin-baturina",
+    "anastasios-douvikas"
+   ],
+   "plantilla": [
+    {
+     "id": "jean-butez",
+     "nombre": "Jean Butez",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.4,
+      "comparacion": 7.9,
+      "titulos": 7.4
+     },
+     "justificacion": "Portero que juega muy bien con los pies. Hasta diciembre: 17 partidos."
+    },
+    {
+     "id": "yan-couto",
+     "nombre": "Yan Couto",
+     "posicion": "LD",
+     "dorsal": 27,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8,
+      "comparacion": 7.8,
+      "titulos": 7.4
+     },
+     "justificacion": "Lateral largo y ofensivo. Hasta diciembre: 21 partidos."
+    },
+    {
+     "id": "jacobo-ramon",
+     "nombre": "Jacobo Ramón",
+     "nombreCampo": "Jacobo",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.3,
+      "titulos": 7.4
+     },
+     "justificacion": "Central con cinco goles. Hasta diciembre: 23 partidos y 5 goles."
+    },
+    {
+     "id": "trevoh-chalobah",
+     "nombre": "Trevoh Chalobah",
+     "posicion": "DFC",
+     "dorsal": 99,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Llegó y se hizo un sitio en la defensa. Hasta diciembre: 14 partidos."
+    },
+    {
+     "id": "alex-valle",
+     "nombre": "Álex Valle",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8.1,
+      "comparacion": 7.7,
+      "titulos": 7.4
+     },
+     "justificacion": "Zurdo formado en el Barcelona. Hasta diciembre: 19 partidos y 1 gol."
+    },
+    {
+     "id": "maximo-perrone",
+     "nombre": "Máximo Perrone",
+     "posicion": "MC",
+     "dorsal": 5,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.5,
+      "comparacion": 8,
+      "titulos": 7.4
+     },
+     "justificacion": "El que da salida al juego. Hasta diciembre: 23 partidos y 1 gol."
+    },
+    {
+     "id": "lucas-da-cunha",
+     "nombre": "Lucas Da Cunha",
+     "nombreCampo": "Da Cunha",
+     "posicion": "MC",
+     "dorsal": 7,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.6,
+      "comparacion": 8,
+      "titulos": 7.4
+     },
+     "justificacion": "Mucho recorrido y buen golpeo. Hasta diciembre: 23 partidos y 3 goles."
+    },
+    {
+     "id": "assane-diao",
+     "nombre": "Assane Diao",
+     "posicion": "ED",
+     "dorsal": 11,
+     "nacionalidad": "Senegal",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 7.9,
+      "comparacion": 8,
+      "titulos": 7.4
+     },
+     "justificacion": "Velocidad al espacio y cuatro goles. Hasta diciembre: 13 partidos y 4 goles."
+    },
+    {
+     "id": "nico-paz",
+     "nombre": "Nico Paz",
+     "nombreCampo": "Nico Paz",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.4,
+      "comparacion": 9,
+      "titulos": 7.4
+     },
+     "justificacion": "La estrella: ocho goles y todo el juego pasa por él. Hasta diciembre: 22 partidos y 8 goles."
+    },
+    {
+     "id": "martin-baturina",
+     "nombre": "Martin Baturina",
+     "posicion": "EI",
+     "dorsal": 20,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.4,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Fantasía y último pase. Hasta diciembre: 21 partidos y 5 goles."
+    },
+    {
+     "id": "anastasios-douvikas",
+     "nombre": "Anastasios Douvikas",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.1,
+      "comparacion": 8.3,
+      "titulos": 7.4
+     },
+     "justificacion": "Trece goles, seis de ellos en Champions. Hasta diciembre: 23 partidos y 13 goles."
+    },
+    {
+     "id": "robert-sanchez",
+     "nombre": "Robert Sánchez",
+     "posicion": "POR",
+     "dorsal": 97,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.8,
+      "comparacion": 7.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Alternativa en la portería. Hasta diciembre: 6 partidos."
+    },
+    {
+     "id": "marc-oliver-kempf",
+     "nombre": "Marc-Oliver Kempf",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.7,
+      "comparacion": 7.4,
+      "titulos": 7.4
+     },
+     "justificacion": "Central zurdo con experiencia. Hasta diciembre: 17 partidos y 1 gol."
+    },
+    {
+     "id": "ivan-smolcic",
+     "nombre": "Ivan Smolčić",
+     "posicion": "LD",
+     "dorsal": 28,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.2,
+      "comparacion": 7.2,
+      "titulos": 7.4
+     },
+     "justificacion": "Defensa para entrar en las segundas partes. Hasta diciembre: 18 partidos."
+    },
+    {
+     "id": "kaiki-bruno",
+     "nombre": "Kaiki Bruno",
+     "nombreCampo": "Kaiki",
+     "posicion": "LI",
+     "dorsal": 16,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.4,
+      "comparacion": 7.3,
+      "titulos": 7.4
+     },
+     "justificacion": "Lateral joven de ataque. Hasta diciembre: 19 partidos y 1 gol."
+    },
+    {
+     "id": "alberto-dossena",
+     "nombre": "Alberto Dossena",
+     "posicion": "DFC",
+     "dorsal": 13,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 6.6,
+      "importancia": 5.8,
+      "comparacion": 6.8,
+      "titulos": 7.4
+     },
+     "justificacion": "Central alto con dos partidos. Hasta diciembre: 2 partidos."
+    },
+    {
+     "id": "luis-milla",
+     "nombre": "Luis Milla",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8,
+      "comparacion": 7.9,
+      "titulos": 7.4
+     },
+     "justificacion": "Pase preciso en el centro del campo. Hasta diciembre: 19 partidos y 1 gol."
+    },
+    {
+     "id": "maxence-caqueret",
+     "nombre": "Maxence Caqueret",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Medio pequeño y muy listo. Hasta diciembre: 16 partidos."
+    },
+    {
+     "id": "samuele-ricci",
+     "nombre": "Samuele Ricci",
+     "posicion": "MCD",
+     "dorsal": 14,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.4,
+      "comparacion": 7.8,
+      "titulos": 7.4
+     },
+     "justificacion": "Mediocentro de buena colocación. Hasta diciembre: 19 partidos."
+    },
+    {
+     "id": "mattia-liberali",
+     "nombre": "Mattia Liberali",
+     "posicion": "MCO",
+     "dorsal": 30,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 6.9,
+      "comparacion": 7,
+      "titulos": 7.4
+     },
+     "justificacion": "Joven talento con dos goles. Hasta diciembre: 10 partidos y 2 goles."
+    },
+    {
+     "id": "jesus-rodriguez",
+     "nombre": "Jesús Rodríguez",
+     "posicion": "EI",
+     "dorsal": 17,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.5,
+      "comparacion": 7.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Extremo de regate con pocos partidos. Hasta diciembre: 5 partidos."
+    },
+    {
+     "id": "jayden-addai",
+     "nombre": "Jayden Addai",
+     "posicion": "ED",
+     "dorsal": 42,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.4,
+      "comparacion": 7,
+      "titulos": 7.4
+     },
+     "justificacion": "Extremo rápido para el final de los partidos. Hasta diciembre: 6 partidos."
+    },
+    {
+     "id": "moise-kean",
+     "nombre": "Moise Kean",
+     "posicion": "DC",
+     "dorsal": 90,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.3,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Delantero potente casi sin minutos. Hasta diciembre: 4 partidos."
+    }
+   ]
+  },
+  {
+   "id": "brighton-2026-27",
+   "club": "Brighton & Hove Albion",
+   "nombreCorto": "Brighton",
+   "siglas": "BHA",
+   "pais": "Inglaterra",
+   "colores": [
+    "#0057b8",
+    "#ffffff"
+   ],
+   "patron": "rayas",
+   "temporada": "2026-27",
+   "entrenador": "Fabian Hürzeler",
+   "formacion": "4-3-1-2",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Brighton_%26_Hove_Albion_F.C._season"
+     }
+    ],
+    "nota": "Temporada en curso, datos de finales de diciembre de 2026. Tercero en la Premier League y solo once goles encajados. Plantilla, dorsales, entrenador, partidos y goles contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "bart-verbruggen",
+    "ferdi-kadioglu",
+    "luka-vuskovic",
+    "olivier-boscagli",
+    "maxim-de-cuyper",
+    "diego-gomez",
+    "pascal-gross",
+    "yasin-ayari",
+    "jack-hinshelwood",
+    "charalampos-kostoulas",
+    "georginio-rutter"
+   ],
+   "plantilla": [
+    {
+     "id": "bart-verbruggen",
+     "nombre": "Bart Verbruggen",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.9,
+      "comparacion": 8.4,
+      "titulos": 7.4
+     },
+     "justificacion": "Solo once goles encajados en 17 partidos de Liga. Hasta diciembre: 24 partidos."
+    },
+    {
+     "id": "ferdi-kadioglu",
+     "nombre": "Ferdi Kadıoğlu",
+     "posicion": "LD",
+     "dorsal": 24,
+     "nacionalidad": "Turquía",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8.1,
+      "comparacion": 8,
+      "titulos": 7.4
+     },
+     "justificacion": "Lateral hábil en las dos bandas. Hasta diciembre: 19 partidos."
+    },
+    {
+     "id": "luka-vuskovic",
+     "nombre": "Luka Vušković",
+     "posicion": "DFC",
+     "dorsal": 44,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.8,
+      "comparacion": 8.3,
+      "titulos": 7.4
+     },
+     "justificacion": "Muy joven y ya titular en todos los partidos de Liga. Hasta diciembre: 26 partidos y 1 gol."
+    },
+    {
+     "id": "olivier-boscagli",
+     "nombre": "Olivier Boscagli",
+     "posicion": "DFC",
+     "dorsal": 21,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Central zurdo con gran pase. Hasta diciembre: 24 partidos y 1 gol."
+    },
+    {
+     "id": "maxim-de-cuyper",
+     "nombre": "Maxim De Cuyper",
+     "nombreCampo": "De Cuyper",
+     "posicion": "LI",
+     "dorsal": 29,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Lateral con cinco goles. Hasta diciembre: 26 partidos y 5 goles."
+    },
+    {
+     "id": "diego-gomez",
+     "nombre": "Diego Gómez",
+     "posicion": "MC",
+     "dorsal": 25,
+     "nacionalidad": "Paraguay",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.5,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Energía y llegada al área. Hasta diciembre: 24 partidos y 4 goles."
+    },
+    {
+     "id": "pascal-gross",
+     "nombre": "Pascal Groß",
+     "posicion": "MCD",
+     "dorsal": 13,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9.1,
+      "comparacion": 8.2,
+      "titulos": 7.4
+     },
+     "justificacion": "Ha jugado los 27 partidos y manda en el medio. Hasta diciembre: 27 partidos y 7 goles."
+    },
+    {
+     "id": "yasin-ayari",
+     "nombre": "Yasin Ayari",
+     "posicion": "MC",
+     "dorsal": 26,
+     "nacionalidad": "Suecia",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Medio completo con cinco goles. Hasta diciembre: 26 partidos y 5 goles."
+    },
+    {
+     "id": "jack-hinshelwood",
+     "nombre": "Jack Hinshelwood",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.2,
+      "comparacion": 7.9,
+      "titulos": 7.4
+     },
+     "justificacion": "Llega al área y marca. Hasta diciembre: 19 partidos y 6 goles."
+    },
+    {
+     "id": "charalampos-kostoulas",
+     "nombre": "Charalampos Kostoulas",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 8.1,
+      "titulos": 7.4
+     },
+     "justificacion": "El máximo goleador del equipo. Hasta diciembre: 23 partidos y 9 goles."
+    },
+    {
+     "id": "georginio-rutter",
+     "nombre": "Georginio Rutter",
+     "posicion": "DC",
+     "dorsal": 10,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 8,
+      "comparacion": 8,
+      "titulos": 7.4
+     },
+     "justificacion": "Delantero de apoyo con mucho regate. Hasta diciembre: 21 partidos y 3 goles."
+    },
+    {
+     "id": "jason-steele",
+     "nombre": "Jason Steele",
+     "posicion": "POR",
+     "dorsal": 23,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.1,
+      "comparacion": 6.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Portero suplente. Hasta diciembre: 3 partidos."
+    },
+    {
+     "id": "lewis-dunk",
+     "nombre": "Lewis Dunk",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.9,
+      "comparacion": 7.8,
+      "titulos": 7.4
+     },
+     "justificacion": "Central histórico del club. Hasta diciembre: 14 partidos y 1 gol."
+    },
+    {
+     "id": "pascal-struijk",
+     "nombre": "Pascal Struijk",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.5,
+      "titulos": 7.4
+     },
+     "justificacion": "Central fuerte para la rotación. Hasta diciembre: 14 partidos."
+    },
+    {
+     "id": "costinha",
+     "nombre": "Costinha",
+     "posicion": "LD",
+     "dorsal": 20,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.5,
+      "comparacion": 7.3,
+      "titulos": 7.4
+     },
+     "justificacion": "Lateral muy utilizado. Hasta diciembre: 23 partidos."
+    },
+    {
+     "id": "jaouen-hadjam",
+     "nombre": "Jaouen Hadjam",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Argelia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.9,
+      "comparacion": 7.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Recambio en la banda izquierda. Hasta diciembre: 13 partidos y 1 gol."
+    },
+    {
+     "id": "michael-svoboda",
+     "nombre": "Michael Svoboda",
+     "posicion": "DFC",
+     "dorsal": 30,
+     "nacionalidad": "Austria",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.7,
+      "comparacion": 6.9,
+      "titulos": 7.4
+     },
+     "justificacion": "Central que juega sobre todo en Europa. Hasta diciembre: 11 partidos."
+    },
+    {
+     "id": "chema-andres",
+     "nombre": "Chema Andrés",
+     "posicion": "MCD",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 7.7,
+      "titulos": 7.4
+     },
+     "justificacion": "Mediocentro con mucho físico. Hasta diciembre: 18 partidos y 1 gol."
+    },
+    {
+     "id": "mats-wieffer",
+     "nombre": "Mats Wieffer",
+     "posicion": "MC",
+     "dorsal": 27,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7,
+      "comparacion": 7.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Medio que también sirve de lateral. Hasta diciembre: 10 partidos y 1 gol."
+    },
+    {
+     "id": "matt-oriley",
+     "nombre": "Matt O'Riley",
+     "posicion": "MC",
+     "dorsal": 33,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.7,
+      "comparacion": 7.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Zurdo de buen pase. Hasta diciembre: 9 partidos y 1 gol."
+    },
+    {
+     "id": "malick-yalcouye",
+     "nombre": "Malick Yalcouyé",
+     "posicion": "MC",
+     "dorsal": 35,
+     "nacionalidad": "Costa de Marfil",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 7.4
+     },
+     "justificacion": "Joven con cuatro goles. Hasta diciembre: 17 partidos y 4 goles."
+    },
+    {
+     "id": "ibrahim-osman",
+     "nombre": "Ibrahim Osman",
+     "posicion": "EI",
+     "dorsal": 15,
+     "nacionalidad": "Ghana",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 6.9,
+      "comparacion": 7.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Extremo rápido con tres goles en Europa. Hasta diciembre: 14 partidos y 3 goles."
+    },
+    {
+     "id": "yankuba-minteh",
+     "nombre": "Yankuba Minteh",
+     "posicion": "ED",
+     "dorsal": 11,
+     "nacionalidad": "Gambia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.7,
+      "comparacion": 7.8,
+      "titulos": 7.4
+     },
+     "justificacion": "Muy veloz, con pocos partidos este curso. Hasta diciembre: 7 partidos y 1 gol."
+    },
+    {
+     "id": "promise-david",
+     "nombre": "Promise David",
+     "posicion": "DC",
+     "dorsal": 12,
+     "nacionalidad": "Canadá",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.2,
+      "comparacion": 7.1,
+      "titulos": 7.4
+     },
+     "justificacion": "Delantero grande que empieza a entrar. Hasta diciembre: 5 partidos."
     }
    ]
   }

@@ -258,102 +258,34 @@
   "origen": "https://commons.wikimedia.org/wiki/File:Bayern_M%C3%BCnchen_Logo_(1996-2002).svg"
  },
  {
-  "club": "Francia",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "francia.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
+  "club": "Bayern de Múnich",
+  "desde": "2024-25",
+  "hasta": "2099-00",
+  "archivo": "bayern-2024.png",
+  "autor": "FC Bayern München",
+  "licencia": "Public domain",
   "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
+  "origen": "https://commons.wikimedia.org/wiki/File:FC_Bayern_M%C3%BCnchen_logo_(2024).svg"
  },
  {
-  "club": "Italia",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "italia.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
+  "club": "Como 1907",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "como-2019.png",
+  "autor": "Como 1907",
+  "licencia": "Public domain",
   "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
+  "origen": "https://commons.wikimedia.org/wiki/File:Logo_Como_1907_2019.png"
  },
  {
-  "club": "Brasil",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "brasil.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
-  "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
- },
- {
-  "club": "España",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "espana.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
-  "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
- },
- {
-  "club": "Alemania",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "alemania.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
-  "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
- },
- {
-  "club": "Argentina",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "argentina.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
-  "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
- },
- {
-  "club": "Hungría",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "hungria.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
-  "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
- },
- {
-  "club": "Inglaterra",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "inglaterra.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
-  "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
- },
- {
-  "club": "Países Bajos",
-  "desde": "1900",
-  "hasta": "2099",
-  "archivo": "paises-bajos.png",
-  "autor": "Eternal XI",
-  "licencia": "Dibujo propio",
-  "licenciaUrl": "",
-  "origen": "",
-  "nota": "Dibujo propio, no es el escudo oficial"
+  "club": "Brighton & Hove Albion",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "brighton-ciudad.png",
+  "autor": "Jonas Magnus Lystad",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "origen": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Brighton_and_Hove.svg",
+  "nota": "Escudo de la ciudad de Brighton y Hove, no es el escudo oficial del club"
  }
 ]

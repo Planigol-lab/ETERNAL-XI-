@@ -9,11 +9,14 @@ export function equipos(raiz, { equipos: todos }) {
   const unicos = (campo) => [...new Set(todos.map((e) => e[campo]))].sort((a, b) => a.localeCompare(b, 'es'));
   const opciones = (campo, vacio) => `<option value="">${vacio}</option>${unicos(campo).map((v) => `<option${filtros[campo] === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}`;
   const elegida = (v, actual) => `value="${v}"${v === actual ? ' selected' : ''}`;
+  // Los originales son clubes; solo hay selecciones si las ha hecho el usuario.
+  const haySelecciones = todos.some((e) => e.tipo === 'seleccion');
+  if (!haySelecciones) filtros.tipo = '';
   raiz.innerHTML = `
     <div class="titulo-accion"><h1>Equipos</h1><a class="boton" href="#/crear">Crear equipo</a></div>
     <form class="filtros" role="search">
       <input type="search" name="texto" value="${esc(filtros.texto)}" placeholder="Barcelona 2009, Henry…" aria-label="Buscar equipo o jugador" autocomplete="off" enterkeyhint="search">
-      <select name="tipo" aria-label="Clubes o selecciones">${[['', 'Clubes y selecciones'], ['club', 'Solo clubes'], ['seleccion', 'Solo selecciones']].map(([v, t]) => `<option ${elegida(v, filtros.tipo)}>${t}</option>`).join('')}</select>
+      ${haySelecciones ? `<select name="tipo" aria-label="Clubes o selecciones">${[['', 'Clubes y selecciones'], ['club', 'Solo clubes'], ['seleccion', 'Solo selecciones']].map(([v, t]) => `<option ${elegida(v, filtros.tipo)}>${t}</option>`).join('')}</select>` : ''}
       <select name="club" aria-label="Equipo">${opciones('club', 'Equipo')}</select>
       <select name="temporada" aria-label="Temporada">${opciones('temporada', 'Temporada')}</select>
       <select name="pais" aria-label="País">${opciones('pais', 'País')}</select>

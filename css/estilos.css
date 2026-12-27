@@ -121,6 +121,7 @@ section { margin-bottom: 28px; }
 .resultado b { font: 800 1.4rem/1 var(--titulares); }
 .resultado small { grid-column: 1 / -1; text-align: center; color: var(--suave); }
 
+@media (max-width: 739px) { .filtros select:last-child:nth-child(even) { grid-column: 1 / -1; } }
 .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
 .filtros [type=search] { grid-column: 1 / -1; }
 input:not([type=checkbox], .oculto), select { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--linea); border-radius: 11px; background: var(--panel); text-overflow: ellipsis; }
