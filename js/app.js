@@ -57,6 +57,11 @@ function mostrar() {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
+  document.body.classList.toggle('en-portada', clave === 'inicio');
+  document.querySelectorAll('meta[name=theme-color]').forEach((m) => {
+    m.dataset.color ??= m.content;
+    m.content = clave === 'inicio' ? '#060a08' : m.dataset.color;
+  });
   VISTAS[clave](raiz, contexto, parametro);
   document.title = `${raiz.querySelector('h1')?.textContent ?? ''} · ${CONFIG.app.nombre}`;
 }

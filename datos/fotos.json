@@ -20,6 +20,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Adam_Lallana_in_Bangkok_(19721313015).jpg"
  },
+ "adri-van-tiggelen": {
+  "archivo": "adri-van-tiggelen.jpg",
+  "autor": "Rob Bogaerts for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Adri_van_Tiggelen_(cropped).jpg"
+ },
  "adrian-lopez": {
   "archivo": "adrian-lopez.jpg",
   "autor": "henrikalexandersen",
@@ -41,6 +48,27 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Aitor_Karanka.jpg"
  },
+ "alain-giresse": {
+  "archivo": "alain-giresse.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Alain_Giresse.jpg"
+ },
+ "alan-ball": {
+  "archivo": "alan-ball.jpg",
+  "autor": "The original uploader was Pyrope at English Wikipedia.",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Alan_Ball_(cropped).jpg"
+ },
+ "albert-rust": {
+  "archivo": "albert-rust.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Albert_Rust_en_1978_(FC_Sochaux),_%27Football_1978_-_1979%27,_Panini_figurina.jpg"
+ },
  "alberto-gilardino": {
   "archivo": "alberto-gilardino.jpg",
   "autor": "Christophe95",
@@ -54,6 +82,13 @@
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Aldair.jpg"
+ },
+ "alessandro-altobelli": {
+  "archivo": "alessandro-altobelli.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Alessandro_altobelli.jpg"
  },
  "alessandro-costacurta": {
   "archivo": "alessandro-costacurta.jpg",
@@ -272,6 +307,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:FRA-ARG_(10)_(cropped).jpg"
  },
+ "antonio-cabrini": {
+  "archivo": "antonio-cabrini.jpg",
+  "autor": "Elena Torre",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Cabrini_sez.JPG"
+ },
  "antonio-carlos-zago": {
   "archivo": "antonio-carlos-zago.jpg",
   "autor": "Governo do Estado de São Paulo",
@@ -286,12 +328,33 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%B4%D0%B0_%D0%A2%D1%83%D1%80%D0%B0%D0%BD_(cropped).webp"
  },
+ "arie-haan": {
+  "archivo": "arie-haan.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Arie_Haan_(1974).jpg"
+ },
  "arjen-robben": {
   "archivo": "arjen-robben.jpg",
   "autor": "Sven Mandel",
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:2019147183036_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_M%C3%BCnchen_-_Sven_-_1D_X_MK_II_-_0196_-_B70I8495_(cropped).jpg"
+ },
+ "arnold-muhren": {
+  "archivo": "arnold-muhren.jpg",
+  "autor": "Bert Verhoeff for Anefo , Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.05, bestanddeelnummer 925-7444",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Arnold_M%C3%BChren.jpg"
+ },
+ "aron-winter": {
+  "archivo": "aron-winter.jpg",
+  "autor": "Wim Hollemans",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Aron_Winter_2013.jpg"
  },
  "ashley-cole": {
   "archivo": "ashley-cole.jpg",
@@ -349,6 +412,27 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Benoitpedretti.jpg"
  },
+ "bernard-diomede": {
+  "archivo": "bernard-diomede.jpg",
+  "autor": "Academie-diomede",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Bernard_Diomede.jpg"
+ },
+ "bernard-genghini": {
+  "archivo": "bernard-genghini.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Bernard_Genghini_en_1979_(FC_Sochaux).jpg"
+ },
+ "bernard-lacombe": {
+  "archivo": "bernard-lacombe.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Bernard_Lacombe_en_1977_(Olympique_lyonnais).jpg"
+ },
  "bernard-lama": {
   "archivo": "bernard-lama.jpg",
   "autor": "schuey from London, London",
@@ -363,12 +447,40 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Bernardo_Silva_Croatia_v_Portugal_2_July_2026-238.jpg"
  },
+ "bernd-cullmann": {
+  "archivo": "bernd-cullmann.jpg",
+  "autor": "Sir James",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:2011-12-30_Bonn_Telekom-Dome_Cullmanns_(cropped).JPG"
+ },
  "bernd-dreher": {
   "archivo": "bernd-dreher.jpg",
   "autor": "DerHans04",
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Bernd_Dreher_2011-08-03.jpg"
+ },
+ "bernd-holzenbein": {
+  "archivo": "bernd-holzenbein.jpg",
+  "autor": "Olaf Kosinsky",
+  "licencia": "CC BY-SA 3.0 de",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:2018-09-17_Eintracht_Frankfurt_Golf_Open_Bernd_H%C3%B6lzenbein-8819.jpg"
+ },
+ "berry-van-aerle": {
+  "archivo": "berry-van-aerle.jpg",
+  "autor": "Bart Molendijk / Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:PSV_koppen_12,_13_Barry_van_Aerle_,_14_Frank_Arensen,_Bestanddeelnr_934-0447.jpg"
+ },
+ "berti-vogts": {
+  "archivo": "berti-vogts.jpg",
+  "autor": "Eminn",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Berti_Vogts_1_(cropped).JPG"
  },
  "bixente-lizarazu": {
   "archivo": "bixente-lizarazu.jpg",
@@ -383,6 +495,13 @@
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Matuidi_PSG.jpg"
+ },
+ "bobby-charlton": {
+  "archivo": "bobby-charlton.jpg",
+  "autor": "ANEFO",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:LondonHouseAmsterdam1966_Bobby_Charlton.jpg"
  },
  "bojan-krkic": {
   "archivo": "bojan-krkic.jpg",
@@ -552,6 +671,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Claudio_Bravo_Footballteam_of_Chile_-_Spain_vs._Chile,_10th_September_2013_(cropped).jpg"
  },
+ "claudio-gentile": {
+  "archivo": "claudio-gentile.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Claudio_Gentile.jpg"
+ },
  "claudio-marchisio": {
   "archivo": "claudio-marchisio.jpg",
   "autor": "Original: Kirill Venediktov / Derivative work: Danyele",
@@ -565,6 +691,13 @@
   "licencia": "CC BY 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Pizarro_training_FC_Bayern_(cropped).jpg"
+ },
+ "clodoaldo": {
+  "archivo": "clodoaldo.jpg",
+  "autor": "Palácio do Planalto from Brasilia, Brasil",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:28_12_2020_Jogo_Beneficente_Natal_Sem_Fome_(50774798663)_-_Clodoaldo.jpg"
  },
  "cole-palmer": {
   "archivo": "cole-palmer.jpg",
@@ -685,6 +818,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.5/es/deed.en",
   "origen": "https://commons.wikimedia.org/wiki/File:Daniel_aranzubia.jpg"
  },
+ "daniel-bravo": {
+  "archivo": "daniel-bravo.jpg",
+  "autor": "Photo by Liondartois Cropped and retouched by Danyele",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Daniel_Bravo_(edited).jpg"
+ },
  "daniel-sturridge": {
   "archivo": "daniel-sturridge.jpg",
   "autor": "Eric The Fish from UK",
@@ -705,6 +845,13 @@
   "licencia": "CC BY 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Daniele_De_Rossi_BGR-ITA_2012.jpg"
+ },
+ "daniele-massaro": {
+  "archivo": "daniele-massaro.jpg",
+  "autor": "User:Mbx",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Daniele_Massaro.JPG"
  },
  "daniele-rugani": {
   "archivo": "daniele-rugani.jpg",
@@ -818,6 +965,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Davide_Santon_-_Inter_Mailand_(1).jpg"
  },
+ "de-sordi": {
+  "archivo": "de-sordi.jpg",
+  "autor": "Fabio Rodrigues Pozzebom (cropped by tales.ebner)",
+  "licencia": "CC BY 3.0 br",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:N%C3%ADlton_De_Sordi_01.jpg"
+ },
  "deco": {
   "archivo": "deco.jpg",
   "autor": "Fotos Flu",
@@ -881,6 +1035,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Dida-wikipedia_(cropped_2).png"
  },
+ "didi": {
+  "archivo": "didi.jpg",
+  "autor": "Emilio Ronchini (Mondadori Publishers)",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Waldir_Pereira_1958.jpg"
+ },
  "didier-deschamps": {
   "archivo": "didier-deschamps.jpg",
   "autor": "Bryan Berlin",
@@ -894,6 +1055,13 @@
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Didier_Drogba_(2019)_(cropped2).jpg"
+ },
+ "didier-six": {
+  "archivo": "didier-six.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Didier_Six_(1974,_US_Valenciennes).jpg"
  },
  "diego-costa": {
   "archivo": "diego-costa.jpg",
@@ -930,6 +1098,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Diego_Ribas_2019_(cropped).jpg"
  },
+ "dieter-herzog": {
+  "archivo": "dieter-herzog.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Dieter_Herzog.jpg"
+ },
  "dietmar-hamann": {
   "archivo": "dietmar-hamann.jpg",
   "autor": "Jonesy702",
@@ -937,12 +1112,33 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Hamann,_Dietmar_(cropped).jpg"
  },
+ "dino-sani": {
+  "archivo": "dino-sani.jpg",
+  "autor": "milanlegends.com",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Dino_Sani_-_Milan_1962-63.jpg"
+ },
+ "dino-zoff": {
+  "archivo": "dino-zoff.jpg",
+  "autor": "Bert Verhoeff for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Dino_Zoff_(1974).jpg"
+ },
  "divock-origi": {
   "archivo": "divock-origi.jpg",
   "autor": "Eric The Fish from UK",
   "licencia": "CC BY 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:LFC_Parade_2019_01_Divock_Origi.jpg"
+ },
+ "djalma-santos": {
+  "archivo": "djalma-santos.jpg",
+  "autor": "Fabio Rodrigues Pozzebom",
+  "licencia": "CC BY 3.0 br",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Djalma_Santos.jpg"
  },
  "djibril-cisse": {
   "archivo": "djibril-cisse.jpg",
@@ -965,6 +1161,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Dmitry_Alenichev.jpg"
  },
+ "dominique-rocheteau": {
+  "archivo": "dominique-rocheteau.jpg",
+  "autor": "Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.05, bestanddeelnummer 930-5060",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Dominique_Rocheteau.jpg"
+ },
  "donny-van-de-beek": {
   "archivo": "donny-van-de-beek.jpg",
   "autor": "Ardfern",
@@ -979,12 +1182,26 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Dusan_Tadic_EURO2024.png"
  },
+ "eder-aleixo": {
+  "archivo": "eder-aleixo.jpg",
+  "autor": "Galo Na Veia from Brasil",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:JPP4661_(54136748507)_(cropped).jpg"
+ },
  "ederson": {
   "archivo": "ederson.jpg",
   "autor": "Bryan Berlin",
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Ederson_Brazil_V_Morocco_13_June_2026-14_(cropped).jpg"
+ },
+ "edevaldo": {
+  "archivo": "edevaldo.jpg",
+  "autor": "Junius",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Edevaldo_Cavalo.jpg"
  },
  "edgaras-jankauskas": {
   "archivo": "edgaras-jankauskas.jpg",
@@ -1084,6 +1301,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg"
  },
+ "erwin-koeman": {
+  "archivo": "erwin-koeman.jpg",
+  "autor": "Paulblank",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Erwin-koeman.jpg"
+ },
  "esteban-cambiasso": {
   "archivo": "esteban-cambiasso.jpg",
   "autor": "Майоров Владимир",
@@ -1139,6 +1363,20 @@
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Zen-Kub_Cup2015_(1).jpg"
+ },
+ "ferenc-machos": {
+  "archivo": "ferenc-machos.jpg",
+  "autor": "Unkown author.",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Machos_Ferenc.jpg"
+ },
+ "ferenc-puskas": {
+  "archivo": "ferenc-puskas.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Ferenc_Puskas_en_1965.jpg"
  },
  "fernando-hierro": {
   "archivo": "fernando-hierro.jpg",
@@ -1224,6 +1462,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_(cropped).jpg"
  },
+ "fontana": {
+  "archivo": "fontana.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_de_Anchieta_Fontana_(1970).jpg"
+ },
  "francesco-toldo": {
   "archivo": "francesco-toldo.jpg",
   "autor": "Steindy (talk) 13:22, 28 November 2009 (UTC)",
@@ -1287,6 +1532,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Frank_Leboeuf.jpeg"
  },
+ "franz-beckenbauer": {
+  "archivo": "franz-beckenbauer.jpg",
+  "autor": "Panini Group",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Franz_Beckenbauer_(1975).jpg"
+ },
  "fred": {
   "archivo": "fred.jpg",
   "autor": "Tânia Rêgo/ABr",
@@ -1329,6 +1581,13 @@
   "licenciaUrl": "",
   "origen": "https://commons.wikimedia.org/wiki/File:Milito-Estudiantes-2015.JPG"
  },
+ "gabriele-oriali": {
+  "archivo": "gabriele-oriali.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Gabriele_Oriali_2011.jpg"
+ },
  "gael-clichy": {
   "archivo": "gael-clichy.jpg",
   "autor": "Stuart Grout from Manchester, UK",
@@ -1342,6 +1601,13 @@
   "licencia": "CC BY 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_(32)_(cropped).jpg"
+ },
+ "garrincha": {
+  "archivo": "garrincha.jpg",
+  "autor": "El Gráfico, n° 2233",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Manoel_Francisco_dos_Santos-Garrincha.jpg"
  },
  "gavi": {
   "archivo": "gavi.jpg",
@@ -1357,12 +1623,40 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Lausanne_vs_Sion_27_february_2013_-_Gennaro_Gattuso.jpg"
  },
+ "geoff-hurst": {
+  "archivo": "geoff-hurst.jpg",
+  "autor": "Keven Law from Los Angeles, USA",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Geoff_Hurst_(2).jpg"
+ },
+ "george-cohen": {
+  "archivo": "george-cohen.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:George_Cohen.jpg"
+ },
+ "george-eastham": {
+  "archivo": "george-eastham.jpg",
+  "autor": "Hilton Teper",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:George_Eastham1.jpg"
+ },
  "georginio-wijnaldum": {
   "archivo": "georginio-wijnaldum.jpg",
   "autor": "Ailura, Derivative work by Eliasrexofficial",
   "licencia": "CC BY-SA 3.0 at",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
   "origen": "https://commons.wikimedia.org/wiki/File:20160604_AUT_NED_8884_(cropped).jpg"
+ },
+ "gerald-vanenburg": {
+  "archivo": "gerald-vanenburg.jpg",
+  "autor": "Marcel Antonisse / Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Ajax_selectie_seizoen_1981_1982_nr._18a_S._Storm,_speler,_nr._19a_Gerald._Vanenburg,_Bestanddeelnr_253-8569.jpg"
  },
  "gerard-pique": {
   "archivo": "gerard-pique.jpg",
@@ -1378,12 +1672,33 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Geremi_Njitap_Hull_City_v._Newcastle_United_1_(cropped).png"
  },
+ "gerry-byrne": {
+  "archivo": "gerry-byrne.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Gerry_Byrne.jpg"
+ },
+ "gerson": {
+  "archivo": "gerson.jpg",
+  "autor": "Rolls Press / Popperfoto / Getty Images",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:G%C3%A9rson_1970.jpg"
+ },
  "giacomo-raspadori": {
   "archivo": "giacomo-raspadori.jpg",
   "autor": "Aramis974",
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Raspadori_Nazionale.jpg"
+ },
+ "giancarlo-antognoni": {
+  "archivo": "giancarlo-antognoni.jpg",
+  "autor": "Roberto Vicario",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Giancarlo_antognoni.JPG"
  },
  "gianluca-zambrotta": {
   "archivo": "gianluca-zambrotta.jpg",
@@ -1413,6 +1728,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:2021_-_Press_conferences_SM7_0168_(51649502936)_(cropped).jpg"
  },
+ "gilmar": {
+  "archivo": "gilmar.jpg",
+  "autor": "Aftonbladet photo",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Gilmar_(cropped).jpg"
+ },
  "giorgio-chiellini": {
   "archivo": "giorgio-chiellini.jpg",
   "autor": "Presidenza della Repubblica",
@@ -1434,12 +1756,33 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_20_-_Giovanni_Di_Lorenzo.jpg"
  },
+ "giovanni-galli": {
+  "archivo": "giovanni-galli.jpg",
+  "autor": "Roberto Vicario",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Giovanni_galli.JPG"
+ },
  "giovanni-simeone": {
   "archivo": "giovanni-simeone.jpg",
   "autor": "Original: Save the Dream from Doha, Qatar Derivative work: Er surgi",
   "licencia": "CC BY 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Giovanni_Simeone_2016-17.jpg"
+ },
+ "giuseppe-bergomi": {
+  "archivo": "giuseppe-bergomi.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Giuseppe_Bergomi.jpg"
+ },
+ "giuseppe-dossena": {
+  "archivo": "giuseppe-dossena.jpg",
+  "autor": "Mariano Rocco",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Giuseppe_Dossena_2014.png"
  },
  "giuseppe-favalli": {
   "archivo": "giuseppe-favalli.jpg",
@@ -1490,6 +1833,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Goran_Pandev.JPG"
  },
+ "gordon-banks": {
+  "archivo": "gordon-banks.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Gordon_Banks_2007.jpg"
+ },
  "granit-xhaka": {
   "archivo": "granit-xhaka.jpg",
   "autor": "@cfcunofficial (Chelsea Debs) London from London, UK",
@@ -1511,12 +1861,33 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Argentina_national_football_team_-_2_-_2022_(Guido_Rodr%C3%ADguez).jpg"
  },
+ "gunter-netzer": {
+  "archivo": "gunter-netzer.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:G%C3%BCnter_Netzer.jpg"
+ },
  "guti": {
   "archivo": "guti.jpg",
   "autor": "Juan Fernández",
   "licencia": "CC BY-SA 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:JM_Guti.jpg"
+ },
+ "gyula-grosics": {
+  "archivo": "gyula-grosics.jpg",
+  "autor": "Fortepan/Faragó György",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Grosics_Gyula_Fortepan_261531.jpg"
+ },
+ "gyula-lorant": {
+  "archivo": "gyula-lorant.jpg",
+  "autor": "FOTO:Fortepan — ID 13743: Adományozó/Donor: ERKY-NAGY TIBOR.",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:L%C3%B3r%C3%A1nt_Gyula_fortepan_13743.jpg"
  },
  "hakim-ziyech": {
   "archivo": "hakim-ziyech.jpg",
@@ -1525,12 +1896,33 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Hakim_Ziyech_2021.jpg"
  },
+ "hans-georg-schwarzenbeck": {
+  "archivo": "hans-georg-schwarzenbeck.jpg",
+  "autor": "Bert Verhoeff for Anefo , Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.05, bestanddeelnummer 927-3102",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Hans-Georg_Schwarzenbeck.jpg"
+ },
+ "hans-van-breukelen": {
+  "archivo": "hans-van-breukelen.jpg",
+  "autor": "ING Nederland",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Hans_van_Breukelen_2011.jpg"
+ },
  "harry-kewell": {
   "archivo": "harry-kewell.jpg",
   "autor": "Kevin Airs",
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:HarryKewell.jpg"
+ },
+ "harry-vos": {
+  "archivo": "harry-vos.jpg",
+  "autor": "Anefo / Mieremet, R.",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Harry_Vos_1974.jpg"
  },
  "hasan-salihamidzic": {
   "archivo": "hasan-salihamidzic.jpg",
@@ -1546,6 +1938,34 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Hatem_Ben_Arfa_Cannes_2016_2.jpg"
  },
+ "heinz-flohe": {
+  "archivo": "heinz-flohe.jpg",
+  "autor": "J. Küch",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Heinz_Flohe.jpeg"
+ },
+ "helmut-kremers": {
+  "archivo": "helmut-kremers.jpg",
+  "autor": "Raimond Spekking",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Helmut_Kremers_-_Portrait_(6540).jpg"
+ },
+ "hendrie-kruzen": {
+  "archivo": "hendrie-kruzen.jpg",
+  "autor": "Светлана Бекетова",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Rostov-Ajax_(3).jpg"
+ },
+ "herbert-wimmer": {
+  "archivo": "herbert-wimmer.jpg",
+  "autor": "Grigori Radis",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Herbert_Wimmer_1972.jpg"
+ },
  "hidetoshi-nakata": {
   "archivo": "hidetoshi-nakata.jpg",
   "autor": "norio nakayama",
@@ -1560,12 +1980,26 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Hirving_Lozano.png"
  },
+ "horst-dieter-hottges": {
+  "archivo": "horst-dieter-hottges.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Horst-Dieter_H%C3%B6ttges_M%C3%A9xico_70.jpg"
+ },
  "hugo-lloris": {
   "archivo": "hugo-lloris.jpg",
   "autor": "Bryan Berlin",
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Hugo_Lloris_NYCFC_v_LAFC_17_October_2026-053_(cropped).jpg"
+ },
+ "ian-callaghan": {
+  "archivo": "ian-callaghan.jpg",
+  "autor": "Rebecca Boardman",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:LFC_Legends_-_FA_Cup_Final_1974_(25633138964).jpg"
  },
  "ibrahim-afellay": {
   "archivo": "ibrahim-afellay.jpg",
@@ -1630,6 +2064,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Ivan_Rakiti%C4%87_2020_(cropped).jpg"
  },
+ "jack-charlton": {
+  "archivo": "jack-charlton.jpg",
+  "autor": "Bert Verhoeff for Anefo , Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.05, bestanddeelnummer 922-9352",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jack_Charlton.jpg"
+ },
  "jack-grealish": {
   "archivo": "jack-grealish.jpg",
   "autor": "Hameltion",
@@ -1672,6 +2113,20 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Jamie_Vardy_2018_(cropped).jpg"
  },
+ "jan-jongbloed": {
+  "archivo": "jan-jongbloed.jpg",
+  "autor": "Hans Peters for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jan_Jongbloed_1978.jpg"
+ },
+ "jan-wouters": {
+  "archivo": "jan-wouters.jpg",
+  "autor": "Lempkesfabriek",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:JanWouters.jpg"
+ },
  "javi-martinez": {
   "archivo": "javi-martinez.jpg",
   "autor": "Sven Mandel",
@@ -1700,12 +2155,33 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Metalist-Inter_(2).jpg"
  },
+ "jean-francois-domergue": {
+  "archivo": "jean-francois-domergue.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Domergue_en_1979_(G._de_Bordeaux),_%27Football_79%27,_Panini_figurina_n%C2%B038.jpg"
+ },
+ "jean-tigana": {
+  "archivo": "jean-tigana.jpg",
+  "autor": "Jean_Tigana.jpg: Nick Derivative work: Carnby",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jean_Tigana_cropped.jpg"
+ },
  "jeffrey-schlupp": {
   "archivo": "jeffrey-schlupp.jpg",
   "autor": "Pierre-Yves Beaudouin",
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:20150331_Mali_vs_Ghana_247.jpg"
+ },
+ "jeno-buzanszky": {
+  "archivo": "jeno-buzanszky.jpg",
+  "autor": "Dorogifc",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jeno_Buzanszky_in_his_85th_birthday_in_May_of_2010..jpg"
  },
  "jens-lehmann": {
   "archivo": "jens-lehmann.jpg",
@@ -1763,6 +2239,20 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Jes%C3%BAs_Navas.jpg"
  },
+ "jimmy-armfield": {
+  "archivo": "jimmy-armfield.jpg",
+  "autor": "Angstpristine",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jimmy_Armfield,_2012_(cropped).jpg"
+ },
+ "jimmy-greaves": {
+  "archivo": "jimmy-greaves.jpg",
+  "autor": "Jack de Nijs for Anefo / Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jimmy_Greaves_(cropped).jpg"
+ },
  "joan-capdevila": {
   "archivo": "joan-capdevila.jpg",
   "autor": "Xavier Rondón Medina",
@@ -1791,6 +2281,20 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Joe_Gomez_UEFA_Super_Cup_2019.jpg"
  },
+ "joel-bats": {
+  "archivo": "joel-bats.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jo%C3%ABl_Bats.jpg"
+ },
+ "joel-camargo": {
+  "archivo": "joel-camargo.jpg",
+  "autor": "Popperfoto / Getty Images",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Joel_Camargo.jpg"
+ },
  "joel-matip": {
   "archivo": "joel-matip.jpg",
   "autor": "Steffen Prößdorf",
@@ -1805,12 +2309,26 @@
   "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "origen": "https://commons.wikimedia.org/wiki/File:Jo%C3%ABl_Veltman_24012026_(3).jpg"
  },
+ "johan-cruyff": {
+  "archivo": "johan-cruyff.jpg",
+  "autor": "Rob Mieremet / Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_(1974).jpg"
+ },
  "johan-micoud": {
   "archivo": "johan-micoud.jpg",
   "autor": "Gabriel Gianello",
   "licencia": "Public domain",
   "licenciaUrl": "",
   "origen": "https://commons.wikimedia.org/wiki/File:Jmicoud_(cropped).jpg"
+ },
+ "johan-neeskens": {
+  "archivo": "johan-neeskens.jpg",
+  "autor": "Mieremet, Rob / Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Johan_Neeskens_1974.jpg"
  },
  "john-arne-riise": {
   "archivo": "john-arne-riise.jpg",
@@ -1819,12 +2337,26 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:John_Arne_Riise_-_53492829703.jpg"
  },
+ "john-bosman": {
+  "archivo": "john-bosman.jpg",
+  "autor": "Paul Luberti",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Johnny-bosman-1337028484.jpg"
+ },
  "john-carew": {
   "archivo": "john-carew.jpg",
   "autor": "A Mozman's friend",
   "licencia": "Public domain",
   "licenciaUrl": "",
   "origen": "https://commons.wikimedia.org/wiki/File:Carew.jpg"
+ },
+ "john-connelly": {
+  "archivo": "john-connelly.jpg",
+  "autor": "Hesekiel",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:England_national_football_team,_28_October_1959_(Connelly).jpg"
  },
  "john-oshea": {
   "archivo": "john-oshea.jpg",
@@ -1846,6 +2378,20 @@
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:John_Terry_at_pro-am_Wentworth_golf_course_September_2023_(cropped).jpg"
+ },
+ "john-van-t-schip": {
+  "archivo": "john-van-t-schip.jpg",
+  "autor": "Wim Hollemans",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Van_%27t_Schip_2012.jpg"
+ },
+ "johnny-rep": {
+  "archivo": "johnny-rep.jpg",
+  "autor": "Mieremet, Rob / Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Johnny_Rep_1974.jpg"
  },
  "jon-dahl-tomasson": {
   "archivo": "jon-dahl-tomasson.jpg",
@@ -1875,6 +2421,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Zebina_2_cropped.JPG"
  },
+ "joop-hiele": {
+  "archivo": "joop-hiele.jpg",
+  "autor": "Rob Bogaerts / Anefo",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Joop_Hiele_in_1983.png"
+ },
  "jordan-henderson": {
   "archivo": "jordan-henderson.jpg",
   "autor": "Bryan Berlin",
@@ -1889,6 +2442,20 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Jordi_Alba_NE_Revolution_Inter_Miami_7.9.25-047_(cropped).jpg"
  },
+ "jorge-valdano": {
+  "archivo": "jorge-valdano.jpg",
+  "autor": "Xabier Cañas",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jorge_Valdano_Cropped.jpg"
+ },
+ "jose-altafini": {
+  "archivo": "jose-altafini.jpg",
+  "autor": "Bert Verhoeff for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Altafini_(1974).jpg"
+ },
  "jose-antonio-reyes": {
   "archivo": "jose-antonio-reyes.jpg",
   "autor": "Вячеслав Евдокимов",
@@ -1902,6 +2469,13 @@
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Bosingwa%2713_(cropped).JPG"
+ },
+ "jose-luis-cuciuffo": {
+  "archivo": "jose-luis-cuciuffo.jpg",
+  "autor": "Gerardo Horovitz",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jose_luis_cuciuffo_en_mexico_1986.jpg"
  },
  "jose-maria-gimenez": {
   "archivo": "jose-maria-gimenez.jpg",
@@ -1937,6 +2511,20 @@
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Josip_Stanisic_Croatia_v_Portugal_2_July_2026-022.jpg"
+ },
+ "jozsef-bozsik": {
+  "archivo": "jozsef-bozsik.jpg",
+  "autor": "Fortepan/Faragó György",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Bozsik_J%C3%B3zsef_Fortepan_261523.jpg"
+ },
+ "jozsef-zakarias": {
+  "archivo": "jozsef-zakarias.jpg",
+  "autor": "FOTO:Fortepan — ID 13743: Adományozó/Donor: ERKY-NAGY TIBOR.",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Zakari%C3%A1s_J%C3%B3zsef_fortepan_13743.jpg"
  },
  "juan-cuadrado": {
   "archivo": "juan-cuadrado.jpg",
@@ -1994,6 +2582,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:J%C3%BAlio_C%C3%A9sar_FC_Internazionale.jpg"
  },
+ "julio-olarticoechea": {
+  "archivo": "julio-olarticoechea.jpg",
+  "autor": "Casa Rosada",
+  "licencia": "CC BY-SA 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Olarticoechea.jpg"
+ },
  "juninho-paulista": {
   "archivo": "juninho-paulista.jpg",
   "autor": "Ituano FC",
@@ -2014,6 +2609,20 @@
   "licencia": "CC BY-SA 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Jen%C3%ADlson_%C3%82ngelo_de_Souza_(J%C3%BAnior)_02.jpg"
+ },
+ "jupp-heynckes": {
+  "archivo": "jupp-heynckes.jpg",
+  "autor": "Doha Stadium Plus Qatar Photograph: Mohan (www.dohastadiumplusqatar.com)",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Jupp_Heynckes_2013-01-04_(cropped).jpg"
+ },
+ "jurgen-grabowski": {
+  "archivo": "jurgen-grabowski.jpg",
+  "autor": "Olaf Kosinsky",
+  "licencia": "CC BY-SA 3.0 de",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:2018-09-17_Eintracht_Frankfurt_Golf_Open_J%C3%BCrgen_Grabowski-8891_(cropped).jpg"
  },
  "kaka": {
   "archivo": "kaka.jpg",
@@ -2056,6 +2665,13 @@
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Kasper_Schmeichel_Celtic-20240722_(cropped).jpg"
+ },
+ "kees-van-ierssel": {
+  "archivo": "kees-van-ierssel.jpg",
+  "autor": "Mieremet, Rob / Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Kees_van_Ierssel_1974c.jpg"
  },
  "kevin-de-bruyne": {
   "archivo": "kevin-de-bruyne.jpg",
@@ -2176,6 +2792,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:20140904_-_Lasse_Sch%C3%B6ne_(cropped)_2.jpg"
  },
+ "laszlo-budai": {
+  "archivo": "laszlo-budai.jpg",
+  "autor": "Fortepan/Faragó György",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Budai_II_L%C3%A1szl%C3%B3_Fortepan_261537.jpg"
+ },
  "lauren": {
   "archivo": "lauren.jpg",
   "autor": "Chensiyuan",
@@ -2246,6 +2869,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Lilian_Thuram_-_F%C3%A9vrier_2013.jpg"
  },
+ "lionel-charbonnier": {
+  "archivo": "lionel-charbonnier.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Lionel_Charbonnier.jpg"
+ },
  "lionel-messi": {
   "archivo": "lionel-messi.jpg",
   "autor": "Bryan Berlin",
@@ -2308,6 +2938,13 @@
   "licencia": "CC BY 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Lucio_2019_(cropped).jpg"
+ },
+ "luis-fernandez": {
+  "archivo": "luis-fernandez.jpg",
+  "autor": "Liondartois",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Luis_Fernandez.jpg"
  },
  "luis-figo": {
   "archivo": "luis-figo.jpg",
@@ -2484,6 +3121,20 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Marco_Materazzi_2020.jpg"
  },
+ "marco-tardelli": {
+  "archivo": "marco-tardelli.jpg",
+  "autor": "Harald Krichel",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Marco_Tardelli-0282.jpg"
+ },
+ "marco-van-basten": {
+  "archivo": "marco-van-basten.jpg",
+  "autor": "Paul Blank",
+  "licencia": "CC BY 2.5",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.5",
+  "origen": "https://commons.wikimedia.org/wiki/File:Marco_van_Basten_(2)_(cropped).jpg"
+ },
  "marcos": {
   "archivo": "marcos.jpg",
   "autor": "History Channel",
@@ -2561,6 +3212,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Mario_Su%C3%A1rez_-_01.jpg"
  },
+ "mario-zagallo": {
+  "archivo": "mario-zagallo.jpg",
+  "autor": "Mieremet, Rob / Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:M%C3%A1rio_Zagallo_1974.jpg"
+ },
  "mark-schwarzer": {
   "archivo": "mark-schwarzer.jpg",
   "autor": "Kevin Airs",
@@ -2595,6 +3253,13 @@
   "licencia": "CC BY-SA 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Aston_Villa-FH_173.jpg"
+ },
+ "martin-peters": {
+  "archivo": "martin-peters.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Martin_Peters_(1970).jpg"
  },
  "martin-zubimendi": {
   "archivo": "martin-zubimendi.jpg",
@@ -2687,6 +3352,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Camoranesi_2016.jpg"
  },
+ "mauro-ramos": {
+  "archivo": "mauro-ramos.jpg",
+  "autor": "Edizioni Astra, Milano (chiusura 1986)",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Mauro_Ramos_en_1962.jpg"
+ },
  "maximilian-wober": {
   "archivo": "maximilian-wober.jpg",
   "autor": "Werner100359",
@@ -2735,6 +3407,13 @@
   "licencia": "CC BY 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Miguel_Angel_Angulo_2021.jpg"
+ },
+ "mihaly-lantos": {
+  "archivo": "mihaly-lantos.jpg",
+  "autor": "Tibor Erky-Nagy",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Mih%C3%A1ly_Lantos.jpg"
  },
  "mikel-merino": {
   "archivo": "mikel-merino.jpg",
@@ -2792,6 +3471,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Mitch_langerak.jpg"
  },
+ "moacir": {
+  "archivo": "moacir.jpg",
+  "autor": "Valter Campanato/ABr",
+  "licencia": "CC BY 3.0 br",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Moacir_Claudino_Pinto.jpg"
+ },
  "mohamed-salah": {
   "archivo": "mohamed-salah.jpg",
   "autor": "Bryan Berlin",
@@ -2847,6 +3533,13 @@
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Nahuel_Molina_Argentina_v_Spain_19_July_2026-023.jpg"
+ },
+ "nandor-hidegkuti": {
+  "archivo": "nandor-hidegkuti.jpg",
+  "autor": "Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.05, bestanddeelnummer 917-4570",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Nandor_Hidegkuti.jpg"
  },
  "nani": {
   "archivo": "nani.jpg",
@@ -2946,6 +3639,27 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:20180602_FIFA_Friendly_Match_Austria_vs._Germany_Niklas_S%C3%BCle_850_0725.jpg"
  },
+ "nobby-stiles": {
+  "archivo": "nobby-stiles.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Nobby_Stiles_(1966).jpg"
+ },
+ "norbert-nigbur": {
+  "archivo": "norbert-nigbur.jpg",
+  "autor": "Bert Verhoeff for Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Norbert_Nigbur_(cropped).png"
+ },
+ "norman-hunter": {
+  "archivo": "norman-hunter.jpg",
+  "autor": "Bert Verhoeff for Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Norman_Hunter.jpg"
+ },
  "noussair-mazraoui": {
   "archivo": "noussair-mazraoui.jpg",
   "autor": "Bryan Berlin",
@@ -2995,6 +3709,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Olivier_Giroud_December_2024.png"
  },
+ "oscar-garre": {
+  "archivo": "oscar-garre.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Oscar_Garr%C3%A9_2006.jpg"
+ },
  "ousmane-dembele": {
   "archivo": "ousmane-dembele.jpg",
   "autor": "Bryan Berlin",
@@ -3022,6 +3743,13 @@
   "licencia": "CC BY 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Paolo_Maldini_AC_Milan_Technical_director_2018.jpg"
+ },
+ "paolo-rossi": {
+  "archivo": "paolo-rossi.jpg",
+  "autor": "The original uploader was Snake90 at Italian Wikipedia.",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Paolo_Rossi_Vicenza.jpg"
  },
  "papu-gomez": {
   "archivo": "papu-gomez.jpg",
@@ -3086,6 +3814,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-181_(cropped).jpg"
  },
+ "paul-breitner": {
+  "archivo": "paul-breitner.jpg",
+  "autor": "Alexander Grüner at German Wikipedia",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Paul_Breitner.jpg"
+ },
  "paul-pogba": {
   "archivo": "paul-pogba.jpg",
   "autor": "Gilzetbase",
@@ -3099,6 +3834,13 @@
   "licencia": "CC BY 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:P_Scholes.jpg"
+ },
+ "paulo-cezar-caju": {
+  "archivo": "paulo-cezar-caju.jpg",
+  "autor": "Alessandro Sabatini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Caju_1978.jpg"
  },
  "paulo-dybala": {
   "archivo": "paulo-dybala.jpg",
@@ -3149,6 +3891,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Pedro_Mendes_2018.jpg"
  },
+ "pedro-pasculli": {
+  "archivo": "pedro-pasculli.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Pedro_Pasculli.jpg"
+ },
  "pedro-porro": {
   "archivo": "pedro-porro.jpg",
   "autor": "Bryan Berlin",
@@ -3162,6 +3911,13 @@
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Pepe_2018.jpg"
+ },
+ "pepe-macia": {
+  "archivo": "pepe-macia.jpg",
+  "autor": "Fabio Rodrigues Pozzebom",
+  "licencia": "CC BY 3.0 br",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Pepe_22.jpg"
  },
  "pepe-reina": {
   "archivo": "pepe-reina.jpg",
@@ -3184,6 +3940,13 @@
   "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "origen": "https://commons.wikimedia.org/wiki/File:Lens_-_Torino_FC_(02-08-2023)_16.jpg"
  },
+ "peter-bonetti": {
+  "archivo": "peter-bonetti.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Peter_Bonetti.jpg"
+ },
  "petr-cech": {
   "archivo": "petr-cech.jpg",
   "autor": "Amir Hosseini",
@@ -3204,6 +3967,13 @@
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Philipp_Lahm_auf_der_Berlinale_2024,_Ausschnitt.jpg"
+ },
+ "philippe-bergeroo": {
+  "archivo": "philippe-bergeroo.jpg",
+  "autor": "Anders Henrikson",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Philippe_Bergeroo_2015_cropped.jpg"
  },
  "philippe-coutinho": {
   "archivo": "philippe-coutinho.jpg",
@@ -3226,6 +3996,20 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Piero_Hincapie_Cote_D%27Ivoire_v_Ecuador_14_June_2026-247_(cropped).jpg"
  },
+ "piet-keizer": {
+  "archivo": "piet-keizer.jpg",
+  "autor": "Bert Verhoeff for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Piet_Keizer_1973c.jpg"
+ },
+ "piet-schrijvers": {
+  "archivo": "piet-schrijvers.jpg",
+  "autor": "Mieremet, Rob / Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Piet_Schrijvers_1974c.jpg"
+ },
  "pinto": {
   "archivo": "pinto.jpg",
   "autor": "Castroquini",
@@ -3239,6 +4023,13 @@
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Piotr_Zielinski_2018_(cropped).jpg"
+ },
+ "pleun-strik": {
+  "archivo": "pleun-strik.jpg",
+  "autor": "Mieremet, Rob / Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Pleun_Strik_1974c.jpg"
  },
  "presnel-kimpembe": {
   "archivo": "presnel-kimpembe.jpg",
@@ -3267,6 +4058,13 @@
   "licencia": "Public domain",
   "licenciaUrl": "",
   "origen": "https://commons.wikimedia.org/wiki/File:Rafinha-Sao-Paulo-Juventude-jun-2022-2.jpg"
+ },
+ "rainer-bonhof": {
+  "archivo": "rainer-bonhof.jpg",
+  "autor": "Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.05, bestanddeelnummer 927-9341",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Rainer_Bonhof.jpg"
  },
  "raphael-varane": {
   "archivo": "raphael-varane.jpg",
@@ -3317,6 +4115,20 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:SM_Caen_vs_UNFP,_July_30th_2016_-_R%C3%A9my_Vercoutre_1.jpg"
  },
+ "rene-van-de-kerkhof": {
+  "archivo": "rene-van-de-kerkhof.jpg",
+  "autor": "Bert Verhoeff for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Rene_van_de_Kerkhof_1975c.jpg"
+ },
+ "ricardo-bochini": {
+  "archivo": "ricardo-bochini.jpg",
+  "autor": "Diablo del Oeste",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Bocho.JPG"
+ },
  "ricardo-carvalho": {
   "archivo": "ricardo-carvalho.jpg",
   "autor": "Майоров Владимир",
@@ -3352,6 +4164,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:ManCity20240722-027.jpg"
  },
+ "rinus-israel": {
+  "archivo": "rinus-israel.jpg",
+  "autor": "Rob Croes / Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Rinus_Isra%C3%ABl,_Bestanddeelnr_932-3667.jpg"
+ },
  "rio-ferdinand": {
   "archivo": "rio-ferdinand.jpg",
   "autor": "Web Summit",
@@ -3373,12 +4192,26 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
   "origen": "https://commons.wikimedia.org/wiki/File:Rivaldo.jpg"
  },
+ "rivellino": {
+  "archivo": "rivellino.jpg",
+  "autor": "Alessandro Sabatini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Rivellino_1970.jpg"
+ },
  "riyad-mahrez": {
   "archivo": "riyad-mahrez.jpg",
   "autor": "Jeanpierrekepseu",
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Mahrez_2021.jpg"
+ },
+ "rob-rensenbrink": {
+  "archivo": "rob-rensenbrink.jpg",
+  "autor": "Hans Peters for Anefo , Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.06, bestanddeelnummer 253-8025",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Rob_Rensenbrink_(1978).jpg"
  },
  "robert-andrich": {
   "archivo": "robert-andrich.jpg",
@@ -3422,6 +4255,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:LS3_1288_(53332367864)_(cropped).jpg"
  },
+ "roberto-dinamite": {
+  "archivo": "roberto-dinamite.jpg",
+  "autor": "International Federation of Football History and Statistics",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Roberto_Dinamite_Vasco_da_Gama.jpg"
+ },
  "roberto-firmino": {
   "archivo": "roberto-firmino.jpg",
   "autor": "Granada",
@@ -3443,12 +4283,33 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Rodrigo_De_Paul_Argentina_v_Spain_19_July_2026-159.jpg"
  },
+ "roger-hunt": {
+  "archivo": "roger-hunt.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Roger_Hunt.jpg"
+ },
  "roman-weidenfeller": {
   "archivo": "roman-weidenfeller.jpg",
   "autor": "Tim Reckmann from Hamm, Deutschland",
   "licencia": "CC BY 2.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Roman_Weidenfeller_2014_(cropped).jpg"
+ },
+ "ron-flowers": {
+  "archivo": "ron-flowers.jpg",
+  "autor": "Hugo van Gelderen / Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Nederland_tegen_Engeland_1-1,_Daan_Schrijvers_en_Engelse_aanvoerder,_Bestanddeelnr_917-2255.jpg"
+ },
+ "ronald-koeman": {
+  "archivo": "ronald-koeman.jpg",
+  "autor": "Olga Shcherbytska",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_-_%C2%AB%D0%91%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0%C2%BB_0-4._24_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F_2020_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_1166990_(Ronald_Koeman).jpg"
  },
  "ronaldinho": {
   "archivo": "ronaldinho.jpg",
@@ -3499,6 +4360,27 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Rui_Costa_2026.jpg"
  },
+ "ruud-geels": {
+  "archivo": "ruud-geels.jpg",
+  "autor": "Rob Mieremet / Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Ruud_Geels_1974c.jpg"
+ },
+ "ruud-gullit": {
+  "archivo": "ruud-gullit.jpg",
+  "autor": "Barcex",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Ruud_Gullit_-_240422_131911_(cropped).jpg"
+ },
+ "ruud-krol": {
+  "archivo": "ruud-krol.jpg",
+  "autor": "Christophe95",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Ruud_Krol_2005.jpg"
+ },
  "ryan-giggs": {
   "archivo": "ryan-giggs.jpg",
   "autor": "Дмитрий Голубович",
@@ -3548,6 +4430,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Samuel_Umtiti_2018.jpg"
  },
+ "sandor-kocsis": {
+  "archivo": "sandor-kocsis.jpg",
+  "autor": "Fortepan/Faragó György",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Kocsis_S%C3%A1ndor_Fortepan_261526.jpg"
+ },
  "santi-cazorla": {
   "archivo": "santi-cazorla.jpg",
   "autor": "Ronnie Macdonald",
@@ -3590,6 +4479,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Match_Football_Paris_SG_x_AS_Saint_%C3%89tienne_Stade_Parc_Princes_-_Paris_XVI_(FR75)_-_2025-01-12_-_65.jpg"
  },
+ "sepp-maier": {
+  "archivo": "sepp-maier.jpg",
+  "autor": "Udo Grimberg",
+  "licencia": "CC BY-SA 3.0 de",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:6137Sepp_Maier_Torwart-Legende.JPG"
+ },
  "serge-gnabry": {
   "archivo": "serge-gnabry.jpg",
   "autor": "حسین ظهروند",
@@ -3610,6 +4506,20 @@
   "licencia": "CC BY-SA 3.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Serginho.jpg"
+ },
+ "serginho-chulapa": {
+  "archivo": "serginho-chulapa.jpg",
+  "autor": "No machine-readable author provided. Olimor assumed (based on copyright claims).",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Serginho_chulapa.jpg"
+ },
+ "sergio-batista": {
+  "archivo": "sergio-batista.jpg",
+  "autor": "Ludovic Péron",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Argentine_-_Portugal_-_Sergio_Batista.jpg"
  },
  "sergio-busquets": {
   "archivo": "sergio-busquets.jpg",
@@ -3666,6 +4576,13 @@
   "licencia": "Public domain",
   "licenciaUrl": "",
   "origen": "https://commons.wikimedia.org/wiki/File:Simone_Perrotta_2007.jpg"
+ },
+ "sjaak-troost": {
+  "archivo": "sjaak-troost.jpg",
+  "autor": "Hans van Dijk for Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Persdag_Feijenoord_11,_12_Michel_Valke_,_kop,_13,_14_Sjaak_Troost_,_kop,_Bestanddeelnr_932-2611.jpg"
  },
  "sol-campbell": {
   "archivo": "sol-campbell.jpg",
@@ -3772,6 +4689,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Sylvinho,_20191002_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Olympique_Lyonnais_by_Stepro_StP_0050-2.jpg"
  },
+ "theo-de-jong": {
+  "archivo": "theo-de-jong.jpg",
+  "autor": "Rob Mieremet / Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Training_Nederlands_elftal_in_Zeist_voor_vriendschappelijke_wedstrijd_tegen_Grie,_Bestanddeelnr_925-3701.jpg"
+ },
  "thiago-alcantara": {
   "archivo": "thiago-alcantara.jpg",
   "autor": "Rolandhino1",
@@ -3877,6 +4801,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Toni_Kroos_Real_Madrid_2021.jpg"
  },
+ "tostao": {
+  "archivo": "tostao.jpg",
+  "autor": "Getty Images",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Tost%C3%A3o_1970.jpg"
+ },
  "trent-alexander-arnold": {
   "archivo": "trent-alexander-arnold.jpg",
   "autor": "Антон Зайцев",
@@ -3884,12 +4815,26 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Trent_Alexander-Arnold_2018_(cropped).jpg"
  },
+ "uli-hoeness": {
+  "archivo": "uli-hoeness.jpg",
+  "autor": "Sven Mandel",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Uli_Hoene%C3%9F_2019.jpg"
+ },
  "unai-simon": {
   "archivo": "unai-simon.jpg",
   "autor": "Bryan Berlin",
   "licencia": "CC BY-SA 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Unai_Simon_Argentina_v_Spain_19_July_2026-078_(cropped).jpg"
+ },
+ "vava": {
+  "archivo": "vava.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Vav%C3%A1_en_1962.jpg"
  },
  "vicente-rodriguez": {
   "archivo": "vicente-rodriguez.jpg",
@@ -4017,6 +4962,20 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Wesley_Sneijder_at_Sports_Festival_2025.jpg"
  },
+ "wilbert-suvrijn": {
+  "archivo": "wilbert-suvrijn.jpg",
+  "autor": "Rob Croes for Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Nederlands_Elftal_bijeen_in_Zeist_vlnr_Blind,_Rinus_Michels_,_van_t_Schip_,_Bo,_Bestanddeelnr_933-6401.jpg"
+ },
+ "willem-van-hanegem": {
+  "archivo": "willem-van-hanegem.jpg",
+  "autor": "Luctor",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:VanHanegem.jpg"
+ },
  "william-gallas": {
   "archivo": "william-gallas.jpg",
   "autor": "Кирилл Венедиктов",
@@ -4037,6 +4996,48 @@
   "licencia": "CC0",
   "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "origen": "https://commons.wikimedia.org/wiki/File:%E1%83%95%E1%83%98%E1%83%9A%E1%83%98_%E1%83%A1%E1%83%90%E1%83%9C%E1%83%98%E1%83%9D%E1%83%9A%E1%83%98.jpg"
+ },
+ "willy-van-de-kerkhof": {
+  "archivo": "willy-van-de-kerkhof.jpg",
+  "autor": "Bert Verhoeff for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Willy_van_de_Kerkhof_1975.jpg"
+ },
+ "wim-jansen": {
+  "archivo": "wim-jansen.jpg",
+  "autor": "Hans Peters for Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Wim_Jansen_1978c.jpg"
+ },
+ "wim-kieft": {
+  "archivo": "wim-kieft.jpg",
+  "autor": "AAVISIE",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Wim_Kieft_(2017).jpg"
+ },
+ "wim-rijsbergen": {
+  "archivo": "wim-rijsbergen.jpg",
+  "autor": "Hans Peters for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Wim_Rijsbergen_1978c.jpg"
+ },
+ "wim-suurbier": {
+  "archivo": "wim-suurbier.jpg",
+  "autor": "Hans Peters for Anefo",
+  "licencia": "CC BY-SA 3.0 nl",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Wim_Suurbier_1978.jpg"
+ },
+ "wolfgang-overath": {
+  "archivo": "wolfgang-overath.jpg",
+  "autor": "Bert Verhoeff for Anefo",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "origen": "https://commons.wikimedia.org/wiki/File:Wolfgang_Overath_1974.jpg"
  },
  "xabi-alonso": {
   "archivo": "xabi-alonso.jpg",
@@ -4094,6 +5095,13 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Youri_Djorkaeff_2011.jpg"
  },
+ "yvon-le-roux": {
+  "archivo": "yvon-le-roux.jpg",
+  "autor": "Panini",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Yvon_Le_Roux_en_1979_(Stade_brestois).jpg"
+ },
  "zakaria-labyad": {
   "archivo": "zakaria-labyad.jpg",
   "autor": "Olga Shcherbytska",
@@ -4108,11 +5116,25 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:%C5%BDeljko_Kalac.jpg"
  },
+ "zico": {
+  "archivo": "zico.jpg",
+  "autor": "Мельников Александр",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Zico6.jpg"
+ },
  "zinedine-zidane": {
   "archivo": "zinedine-zidane.jpg",
   "autor": "Hadi Abyar",
   "licencia": "CC BY 4.0",
   "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg"
+ },
+ "zoltan-czibor": {
+  "archivo": "zoltan-czibor.jpg",
+  "autor": "Fortepan/Faragó György",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Czibor_Zolt%C3%A1n_Fortepan_261528.jpg"
  }
 }
