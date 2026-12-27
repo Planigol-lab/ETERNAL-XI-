@@ -11,9 +11,10 @@ import { caraACara } from './interfaz/vistas/cara-a-cara.js';
 import { torneos, apuestas } from './interfaz/vistas/proximamente.js';
 import { creditos } from './interfaz/vistas/creditos.js';
 import { crear, editar } from './interfaz/vistas/editor.js';
+import { escudos } from './interfaz/vistas/escudos.js';
 import { ajustes } from './interfaz/vistas/ajustes.js';
 
-const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, torneos, apuestas, ajustes, creditos, crear, editar };
+const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, torneos, apuestas, ajustes, creditos, crear, editar, escudos };
 const raiz = document.getElementById('vista');
 
 // Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
@@ -47,7 +48,7 @@ const contexto = {
 function mostrar() {
   const [, nombre = 'inicio', parametro] = location.hash.split('/');
   const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
-  const seccion = ['equipo', 'crear', 'editar'].includes(clave) ? 'equipos' : clave;
+  const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos' : clave;
   document.querySelectorAll('.navegacion a').forEach((a) => {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

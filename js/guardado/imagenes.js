@@ -1,5 +1,5 @@
 // Imágenes añadidas por el usuario. Viven solo en este dispositivo (IndexedDB) y en sus copias de seguridad.
-// Claves: "idEquipo" para el escudo e "idEquipo/idJugador" para un jugador.
+// Claves: "club:Nombre" para el escudo de un club, "idEquipo" para el de un solo equipo e "idEquipo/idJugador" para un jugador.
 const VALIDA = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 export const esImagen = (v) => typeof v === 'string' && VALIDA.test(v);
 

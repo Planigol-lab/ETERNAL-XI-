@@ -104,8 +104,9 @@ export function editar(raiz, contexto, id) {
       <div class="dos"><label class="campo-form">Color 1<input type="color" name="color0" value="${esc(e.colores[0])}"></label><label class="campo-form">Color 2<input type="color" name="color1" value="${esc(e.colores[1])}"></label></div>
       <label class="campo-form">Dibujo del escudo<select name="patron">${opciones(Object.entries(PATRONES), e.patron)}</select></label>
       <label class="campo-form">Títulos de la temporada<textarea name="titulos" rows="4" maxlength="600">${esc(e.titulos.join('\n'))}</textarea><small>Uno por línea.</small></label>
-      <label class="boton">Poner imagen de escudo<input type="file" accept="image/*" class="oculto" data-escudo></label>
-      ${verImagenes().get(id) ? '<button type="button" class="boton" data-quitar-escudo>Quitar imagen de escudo</button>' : ''}`;
+      <label class="boton">Poner escudo solo a este equipo<input type="file" accept="image/*" class="oculto" data-escudo></label>
+      ${verImagenes().get(id) ? '<button type="button" class="boton" data-quitar-escudo>Quitar escudo de este equipo</button>' : ''}
+      <a class="boton" href="#/escudos">Poner escudo a todo el club</a>`;
   }
   $('#datos').addEventListener('submit', (ev) => ev.preventDefault());
   $('#datos').addEventListener('input', (ev) => {

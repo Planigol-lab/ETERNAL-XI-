@@ -38,6 +38,6 @@
 - Web: https://planigol-lab.github.io/ETERNAL-XI-/ (distingue mayúsculas).
 - Fase 1 aprobada. Fase 2 construida; falta el visto bueno del usuario para empezar la 3.
 - Editor: `js/interfaz/vistas/editor.js` (pantallas) y `js/datos/mis-equipos.js` (lógica). Los originales no se tocan: `almacen.datos.misEquipos[id]` guarda una copia completa que los sustituye; restaurar = borrarla. Verificación de lo propio: `estado: "propio"`.
-- Imágenes del usuario: IndexedDB (`js/guardado/imagenes.js`), claves `idEquipo` (escudo) e `idEquipo/idJugador`. Van dentro de la copia de seguridad.
+- Imágenes del usuario: IndexedDB (`js/guardado/imagenes.js`), claves `club:Nombre` (escudo de todo el club, pantalla `#/escudos`), `idEquipo` (escudo de un solo equipo, manda sobre el del club) e `idEquipo/idJugador`. Van dentro de la copia de seguridad.
 - Los 16 equipos están verificados con Wikipedia (dorsales, plantilla, entrenador y títulos). Truco: leer la página normal con curl y una petición cada vez; si responde 429, esperar.
 - Publicación: GitHub Pages lo activa el usuario a mano (la sesión no tiene permiso para hacerlo).

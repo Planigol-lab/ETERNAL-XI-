@@ -3,6 +3,9 @@ import { notaDesdeValoracion, notaEquipo } from './notas.js';
 import { validarEquipos } from './validador.js';
 import { combinarEquipos } from './mis-equipos.js';
 
+// Clave de la imagen que el usuario pone a un club entero.
+export const claveClub = (club) => `club:${club.trim()}`;
+
 // Escudo real que usaba el club esa temporada, si lo hay de uso libre.
 const buscarEscudo = (escudos, { club, temporada }) => escudos.find((e) => e.club === club && temporada >= e.desde && temporada <= e.hasta) ?? null;
 
@@ -13,7 +16,7 @@ export function prepararEquipo(crudo, fotos = {}, imagenes = new Map(), escudos 
   const suplentes = plantilla.filter((j) => !crudo.once.includes(j.id)).sort((a, b) => b.nota - a.nota);
   return {
     ...crudo,
-    imagen: imagenes.get(crudo.id) ?? null,
+    imagen: imagenes.get(crudo.id) ?? imagenes.get(claveClub(crudo.club)) ?? null, // primero la del equipo, luego la del club
     escudo: buscarEscudo(escudos, crudo),
     plantilla,
     titulares,

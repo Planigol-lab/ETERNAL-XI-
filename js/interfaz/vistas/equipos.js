@@ -19,7 +19,8 @@ export function equipos(raiz, { equipos: todos }) {
       <select name="notaMinima" aria-label="Nota mínima">${[0, 7, 8, 8.5, 9, 9.5].map((n) => `<option ${elegida(n, filtros.notaMinima)}>${n ? `Nota ${String(n).replace('.', ',')} o más` : 'Nota'}</option>`).join('')}</select>
       <select name="orden" aria-label="Ordenar">${[['nota', 'Mejor nota primero'], ['temporada', 'Más recientes primero'], ['club', 'Por club']].map(([v, t]) => `<option ${elegida(v, filtros.orden)}>${t}</option>`).join('')}</select>
     </form>
-    <div id="resultados" aria-live="polite"></div>`;
+    <div id="resultados" aria-live="polite"></div>
+    <a class="boton" href="#/escudos">Escudos de los clubes</a>`;
   const formulario = raiz.querySelector('form');
   const caja = raiz.querySelector('#resultados');
 
