@@ -2,22 +2,24 @@
 
 **Abrir la app:** https://planigol-lab.github.io/ETERNAL-XI-/
 
-Web app para enfrentar equipos históricos de fútbol desde el año 2000. Funciona en el navegador del iPhone y el iPad, sin servidor, y guarda los datos solo en el dispositivo.
+Web app para enfrentar clubes y selecciones históricos de fútbol desde el año 2000. Funciona en el navegador del iPhone y el iPad, sin servidor, y guarda los datos solo en el dispositivo.
 
 ## Estado
 - **Fase 1, aprobada:** fichas con once ideal, notas explicadas, buscador, cara a cara, goleadores, simulador, fotos con sus créditos, ajustes del motor y copia de seguridad.
 - **Fase 2, aprobada:** los 16 equipos, editor de equipos y jugadores, equipos propios e imágenes desde el dispositivo.
 - **Fase 3, aprobada:** torneos de liguilla, eliminatorias o grupos con eliminatorias, con sorteo al azar, por bombos o manual, calendario, clasificación, cuadro, podio, máximo goleador, trofeo Zamora, estadísticas e historial.
-- **Fase 4, construida:** apuestas con monedas ficticias (1X2, campeón, finalista, tercer puesto y clasificado de grupo), con cuotas calculadas al simular el torneo 10.000 veces.
-- Fase 5: pulido, instalación (PWA) y más equipos.
+- **Fase 4, aprobada:** apuestas con monedas ficticias (1X2, campeón, finalista, tercer puesto y clasificado de grupo), con cuotas calculadas al simular el torneo 10.000 veces.
+- **Fase 5, construida:** 41 equipos (32 clubes y 9 selecciones), app instalable en la pantalla de inicio, funciona sin conexión y avisa de las versiones nuevas.
 
 ## Notas
 Cada jugador recibe de 1 a 10 en cuatro criterios: rendimiento (40 %), importancia en el equipo (25 %), nivel frente a los mejores de su puesto (20 %) y títulos y premios (15 %). La nota del equipo es la media de sus 11 titulares. Son valoraciones propias, no datos oficiales.
 
 ## Datos
-La plantilla, los dorsales, el entrenador y los títulos de los 16 equipos están contrastados con Wikipedia. Un equipo nuevo sin contrastar se marca como "pendiente de verificar". Lo que se edita en la app se guarda solo en el dispositivo.
+La plantilla, los dorsales, el entrenador y los títulos de los 41 equipos están contrastados con Wikipedia. Un equipo nuevo sin contrastar se marca como "pendiente de verificar". Lo que se edita en la app se guarda solo en el dispositivo.
 
-Para añadir una tanda: crear `datos/tandas/tanda-NN.json` con el mismo formato que `tanda-01.json`, apuntarla en `datos/indice.json` y ejecutar `npm run validar`.
+Para añadir una tanda: crear `datos/tandas/tanda-NN.json` con el mismo formato que `tanda-01.json`, apuntarla en `datos/indice.json` y ejecutar `npm run validar`. Las selecciones llevan `"tipo": "seleccion"` y un solo año en `temporada`.
+
+Después de cambiar cualquier archivo hay que ejecutar `npm run archivos`: rehace `archivos.json`, la lista que usa el modo sin conexión. Una prueba avisa si se olvida.
 
 ## Carpetas
 | Carpeta | Contenido |
@@ -30,9 +32,10 @@ Para añadir una tanda: crear `datos/tandas/tanda-NN.json` con el mismo formato 
 | `js/apuestas/` | Cuotas, cuentas y mercados, uno por archivo |
 | `js/guardado/` | Datos del dispositivo y copias |
 | `js/interfaz/` | Pantallas |
+| `sw.js`, `archivos.json` | Modo sin conexión |
 | `pruebas/` | Pruebas automáticas (`npm test`) |
 
-App de aficionado, sin relación con ningún club. Los escudos reales son solo los de dominio público (Milan, Inter y Bayern, y los históricos de Real Madrid y Arsenal) y siguen siendo marcas de sus clubes; el resto son dibujos propios, no los oficiales. El de Liverpool usa un ave con licencia CC BY-SA 4.0. Detalles en la pantalla de créditos.
+App de aficionado, sin relación con ningún club ni federación. Los escudos reales son solo los de dominio público (Milan, Inter y Bayern, y los históricos de Real Madrid y Arsenal) y siguen siendo marcas de sus clubes; el resto son dibujos propios, no los oficiales. El de Liverpool usa un ave con licencia CC BY-SA 4.0. Detalles en la pantalla de créditos.
 
 
 Las apuestas son un juego con monedas ficticias: no hay dinero real, pagos, premios ni compra de monedas.

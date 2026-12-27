@@ -14,20 +14,21 @@
 - Todo texto que se pinte con `innerHTML` pasa por `esc()`.
 - Todo lo guardado pasa por `js/guardado/almacen.js`. Si cambia el formato: subir `VERSION_DATOS` y migrar, nunca borrar datos del usuario.
 - El azar sale siempre de `crearAzar(semilla)`.
+- Tras cambiar CUALQUIER archivo de la app: `npm run archivos` (rehace `archivos.json`; una prueba falla si se olvida y sin ello el usuario no recibe la versión nueva).
 - Comprobar con `npm run validar` y `npm test`, y mirar la app en un navegador con tamaño iPhone.
 
 ## Datos
-- Equipo = club + temporada. "Barcelona 2009" = 2008-09.
+- Equipo = club + temporada. "Barcelona 2009" = 2008-09. Las selecciones llevan `tipo: "seleccion"` y `temporada` de un solo año ("2010"); los clubes no llevan `tipo`.
 - No inventar. Sin contrastar con fuentes: `verificacion.estado = "pendiente"`. Verificado exige fuentes.
 - La nota NO se escribe: se calcula de `valoracion` (40/25/20/15). Un campo `nota` explícito la sustituye (para el editor).
 - Escala: 10 histórica, 9 élite mundial, 8 estrella, 7 buen titular, 6 correcto, 5 o menos bajo. Porteros y defensas por su función. Mismo criterio en todas las épocas.
 - Guía para "titulos": triplete 9,7-10; Liga + Champions 9,5-10; Liga + Copa 8,5-9; liga invicta 8,4-8,8; más si hay premios individuales, menos para suplentes.
 - El once va en el orden de puestos de `js/datos/formaciones.js` (portero primero, defensa de derecha a izquierda).
 - El mismo jugador usa el mismo `id` en todos sus equipos.
-- Escudos (pedidos por el usuario): en `datos/escudos.json` (club y temporadas) e `imagenes/escudos/`, con crédito. Reales de dominio público en Commons: Milan, Inter y Bayern. Históricos de dominio público: Real Madrid (1920) y Arsenal (1949-2002). Dibujos propios con símbolos de la ciudad o heráldicos, sin copiar el oficial y con `nota` que lo avisa: Barcelona, United, City, Chelsea y Liverpool. Los oficiales actuales de esos siete tienen derechos: NO publicarlos (el del Barça de 1910, protegido en España hasta 2057). El usuario puede poner los suyos. Nada de fotos con derechos. Imágenes del usuario: solo en su dispositivo.
+- Escudos (pedidos por el usuario): en `datos/escudos.json` (club y temporadas) e `imagenes/escudos/`, con crédito. Reales de dominio público en Commons: Milan, Inter y Bayern. Históricos de dominio público: Real Madrid (1920) y Arsenal (1949-2002). Dibujos propios con símbolos de la ciudad o heráldicos, sin copiar el oficial y con `nota` que lo avisa: Barcelona, United, City, Chelsea, Liverpool y los 12 clubes nuevos de la fase 5 (más el Bayern anterior a 2002). Selecciones: escudo propio con la bandera, nunca el de la federación. Los oficiales actuales de esos siete tienen derechos: NO publicarlos (el del Barça de 1910, protegido en España hasta 2057). El usuario puede poner los suyos. Nada de fotos con derechos. Imágenes del usuario: solo en su dispositivo.
 
 ## Especificación pendiente
-- **Fase 5:** pulido, PWA instalable, más equipos.
+- Selecciones anteriores a 2000 (Brasil 1970, Holanda 1974, Argentina 1986...): propuestas al usuario, cambian la regla "desde el año 2000" (`CONFIG.equipos.primerAnio`). No añadir sin su sí.
 - **NO construir:** ataque/medio/defensa, tácticas, lesiones, forma, multijugador.
 
 ## Estado
@@ -35,14 +36,15 @@
 - Fotos: `datos/fotos.json` (id de jugador -> archivo, autor, licencia, enlace) e `imagenes/jugadores/`. Solo licencia libre; pantalla `#/creditos`. Todo equipo nuevo debe intentar traer las suyas. Cómo: API de en.wikipedia.org (`pageimages`, luego `imageinfo` con `extmetadata` y `iiurlwidth=500`, en lotes de 50), descargar solo la miniatura `thumburl` (nunca originales, Wikimedia lo pide), 1 por segundo y esperando si da 429; recortar la cara con OpenCV a 192x192 y revisar todas a ojo. Sin autor conocido, no se usa.
 - Portada (pedida por el usuario): cartel de Bergkamp y Ronaldo Nazario frente a frente, `imagenes/portada/`, créditos en `js/datos/portada.js`. Es una ilustración con trama de puntos y cada uno en su mitad, para que no parezca una foto real de los dos juntos. Hecha recortando con OpenCV (grabCut) fotos libres.
 - Web: https://planigol-lab.github.io/ETERNAL-XI-/ (distingue mayúsculas).
-- Fases 1, 2 y 3 aprobadas. Fase 4 (apuestas) construida; falta el visto bueno del usuario para empezar la 5.
+- Fases 1 a 4 aprobadas. Fase 5 (41 equipos, instalable, sin conexión) construida; falta el visto bueno del usuario.
+- Sin conexión: `sw.js` sirve siempre una versión completa y comprobada con huellas (`archivos.json`), nunca mezcla. La nueva se baja de fondo y se estrena al abrir la app o con el botón "Actualizar" (`js/interfaz/instalar.js`). La app instalada en iPhone NO comparte datos con Safari: exportar copia en Safari e importarla en la app (explicado en Ajustes). Nunca pedir al usuario que borre datos de Safari.
 - Apuestas: lógica en `js/apuestas/` (contrato de mercados en `index.js`; uno por archivo en `mercados/`), pantallas en `vistas/apuestas.js` y `boleto.js`. Nada de dinero real. El saldo NO se guarda: `balance()` lo deduce de `almacen.datos.apuestas.lista`. `avanzar()` en `vistas/torneo.js` guarda resultado y cobro a la vez. Eliminar un torneo devuelve sus apuestas abiertas.
-- Cuotas: 1X2 exacta con el motor; las demás con `js/torneos/simulador.js` (10.000 torneos en un Web Worker, menos de medio segundo en el ordenador). Repite las reglas de `calcular()` con números: si cambia una regla de torneos, cambiar los dos (`pruebas/simulador.test.js` compara ambos).
+- Cuotas: 1X2 exacta con el motor; las demás con `js/torneos/simulador.js` (10.000 torneos en un Web Worker; menos si hay muchísimos partidos, ver `simulacionesPara`). Repite las reglas de `calcular()` con números: si cambia una regla de torneos, cambiar los dos (`pruebas/simulador.test.js` compara ambos).
 - Solo se apuesta en torneos, no en el cara a cara (allí la semilla se puede elegir).
 - Torneos: lógica en `js/torneos/` (fuera se importa solo `index.js`), pantallas en `vistas/{torneos,crear-torneo,torneo}.js`. Se guarda en `almacen.datos.torneos` lo mínimo: configuración, copia congelada de equipos y del motor, sorteo y resultados; lo demás lo deduce `calcular()`. Cada partido usa la semilla `semilla|idPartido`, así que el orden de juego no cambia el resultado.
 - Decisiones de torneos: exentos = mejor nota (copa) o mejores de los grupos; tras los grupos, mejor contra peor evitando repetir grupo; sin valor doble de goles fuera; tercer puesto siempre a partido único; "mejores terceros" vale para el puesto que toque y compara por media por partido.
 - Estadísticas (pedidas por el usuario): `js/torneos/estadisticas.js`, siempre deducidas, no se guardan. Zamora = menos goles encajados por partido, con un mínimo de partidos (`CONFIG.torneos.zamoraMinimo`, 60 % del que más ha jugado); a igual media, más partidos; si siguen igual, compartido. El máximo goleador también puede ser compartido.
 - Editor: `js/interfaz/vistas/editor.js` (pantallas) y `js/datos/mis-equipos.js` (lógica). Los originales no se tocan: `almacen.datos.misEquipos[id]` guarda una copia completa que los sustituye; restaurar = borrarla. Verificación de lo propio: `estado: "propio"`.
 - Imágenes del usuario: IndexedDB (`js/guardado/imagenes.js`), claves `club:Nombre` (escudo de todo el club, pantalla `#/escudos`), `idEquipo` (escudo de un solo equipo, manda sobre el del club) e `idEquipo/idJugador`. Van dentro de la copia de seguridad.
-- Los 16 equipos están verificados con Wikipedia (dorsales, plantilla, entrenador y títulos). Truco: leer la página normal con curl y una petición cada vez; si responde 429, esperar.
+- Los 41 equipos están verificados con Wikipedia (dorsales, plantilla, entrenador y títulos). Truco: leer la página normal con curl y una petición cada vez; si responde 429, esperar.
 - Publicación: GitHub Pages lo activa el usuario a mano (la sesión no tiene permiso para hacerlo).
