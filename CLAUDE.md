@@ -35,4 +35,5 @@
 
 ## Estado
 - Fase 1 construida. Falta el visto bueno del usuario.
-- Los 4 equipos están pendientes de verificar.
+- Los 4 equipos están verificados con Wikipedia (dorsales, plantilla, entrenador y títulos). Truco: leer la página normal con curl y una petición cada vez; si responde 429, esperar.
+- Publicación: GitHub Pages lo activa el usuario a mano (la sesión no tiene permiso para hacerlo).

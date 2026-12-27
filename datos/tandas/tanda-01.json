@@ -21,9 +21,22 @@
         "Liga de Campeones"
       ],
       "verificacion": {
-        "estado": "pendiente",
-        "fuentes": [],
-        "nota": ""
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2008%E2%80%9309_FC_Barcelona_season"
+          },
+          {
+            "nombre": "Wikipedia, final de 2009",
+            "url": "https://en.wikipedia.org/wiki/2009_UEFA_Champions_League_final"
+          },
+          {
+            "nombre": "FC Barcelona",
+            "url": "https://arxiu.fcbarcelona.cat/web/english/noticies/futbol/temporada08-09/08/n080803102696.html"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
       },
       "once": [
         "victor-valdes",
@@ -199,7 +212,7 @@
           "dorsal": 2,
           "nacionalidad": "Uruguay",
           "valoracion": { "rendimiento": 6.4, "importancia": 6, "comparacion": 6.2, "titulos": 8.8 },
-          "justificacion": "Defensa joven con pocos minutos."
+          "justificacion": "Defensa joven de rotación, útil en varios puestos."
         },
         {
           "id": "pinto",
@@ -233,9 +246,14 @@
         "Mundial de Clubes"
       ],
       "verificacion": {
-        "estado": "pendiente",
-        "fuentes": [],
-        "nota": ""
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_FC_Barcelona_season"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
       },
       "once": [
         "claudio-bravo",
@@ -451,9 +469,18 @@
         "Mundial de Clubes"
       ],
       "verificacion": {
-        "estado": "pendiente",
-        "fuentes": [],
-        "nota": ""
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2016%E2%80%9317_Real_Madrid_CF_season"
+          },
+          {
+            "nombre": "Wikipedia, final de 2017",
+            "url": "https://en.wikipedia.org/wiki/2017_UEFA_Champions_League_final"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
       },
       "once": [
         "keylor-navas",
@@ -675,9 +702,14 @@
         "Premier League (invicto)"
       ],
       "verificacion": {
-        "estado": "pendiente",
-        "fuentes": [],
-        "nota": ""
+        "estado": "verificado",
+        "fuentes": [
+          {
+            "nombre": "Wikipedia, temporada",
+            "url": "https://en.wikipedia.org/wiki/2003%E2%80%9304_Arsenal_F.C._season"
+          }
+        ],
+        "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
       },
       "once": [
         "jens-lehmann",
