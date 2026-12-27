@@ -190,6 +190,7 @@
         {
           "id": "bojan-krkic",
           "nombre": "Bojan Krkić",
+          "nombreCampo": "Bojan",
           "posicion": "DC",
           "dorsal": 11,
           "nacionalidad": "España",
@@ -371,6 +372,7 @@
         {
           "id": "marc-andre-ter-stegen",
           "nombre": "Marc-André ter Stegen",
+          "nombreCampo": "Ter Stegen",
           "posicion": "POR",
           "dorsal": 1,
           "nacionalidad": "Alemania",
@@ -380,6 +382,7 @@
         {
           "id": "sergi-roberto",
           "nombre": "Sergi Roberto",
+          "nombreCampo": "Sergi Roberto",
           "posicion": "MC",
           "dorsal": 20,
           "nacionalidad": "España",
@@ -416,6 +419,7 @@
         {
           "id": "munir-el-haddadi",
           "nombre": "Munir El Haddadi",
+          "nombreCampo": "Munir",
           "posicion": "DC",
           "dorsal": 17,
           "nacionalidad": "España",

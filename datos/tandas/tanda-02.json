@@ -183,6 +183,7 @@
         {
           "id": "bojan-krkic",
           "nombre": "Bojan Krkić",
+          "nombreCampo": "Bojan",
           "posicion": "DC",
           "dorsal": 9,
           "nacionalidad": "España",
@@ -363,6 +364,7 @@
         {
           "id": "marc-andre-ter-stegen",
           "nombre": "Marc-André ter Stegen",
+          "nombreCampo": "Ter Stegen",
           "posicion": "POR",
           "dorsal": 1,
           "nacionalidad": "Alemania",
@@ -409,6 +411,7 @@
         {
           "id": "sergi-roberto",
           "nombre": "Sergi Roberto",
+          "nombreCampo": "Sergi Roberto",
           "posicion": "MC",
           "dorsal": 20,
           "nacionalidad": "España",
@@ -436,6 +439,7 @@
         {
           "id": "munir-el-haddadi",
           "nombre": "Munir El Haddadi",
+          "nombreCampo": "Munir",
           "posicion": "DC",
           "dorsal": 31,
           "nacionalidad": "España",
@@ -522,6 +526,7 @@
         {
           "id": "roberto-carlos",
           "nombre": "Roberto Carlos",
+          "nombreCampo": "Roberto Carlos",
           "posicion": "LI",
           "dorsal": 3,
           "nacionalidad": "Brasil",
@@ -632,6 +637,7 @@
         {
           "id": "flavio-conceicao",
           "nombre": "Flávio Conceição",
+          "nombreCampo": "Conceição",
           "posicion": "MC",
           "dorsal": 16,
           "nacionalidad": "Brasil",
@@ -754,6 +760,7 @@
         {
           "id": "angel-di-maria",
           "nombre": "Ángel Di María",
+          "nombreCampo": "Di María",
           "posicion": "MC",
           "dorsal": 22,
           "nacionalidad": "Argentina",
@@ -1144,6 +1151,7 @@
         {
           "id": "julio-cesar",
           "nombre": "Júlio César",
+          "nombreCampo": "Júlio César",
           "posicion": "POR",
           "dorsal": 12,
           "nacionalidad": "Brasil",
@@ -1279,6 +1287,7 @@
         {
           "id": "ivan-cordoba",
           "nombre": "Iván Córdoba",
+          "nombreCampo": "Córdoba",
           "posicion": "DFC",
           "dorsal": 2,
           "nacionalidad": "Colombia",

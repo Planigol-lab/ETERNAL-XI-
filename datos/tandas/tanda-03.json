@@ -44,6 +44,7 @@
         {
           "id": "edwin-van-der-sar",
           "nombre": "Edwin van der Sar",
+          "nombreCampo": "Van der Sar",
           "posicion": "POR",
           "dorsal": 1,
           "nacionalidad": "Países Bajos",
@@ -170,6 +171,7 @@
         {
           "id": "park-ji-sung",
           "nombre": "Park Ji-sung",
+          "nombreCampo": "Park",
           "posicion": "MI",
           "dorsal": 13,
           "nacionalidad": "Corea del Sur",
@@ -616,6 +618,7 @@
         {
           "id": "daniel-van-buyten",
           "nombre": "Daniel van Buyten",
+          "nombreCampo": "Van Buyten",
           "posicion": "DFC",
           "dorsal": 5,
           "nacionalidad": "Bélgica",
@@ -926,7 +929,7 @@
         {
           "id": "trent-alexander-arnold",
           "nombre": "Trent Alexander-Arnold",
-          "nombreCampo": "Alexander-Arnold",
+          "nombreCampo": "Alexander-A.",
           "posicion": "LD",
           "dorsal": 66,
           "nacionalidad": "Inglaterra",
@@ -945,6 +948,7 @@
         {
           "id": "virgil-van-dijk",
           "nombre": "Virgil van Dijk",
+          "nombreCampo": "Van Dijk",
           "posicion": "DFC",
           "dorsal": 4,
           "nacionalidad": "Países Bajos",
@@ -1195,6 +1199,7 @@
         {
           "id": "bernardo-silva",
           "nombre": "Bernardo Silva",
+          "nombreCampo": "Bernardo",
           "posicion": "ED",
           "dorsal": 20,
           "nacionalidad": "Portugal",
@@ -1204,6 +1209,7 @@
         {
           "id": "kevin-de-bruyne",
           "nombre": "Kevin De Bruyne",
+          "nombreCampo": "De Bruyne",
           "posicion": "MCO",
           "dorsal": 17,
           "nacionalidad": "Bélgica",
