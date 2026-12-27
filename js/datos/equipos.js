@@ -1,0 +1,48 @@
+// Prepara los equipos para la app: calcula notas, separa titulares y suplentes, busca y filtra.
+import { notaDesdeValoracion, notaEquipo } from './notas.js';
+import { validarEquipos } from './validador.js';
+
+export function prepararEquipo(crudo) {
+  const plantilla = crudo.plantilla.map((j) => ({ ...j, nota: j.nota ?? notaDesdeValoracion(j.valoracion) }));
+  const porId = new Map(plantilla.map((j) => [j.id, j]));
+  const titulares = crudo.once.map((id) => porId.get(id));
+  const suplentes = plantilla.filter((j) => !crudo.once.includes(j.id)).sort((a, b) => b.nota - a.nota);
+  return {
+    ...crudo,
+    plantilla,
+    titulares,
+    suplentes,
+    nota: notaEquipo(titulares),
+    anio: Number(crudo.temporada.slice(0, 4)) + 1, // "Barcelona 2009" = 2008-09
+    nombre: `${crudo.nombreCorto} ${crudo.temporada}`,
+  };
+}
+
+export async function cargarEquipos(leerJson) {
+  const { tandas } = await leerJson('datos/indice.json');
+  const crudos = (await Promise.all(tandas.map((t) => leerJson(`datos/tandas/${t}`)))).flatMap((t) => t.equipos);
+  const errores = validarEquipos(crudos);
+  if (errores.length) throw new Error(`Los datos de equipos tienen errores: ${errores.join(' · ')}`);
+  return crudos.map(prepararEquipo);
+}
+
+const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+export function filtrarEquipos(equipos, { texto = '', club = '', temporada = '', pais = '', notaMinima = 0, orden = 'nota' } = {}) {
+  const palabras = normalizar(texto).split(/\s+/).filter(Boolean);
+  const lista = equipos.filter((e) => {
+    if (club && e.club !== club) return false;
+    if (temporada && e.temporada !== temporada) return false;
+    if (pais && e.pais !== pais) return false;
+    if (e.nota < notaMinima) return false;
+    const indice = normalizar([e.club, e.nombreCorto, e.siglas, ...(e.alias ?? []), e.temporada, e.temporada.slice(2), e.pais, e.entrenador, ...e.plantilla.map((j) => j.nombre)].join(' '));
+    // Un año suelto es el año en que TERMINA la temporada.
+    return palabras.every((p) => (/^\d{4}$/.test(p) ? e.anio === Number(p) : indice.includes(p)));
+  });
+  const criterios = {
+    nota: (a, b) => b.nota - a.nota,
+    temporada: (a, b) => b.anio - a.anio || b.nota - a.nota,
+    club: (a, b) => a.club.localeCompare(b.club, 'es') || a.anio - b.anio,
+  };
+  return lista.sort(criterios[orden]);
+}

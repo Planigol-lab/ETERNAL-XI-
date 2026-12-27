@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eternal XI</title>
+  <meta name="description" content="Enfrenta a los grandes equipos de la historia desde el año 2000.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-title" content="Eternal XI">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a href="#/inicio" class="marca">Eternal <span>XI</span></a>
+    <a href="#/ajustes" class="boton-icono" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+    </a>
+  </header>
+  <main id="vista" tabindex="-1"><p class="vacio">Cargando equipos…</p></main>
+  <nav class="navegacion" aria-label="Principal">
+    <a href="#/inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
+    <a href="#/equipos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9.500C7.500 20 4 17 4 12V6z"/></svg>Equipos</a>
+    <a href="#/cara-a-cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14l-4-4M21 16H7l4 4"/></svg>Cara a cara</a>
+    <a href="#/torneos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 01-10 0zM7 6H3c0 4 2 5 4.500 5M17 6h4c0 4-2 5-4.500 5M12 15v5M8 20h8"/></svg>Torneos</a>
+    <a href="#/apuestas"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.700 3.100 3 7 3s7-1.300 7-3V7M5 12c0 1.700 3.100 3 7 3s7-1.300 7-3"/></svg>Apuestas</a>
+  </nav>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <noscript>Esta app necesita JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

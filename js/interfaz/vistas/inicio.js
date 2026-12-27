@@ -1,0 +1,26 @@
+import { esc } from '../util.js';
+import { escudo, filaEquipo } from '../componentes.js';
+
+export function inicio(raiz, { equipos, almacen }) {
+  const mejores = [...equipos].sort((x, y) => y.nota - x.nota);
+  const [a, b] = mejores;
+  const recientes = almacen.datos.historial.slice(0, 5);
+  const porId = new Map(equipos.map((e) => [e.id, e]));
+  raiz.innerHTML = `
+    <section class="portada">
+      <h1>¿Quién ganaría?</h1>
+      <p>Los grandes equipos desde el año 2000, por fin en el mismo campo.</p>
+      <div class="duelo">${escudo(a, 72)}<span>${esc(a.nombre)}</span><em>contra</em><span>${esc(b.nombre)}</span>${escudo(b, 72)}</div>
+      <a class="boton principal" href="#/cara-a-cara">Jugar un cara a cara</a>
+    </section>
+    <section><h2>Últimos partidos</h2>
+      ${recientes.length ? `<ul class="lista">${recientes.map((p) => {
+        const [x, y] = [porId.get(p.a), porId.get(p.b)];
+        const extra = p.penaltis ? ` (pen. ${p.penaltis.a}-${p.penaltis.b})` : p.prorroga ? ' (prórroga)' : '';
+        const golesA = p.golesA + (p.prorroga?.a ?? 0);
+        const golesB = p.golesB + (p.prorroga?.b ?? 0);
+        return `<li class="resultado"><span>${esc(x?.nombre ?? p.a)}</span><b>${golesA}-${golesB}</b><span>${esc(y?.nombre ?? p.b)}</span>${extra ? `<small>${esc(extra.trim())}</small>` : ''}</li>`;
+      }).join('')}</ul>` : '<p class="vacio">Todavía no has jugado ningún partido.</p>'}
+    </section>
+    <section><h2>Mejores equipos</h2><ul class="lista">${mejores.slice(0, 5).map(filaEquipo).join('')}</ul></section>`;
+}

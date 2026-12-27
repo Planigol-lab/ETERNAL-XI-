@@ -1,0 +1,83 @@
+import { esc, nota3 } from './util.js';
+import { FORMACIONES, POSICIONES } from '../datos/formaciones.js';
+
+// Blanco o negro, el que mejor se lea sobre el color dado.
+function colorTexto(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? '#10181f' : '#ffffff';
+}
+
+let contador = 0;
+// Escudo genérico propio: no imita ningún escudo oficial.
+export function escudo(equipo, tamano = 48) {
+  const [c1, c2] = equipo.colores;
+  const id = `recorte${contador++}`;
+  const dibujos = {
+    rayas: `<path d="M14 0h9v70h-9zM32 0h9v70h-9z" fill="${c2}"/>`,
+    mangas: `<path d="M0 0h10v70H0zM46 0h10v70H46z" fill="${c2}"/>`,
+    liso: `<path d="M0 0h56v7H0z" fill="${c2}"/>`,
+  };
+  return `<svg class="escudo" width="${tamano}" height="${tamano * 1.15}" viewBox="0 0 56 64" aria-hidden="true">
+    <clipPath id="${id}"><path d="M4 4h48v28c0 14-10 23-24 29C14 55 4 46 4 32z"/></clipPath>
+    <g clip-path="url(#${id})"><path fill="${c1}" d="M0 0h56v70H0z"/>${dibujos[equipo.patron] ?? dibujos.liso}
+    <path d="M0 21h56v19H0z" fill="${colorTexto(c1) === '#ffffff' ? '#10181f' : c2}"/></g>
+    <text x="28" y="35.500" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${esc(equipo.siglas)}</text>
+    <path d="M4 4h48v28c0 14-10 23-24 29C14 55 4 46 4 32z" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/></svg>`;
+}
+
+function iniciales(nombre) {
+  const partes = nombre.split(/[\s-]+/);
+  return (partes.length > 1 ? partes[0][0] + partes.at(-1)[0] : nombre.slice(0, 2)).toUpperCase();
+}
+
+export function avatar(jugador, equipo) {
+  const [c1, c2] = equipo.colores;
+  return `<span class="avatar" style="background:${c1};color:${colorTexto(c1)};border-color:${c2}" aria-hidden="true">${esc(iniciales(jugador.nombre))}</span>`;
+}
+
+const nombreEnCampo = (j) => {
+  if (j.nombreCampo) return j.nombreCampo;
+  const partes = j.nombre.split(' ');
+  if (partes.length === 1) return j.nombre;
+  // Conserva apellidos compuestos: "ter Stegen".
+  return /^[a-z]/.test(partes.at(-2)) ? partes.slice(-2).join(' ') : partes.at(-1);
+};
+
+export function campo(equipo) {
+  const puestos = FORMACIONES[equipo.formacion];
+  return `<div class="campo" role="group" aria-label="Once ideal, ${esc(equipo.formacion)}">
+    <svg class="lineas" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true"><rect x="3" y="3" width="94" height="122"/><path d="M3 64h94M24 3v18h52V3M24 125v-18h52v18M39 3v7h22V3M39 125v-7h22v7"/><circle cx="50" cy="64" r="12"/></svg>
+    ${equipo.titulares.map((j, i) => `<button class="ficha-campo" data-jugador="${esc(j.id)}" style="left:${puestos[i][1]}%;top:${puestos[i][2]}%"
+      aria-label="${esc(j.nombre)}, ${POSICIONES[puestos[i][0]]}, nota ${nota3(j.nota)}">
+      ${avatar(j, equipo)}<b>${esc(nombreEnCampo(j))}</b><i>${nota3(j.nota)}</i></button>`).join('')}
+  </div>`;
+}
+
+export function filaJugador(j, equipo) {
+  return `<li><button class="fila" data-jugador="${esc(j.id)}">${avatar(j, equipo)}
+    <span class="fila-texto"><b>${esc(j.nombre)}</b><small>${j.dorsal ? `${j.dorsal} · ` : ''}${POSICIONES[j.posicion]}</small></span>
+    <span class="nota">${nota3(j.nota)}</span></button></li>`;
+}
+
+export function filaEquipo(e) {
+  return `<li><a class="fila" href="#/equipo/${esc(e.id)}">${escudo(e, 42)}
+    <span class="fila-texto"><b>${esc(e.nombreCorto)}</b><small>${esc(e.temporada)} · ${esc(e.entrenador)}</small></span>
+    <span class="nota">${nota3(e.nota)}</span></a></li>`;
+}
+
+export function marcador(partido, a, b) {
+  const extra = [];
+  if (partido.prorroga) {
+    const { prorroga: p } = partido;
+    extra.push(`Tras la prórroga: ${partido.golesA + p.a}-${partido.golesB + p.b}`);
+  }
+  if (partido.penaltis) extra.push(`Penaltis: ${partido.penaltis.a}-${partido.penaltis.b}`);
+  if (extra.length && partido.ganador) extra.push(`Pasa ${(partido.ganador === 'a' ? a : b).nombre}`);
+  return `<div class="marcador"><div>${escudo(a, 44)}<span>${esc(a.nombre)}</span></div>
+    <strong>${partido.golesA}<span aria-hidden="true">-</span>${partido.golesB}</strong>
+    <div>${escudo(b, 44)}<span>${esc(b.nombre)}</span></div></div>
+    ${extra.length ? `<p class="desenlace">${extra.map(esc).join('<br>')}</p>` : ''}`;
+}

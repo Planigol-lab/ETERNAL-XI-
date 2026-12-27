@@ -1,0 +1,73 @@
+import { CONFIG } from './config.js';
+import { cargarEquipos } from './datos/equipos.js';
+import { crearAlmacen } from './guardado/almacen.js';
+import { crearMotor, validarMotor } from './motor/index.js';
+import { avisar, esc } from './interfaz/util.js';
+import { inicio } from './interfaz/vistas/inicio.js';
+import { equipos } from './interfaz/vistas/equipos.js';
+import { equipo } from './interfaz/vistas/equipo.js';
+import { caraACara } from './interfaz/vistas/cara-a-cara.js';
+import { torneos, apuestas } from './interfaz/vistas/proximamente.js';
+import { ajustes } from './interfaz/vistas/ajustes.js';
+
+const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, torneos, apuestas, ajustes };
+const raiz = document.getElementById('vista');
+
+// Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
+function soporte() {
+  try {
+    localStorage.getItem('prueba');
+    return localStorage;
+  } catch {
+    return { getItem: () => null, setItem: () => { throw new Error('sin almacenamiento'); } };
+  }
+}
+const almacen = crearAlmacen(soporte());
+
+const mezclar = (cambios) => ({ ...CONFIG.motor, resultado: { ...CONFIG.motor.resultado, ...cambios?.resultado } });
+function configMotor() {
+  const propia = mezclar(almacen.datos.ajustes.motor);
+  return validarMotor(propia).length ? CONFIG.motor : propia;
+}
+
+const contexto = {
+  almacen,
+  configMotor,
+  motor: () => crearMotor(configMotor()),
+  crearMotorCon: (cambios) => crearMotor(mezclar(cambios)),
+  aplicarTema: () => { document.documentElement.dataset.tema = almacen.datos.ajustes.tema; },
+  recargar: () => { contexto.aplicarTema(); mostrar(); },
+};
+
+function mostrar() {
+  const [, nombre = 'inicio', parametro] = location.hash.split('/');
+  const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
+  const seccion = clave === 'equipo' ? 'equipos' : clave;
+  document.querySelectorAll('.navegacion a').forEach((a) => {
+    if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  VISTAS[clave](raiz, contexto, parametro);
+  document.title = `${raiz.querySelector('h1')?.textContent ?? ''} · ${CONFIG.app.nombre}`;
+}
+
+async function leerJson(ruta) {
+  const r = await fetch(ruta);
+  if (!r.ok) throw new Error(`No se ha podido descargar ${ruta}.`);
+  return r.json();
+}
+
+async function arrancar() {
+  contexto.aplicarTema();
+  try {
+    contexto.equipos = await cargarEquipos(leerJson);
+  } catch (e) {
+    raiz.innerHTML = `<div class="vacio"><h1>No se han podido cargar los equipos</h1><p>Comprueba la conexión y vuelve a intentarlo.</p><p class="ayuda">${esc(e.message)}</p><button class="boton principal">Reintentar</button></div>`;
+    raiz.querySelector('button').addEventListener('click', arrancar);
+    return;
+  }
+  mostrar();
+  window.addEventListener('hashchange', () => { mostrar(); window.scrollTo(0, 0); raiz.focus({ preventScroll: true }); });
+  if (almacen.aviso) avisar(almacen.aviso);
+}
+arrancar();

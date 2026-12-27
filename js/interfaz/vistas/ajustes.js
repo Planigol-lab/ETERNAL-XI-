@@ -1,0 +1,117 @@
+import { CONFIG } from '../../config.js';
+import { validarMotor } from '../../motor/index.js';
+import { esc, avisar, porcentaje } from '../util.js';
+
+const PARAMETROS = [
+  ['escala', 'Escala', 'Más alta: la diferencia de nota pesa menos.'],
+  ['empateBase', 'Empate base', 'Probabilidad de empate entre dos equipos iguales.'],
+  ['empateAncho', 'Amplitud del empate', 'Más alta: más empates entre equipos de distinto nivel.'],
+];
+const comoTexto = (n) => String(n).replace('.', ',');
+
+export function ajustes(raiz, contexto) {
+  const { almacen, configMotor, aplicarTema, recargar } = contexto;
+  const valores = configMotor().resultado;
+  const { tema } = almacen.datos.ajustes;
+  raiz.innerHTML = `
+    <h1>Ajustes</h1>
+    <div class="columnas"><div>
+    <section class="panel"><h2>Aspecto</h2>
+      <div class="segmentos" role="group" aria-label="Aspecto">${[['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']].map(([v, t]) => `<button data-tema-elegido="${v}" aria-pressed="${v === tema}">${t}</button>`).join('')}</div>
+    </section>
+    <section class="panel"><h2>Copia de seguridad</h2>
+      <p>Tus datos se guardan solo en este dispositivo. Guarda una copia de vez en cuando.</p>
+      <button class="boton" data-exportar>Exportar copia</button>
+      <label class="boton">Importar copia<input type="file" accept="application/json,.json" data-importar class="oculto"></label>
+      <button class="boton peligro" data-borrar>Borrar mis datos</button>
+    </section></div>
+    <section class="panel"><h2>Motor de partidos</h2>
+      <form id="motor" novalidate>
+        ${PARAMETROS.map(([k, t, ayuda]) => `<label class="campo-form">${t}<input name="${k}" inputmode="decimal" autocomplete="off" value="${comoTexto(valores[k])}"><small>${ayuda} Original: ${comoTexto(CONFIG.motor.resultado[k])}.</small></label>`).join('')}
+        <p class="error" role="alert" hidden></p>
+        <p class="ayuda" data-ejemplo></p>
+        <button class="boton principal">Guardar valores</button>
+        <button type="button" class="boton" data-restaurar>Restaurar originales</button>
+      </form>
+    </section></div>
+    <p class="ayuda">${esc(CONFIG.app.nombre)} ${esc(CONFIG.app.version)}. App de aficionado, sin relación con ningún club. Las notas son opiniones y los escudos son dibujos propios.</p>`;
+
+  raiz.querySelectorAll('[data-tema-elegido]').forEach((x) => x.addEventListener('click', () => {
+    almacen.guardar({ ajustes: { ...almacen.datos.ajustes, tema: x.dataset.temaElegido } });
+    aplicarTema();
+    raiz.querySelectorAll('[data-tema-elegido]').forEach((y) => y.setAttribute('aria-pressed', y === x));
+  }));
+
+  const formulario = raiz.querySelector('#motor');
+  const error = formulario.querySelector('.error');
+  function leer() {
+    const resultado = {};
+    for (const [k] of PARAMETROS) {
+      const t = formulario.elements[k].value.trim().replace(',', '.');
+      resultado[k] = t === '' ? NaN : Number(t);
+    }
+    return resultado;
+  }
+  function comprobar() {
+    const resultado = leer();
+    const errores = validarMotor({ ...configMotor(), resultado });
+    error.hidden = !errores.length;
+    error.textContent = errores.join(' ');
+    const ejemplo = formulario.querySelector('[data-ejemplo]');
+    ejemplo.hidden = errores.length > 0;
+    if (!errores.length) {
+      const p = contexto.crearMotorCon({ resultado }).probabilidades({ nota: 9.75 }, { nota: 9.25 });
+      ejemplo.textContent = `Ejemplo, 9,750 contra 9,250: gana ${porcentaje(p.a)}, empata ${porcentaje(p.empate)}, pierde ${porcentaje(p.b)}.`;
+    }
+    return errores.length ? null : resultado;
+  }
+  const guardarMotor = (motor) => almacen.guardar({ ajustes: { ...almacen.datos.ajustes, motor } });
+  formulario.addEventListener('input', comprobar);
+  formulario.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const resultado = comprobar();
+    if (resultado) avisar(guardarMotor({ resultado }) ? 'Valores guardados.' : 'No se han podido guardar los valores.');
+  });
+  raiz.querySelector('[data-restaurar]').addEventListener('click', () => {
+    guardarMotor({});
+    ajustes(raiz, contexto);
+    avisar('Valores originales restaurados.');
+  });
+  comprobar();
+
+  raiz.querySelector('[data-exportar]').addEventListener('click', async () => {
+    const nombre = `eternal-xi-${new Date().toISOString().slice(0, 10)}.json`;
+    const archivo = new File([almacen.exportar()], nombre, { type: 'application/json' });
+    // En iPhone se abre el menú Compartir, desde donde se puede guardar en Archivos.
+    if (navigator.canShare?.({ files: [archivo] })) {
+      try {
+        await navigator.share({ files: [archivo] });
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+    }
+    const enlace = document.createElement('a');
+    enlace.href = URL.createObjectURL(archivo);
+    enlace.download = nombre;
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(enlace.href), 10000);
+  });
+  raiz.querySelector('[data-importar]').addEventListener('change', async (ev) => {
+    const [archivo] = ev.target.files;
+    ev.target.value = '';
+    if (!archivo || !confirm('La copia sustituirá los datos actuales de este dispositivo. ¿Continuar?')) return;
+    try {
+      almacen.importar(await archivo.text());
+      recargar();
+      avisar('Copia importada.');
+    } catch (e) {
+      avisar(e.message);
+    }
+  });
+  raiz.querySelector('[data-borrar]').addEventListener('click', () => {
+    if (!confirm('Se borrarán tus ajustes y partidos de este dispositivo. No se puede deshacer. ¿Borrar?')) return;
+    avisar(almacen.borrar() ? 'Datos borrados.' : 'No se han podido borrar los datos.');
+    recargar();
+  });
+}

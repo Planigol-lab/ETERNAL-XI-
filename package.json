@@ -1,0 +1,9 @@
+{
+  "name": "eternal-xi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test pruebas/*.test.js",
+    "validar": "node herramientas/validar.js"
+  }
+}
