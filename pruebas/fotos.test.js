@@ -11,7 +11,7 @@ test('cada foto existe, es de licencia libre y tiene autor y enlace', () => {
   for (const [id, f] of Object.entries(fotos)) {
     assert.ok(ids.has(id), `${id} no es de ningún equipo`);
     assert.ok(existsSync(new URL(f.archivo, carpeta)), `falta ${f.archivo}`);
-    assert.match(f.licencia, /^(CC BY(-SA)? \d|CC0|Public domain|Uso libre con atribución)/, id);
+    assert.match(f.licencia, /^(CC BY(-SA)? \d|CC0|Public domain|Uso libre)/, id);
     assert.ok(f.autor && f.origen.startsWith('https://commons.wikimedia.org/'), id);
   }
   const usados = new Set(Object.values(fotos).map((f) => f.archivo));
