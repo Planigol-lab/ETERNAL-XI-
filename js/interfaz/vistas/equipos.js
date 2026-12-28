@@ -9,7 +9,6 @@ export function equipos(raiz, { equipos: todos }) {
   const unicos = (campo) => [...new Set(todos.map((e) => e[campo]))].sort((a, b) => a.localeCompare(b, 'es'));
   const opciones = (campo, vacio) => `<option value="">${vacio}</option>${unicos(campo).map((v) => `<option${filtros[campo] === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}`;
   const elegida = (v, actual) => `value="${v}"${v === actual ? ' selected' : ''}`;
-  // Los originales son clubes; solo hay selecciones si las ha hecho el usuario.
   const haySelecciones = todos.some((e) => e.tipo === 'seleccion');
   if (!haySelecciones) filtros.tipo = '';
   raiz.innerHTML = `

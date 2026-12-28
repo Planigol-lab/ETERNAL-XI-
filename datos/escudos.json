@@ -287,5 +287,71 @@
   "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "origen": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Brighton_and_Hove.svg",
   "nota": "Escudo de la ciudad de Brighton y Hove, no es el escudo oficial del club"
+ },
+ {
+  "club": "Francia",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "francia.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Italia",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "italia.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Brasil",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "brasil.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "España",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "espana.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Alemania",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "alemania.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Argentina",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "argentina.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
  }
 ]
