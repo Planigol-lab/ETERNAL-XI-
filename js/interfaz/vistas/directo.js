@@ -1,8 +1,9 @@
 import { CONFIG } from '../../config.js';
-import { crearGuion, estadoEn } from '../../directo/index.js';
+import { crearCampo, crearGuion, estadoEn } from '../../directo/index.js';
 import { calcular, golesPartido, semillaPartido } from '../../torneos/index.js';
 import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
+import { PROPORCION, crearDibujo } from '../campo2d.js';
 import { avatar, campo, escudo, listaGoles } from '../componentes.js';
 import { esc, nota3 } from '../util.js';
 import { equipoTorneo } from './torneos.js';
@@ -45,7 +46,7 @@ function leerDirecto({ almacen, equipos, configMotor }) {
     }
     const guion = crearGuion(partido, goles, a, b, { semilla, parametros: P, pesos: motor.goleadores.pesoPosicion, penaltis: motor.penaltis, ida });
     if (!guion.eventos.every((e) => typeof e.texto === 'string')) return null;
-    return { d, a, b, partido, goles, guion, titulo, volver };
+    return { d, a, b, semilla, partido, goles, guion, titulo, volver };
   } catch {
     return null;
   }
@@ -75,11 +76,11 @@ export function directo(raiz, contexto) {
   const corto = (e) => esc((a.nombreCorto === b.nombreCorto ? e.nombre : e.nombreCorto).replaceAll('-', '\u2011'));
 
   raiz.innerHTML = `<div class="titulo-directo"><a class="volver" href="${esc(x.volver)}">‹ Salir</a><div><h1>Partido en directo</h1><small>${esc(x.titulo)}</small></div></div>
-    <div class="directo" data-vista="narracion">
+    <div class="directo" data-vista="campo">
       <div class="tablero" style="--club-a:${esc(a.colores[0])};--club-b:${esc(b.colores[0])}">
-        <div class="lado">${escudo(a, 48)}<span>${corto(a)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(a.temporada)}</small>`}</span></div>
+        <div class="lado">${escudo(a, 48)}<span><i data-color="a"></i>${corto(a)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(a.temporada)}</small>`}</span></div>
         <div class="centro"><strong><span data-goles="a">0</span><i aria-hidden="true">-</i><span data-goles="b">0</span></strong><b data-minuto></b><small data-tramo></small></div>
-        <div class="lado">${escudo(b, 48)}<span>${corto(b)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(b.temporada)}</small>`}</span></div>
+        <div class="lado">${escudo(b, 48)}<span><i data-color="b"></i>${corto(b)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(b.temporada)}</small>`}</span></div>
         <progress max="${guion.duracion}" aria-label="Avance del partido"></progress>
       </div>
       <div class="mandos">
@@ -88,7 +89,12 @@ export function directo(raiz, contexto) {
         <button class="boton" data-final>Ir al final</button>
       </div>
       <div id="fin"></div>
-      <div class="segmentos pestanas" role="group" aria-label="Partes del directo"><button data-ver="narracion">Narración</button><button data-ver="datos">Estadísticas</button><button data-ver="onces">Onces</button></div>
+      <div class="segmentos pestanas" role="group" aria-label="Partes del directo"><button data-ver="campo">Campo</button><button data-ver="narracion">Narración</button><button data-ver="datos">Estadísticas</button><button data-ver="onces">Onces</button></div>
+      <section class="campo-directo">
+        <canvas role="img" aria-label="Campo visto desde arriba. ${corto(a)} ataca hacia la derecha y ${corto(b)}, hacia la izquierda." style="aspect-ratio:${PROPORCION}"></canvas>
+        <div class="leyenda"><span><i data-color="a"></i>${corto(a)} →</span><span>← ${corto(b)}<i data-color="b"></i></span></div>
+        <p class="frase" data-frase></p>
+      </section>
       <div class="columnas">
         <ol class="narracion" role="log" aria-live="polite" aria-label="Narración"></ol>
         <section class="panel datos-directo"><h2>Estadísticas</h2><div id="datos-directo"></div></section>
@@ -123,6 +129,21 @@ export function directo(raiz, contexto) {
     };
     $('#datos-directo').innerHTML = `<dl class="comparar">${barra('Posesión', 'posesion', ' %')}${barra('Tiros', 'tiros')}${barra('Tiros a puerta', 'puerta')}${barra('Córners', 'corners')}${barra('Faltas', 'faltas')}</dl>
       ${listaGoles(goles.slice(0, e.datos.a.goles + e.datos.b.goles), a, b)}`;
+  }
+
+  // --- Campo ---
+  const lienzo = $('canvas');
+  const recreo = crearCampo(guion, a, b, { semilla: x.semilla, parametros: P.campo });
+  const dibujo = crearDibujo(lienzo, a, b);
+  const calma = matchMedia('(prefers-reduced-motion: reduce)');
+  raiz.querySelectorAll('[data-color]').forEach((y) => { y.style.background = dibujo.colores[y.dataset.color]; });
+  // Entre un paso del reloj y el siguiente, el campo sigue moviéndose.
+  const pendiente = () => (enMarcha ? Math.min(1, Math.max(0, performance.now() - antes) / 1000) * velocidad : 0);
+  const pintarCampo = () => dibujo.pintar(recreo.escena(reloj + pendiente()), { calma: calma.matches });
+  function animar() {
+    if (!caja.isConnected) return;
+    if (caja.dataset.vista === 'campo' && enMarcha) pintarCampo();
+    requestAnimationFrame(animar);
   }
 
   // --- Onces ---
@@ -181,6 +202,8 @@ export function directo(raiz, contexto) {
     $('[data-minuto]').textContent = e.terminado ? 'Final' : e.tramo === 'Penaltis' ? (e.penaltis ? `${e.penaltis.a}-${e.penaltis.b}` : '0-0') : `${e.minuto}'`;
     $('[data-tramo]').textContent = e.terminado ? (partido.penaltis ? `Penaltis ${partido.penaltis.a}-${partido.penaltis.b}` : '') : e.tramo;
     $('progress').value = reloj;
+    const ultimo = e.eventos.at(-1);
+    if (nuevos.length) $('[data-frase]').innerHTML = `<b>${ultimo.penaltis ? 'Pen.' : `${ultimo.minuto}'`}</b> ${esc(ultimo.texto)}`;
     if (nuevos.length || !vistos || !e.parado) pintarDatos(e);
     pintarOnces(e.datos.a.goles + e.datos.b.goles);
     vistos = e.eventos.length;
@@ -191,6 +214,7 @@ export function directo(raiz, contexto) {
     acabado = true;
     enMarcha = false;
     soltar();
+    pintarCampo();
     pintarMandos();
     $('#fin').innerHTML = `${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : 'Volver a Cara a cara'}</a>`;
     // Las apuestas se cobraron al empezar; se cuentan ahora para no estropear el partido.
@@ -213,29 +237,33 @@ export function directo(raiz, contexto) {
   const soltar = () => { vigilia?.release().catch(() => {}); vigilia = null; };
 
   let antes = performance.now();
-  const intervalo = setInterval(() => {
+  function avanzar() {
     const ahora = performance.now();
     const paso = Math.min(1, (ahora - antes) / 1000); // si el teléfono se duerme, el partido espera
     antes = ahora;
-    if (!caja.isConnected) {
-      clearInterval(intervalo);
-      soltar();
-      return;
-    }
     if (!enMarcha || document.hidden) return;
     if (!vigilia) pedir();
     reloj = Math.min(guion.duracion, reloj + paso * velocidad);
     const hayNuevos = pintar();
     if (reloj >= guion.duracion) terminar();
     else if (hayNuevos) guardar();
+  }
+  const intervalo = setInterval(() => {
+    if (caja.isConnected) { avanzar(); return; }
+    clearInterval(intervalo);
+    medidor.disconnect();
+    soltar();
   }, 200);
 
   $('[data-pausa]').addEventListener('click', () => {
+    avanzar();
+    if (acabado) return;
     enMarcha = !enMarcha;
-    if (!enMarcha) { soltar(); guardar(); }
+    if (!enMarcha) { soltar(); guardar(); pintarCampo(); }
     pintarMandos();
   });
   $('[data-velocidad]').addEventListener('click', () => {
+    avanzar();
     velocidad = P.velocidades[(P.velocidades.indexOf(velocidad) + 1) % P.velocidades.length];
     guardar();
     pintarMandos();
@@ -250,8 +278,11 @@ export function directo(raiz, contexto) {
     raiz.querySelectorAll('[data-ver]').forEach((y) => y.setAttribute('aria-pressed', y.dataset.ver === cual));
   };
   raiz.querySelectorAll('[data-ver]').forEach((y) => y.addEventListener('click', () => ver(y.dataset.ver)));
-  ver('narracion');
+  ver('campo');
   pintarMandos();
   pintar();
+  const medidor = new ResizeObserver(() => { if (lienzo.clientWidth) pintarCampo(); }); // girar el iPhone o volver a la pestaña
+  medidor.observe(lienzo);
   if (acabado) terminar();
+  animar();
 }

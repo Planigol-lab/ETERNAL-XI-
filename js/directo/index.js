@@ -1,9 +1,12 @@
 // Partido en directo. NO decide nada: recibe un partido ya jugado por el motor y sus goles, y escribe
 // la narración minuto a minuto. Con la misma semilla cuenta siempre lo mismo.
 //   crearGuion(partido, goles, a, b, opciones) -> { eventos, tramos, duracion, posesion }
+//   crearCampo(guion, a, b, opciones)          -> el mismo partido visto desde arriba (campo.js)
 //   estadoEn(guion, segundos)                  -> marcador, minuto, estadísticas y eventos vistos hasta ese momento
 import { crearAzar } from '../motor/index.js';
 import { FRASES } from './frases.js';
+
+export { crearCampo, LARGO, ANCHO } from './campo.js';
 
 const otro = { a: 'b', b: 'a' };
 const DEFENSAS = ['DFC', 'LD', 'LI', 'MCD'];
@@ -66,11 +69,14 @@ export function crearGuion(partido, goles, a, b, { semilla, parametros: p, pesos
 
   // Cada frase se gasta antes de repetirse.
   const bolsas = {};
+  let quien = null; // ids de los protagonistas de la última frase, para el campo
   function frase(tipo, lado, j, c = uno(sin(gente[lado].campo, j))) {
     if (!bolsas[tipo]?.length) bolsas[tipo] = [...FRASES[tipo]];
     const [texto] = bolsas[tipo].splice(Math.floor(azar() * bolsas[tipo].length), 1);
     const rival = gente[otro[lado]];
-    const datos = { j: j?.nombre, c: c.nombre, p: rival.portero.nombre, d: uno(rival.defensas).nombre, e: nombres[lado], r: nombres[otro[lado]] };
+    const d = uno(rival.defensas);
+    quien = { j: j?.id, c: c.id, d: d.id };
+    const datos = { j: j?.nombre, c: c.nombre, p: rival.portero.nombre, d: d.nombre, e: nombres[lado], r: nombres[otro[lado]] };
     return texto.replace(/\{(\w)\}/g, (_, k) => datos[k]);
   }
 
@@ -99,9 +105,9 @@ export function crearGuion(partido, goles, a, b, { semilla, parametros: p, pesos
         const j = equipos[g.lado].titulares.find((x) => x.id === g.id);
         const c = uno(sin(gente[g.lado].campo, j));
         const parte = 0.5 + (0.45 * i) / suyos.length;
-        if (!i && azar() < p.probAviso) anotar(momento(0.02), minuto, 'aviso', frase('aviso', g.lado, null, c), { lado: g.lado });
+        if (!i && azar() < p.probAviso) anotar(momento(0.02), minuto, 'aviso', frase('aviso', g.lado, null, c), { lado: g.lado, quien });
         marcador[g.lado]++;
-        anotar(momento(parte), minuto, 'gol', `${frase('gol', g.lado, j, c)} ${contexto(g.lado)}`, { lado: g.lado, id: g.id, a: marcador.a, b: marcador.b });
+        anotar(momento(parte), minuto, 'gol', `${frase('gol', g.lado, j, c)} ${contexto(g.lado)}`, { lado: g.lado, id: g.id, a: marcador.a, b: marcador.b, quien });
       });
       if (suyos.length || minuto === desde + 1 || azar() >= p.ritmo) continue;
       const tipo = conPeso(Object.keys(p.jugadas), (k) => p.jugadas[k]);
@@ -110,8 +116,8 @@ export function crearGuion(partido, goles, a, b, { semilla, parametros: p, pesos
       const remata = Boolean(SUMA[tipo]?.includes('tiros'));
       const j = remata ? conPeso(campo, (x) => pesos[x.posicion] ?? 0) : uno(tipo === 'robo' ? defensas : campo);
       const c = uno(sin(campo, j));
-      if (remata && azar() < p.probAviso) anotar(momento(0.02), minuto, 'aviso', frase('aviso', lado, null, c), { lado });
-      anotar(momento(0.5), minuto, tipo, frase(tipo, lado, j, c), { lado });
+      if (remata && azar() < p.probAviso) anotar(momento(0.02), minuto, 'aviso', frase('aviso', lado, null, c), { lado, quien });
+      anotar(momento(0.5), minuto, tipo, frase(tipo, lado, j, c), { lado, quien });
     }
     return fin;
   }
@@ -146,7 +152,7 @@ export function crearGuion(partido, goles, a, b, { semilla, parametros: p, pesos
       s += p.penalti;
       const j = orden[lado][tiros[lado]++ % orden[lado].length];
       if (gol) van[lado]++;
-      anotar(s, 120, gol ? 'penaltiGol' : 'penaltiFallo', frase(gol ? 'penaltiGol' : 'penaltiFallo', lado, j), { lado, penaltis: { ...van } });
+      anotar(s, 120, gol ? 'penaltiGol' : 'penaltiFallo', frase(gol ? 'penaltiGol' : 'penaltiFallo', lado, j), { lado, penaltis: { ...van }, quien });
     }
     s += p.penalti;
     tramos.push({ nombre: 'Penaltis', desde: 120, hasta: 120, s: inicio, fin: s });

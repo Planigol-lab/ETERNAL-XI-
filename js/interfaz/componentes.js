@@ -46,7 +46,7 @@ const figura = (j, equipo) => (j.foto && !j.imagen
   ? `<img class="figura" src="imagenes/figuras/${esc(j.foto.archivo.replace(/\.\w+$/, '.webp'))}" width="240" height="264" alt="">`
   : avatar(j, equipo));
 
-const nombreEnCampo = (j) => {
+export const nombreEnCampo = (j) => {
   if (j.nombreCampo) return j.nombreCampo;
   const partes = j.nombre.split(' ');
   if (partes.length === 1) return j.nombre;

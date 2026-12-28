@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
-import { crearGuion, estadoEn } from '../js/directo/index.js';
+import { ANCHO, LARGO, crearCampo, crearGuion, estadoEn } from '../js/directo/index.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
@@ -15,7 +15,7 @@ function jugar(i, extra = {}) {
   const partido = motor.jugar(a, b, { azar: crearAzar(semilla), eliminatoria: i % 2 === 0 });
   const goles = goleadoresPartido(partido, a, b, { semilla, parametros: CONFIG.motor.goleadores });
   const guion = crearGuion(partido, goles, a, b, { semilla, parametros: CONFIG.directo, pesos: CONFIG.motor.goleadores.pesoPosicion, penaltis: CONFIG.motor.penaltis, ...extra });
-  return { a, b, partido, goles, guion };
+  return { a, b, semilla, partido, goles, guion };
 }
 
 test('el directo cuenta exactamente el resultado del motor, con sus goleadores y sus penaltis', () => {
@@ -64,4 +64,46 @@ test('en la vuelta de una eliminatoria dice quién pasa, aunque pierda el partid
   const g = crearGuion(partido, goles, a, b, { semilla: 'x', parametros: CONFIG.directo, pesos: CONFIG.motor.goleadores.pesoPosicion, penaltis: CONFIG.motor.penaltis, ida: { golesA: 3, golesB: 0 } });
   assert.match(g.eventos.at(-1).texto, /Pasa /);
   assert.ok(!/Gana /.test(g.eventos.at(-1).texto));
+});
+
+const crear = ({ guion, a, b, semilla }) => crearCampo(guion, a, b, { semilla, parametros: CONFIG.directo.campo });
+
+test('el campo 2D enseña lo mismo que cuenta la narración', () => {
+  let goles = 0;
+  for (let i = 0; i < 40; i++) {
+    const x = jugar(i);
+    const campo = crear(x);
+    for (const e of x.guion.eventos.filter((y) => y.lado)) {
+      const { balon, gol } = campo.escena(e.s + 0.01);
+      const porteria = e.penaltis || e.lado === 'a' ? LARGO : 0;
+      const cerca = Math.abs(balon.x - porteria);
+      if (e.tipo === 'gol' || e.tipo === 'penaltiGol') {
+        assert.ok(cerca > 0 && (porteria ? balon.x > LARGO : balon.x < 0) && Math.abs(balon.y - ANCHO / 2) < 3.66, `${e.tipo} dentro`);
+      }
+      if (e.tipo === 'gol') { goles++; assert.equal(gol.id, e.id); }
+      if (['fuera', 'penaltiFallo'].includes(e.tipo)) assert.ok(cerca < 3 && !(Math.abs(balon.y - ANCHO / 2) < 3.66 && (porteria ? balon.x > LARGO : balon.x < 0)), 'no entra');
+      if (['parada', 'poste'].includes(e.tipo)) assert.ok(cerca < 3);
+    }
+  }
+  assert.ok(goles > 60);
+});
+
+test('en el campo 2D nadie se sale ni da saltos, y siempre se ve igual', () => {
+  for (let i = 0; i < 12; i++) {
+    const x = jugar(i);
+    const [campo, repetido] = [crear(x), crear(x)];
+    assert.deepEqual(repetido.escena(150), campo.escena(150));
+    let antes = null;
+    for (let s = 0; s <= x.guion.duracion; s += 0.1) {
+      const e = campo.escena(s);
+      const gente = [...e.a, ...e.b];
+      assert.equal(gente.length, 22);
+      gente.forEach((q, k) => {
+        assert.ok(q.x > -3 && q.x < LARGO + 3 && q.y > -3 && q.y < ANCHO + 3, `jugador ${k} en ${s}`);
+        if (antes) assert.ok(Math.hypot(q.x - antes[k].x, q.y - antes[k].y) < 10, `salto de ${k} en ${s}`);
+      });
+      assert.ok(e.balon.x >= -4 && e.balon.x <= LARGO + 4 && e.balon.y >= -4 && e.balon.y <= ANCHO + 4);
+      antes = gente;
+    }
+  }
 });

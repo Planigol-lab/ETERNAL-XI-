@@ -386,10 +386,14 @@ details.panel { margin-top: 0; } .hoja .premio { margin: 14px 0 0; } .boton.apos
 .comparar { margin: 0; display: grid; gap: 14px; } .comparar div { display: grid; grid-template-columns: 1fr auto 1fr; gap: 5px 8px; align-items: baseline; } .comparar dt { grid-area: 1 / 2; color: var(--suave); } .comparar dd { margin: 0; grid-row: 1; font: 800 1.25rem/1 var(--titulares); font-variant-numeric: tabular-nums; } .comparar dd + dd { grid-column: 3; text-align: right; }
 .comparar span { grid-column: 1 / -1; display: flex; gap: 3px; height: 6px; } .comparar i { border-radius: 3px; background: var(--lado-a); } .comparar i.b { background: var(--lado-b); }
 #fin { margin: 12px 0; } #fin:empty { display: none; } #fin .panel { margin: 0; padding: 4px 14px 16px; }
-.directo .pestanas { margin-bottom: 10px; }
+.directo .pestanas { margin-bottom: 10px; } .directo .pestanas button { flex: 1 1 auto; }
 .seguir-directo { margin: 0 0 14px; gap: 10px; border-color: var(--acento); } .seguir-directo i { width: 10px; height: 10px; border-radius: 50%; background: #e5484d; }
 @media (max-width: 739px) { .directo[data-vista=narracion] .datos-directo, .directo[data-vista=datos] .narracion, [data-once=a] .once-b, [data-once=b] .once-a { display: none; } }
-.directo[data-vista=onces] .columnas, .directo:not([data-vista=onces]) .onces-directo { display: none; }
+.directo[data-vista=onces] .columnas, .directo[data-vista=campo] .columnas, .directo:not([data-vista=onces]) .onces-directo, .directo:not([data-vista=campo]) .campo-directo { display: none; }
+.tablero [data-color] { display: none; width: 11px; height: 11px; margin-right: 5px; border-radius: 50%; border: 1.5px solid #fff; } .directo[data-vista=campo] .tablero [data-color] { display: inline-block; }
+.campo-directo { margin: 0; } .campo-directo canvas { display: block; width: min(100%, (100dvh - 96px) * 1.54); min-width: min(100%, 320px); margin: 0 auto; border-radius: 12px; }
+.leyenda { display: flex; justify-content: space-between; gap: 12px; margin: 8px 2px; font-size: .92rem; font-weight: 600; } .leyenda span { display: flex; align-items: center; gap: 7px; } .leyenda i { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--suave); }
+.campo-directo .frase { min-height: 4.4em; margin: 0; padding: 11px 14px; border-radius: 12px; background: var(--panel); line-height: 1.4; } .frase b { margin-right: 4px; font: 800 1.1rem/1 var(--titulares); color: var(--suave); }
 .onces-directo { margin: 0; } .onces-directo .segmentos { margin-bottom: 12px; background: var(--panel); } .onces-directo .segmentos button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
 .retrato em { position: absolute; left: 0; top: 34%; padding: 1px 6px; border-radius: 99px; background: #fff; color: #10181f; font: 800 .84rem/1.5 var(--titulares); white-space: nowrap; }
 @media (min-width: 740px) { .directo .pestanas [data-ver=datos], .onces-directo .segmentos { display: none; } .directo[data-vista=datos] [data-ver=narracion] { background: var(--acento); color: var(--sobre-acento); } .dos-onces { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } }
@@ -398,3 +402,27 @@ details.panel { margin-top: 0; } .hoja .premio { margin: 14px 0 0; } .boton.apos
   .narracion li:first-child { animation: entra .35s ease-out; }
   @keyframes celebra { 0%, 40% { box-shadow: 0 0 0 5px #e4ff3a; } } @keyframes salta { from { transform: scale(1.5); } } @keyframes entra { from { opacity: 0; transform: translateY(-10px); } }
 }
+
+/* Campo 2D en el iPhone: de pie, todo a la vista sin deslizar */
+@media (max-width: 739px) and (orientation: portrait) {
+  .directo[data-vista=campo] { display: flex; flex-direction: column; } .directo[data-vista=campo] > .campo-directo { order: 1; } .directo[data-vista=campo] > .mandos { order: 2; margin: 10px 0 0; } .directo[data-vista=campo] > #fin { order: 3; } .directo[data-vista=campo] > .pestanas { margin: 8px 0; }
+  .directo[data-vista=campo] .tablero { padding-block: 8px 11px; } .directo[data-vista=campo] .tablero .escudo { width: 34px; height: auto; } .directo[data-vista=campo] .tablero .lado { gap: 3px; } .directo[data-vista=campo] .tablero .lado small { display: none; }
+  .directo[data-vista=campo] .tablero strong { font-size: 2.5rem; } .directo[data-vista=campo] .tablero [data-minuto] { margin-top: 0; font-size: 1.25rem; } .directo[data-vista=campo] .tablero [data-tramo] { font-size: .8rem; }
+  .leyenda { display: none; } .campo-directo .frase { min-height: 4.1em; margin-top: 8px; padding: 7px 12px; } main:has(.directo[data-vista=campo]) { padding-top: 12px; }
+}
+@media (max-width: 739px) and (orientation: portrait) and (max-height: 760px) {
+  body:has(.directo[data-vista=campo]) .cabecera { display: none; } body:has(.directo[data-vista=campo]) .titulo-directo { margin: 0 0 2px; } main:has(.directo[data-vista=campo]) { padding-top: env(safe-area-inset-top); }
+  .campo-directo .frase { min-height: 4.75em; font-size: .93rem; line-height: 1.35; } .directo[data-vista=campo] > .mandos { margin-top: 7px; }
+}
+/* Tumbado: el campo ocupa toda la altura y lo demás va al lado */
+@media (orientation: landscape) and (max-height: 500px) {
+  body:has(.directo[data-vista=campo]) :is(.cabecera, .navegacion, .titulo-directo > :not(a)) { display: none; }
+  body:has(.directo[data-vista=campo]) main { max-width: none; padding-top: 6px; padding-bottom: 6px; }
+  .directo[data-vista=campo] { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; gap: 6px 10px; align-items: start; }
+  .directo[data-vista=campo] > .campo-directo { display: contents; } .directo[data-vista=campo] > *, .campo-directo > .frase { grid-column: 2; }
+  .campo-directo canvas { grid-column: 1; grid-row: 1 / 6; width: min((100dvh - 12px) * 1.54, 100vw - 220px); min-width: 0; margin: 0; } .campo-directo .leyenda, .directo[data-vista=campo] .pestanas, .directo[data-vista=campo] #fin .panel { display: none; }
+  .campo-directo .frase { min-height: 0; padding: 8px 10px; font-size: .92rem; }
+  .directo[data-vista=campo] .tablero { padding: 6px 6px 10px; gap: 2px; } .directo[data-vista=campo] .tablero .centro { min-width: 0; } .directo[data-vista=campo] .tablero .escudo { width: 28px; height: auto; } .directo[data-vista=campo] .tablero strong { font-size: 2rem; gap: 5px; } .directo[data-vista=campo] .tablero .lado { font-size: .7rem; } .directo[data-vista=campo] .tablero .lado span { overflow-wrap: normal; } .directo[data-vista=campo] .tablero small { display: none; }
+  body:has(.directo[data-vista=campo]) .titulo-directo { position: fixed; z-index: 2; right: max(16px, env(safe-area-inset-right)); bottom: 2px; margin: 0; } .directo[data-vista=campo] .mandos { margin: 0; gap: 5px; grid-template-columns: 1.6fr 1fr; } .directo[data-vista=campo] .mandos [data-final] { grid-column: 1 / -1; } .directo[data-vista=campo] #fin { margin: 0; }
+}
+@media (max-width: 350px) { .directo[data-vista=campo] .tablero .lado { font-size: .8rem; } }
