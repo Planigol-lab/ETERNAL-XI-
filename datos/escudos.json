@@ -353,5 +353,27 @@
   "licenciaUrl": "",
   "origen": "",
   "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Grecia",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "grecia.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Portugal",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "portugal.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
  }
 ]

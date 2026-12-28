@@ -1,6 +1,370 @@
 {
  "equipos": [
   {
+   "id": "alemania-1996",
+   "tipo": "seleccion",
+   "club": "Alemania",
+   "nombreCorto": "Alemania",
+   "siglas": "ALE",
+   "pais": "Alemania",
+   "colores": [
+    "#ffffff",
+    "#15151a",
+    "#d7263d"
+   ],
+   "patron": "liso",
+   "temporada": "1996",
+   "entrenador": "Berti Vogts",
+   "formacion": "3-5-2",
+   "titulos": [
+    "Eurocopa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_1996_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_1996_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "andreas-kopke",
+    "markus-babbel",
+    "matthias-sammer",
+    "thomas-helmer",
+    "stefan-reuter",
+    "andreas-moller",
+    "dieter-eilts",
+    "thomas-hassler",
+    "christian-ziege",
+    "jurgen-klinsmann",
+    "stefan-kuntz"
+   ],
+   "plantilla": [
+    {
+     "id": "andreas-kopke",
+     "nombre": "Andreas Köpke",
+     "nombreCampo": "Köpke",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 9,
+      "titulos": 9.7
+     },
+     "justificacion": "Paró el penalti de Southgate en la semifinal y fue elegido en el equipo del torneo."
+    },
+    {
+     "id": "markus-babbel",
+     "nombre": "Markus Babbel",
+     "nombreCampo": "Babbel",
+     "posicion": "DFC",
+     "dorsal": 14,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.4,
+      "titulos": 9.2
+     },
+     "justificacion": "Central firme, titular en las tres eliminatorias."
+    },
+    {
+     "id": "matthias-sammer",
+     "nombre": "Matthias Sammer",
+     "nombreCampo": "Sammer",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.8,
+      "importancia": 10,
+      "comparacion": 9.8,
+      "titulos": 10
+     },
+     "justificacion": "Líbero, dos goles y mejor jugador del torneo. Ese año ganó el Balón de Oro."
+    },
+    {
+     "id": "thomas-helmer",
+     "nombre": "Thomas Helmer",
+     "nombreCampo": "Helmer",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.9,
+      "comparacion": 8.7,
+      "titulos": 9.3
+     },
+     "justificacion": "Titular en los seis partidos del torneo."
+    },
+    {
+     "id": "stefan-reuter",
+     "nombre": "Stefan Reuter",
+     "nombreCampo": "Reuter",
+     "posicion": "MD",
+     "dorsal": 2,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.3,
+      "comparacion": 8.4,
+      "titulos": 9.2
+     },
+     "justificacion": "Recorrido por la derecha en cuatro partidos; no jugó la final."
+    },
+    {
+     "id": "andreas-moller",
+     "nombre": "Andreas Möller",
+     "nombreCampo": "Möller",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 9,
+      "comparacion": 9,
+      "titulos": 9.2
+     },
+     "justificacion": "Un gol y el penalti decisivo contra Inglaterra. Se perdió la final por sanción."
+    },
+    {
+     "id": "dieter-eilts",
+     "nombre": "Dieter Eilts",
+     "nombreCampo": "Eilts",
+     "posicion": "MCD",
+     "dorsal": 21,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.2,
+      "comparacion": 8.8,
+      "titulos": 9.6
+     },
+     "justificacion": "El equilibrio del equipo, elegido entre los mejores del torneo."
+    },
+    {
+     "id": "thomas-hassler",
+     "nombre": "Thomas Häßler",
+     "nombreCampo": "Häßler",
+     "posicion": "MC",
+     "dorsal": 10,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.9,
+      "titulos": 9.3
+     },
+     "justificacion": "Creatividad y balón parado, con seis partidos."
+    },
+    {
+     "id": "christian-ziege",
+     "nombre": "Christian Ziege",
+     "nombreCampo": "Ziege",
+     "posicion": "MI",
+     "dorsal": 17,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.7,
+      "comparacion": 8.8,
+      "titulos": 9.4
+     },
+     "justificacion": "Abrió el marcador del debut y fue titular los seis partidos."
+    },
+    {
+     "id": "jurgen-klinsmann",
+     "nombre": "Jürgen Klinsmann",
+     "nombreCampo": "Klinsmann",
+     "posicion": "DC",
+     "dorsal": 18,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.5,
+      "comparacion": 9.5,
+      "titulos": 9.8
+     },
+     "justificacion": "Capitán y máximo goleador del equipo, con tres tantos."
+    },
+    {
+     "id": "stefan-kuntz",
+     "nombre": "Stefan Kuntz",
+     "nombreCampo": "Kuntz",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.4,
+      "comparacion": 8,
+      "titulos": 9.4
+     },
+     "justificacion": "Marcó el empate en la semifinal contra Inglaterra."
+    },
+    {
+     "id": "oliver-bierhoff",
+     "nombre": "Oliver Bierhoff",
+     "nombreCampo": "Bierhoff",
+     "posicion": "DC",
+     "dorsal": 20,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.4,
+      "comparacion": 8.5,
+      "titulos": 9.9
+     },
+     "justificacion": "Salió del banquillo en la final y marcó los dos goles, incluido el gol de oro."
+    },
+    {
+     "id": "mehmet-scholl",
+     "nombre": "Mehmet Scholl",
+     "nombreCampo": "Scholl",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8,
+      "comparacion": 8.5,
+      "titulos": 9.3
+     },
+     "justificacion": "Titular en las tres eliminatorias."
+    },
+    {
+     "id": "thomas-strunz",
+     "nombre": "Thomas Strunz",
+     "nombreCampo": "Strunz",
+     "posicion": "MD",
+     "dorsal": 19,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "Cinco partidos y titular en la final."
+    },
+    {
+     "id": "steffen-freund",
+     "nombre": "Steffen Freund",
+     "nombreCampo": "Freund",
+     "posicion": "MCD",
+     "dorsal": 4,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.7,
+      "comparacion": 7.9,
+      "titulos": 9.1
+     },
+     "justificacion": "Cuatro partidos como recambio en defensa y en el medio."
+    },
+    {
+     "id": "marco-bode",
+     "nombre": "Marco Bode",
+     "nombreCampo": "Bode",
+     "posicion": "MI",
+     "dorsal": 3,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.2,
+      "comparacion": 7.7,
+      "titulos": 9.1
+     },
+     "justificacion": "Tres apariciones desde el banquillo, una en la final."
+    },
+    {
+     "id": "fredi-bobic",
+     "nombre": "Fredi Bobic",
+     "nombreCampo": "Bobic",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.5,
+      "comparacion": 8,
+      "titulos": 9
+     },
+     "justificacion": "Tres partidos como titular, sin gol."
+    },
+    {
+     "id": "jurgen-kohler",
+     "nombre": "Jürgen Kohler",
+     "nombreCampo": "Kohler",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 7.4,
+      "comparacion": 9,
+      "titulos": 9
+     },
+     "justificacion": "Empezó de capitán, pero se lesionó en el primer partido."
+    },
+    {
+     "id": "mario-basler",
+     "nombre": "Mario Basler",
+     "nombreCampo": "Basler",
+     "posicion": "MD",
+     "dorsal": 13,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 8.5,
+      "titulos": 8.9
+     },
+     "justificacion": "Extremo de mucha clase que no llegó a jugar en el torneo."
+    },
+    {
+     "id": "oliver-kahn",
+     "nombre": "Oliver Kahn",
+     "nombreCampo": "Kahn",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.4,
+      "comparacion": 8.8,
+      "titulos": 8.9
+     },
+     "justificacion": "Portero suplente de Köpke, sin minutos."
+    },
+    {
+     "id": "oliver-reck",
+     "nombre": "Oliver Reck",
+     "nombreCampo": "Reck",
+     "posicion": "POR",
+     "dorsal": 22,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.1,
+      "comparacion": 8,
+      "titulos": 8.8
+     },
+     "justificacion": "Tercer portero, sin minutos."
+    }
+   ]
+  },
+  {
    "id": "francia-1998",
    "tipo": "seleccion",
    "club": "Francia",
@@ -1085,6 +1449,369 @@
    ]
   },
   {
+   "id": "grecia-2004",
+   "tipo": "seleccion",
+   "club": "Grecia",
+   "nombreCorto": "Grecia",
+   "siglas": "GRE",
+   "pais": "Grecia",
+   "colores": [
+    "#0d5eaf",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2004",
+   "entrenador": "Otto Rehhagel",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Eurocopa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2004_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2004_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "antonios-nikopolidis",
+    "giourkas-seitaridis",
+    "michalis-kapsis",
+    "traianos-dellas",
+    "takis-fyssas",
+    "theodoros-zagorakis",
+    "kostas-katsouranis",
+    "angelos-basinas",
+    "angelos-charisteas",
+    "zisis-vryzas",
+    "giorgos-karagounis"
+   ],
+   "plantilla": [
+    {
+     "id": "antonios-nikopolidis",
+     "nombre": "Antonios Nikopolidis",
+     "nombreCampo": "Nikopolidis",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 8.5,
+      "titulos": 9.7
+     },
+     "justificacion": "No encajó ni un gol en las tres eliminatorias."
+    },
+    {
+     "id": "giourkas-seitaridis",
+     "nombre": "Giourkas Seitaridis",
+     "nombreCampo": "Seitaridis",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9,
+      "comparacion": 8.5,
+      "titulos": 9.6
+     },
+     "justificacion": "Lateral incansable, elegido en el equipo del torneo."
+    },
+    {
+     "id": "michalis-kapsis",
+     "nombre": "Michalis Kapsis",
+     "nombreCampo": "Kapsis",
+     "posicion": "DFC",
+     "dorsal": 19,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8,
+      "titulos": 9.4
+     },
+     "justificacion": "Marcador pegajoso, titular en los seis partidos."
+    },
+    {
+     "id": "traianos-dellas",
+     "nombre": "Traianos Dellas",
+     "nombreCampo": "Dellas",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 8.5,
+      "titulos": 9.8
+     },
+     "justificacion": "Su gol de plata a la República Checa metió a Grecia en la final."
+    },
+    {
+     "id": "takis-fyssas",
+     "nombre": "Takis Fyssas",
+     "nombreCampo": "Fyssas",
+     "posicion": "LI",
+     "dorsal": 14,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.3,
+      "comparacion": 7.7,
+      "titulos": 9.3
+     },
+     "justificacion": "Seguridad en la banda izquierda, titular en la final."
+    },
+    {
+     "id": "theodoros-zagorakis",
+     "nombre": "Theodoros Zagorakis",
+     "nombreCampo": "Zagorakis",
+     "posicion": "MC",
+     "dorsal": 7,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.9,
+      "comparacion": 8.8,
+      "titulos": 10
+     },
+     "justificacion": "Capitán y mejor jugador del torneo."
+    },
+    {
+     "id": "kostas-katsouranis",
+     "nombre": "Kostas Katsouranis",
+     "nombreCampo": "Katsouranis",
+     "posicion": "MCD",
+     "dorsal": 21,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 8,
+      "titulos": 9.4
+     },
+     "justificacion": "Trabajo y colocación delante de la defensa en los seis partidos."
+    },
+    {
+     "id": "angelos-basinas",
+     "nombre": "Angelos Basinas",
+     "nombreCampo": "Basinas",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.6,
+      "comparacion": 8,
+      "titulos": 9.5
+     },
+     "justificacion": "Marcó de penalti en el debut y sacó el córner del gol de la final."
+    },
+    {
+     "id": "angelos-charisteas",
+     "nombre": "Angelos Charisteas",
+     "nombreCampo": "Charisteas",
+     "posicion": "ED",
+     "dorsal": 9,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.4,
+      "comparacion": 8.3,
+      "titulos": 10
+     },
+     "justificacion": "Tres goles, entre ellos el de la final contra Portugal."
+    },
+    {
+     "id": "zisis-vryzas",
+     "nombre": "Zisis Vryzas",
+     "nombreCampo": "Vryzas",
+     "posicion": "DC",
+     "dorsal": 15,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8.2,
+      "comparacion": 7.6,
+      "titulos": 9.3
+     },
+     "justificacion": "Su gol a Rusia dio el pase a los cuartos de final."
+    },
+    {
+     "id": "giorgos-karagounis",
+     "nombre": "Giorgos Karagounis",
+     "nombreCampo": "Karagounis",
+     "posicion": "MI",
+     "dorsal": 20,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.3,
+      "titulos": 9.2
+     },
+     "justificacion": "Marcó el primer gol del torneo. Se perdió la final por sanción."
+    },
+    {
+     "id": "stelios-giannakopoulos",
+     "nombre": "Stelios Giannakopoulos",
+     "nombreCampo": "Giannakopoulos",
+     "posicion": "EI",
+     "dorsal": 8,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 8,
+      "titulos": 9.3
+     },
+     "justificacion": "Cuatro partidos y titular en la final."
+    },
+    {
+     "id": "vasilios-tsiartas",
+     "nombre": "Vasilios Tsiartas",
+     "nombreCampo": "Tsiartas",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "Revulsivo de calidad en cuatro partidos, semifinal incluida."
+    },
+    {
+     "id": "demis-nikolaidis",
+     "nombre": "Demis Nikolaidis",
+     "nombreCampo": "Nikolaidis",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.4,
+      "comparacion": 8,
+      "titulos": 9.1
+     },
+     "justificacion": "Cuatro partidos, uno como titular."
+    },
+    {
+     "id": "stylianos-venetidis",
+     "nombre": "Stylianos Venetidis",
+     "nombreCampo": "Venetidis",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.1,
+      "comparacion": 7.2,
+      "titulos": 9.1
+     },
+     "justificacion": "Relevo en la izquierda; entró en la final."
+    },
+    {
+     "id": "dimitrios-papadopoulos",
+     "nombre": "Dimitrios Papadopoulos",
+     "nombreCampo": "Papadopoulos",
+     "posicion": "DC",
+     "dorsal": 22,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 7.2,
+      "titulos": 9.1
+     },
+     "justificacion": "Dos partidos, uno de ellos la final."
+    },
+    {
+     "id": "vasilios-lakis",
+     "nombre": "Vasilios Lakis",
+     "nombreCampo": "Lakis",
+     "posicion": "MD",
+     "dorsal": 23,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 7.2,
+      "titulos": 9
+     },
+     "justificacion": "Dos apariciones desde el banquillo."
+    },
+    {
+     "id": "nikos-dabizas",
+     "nombre": "Nikos Dabizas",
+     "nombreCampo": "Dabizas",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.4,
+      "comparacion": 7.8,
+      "titulos": 8.8
+     },
+     "justificacion": "Central veterano, sin minutos en el torneo."
+    },
+    {
+     "id": "giannis-goumas",
+     "nombre": "Giannis Goumas",
+     "nombreCampo": "Goumas",
+     "posicion": "DFC",
+     "dorsal": 18,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 6.5,
+      "importancia": 6.2,
+      "comparacion": 7.3,
+      "titulos": 8.8
+     },
+     "justificacion": "Central suplente, sin minutos."
+    },
+    {
+     "id": "pantelis-kafes",
+     "nombre": "Pantelis Kafes",
+     "nombreCampo": "Kafes",
+     "posicion": "MC",
+     "dorsal": 16,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 6.5,
+      "importancia": 6.2,
+      "comparacion": 7.3,
+      "titulos": 8.8
+     },
+     "justificacion": "Centrocampista suplente, sin minutos."
+    },
+    {
+     "id": "kostas-chalkias",
+     "nombre": "Kostas Chalkias",
+     "nombreCampo": "Chalkias",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 6.5,
+      "importancia": 6.1,
+      "comparacion": 7.2,
+      "titulos": 8.8
+     },
+     "justificacion": "Portero suplente, sin minutos."
+    }
+   ]
+  },
+  {
    "id": "italia-2006",
    "tipo": "seleccion",
    "club": "Italia",
@@ -1438,6 +2165,392 @@
       "titulos": 9
      },
      "justificacion": "Suplente de lujo de Buffon."
+    }
+   ]
+  },
+  {
+   "id": "espana-2008",
+   "tipo": "seleccion",
+   "club": "España",
+   "nombreCorto": "España",
+   "siglas": "ESP",
+   "pais": "España",
+   "colores": [
+    "#c60b1e",
+    "#ffc400",
+    "#0b2a5b"
+   ],
+   "patron": "liso",
+   "temporada": "2008",
+   "entrenador": "Luis Aragonés",
+   "formacion": "4-4-2",
+   "titulos": [
+    "Eurocopa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2008_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2008_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "iker-casillas",
+    "sergio-ramos",
+    "carles-puyol",
+    "carlos-marchena",
+    "joan-capdevila",
+    "andres-iniesta",
+    "marcos-senna",
+    "xavi",
+    "david-silva",
+    "david-villa",
+    "fernando-torres"
+   ],
+   "plantilla": [
+    {
+     "id": "iker-casillas",
+     "nombre": "Iker Casillas",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.6,
+      "comparacion": 9.7,
+      "titulos": 9.8
+     },
+     "justificacion": "Capitán. Paró dos penaltis a Italia en cuartos de final."
+    },
+    {
+     "id": "sergio-ramos",
+     "nombre": "Sergio Ramos",
+     "posicion": "LD",
+     "dorsal": 15,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.6,
+      "comparacion": 9,
+      "titulos": 9.5
+     },
+     "justificacion": "Lateral de largo recorrido, titular en cinco partidos."
+    },
+    {
+     "id": "carles-puyol",
+     "nombre": "Carles Puyol",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 9.4,
+      "titulos": 9.7
+     },
+     "justificacion": "Jefe de la defensa, elegido en el equipo del torneo."
+    },
+    {
+     "id": "carlos-marchena",
+     "nombre": "Carlos Marchena",
+     "nombreCampo": "Marchena",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.9,
+      "comparacion": 8.5,
+      "titulos": 9.6
+     },
+     "justificacion": "Su mejor torneo: elegido en el equipo ideal de la UEFA."
+    },
+    {
+     "id": "joan-capdevila",
+     "nombre": "Joan Capdevila",
+     "nombreCampo": "Capdevila",
+     "posicion": "LI",
+     "dorsal": 11,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.2,
+      "titulos": 9.4
+     },
+     "justificacion": "Regular y seguro en los cinco partidos importantes."
+    },
+    {
+     "id": "andres-iniesta",
+     "nombre": "Andrés Iniesta",
+     "posicion": "MD",
+     "dorsal": 6,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.1,
+      "comparacion": 9.3,
+      "titulos": 9.7
+     },
+     "justificacion": "El único que fue titular en los seis partidos."
+    },
+    {
+     "id": "marcos-senna",
+     "nombre": "Marcos Senna",
+     "nombreCampo": "M. Senna",
+     "posicion": "MCD",
+     "dorsal": 19,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.6,
+      "comparacion": 9.1,
+      "titulos": 9.8
+     },
+     "justificacion": "Sostuvo a todo el equipo desde el centro, uno de los mejores del torneo."
+    },
+    {
+     "id": "xavi",
+     "nombre": "Xavi",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.7,
+      "importancia": 9.9,
+      "comparacion": 9.8,
+      "titulos": 10
+     },
+     "justificacion": "Mejor jugador del torneo, con un gol en la semifinal."
+    },
+    {
+     "id": "david-silva",
+     "nombre": "David Silva",
+     "nombreCampo": "Silva",
+     "posicion": "MI",
+     "dorsal": 21,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.7,
+      "comparacion": 8.8,
+      "titulos": 9.5
+     },
+     "justificacion": "Desequilibrio por la izquierda y un gol a Rusia en la semifinal."
+    },
+    {
+     "id": "david-villa",
+     "nombre": "David Villa",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.5,
+      "comparacion": 9.4,
+      "titulos": 9.8
+     },
+     "justificacion": "Máximo goleador del torneo, con cuatro tantos. La lesión le quitó la final."
+    },
+    {
+     "id": "fernando-torres",
+     "nombre": "Fernando Torres",
+     "nombreCampo": "F. Torres",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 9.4,
+      "titulos": 10
+     },
+     "justificacion": "Marcó el gol de la final contra Alemania."
+    },
+    {
+     "id": "cesc-fabregas",
+     "nombre": "Cesc Fàbregas",
+     "nombreCampo": "Cesc",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.7,
+      "comparacion": 9.1,
+      "titulos": 9.7
+     },
+     "justificacion": "Marcó el penalti decisivo a Italia y fue titular en la final."
+    },
+    {
+     "id": "xabi-alonso",
+     "nombre": "Xabi Alonso",
+     "posicion": "MC",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.6,
+      "comparacion": 8.9,
+      "titulos": 9.3
+     },
+     "justificacion": "Cuatro partidos y capitán contra Grecia."
+    },
+    {
+     "id": "santi-cazorla",
+     "nombre": "Santi Cazorla",
+     "nombreCampo": "Cazorla",
+     "posicion": "MI",
+     "dorsal": 12,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8,
+      "titulos": 9.3
+     },
+     "justificacion": "Cinco apariciones desde el banquillo, una en la final."
+    },
+    {
+     "id": "daniel-guiza",
+     "nombre": "Daniel Güiza",
+     "nombreCampo": "Güiza",
+     "posicion": "DC",
+     "dorsal": 17,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 7.8,
+      "comparacion": 8.3,
+      "titulos": 9.4
+     },
+     "justificacion": "Dos goles como relevo de los titulares."
+    },
+    {
+     "id": "ruben-de-la-red",
+     "nombre": "Rubén de la Red",
+     "nombreCampo": "De la Red",
+     "posicion": "MC",
+     "dorsal": 22,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7,
+      "comparacion": 7.6,
+      "titulos": 9.1
+     },
+     "justificacion": "Un partido y un gol, contra Grecia."
+    },
+    {
+     "id": "raul-albiol",
+     "nombre": "Raúl Albiol",
+     "nombreCampo": "Albiol",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 7.8,
+      "titulos": 9.1
+     },
+     "justificacion": "Dos partidos: relevó a Puyol contra Suecia y jugó contra Grecia."
+    },
+    {
+     "id": "alvaro-arbeloa",
+     "nombre": "Álvaro Arbeloa",
+     "posicion": "LD",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 7.6,
+      "titulos": 9
+     },
+     "justificacion": "Titular contra Grecia."
+    },
+    {
+     "id": "juanito",
+     "nombre": "Juanito",
+     "nombreCampo": "Juanito",
+     "posicion": "DFC",
+     "dorsal": 20,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.7,
+      "comparacion": 7.4,
+      "titulos": 9
+     },
+     "justificacion": "Titular contra Grecia."
+    },
+    {
+     "id": "fernando-navarro",
+     "nombre": "Fernando Navarro",
+     "nombreCampo": "F. Navarro",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.7,
+      "comparacion": 7.4,
+      "titulos": 9
+     },
+     "justificacion": "Titular contra Grecia."
+    },
+    {
+     "id": "sergio-garcia",
+     "nombre": "Sergio García",
+     "nombreCampo": "S. García",
+     "posicion": "ED",
+     "dorsal": 16,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.7,
+      "comparacion": 7.4,
+      "titulos": 9
+     },
+     "justificacion": "Titular contra Grecia."
+    },
+    {
+     "id": "pepe-reina",
+     "nombre": "Pepe Reina",
+     "nombreCampo": "Reina",
+     "posicion": "POR",
+     "dorsal": 23,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 6.6,
+      "comparacion": 8.7,
+      "titulos": 9
+     },
+     "justificacion": "Suplente de Casillas; jugó contra Grecia."
+    },
+    {
+     "id": "andres-palop",
+     "nombre": "Andrés Palop",
+     "nombreCampo": "Palop",
+     "posicion": "POR",
+     "dorsal": 13,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.1,
+      "comparacion": 8.2,
+      "titulos": 8.9
+     },
+     "justificacion": "Tercer portero, sin minutos."
     }
    ]
   },
@@ -2507,6 +3620,395 @@
    ]
   },
   {
+   "id": "portugal-2016",
+   "tipo": "seleccion",
+   "club": "Portugal",
+   "nombreCorto": "Portugal",
+   "siglas": "POR",
+   "pais": "Portugal",
+   "colores": [
+    "#c8102e",
+    "#046a38",
+    "#ffcc29"
+   ],
+   "patron": "liso",
+   "temporada": "2016",
+   "entrenador": "Fernando Santos",
+   "formacion": "4-4-2",
+   "titulos": [
+    "Eurocopa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2016_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2016_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "rui-patricio",
+    "cedric-soares",
+    "pepe",
+    "jose-fonte",
+    "raphael-guerreiro",
+    "renato-sanches",
+    "william-carvalho",
+    "adrien-silva",
+    "joao-mario",
+    "nani",
+    "cristiano-ronaldo"
+   ],
+   "plantilla": [
+    {
+     "id": "rui-patricio",
+     "nombre": "Rui Patrício",
+     "nombreCampo": "Rui Patrício",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 8.8,
+      "titulos": 9.8
+     },
+     "justificacion": "Portero del equipo del torneo y muy seguro en la final."
+    },
+    {
+     "id": "cedric-soares",
+     "nombre": "Cédric Soares",
+     "nombreCampo": "Cédric",
+     "posicion": "LD",
+     "dorsal": 21,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 7.9,
+      "titulos": 9.3
+     },
+     "justificacion": "Titular en las cuatro eliminatorias."
+    },
+    {
+     "id": "pepe",
+     "nombre": "Pepe",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.5,
+      "comparacion": 9.2,
+      "titulos": 9.9
+     },
+     "justificacion": "Enorme en la final y elegido en el equipo del torneo."
+    },
+    {
+     "id": "jose-fonte",
+     "nombre": "José Fonte",
+     "nombreCampo": "Fonte",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8,
+      "titulos": 9.4
+     },
+     "justificacion": "Entró en las eliminatorias y ya no salió del once."
+    },
+    {
+     "id": "raphael-guerreiro",
+     "nombre": "Raphaël Guerreiro",
+     "nombreCampo": "Guerreiro",
+     "posicion": "LI",
+     "dorsal": 5,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.7,
+      "comparacion": 8.6,
+      "titulos": 9.6
+     },
+     "justificacion": "Lateral izquierdo del equipo del torneo."
+    },
+    {
+     "id": "renato-sanches",
+     "nombre": "Renato Sanches",
+     "nombreCampo": "Renato",
+     "posicion": "MD",
+     "dorsal": 16,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.3,
+      "titulos": 9.7
+     },
+     "justificacion": "Mejor jugador joven del torneo, con un gol a Polonia."
+    },
+    {
+     "id": "william-carvalho",
+     "nombre": "William Carvalho",
+     "nombreCampo": "William",
+     "posicion": "MCD",
+     "dorsal": 14,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.2,
+      "titulos": 9.3
+     },
+     "justificacion": "Freno y salida de balón, titular en la final."
+    },
+    {
+     "id": "adrien-silva",
+     "nombre": "Adrien Silva",
+     "nombreCampo": "Adrien",
+     "posicion": "MC",
+     "dorsal": 23,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 7.9,
+      "titulos": 9.3
+     },
+     "justificacion": "Titular en las cuatro eliminatorias."
+    },
+    {
+     "id": "joao-mario",
+     "nombre": "João Mário",
+     "nombreCampo": "João Mário",
+     "posicion": "MI",
+     "dorsal": 10,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.4,
+      "comparacion": 8.2,
+      "titulos": 9.4
+     },
+     "justificacion": "Jugó los siete partidos, seis de titular."
+    },
+    {
+     "id": "nani",
+     "nombre": "Nani",
+     "posicion": "DC",
+     "dorsal": 17,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9,
+      "comparacion": 8.4,
+      "titulos": 9.6
+     },
+     "justificacion": "Tres goles, uno de ellos en la semifinal."
+    },
+    {
+     "id": "cristiano-ronaldo",
+     "nombre": "Cristiano Ronaldo",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.9,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "Capitán y tres goles. Se lesionó en la final, y acabó el año con el Balón de Oro."
+    },
+    {
+     "id": "eder",
+     "nombre": "Éder",
+     "nombreCampo": "Éder",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.8,
+      "comparacion": 7,
+      "titulos": 9.9
+     },
+     "justificacion": "Salió del banquillo y marcó en la prórroga el gol de la final."
+    },
+    {
+     "id": "ricardo-quaresma",
+     "nombre": "Ricardo Quaresma",
+     "posicion": "ED",
+     "dorsal": 20,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 8.2,
+      "titulos": 9.5
+     },
+     "justificacion": "Gol a Croacia en la prórroga y penalti decisivo a Polonia."
+    },
+    {
+     "id": "joao-moutinho",
+     "nombre": "João Moutinho",
+     "nombreCampo": "Moutinho",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8,
+      "comparacion": 8.6,
+      "titulos": 9.4
+     },
+     "justificacion": "Seis partidos y un penalti marcado en la tanda contra Polonia."
+    },
+    {
+     "id": "andre-gomes",
+     "nombre": "André Gomes",
+     "nombreCampo": "A. Gomes",
+     "posicion": "MI",
+     "dorsal": 15,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.6,
+      "comparacion": 8,
+      "titulos": 9.1
+     },
+     "justificacion": "Cinco partidos, cuatro de titular."
+    },
+    {
+     "id": "danilo-pereira",
+     "nombre": "Danilo Pereira",
+     "nombreCampo": "Danilo P.",
+     "posicion": "MCD",
+     "dorsal": 13,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "Cinco partidos y titular en la semifinal."
+    },
+    {
+     "id": "ricardo-carvalho",
+     "nombre": "Ricardo Carvalho",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.8,
+      "comparacion": 8.3,
+      "titulos": 9.2
+     },
+     "justificacion": "Titular en la fase de grupos, ya con 38 años."
+    },
+    {
+     "id": "vieirinha",
+     "nombre": "Vieirinha",
+     "nombreCampo": "Vieirinha",
+     "posicion": "LD",
+     "dorsal": 11,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.4,
+      "comparacion": 7.5,
+      "titulos": 9.1
+     },
+     "justificacion": "Titular en los tres partidos de la fase de grupos."
+    },
+    {
+     "id": "eliseu",
+     "nombre": "Eliseu",
+     "nombreCampo": "Eliseu",
+     "posicion": "LI",
+     "dorsal": 19,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.2,
+      "comparacion": 7.4,
+      "titulos": 9.1
+     },
+     "justificacion": "Dos partidos en lugar de Guerreiro."
+    },
+    {
+     "id": "bruno-alves",
+     "nombre": "Bruno Alves",
+     "nombreCampo": "B. Alves",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.3,
+      "comparacion": 7.9,
+      "titulos": 9.1
+     },
+     "justificacion": "Cumplió en la semifinal en lugar de Pepe."
+    },
+    {
+     "id": "rafa-silva",
+     "nombre": "Rafa Silva",
+     "nombreCampo": "Rafa Silva",
+     "posicion": "EI",
+     "dorsal": 18,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.4,
+      "comparacion": 7.6,
+      "titulos": 8.9
+     },
+     "justificacion": "Una sola aparición, contra Austria."
+    },
+    {
+     "id": "anthony-lopes",
+     "nombre": "Anthony Lopes",
+     "nombreCampo": "A. Lopes",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.2,
+      "comparacion": 8,
+      "titulos": 8.8
+     },
+     "justificacion": "Portero suplente, sin minutos."
+    },
+    {
+     "id": "eduardo-carvalho",
+     "nombre": "Eduardo Carvalho",
+     "nombreCampo": "Eduardo",
+     "posicion": "POR",
+     "dorsal": 22,
+     "nacionalidad": "Portugal",
+     "valoracion": {
+      "rendimiento": 6.5,
+      "importancia": 6.1,
+      "comparacion": 7.4,
+      "titulos": 8.8
+     },
+     "justificacion": "Tercer portero, sin minutos."
+    }
+   ]
+  },
+  {
    "id": "francia-2018",
    "tipo": "seleccion",
    "club": "Francia",
@@ -2848,6 +4350,430 @@
       "titulos": 9
      },
      "justificacion": "Debutó en un Mundial con 33 años."
+    }
+   ]
+  },
+  {
+   "id": "italia-2020",
+   "tipo": "seleccion",
+   "club": "Italia",
+   "nombreCorto": "Italia",
+   "siglas": "ITA",
+   "pais": "Italia",
+   "colores": [
+    "#1d5fbf",
+    "#ffffff",
+    "#0a8f4d"
+   ],
+   "patron": "liso",
+   "temporada": "2020",
+   "entrenador": "Roberto Mancini",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Eurocopa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2020_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2020_final"
+     }
+    ],
+    "nota": "La Eurocopa 2020 se jugó en verano de 2021. Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "gianluigi-donnarumma",
+    "giovanni-di-lorenzo",
+    "leonardo-bonucci",
+    "giorgio-chiellini",
+    "leonardo-spinazzola",
+    "nicolo-barella",
+    "jorginho",
+    "marco-verratti",
+    "federico-chiesa",
+    "ciro-immobile",
+    "lorenzo-insigne"
+   ],
+   "plantilla": [
+    {
+     "id": "gianluigi-donnarumma",
+     "nombre": "Gianluigi Donnarumma",
+     "nombreCampo": "Donnarumma",
+     "posicion": "POR",
+     "dorsal": 21,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.7,
+      "comparacion": 9.5,
+      "titulos": 10
+     },
+     "justificacion": "Mejor jugador del torneo. Decisivo en las dos tandas de penaltis."
+    },
+    {
+     "id": "giovanni-di-lorenzo",
+     "nombre": "Giovanni Di Lorenzo",
+     "nombreCampo": "Di Lorenzo",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.3,
+      "comparacion": 8.2,
+      "titulos": 9.3
+     },
+     "justificacion": "Seis partidos y titular en todas las eliminatorias."
+    },
+    {
+     "id": "leonardo-bonucci",
+     "nombre": "Leonardo Bonucci",
+     "nombreCampo": "Bonucci",
+     "posicion": "DFC",
+     "dorsal": 19,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 9,
+      "titulos": 9.8
+     },
+     "justificacion": "Marcó el empate en la final y jugó los siete partidos."
+    },
+    {
+     "id": "giorgio-chiellini",
+     "nombre": "Giorgio Chiellini",
+     "nombreCampo": "Chiellini",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 9.1,
+      "titulos": 9.7
+     },
+     "justificacion": "Capitán y dueño de la defensa a los 36 años."
+    },
+    {
+     "id": "leonardo-spinazzola",
+     "nombre": "Leonardo Spinazzola",
+     "nombreCampo": "Spinazzola",
+     "posicion": "LI",
+     "dorsal": 4,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 8.7,
+      "comparacion": 8.7,
+      "titulos": 9.5
+     },
+     "justificacion": "Fue un puñal en la izquierda hasta lesionarse contra Bélgica."
+    },
+    {
+     "id": "nicolo-barella",
+     "nombre": "Nicolò Barella",
+     "nombreCampo": "Barella",
+     "posicion": "MC",
+     "dorsal": 18,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.9,
+      "comparacion": 9,
+      "titulos": 9.5
+     },
+     "justificacion": "Energía en el medio y un gol a Bélgica."
+    },
+    {
+     "id": "jorginho",
+     "nombre": "Jorginho",
+     "nombreCampo": "Jorginho",
+     "posicion": "MCD",
+     "dorsal": 8,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.4,
+      "comparacion": 9.2,
+      "titulos": 9.8
+     },
+     "justificacion": "Organizó al equipo y marcó el penalti decisivo de la semifinal."
+    },
+    {
+     "id": "marco-verratti",
+     "nombre": "Marco Verratti",
+     "nombreCampo": "Verratti",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.9,
+      "comparacion": 9.2,
+      "titulos": 9.6
+     },
+     "justificacion": "Volvió de una lesión y dio el control del balón desde el tercer partido."
+    },
+    {
+     "id": "federico-chiesa",
+     "nombre": "Federico Chiesa",
+     "nombreCampo": "Chiesa",
+     "posicion": "ED",
+     "dorsal": 14,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.2,
+      "comparacion": 8.9,
+      "titulos": 9.7
+     },
+     "justificacion": "Dos goles en eliminatorias, uno en la semifinal contra España."
+    },
+    {
+     "id": "ciro-immobile",
+     "nombre": "Ciro Immobile",
+     "nombreCampo": "Immobile",
+     "posicion": "DC",
+     "dorsal": 17,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8.4,
+      "comparacion": 8.5,
+      "titulos": 9.4
+     },
+     "justificacion": "Delantero titular, con dos goles en la fase de grupos."
+    },
+    {
+     "id": "lorenzo-insigne",
+     "nombre": "Lorenzo Insigne",
+     "nombreCampo": "Insigne",
+     "posicion": "EI",
+     "dorsal": 10,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.6,
+      "titulos": 9.5
+     },
+     "justificacion": "Dos goles, el de Bélgica de los mejores del torneo."
+    },
+    {
+     "id": "manuel-locatelli",
+     "nombre": "Manuel Locatelli",
+     "nombreCampo": "Locatelli",
+     "posicion": "MC",
+     "dorsal": 5,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8,
+      "comparacion": 8.2,
+      "titulos": 9.3
+     },
+     "justificacion": "Dos goles a Suiza y cinco partidos."
+    },
+    {
+     "id": "matteo-pessina",
+     "nombre": "Matteo Pessina",
+     "nombreCampo": "Pessina",
+     "posicion": "MC",
+     "dorsal": 12,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.6,
+      "comparacion": 7.8,
+      "titulos": 9.3
+     },
+     "justificacion": "Dos goles, uno en la prórroga contra Austria."
+    },
+    {
+     "id": "domenico-berardi",
+     "nombre": "Domenico Berardi",
+     "nombreCampo": "Berardi",
+     "posicion": "ED",
+     "dorsal": 11,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "Seis partidos y un penalti marcado en la final."
+    },
+    {
+     "id": "andrea-belotti",
+     "nombre": "Andrea Belotti",
+     "nombreCampo": "Belotti",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.4,
+      "comparacion": 7.9,
+      "titulos": 9.1
+     },
+     "justificacion": "Seis partidos, cinco desde el banquillo."
+    },
+    {
+     "id": "federico-bernardeschi",
+     "nombre": "Federico Bernardeschi",
+     "nombreCampo": "Bernardeschi",
+     "posicion": "EI",
+     "dorsal": 20,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 7.7,
+      "titulos": 9.3
+     },
+     "justificacion": "Marcó su penalti en la semifinal y en la final."
+    },
+    {
+     "id": "emerson-palmieri",
+     "nombre": "Emerson Palmieri",
+     "nombreCampo": "Emerson P.",
+     "posicion": "LI",
+     "dorsal": 13,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 7.8,
+      "titulos": 9.3
+     },
+     "justificacion": "Sustituyó a Spinazzola en la semifinal y en la final."
+    },
+    {
+     "id": "bryan-cristante",
+     "nombre": "Bryan Cristante",
+     "nombreCampo": "Cristante",
+     "posicion": "MC",
+     "dorsal": 16,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 7.9,
+      "titulos": 9.2
+     },
+     "justificacion": "Seis partidos, siempre desde el banquillo."
+    },
+    {
+     "id": "francesco-acerbi",
+     "nombre": "Francesco Acerbi",
+     "nombreCampo": "Acerbi",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.6,
+      "comparacion": 8.1,
+      "titulos": 9.1
+     },
+     "justificacion": "Suplió a Chiellini contra Austria."
+    },
+    {
+     "id": "rafael-toloi",
+     "nombre": "Rafael Tolói",
+     "nombreCampo": "Tolói",
+     "posicion": "LD",
+     "dorsal": 25,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.1,
+      "comparacion": 7.6,
+      "titulos": 9
+     },
+     "justificacion": "Cuatro partidos, uno de titular."
+    },
+    {
+     "id": "alessandro-florenzi",
+     "nombre": "Alessandro Florenzi",
+     "nombreCampo": "Florenzi",
+     "posicion": "LD",
+     "dorsal": 24,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 7,
+      "comparacion": 7.8,
+      "titulos": 9
+     },
+     "justificacion": "Titular en el debut; una lesión lo frenó."
+    },
+    {
+     "id": "alessandro-bastoni",
+     "nombre": "Alessandro Bastoni",
+     "nombreCampo": "Bastoni",
+     "posicion": "DFC",
+     "dorsal": 23,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7,
+      "comparacion": 8.3,
+      "titulos": 9
+     },
+     "justificacion": "Titular contra Gales."
+    },
+    {
+     "id": "giacomo-raspadori",
+     "nombre": "Giacomo Raspadori",
+     "nombreCampo": "Raspadori",
+     "posicion": "DC",
+     "dorsal": 22,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 6.6,
+      "importancia": 6.3,
+      "comparacion": 7,
+      "titulos": 8.8
+     },
+     "justificacion": "Una aparición, contra Gales, con 21 años."
+    },
+    {
+     "id": "gaetano-castrovilli",
+     "nombre": "Gaetano Castrovilli",
+     "nombreCampo": "Castrovilli",
+     "posicion": "MC",
+     "dorsal": 7,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 6.5,
+      "importancia": 6.2,
+      "comparacion": 7.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Unos minutos contra Gales."
+    },
+    {
+     "id": "salvatore-sirigu",
+     "nombre": "Salvatore Sirigu",
+     "nombreCampo": "Sirigu",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 7.6,
+      "titulos": 8.9
+     },
+     "justificacion": "Suplente de Donnarumma; unos minutos contra Gales."
     }
    ]
   },
@@ -3210,6 +5136,421 @@
       "titulos": 9
      },
      "justificacion": "Suplente del Dibu."
+    }
+   ]
+  },
+  {
+   "id": "espana-2024",
+   "tipo": "seleccion",
+   "club": "España",
+   "nombreCorto": "España",
+   "siglas": "ESP",
+   "pais": "España",
+   "colores": [
+    "#c60b1e",
+    "#ffc400",
+    "#0b2a5b"
+   ],
+   "patron": "liso",
+   "temporada": "2024",
+   "entrenador": "Luis de la Fuente",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Eurocopa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, plantillas del torneo",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2024_squads"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2024_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "unai-simon",
+    "dani-carvajal",
+    "robin-le-normand",
+    "aymeric-laporte",
+    "marc-cucurella",
+    "rodri",
+    "fabian-ruiz",
+    "lamine-yamal",
+    "dani-olmo",
+    "nico-williams",
+    "alvaro-morata"
+   ],
+   "plantilla": [
+    {
+     "id": "unai-simon",
+     "nombre": "Unai Simón",
+     "posicion": "POR",
+     "dorsal": 23,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 9,
+      "comparacion": 8.7,
+      "titulos": 9.6
+     },
+     "justificacion": "Titular en seis partidos y muy seguro en la final."
+    },
+    {
+     "id": "dani-carvajal",
+     "nombre": "Dani Carvajal",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 9.4,
+      "titulos": 9.7
+     },
+     "justificacion": "Gran torneo del lateral, con un gol a Croacia."
+    },
+    {
+     "id": "robin-le-normand",
+     "nombre": "Robin Le Normand",
+     "nombreCampo": "Le Normand",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.4,
+      "titulos": 9.4
+     },
+     "justificacion": "Central contundente, titular en la final."
+    },
+    {
+     "id": "aymeric-laporte",
+     "nombre": "Aymeric Laporte",
+     "posicion": "DFC",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.9,
+      "comparacion": 8.6,
+      "titulos": 9.5
+     },
+     "justificacion": "Salida de balón y calma en seis partidos."
+    },
+    {
+     "id": "marc-cucurella",
+     "nombre": "Marc Cucurella",
+     "nombreCampo": "Cucurella",
+     "posicion": "LI",
+     "dorsal": 24,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 8.8,
+      "comparacion": 8.7,
+      "titulos": 9.7
+     },
+     "justificacion": "Lateral del equipo del torneo; dio el pase del gol de la final."
+    },
+    {
+     "id": "rodri",
+     "nombre": "Rodri",
+     "posicion": "MCD",
+     "dorsal": 16,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.7,
+      "importancia": 9.9,
+      "comparacion": 10,
+      "titulos": 10
+     },
+     "justificacion": "Mejor jugador del torneo y Balón de Oro ese mismo año."
+    },
+    {
+     "id": "fabian-ruiz",
+     "nombre": "Fabián Ruiz",
+     "nombreCampo": "Fabián",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.2,
+      "comparacion": 8.9,
+      "titulos": 9.7
+     },
+     "justificacion": "Dos goles y elegido en el equipo del torneo."
+    },
+    {
+     "id": "lamine-yamal",
+     "nombre": "Lamine Yamal",
+     "posicion": "ED",
+     "dorsal": 19,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.4,
+      "comparacion": 9.3,
+      "titulos": 9.9
+     },
+     "justificacion": "Mejor joven del torneo con 16 y 17 años, y golazo a Francia en semifinales."
+    },
+    {
+     "id": "dani-olmo",
+     "nombre": "Dani Olmo",
+     "nombreCampo": "Olmo",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.2,
+      "comparacion": 9,
+      "titulos": 9.8
+     },
+     "justificacion": "Tres goles seguidos en eliminatorias: uno de los máximos goleadores."
+    },
+    {
+     "id": "nico-williams",
+     "nombre": "Nico Williams",
+     "posicion": "EI",
+     "dorsal": 17,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.3,
+      "comparacion": 9,
+      "titulos": 9.8
+     },
+     "justificacion": "Dos goles, uno en la final contra Inglaterra."
+    },
+    {
+     "id": "alvaro-morata",
+     "nombre": "Álvaro Morata",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.7,
+      "comparacion": 8.2,
+      "titulos": 9.6
+     },
+     "justificacion": "Capitán y trabajo para todos, con un gol."
+    },
+    {
+     "id": "mikel-oyarzabal",
+     "nombre": "Mikel Oyarzabal",
+     "nombreCampo": "Oyarzabal",
+     "posicion": "DC",
+     "dorsal": 21,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.3,
+      "comparacion": 8.3,
+      "titulos": 9.9
+     },
+     "justificacion": "Marcó el gol del título en la final."
+    },
+    {
+     "id": "pedri",
+     "nombre": "Pedri",
+     "posicion": "MCO",
+     "dorsal": 20,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.4,
+      "comparacion": 9,
+      "titulos": 9.3
+     },
+     "justificacion": "Titular hasta lesionarse contra Alemania en cuartos."
+    },
+    {
+     "id": "mikel-merino",
+     "nombre": "Mikel Merino",
+     "nombreCampo": "Merino",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.1,
+      "comparacion": 8.4,
+      "titulos": 9.6
+     },
+     "justificacion": "Gol de cabeza a Alemania en el minuto 119."
+    },
+    {
+     "id": "martin-zubimendi",
+     "nombre": "Martín Zubimendi",
+     "nombreCampo": "Zubimendi",
+     "posicion": "MCD",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 7.8,
+      "comparacion": 8.6,
+      "titulos": 9.4
+     },
+     "justificacion": "Relevó a Rodri en el descanso de la final y no se notó."
+    },
+    {
+     "id": "nacho",
+     "nombre": "Nacho Fernández",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 8.2,
+      "titulos": 9.4
+     },
+     "justificacion": "Cuatro partidos y titular en la semifinal."
+    },
+    {
+     "id": "ferran-torres",
+     "nombre": "Ferran Torres",
+     "nombreCampo": "Ferran",
+     "posicion": "ED",
+     "dorsal": 11,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.5,
+      "comparacion": 8,
+      "titulos": 9.2
+     },
+     "justificacion": "Un gol a Albania y cinco partidos."
+    },
+    {
+     "id": "jesus-navas",
+     "nombre": "Jesús Navas",
+     "nombreCampo": "J. Navas",
+     "posicion": "LD",
+     "dorsal": 22,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.9,
+      "titulos": 9.3
+     },
+     "justificacion": "Titular en la semifinal con 38 años."
+    },
+    {
+     "id": "joselu",
+     "nombre": "Joselu",
+     "nombreCampo": "Joselu",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7,
+      "comparacion": 7.8,
+      "titulos": 9.1
+     },
+     "justificacion": "Dos partidos, uno de titular."
+    },
+    {
+     "id": "daniel-vivian",
+     "nombre": "Daniel Vivian",
+     "nombreCampo": "Vivian",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.8,
+      "titulos": 9
+     },
+     "justificacion": "Dos partidos, uno la semifinal."
+    },
+    {
+     "id": "alex-grimaldo",
+     "nombre": "Álex Grimaldo",
+     "nombreCampo": "Grimaldo",
+     "posicion": "LI",
+     "dorsal": 12,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7,
+      "comparacion": 8.7,
+      "titulos": 9.1
+     },
+     "justificacion": "Dos partidos, después de un gran año en su club."
+    },
+    {
+     "id": "alex-baena",
+     "nombre": "Álex Baena",
+     "nombreCampo": "Baena",
+     "posicion": "EI",
+     "dorsal": 15,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 8,
+      "titulos": 9
+     },
+     "justificacion": "Dos apariciones desde el banquillo."
+    },
+    {
+     "id": "fermin-lopez",
+     "nombre": "Fermín López",
+     "nombreCampo": "Fermín",
+     "posicion": "MCO",
+     "dorsal": 25,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 7.8,
+      "titulos": 8.9
+     },
+     "justificacion": "Una aparición, contra Albania."
+    },
+    {
+     "id": "ayoze-perez",
+     "nombre": "Ayoze Pérez",
+     "nombreCampo": "Ayoze",
+     "posicion": "DC",
+     "dorsal": 26,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.3,
+      "comparacion": 7.7,
+      "titulos": 8.9
+     },
+     "justificacion": "Una aparición, contra Italia."
+    },
+    {
+     "id": "david-raya",
+     "nombre": "David Raya",
+     "nombreCampo": "Raya",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.6,
+      "comparacion": 9,
+      "titulos": 9
+     },
+     "justificacion": "Portero suplente; jugó contra Albania."
     }
    ]
   },

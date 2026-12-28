@@ -59,10 +59,10 @@ test('el buscador entiende años, acentos y jugadores', () => {
   assert.deepEqual(ids({ texto: 'barcelona 2008' }), []);
   assert.equal(ids({ texto: 'barça' }).length, 5);
   assert.deepEqual(ids({ texto: 'modric', orden: 'temporada' }), ['real-madrid-2016-17', 'real-madrid-2013-14']);
-  assert.equal(ids({ pais: 'España' }).length, 16);
+  assert.equal(ids({ pais: 'España' }).length, 18);
   assert.equal(ids({ temporada: '2026-27' }).length, 10);
   assert.deepEqual(ids({ texto: 'españa 2010' }), ['espana-2010']);
-  assert.equal(ids({ tipo: 'seleccion' }).length, 10);
+  assert.equal(ids({ tipo: 'seleccion' }).length, 16);
   assert.equal(ids({ tipo: 'club' }).length, 42);
   assert.equal(ids({ notaMinima: 9.9 }).length, 0);
 });
@@ -78,8 +78,8 @@ test('una selección lleva un solo año y un club, dos', () => {
   assert.equal(prepararEquipo({ ...crudos[0], tipo: 'seleccion', temporada: '2002' }).anio, 2002);
 });
 
-test('están los 52 equipos, sin selecciones anteriores a 1995, y ninguno oficial está marcado como propio', () => {
-  assert.equal(crudos.length, 52);
+test('están los 58 equipos, sin selecciones anteriores a 1995, y ninguno oficial está marcado como propio', () => {
+  assert.equal(crudos.length, 58);
   assert.ok(crudos.every((e) => !e.tipo || Number(e.temporada) >= 1995));
   assert.ok(crudos.every((e) => e.verificacion.estado !== 'propio'));
 });
