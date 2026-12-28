@@ -2,8 +2,10 @@ import { CONFIG } from '../../config.js';
 import { crearAzar, goleadoresPartido, goleadoresSimulacion, nuevaSemilla, simularMuchos } from '../../motor/index.js';
 import { esc, nota3, decimal, porcentaje, entero, avisar } from '../util.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
+import { avisoDirecto } from './directo.js';
 
-export function caraACara(raiz, { equipos, almacen, motor }) {
+export function caraACara(raiz, contexto) {
+  const { equipos, almacen, motor } = contexto;
   const porNota = [...equipos].sort((x, y) => y.nota - x.nota);
   const existe = (id) => equipos.some((e) => e.id === id);
   const previo = almacen.datos.caraACara;
@@ -23,7 +25,7 @@ export function caraACara(raiz, { equipos, almacen, motor }) {
     .map((e) => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('')}</optgroup>`).join('');
 
   raiz.innerHTML = `
-    <h1>Cara a cara</h1>
+    <h1>Cara a cara</h1>${avisoDirecto(contexto)}
     <div class="columnas">
       <section class="panel">
         <div class="selector">
@@ -34,7 +36,8 @@ export function caraACara(raiz, { equipos, almacen, motor }) {
         <div id="probabilidades" aria-live="polite"></div>
         <label class="campo-form">Campo<select name="campo"></select></label>
         <label class="interruptor"><span>Si empatan, prórroga y penaltis</span><input type="checkbox" name="eliminatoria" role="switch"></label>
-        <button class="boton principal" data-jugar>Jugar partido</button>
+        <button class="boton principal" data-jugar="directo">Jugar en directo</button>
+        <button class="boton" data-jugar="rapido">Ver solo el resultado</button>
         <details><summary>Semilla</summary>
           <p class="ayuda">La semilla fija el azar: con los mismos equipos y la misma semilla sale siempre lo mismo. Déjala vacía para un partido nuevo cada vez.</p>
           <input name="semilla" aria-label="Semilla" placeholder="Al azar" autocomplete="off" maxlength="40">
@@ -96,18 +99,26 @@ export function caraACara(raiz, { equipos, almacen, motor }) {
   $('[name=eliminatoria]').addEventListener('change', (ev) => cambiar({ eliminatoria: ev.target.checked }));
   raiz.querySelectorAll('[data-veces]').forEach((x) => x.addEventListener('click', () => cambiar({ veces: Number(x.dataset.veces) })));
 
-  $('[data-jugar]').addEventListener('click', () => {
+  const jugar = (enDirecto) => {
     const [a, b] = [equipo('a'), equipo('b')];
     const semilla = leerSemilla();
     const p = motor().jugar(a, b, { azar: crearAzar(semilla), campo: estado.campo, eliminatoria: estado.eliminatoria });
     const goles = goleadoresPartido(p, a, b, { semilla, parametros: CONFIG.motor.goleadores });
-    partido.innerHTML = `${marcador(p, a, b)}${listaGoles(goles, a, b)}<p class="ayuda">Semilla: ${esc(semilla)}</p>`;
+    if (!enDirecto) partido.innerHTML = `${marcador(p, a, b)}${listaGoles(goles, a, b)}<p class="ayuda">Semilla: ${esc(semilla)}</p>`;
     const registro = { fecha: new Date().toISOString(), a: a.id, b: b.id, golesA: p.golesA, golesB: p.golesB, prorroga: p.prorroga, penaltis: p.penaltis, campo: estado.campo, semilla };
-    if (!almacen.guardar({ historial: [registro, ...almacen.datos.historial].slice(0, CONFIG.caraACara.historialMaximo) })) {
+    const cambios = { historial: [registro, ...almacen.datos.historial].slice(0, CONFIG.caraACara.historialMaximo) };
+    if (enDirecto) cambios.directo = { a: a.id, b: b.id, semilla, partido: p, goles, reloj: 0, velocidad: 1 };
+    const guardado = almacen.guardar(cambios);
+    if (enDirecto && guardado) {
+      location.hash = '#/directo';
+      return;
+    }
+    if (!guardado) {
       avisar('No se ha podido guardar el partido en este dispositivo.');
     }
     partido.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  });
+  };
+  raiz.querySelectorAll('[data-jugar]').forEach((x) => x.addEventListener('click', () => jugar(x.dataset.jugar === 'directo')));
 
   $('[data-simular]').addEventListener('click', () => {
     const [a, b] = [equipo('a'), equipo('b')];

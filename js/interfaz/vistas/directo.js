@@ -1,0 +1,216 @@
+import { CONFIG } from '../../config.js';
+import { crearGuion, estadoEn } from '../../directo/index.js';
+import { calcular, golesPartido, semillaPartido } from '../../torneos/index.js';
+import { avisarCierre } from '../boleto.js';
+import { avatar, escudo, listaGoles } from '../componentes.js';
+import { esc } from '../util.js';
+import { equipoTorneo } from './torneos.js';
+
+const P = CONFIG.directo;
+const ICONOS = { pausa: 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z', seguir: 'M8 5l11 7-11 7z' };
+const ROTULO = { gol: '¡Gol!', parada: 'Parada', fuera: 'Ocasión', poste: '¡Al palo!', bloqueo: 'Bloqueo', corner: 'Córner', falta: 'Falta', penaltiGol: 'Gol', penaltiFallo: 'Fallo' };
+
+// Reconstruye el partido guardado. null si no hay o si ya no se puede (torneo borrado, equipo eliminado...).
+function leerDirecto({ almacen, equipos, configMotor }) {
+  const d = almacen.datos.directo;
+  if (!d) return null;
+  try {
+    let a;
+    let b;
+    let partido;
+    let goles;
+    let ida = null;
+    let semilla;
+    let motor;
+    let volver;
+    let titulo = 'Cara a cara';
+    if (d.torneo) {
+      const t = almacen.datos.torneos.find((x) => x.id === d.torneo);
+      const p = calcular(t).jornadas.flatMap((j) => j.partidos.map((x) => ({ ...x, jornada: j.titulo }))).find((x) => x.id === d.partido);
+      partido = p.resultado;
+      if (!partido) return null;
+      [a, b] = [p.a, p.b].map((id) => equipoTorneo(t, id, equipos));
+      goles = golesPartido(t, p);
+      if (p.vuelta) ida = p.idaResultado;
+      semilla = semillaPartido(t, p.id);
+      motor = t.motor;
+      titulo = `${t.nombre} · ${p.jornada}`;
+      volver = `#/torneo/${t.id}`;
+    } else {
+      ({ partido, goles, semilla } = d);
+      [a, b] = [d.a, d.b].map((id) => equipos.find((e) => e.id === id));
+      motor = configMotor();
+      volver = '#/cara-a-cara';
+    }
+    const guion = crearGuion(partido, goles, a, b, { semilla, parametros: P, pesos: motor.goleadores.pesoPosicion, penaltis: motor.penaltis, ida });
+    if (!guion.eventos.every((e) => typeof e.texto === 'string')) return null;
+    return { d, a, b, partido, goles, guion, titulo, volver };
+  } catch {
+    return null;
+  }
+}
+
+// Aviso para seguir viendo un partido que se dejó a medias.
+export function avisoDirecto(contexto, torneo) {
+  const d = contexto.almacen.datos.directo;
+  if (!d || d.torneo !== torneo) return '';
+  const x = leerDirecto(contexto);
+  return x && d.reloj < x.guion.duracion ? '<a class="boton seguir-directo" href="#/directo"><i aria-hidden="true"></i>Seguir el partido en directo</a>' : '';
+}
+
+export function directo(raiz, contexto) {
+  const { almacen } = contexto;
+  const x = leerDirecto(contexto);
+  if (!x) {
+    raiz.innerHTML = '<h1>Partido en directo</h1><div class="vacio"><p>No hay ningún partido en juego.</p><a class="boton" href="#/cara-a-cara">Ir a Cara a cara</a></div>';
+    return;
+  }
+  const { a, b, partido, goles, guion } = x;
+  let reloj = Math.min(Number(x.d.reloj) || 0, guion.duracion);
+  let velocidad = P.velocidades.includes(x.d.velocidad) ? x.d.velocidad : 1;
+  let enMarcha = reloj < guion.duracion;
+  let vistos = 0;
+  let acabado = !enMarcha;
+  const corto = (e) => esc((a.nombreCorto === b.nombreCorto ? e.nombre : e.nombreCorto).replaceAll('-', '\u2011'));
+
+  raiz.innerHTML = `<div class="titulo-directo"><a class="volver" href="${esc(x.volver)}">‹ Salir</a><div><h1>Partido en directo</h1><small>${esc(x.titulo)}</small></div></div>
+    <div class="directo" data-vista="narracion">
+      <div class="tablero" style="--club-a:${esc(a.colores[0])};--club-b:${esc(b.colores[0])}">
+        <div class="lado">${escudo(a, 48)}<span>${corto(a)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(a.temporada)}</small>`}</span></div>
+        <div class="centro"><strong><span data-goles="a">0</span><i aria-hidden="true">-</i><span data-goles="b">0</span></strong><b data-minuto></b><small data-tramo></small></div>
+        <div class="lado">${escudo(b, 48)}<span>${corto(b)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(b.temporada)}</small>`}</span></div>
+        <progress max="${guion.duracion}" aria-label="Avance del partido"></progress>
+      </div>
+      <div class="mandos">
+        <button class="boton principal" data-pausa></button>
+        <button class="boton" data-velocidad></button>
+        <button class="boton" data-final>Ir al final</button>
+      </div>
+      <div id="fin"></div>
+      <div class="segmentos pestanas" role="group" aria-label="Partes del directo"><button data-ver="narracion">Narración</button><button data-ver="datos">Estadísticas</button></div>
+      <div class="columnas">
+        <ol class="narracion" role="log" aria-live="polite" aria-label="Narración"></ol>
+        <section class="panel datos-directo"><h2>Estadísticas</h2><div id="datos-directo"></div></section>
+      </div>
+    </div>`;
+  const $ = (s) => raiz.querySelector(s);
+  const caja = $('.directo');
+  const lista = $('.narracion');
+  const guardar = () => almacen.guardar({ directo: { ...x.d, reloj, velocidad } });
+
+  function fila(e) {
+    const equipo = e.lado && (e.lado === 'a' ? a : b);
+    const goleador = e.tipo === 'gol' && equipo.titulares.find((j) => j.id === e.id);
+    const li = document.createElement('li');
+    li.className = `${e.tipo} ${e.lado ?? ''}`;
+    if (equipo) li.style.setProperty('--club', equipo.colores[0]);
+    const tanteo = e.tipo === 'gol' ? `${e.a}-${e.b}` : e.penaltis ? `${e.penaltis.a}-${e.penaltis.b}` : '';
+    li.innerHTML = `<time>${e.penaltis ? 'Pen.' : `${e.minuto}'`}</time>${goleador ? avatar(goleador, equipo) : ''}<div>${ROTULO[e.tipo] ? `<b>${ROTULO[e.tipo]}${goleador ? ` ${esc(goleador.nombre)}` : ''}</b><small>${corto(equipo)}</small>` : ''}<p>${esc(e.texto)}</p></div>${tanteo ? `<strong>${tanteo}</strong>` : ''}`;
+    return li;
+  }
+
+  function pintarDatos(e) {
+    const barra = (nombre, k, sufijo = '') => {
+      const [m, n] = [e.datos.a[k], e.datos.b[k]];
+      return `<div><dt>${nombre}</dt><dd>${m}${sufijo}</dd><dd>${n}${sufijo}</dd><span aria-hidden="true"><i class="a" style="flex:${m || (n ? 0 : 1)}"></i><i class="b" style="flex:${n || (m ? 0 : 1)}"></i></span></div>`;
+    };
+    $('#datos-directo').innerHTML = `<dl class="comparar">${barra('Posesión', 'posesion', ' %')}${barra('Tiros', 'tiros')}${barra('Tiros a puerta', 'puerta')}${barra('Córners', 'corners')}${barra('Faltas', 'faltas')}</dl>
+      ${listaGoles(goles.slice(0, e.datos.a.goles + e.datos.b.goles), a, b)}`;
+  }
+
+  function pintarMandos() {
+    const texto = enMarcha ? 'Pausa' : 'Seguir';
+    $('[data-pausa]').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="${ICONOS[enMarcha ? 'pausa' : 'seguir']}"/></svg>${texto}`;
+    $('[data-velocidad]').textContent = `×${velocidad}`;
+    $('[data-velocidad]').setAttribute('aria-label', `Velocidad ×${velocidad}. Cambiar`);
+    $('.mandos').hidden = acabado;
+  }
+
+  function pintar(celebrar = true) {
+    const e = estadoEn(guion, reloj);
+    const nuevos = e.eventos.slice(vistos);
+    for (const y of nuevos) lista.prepend(fila(y));
+    // El efecto del gol, solo si acaba de entrar (no al volver a un partido empezado).
+    if (celebrar && vistos && nuevos.some((y) => y.tipo === 'gol')) {
+      const t = $('.tablero');
+      t.classList.remove('celebra');
+      void t.offsetWidth;
+      t.classList.add('celebra');
+    }
+    for (const lado of ['a', 'b']) $(`[data-goles=${lado}]`).textContent = e.datos[lado].goles;
+    $('[data-minuto]').textContent = e.terminado ? 'Final' : e.tramo === 'Penaltis' ? (e.penaltis ? `${e.penaltis.a}-${e.penaltis.b}` : '0-0') : `${e.minuto}'`;
+    $('[data-tramo]').textContent = e.terminado ? (partido.penaltis ? `Penaltis ${partido.penaltis.a}-${partido.penaltis.b}` : '') : e.tramo;
+    $('progress').value = reloj;
+    if (nuevos.length || !vistos || !e.parado) pintarDatos(e);
+    vistos = e.eventos.length;
+    return nuevos.length > 0;
+  }
+
+  function terminar() {
+    acabado = true;
+    enMarcha = false;
+    soltar();
+    pintarMandos();
+    $('#fin').innerHTML = `${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : 'Volver a Cara a cara'}</a>`;
+    // Las apuestas se cobraron al empezar; se cuentan ahora para no estropear el partido.
+    const cerradas = almacen.datos.apuestas.lista.filter((y) => x.d.cobros?.includes(y.id));
+    if (almacen.datos.directo) {
+      almacen.guardar({ directo: null });
+      avisarCierre(cerradas);
+    }
+  }
+
+  // La pantalla no se apaga mientras se juega, si el teléfono lo permite.
+  let vigilia = null;
+  const pedir = async () => {
+    try {
+      vigilia ??= await navigator.wakeLock?.request('screen') ?? null;
+      vigilia?.addEventListener('release', () => { vigilia = null; });
+      if (!enMarcha || !caja.isConnected) soltar();
+    } catch { vigilia = null; }
+  };
+  const soltar = () => { vigilia?.release().catch(() => {}); vigilia = null; };
+
+  let antes = performance.now();
+  const intervalo = setInterval(() => {
+    const ahora = performance.now();
+    const paso = Math.min(1, (ahora - antes) / 1000); // si el teléfono se duerme, el partido espera
+    antes = ahora;
+    if (!caja.isConnected) {
+      clearInterval(intervalo);
+      soltar();
+      return;
+    }
+    if (!enMarcha || document.hidden) return;
+    if (!vigilia) pedir();
+    reloj = Math.min(guion.duracion, reloj + paso * velocidad);
+    const hayNuevos = pintar();
+    if (reloj >= guion.duracion) terminar();
+    else if (hayNuevos) guardar();
+  }, 200);
+
+  $('[data-pausa]').addEventListener('click', () => {
+    enMarcha = !enMarcha;
+    if (!enMarcha) { soltar(); guardar(); }
+    pintarMandos();
+  });
+  $('[data-velocidad]').addEventListener('click', () => {
+    velocidad = P.velocidades[(P.velocidades.indexOf(velocidad) + 1) % P.velocidades.length];
+    guardar();
+    pintarMandos();
+  });
+  $('[data-final]').addEventListener('click', () => {
+    reloj = guion.duracion;
+    pintar(false);
+    terminar();
+  });
+  const ver = (cual) => {
+    caja.dataset.vista = cual;
+    raiz.querySelectorAll('[data-ver]').forEach((y) => y.setAttribute('aria-pressed', y.dataset.ver === cual));
+  };
+  raiz.querySelectorAll('[data-ver]').forEach((y) => y.addEventListener('click', () => ver(y.dataset.ver)));
+  ver('narracion');
+  pintarMandos();
+  pintar();
+  if (acabado) terminar();
+}

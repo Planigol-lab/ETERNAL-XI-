@@ -181,7 +181,7 @@ export function calcular(torneo) {
   return { jornadas, grupos, siguientes, cuadro, total, jugados, actual, terminado: actual < 0, podio };
 }
 
-const semillaPartido = (torneo, id) => `${torneo.semilla}|${id}`;
+export const semillaPartido = (torneo, id) => `${torneo.semilla}|${id}`;
 
 function resolver(torneo, motor, equipos, p) {
   const azar = crearAzar(semillaPartido(torneo, p.id));

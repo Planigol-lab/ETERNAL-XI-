@@ -9,6 +9,7 @@ import { inicio } from './interfaz/vistas/inicio.js';
 import { equipos } from './interfaz/vistas/equipos.js';
 import { equipo } from './interfaz/vistas/equipo.js';
 import { caraACara } from './interfaz/vistas/cara-a-cara.js';
+import { directo } from './interfaz/vistas/directo.js';
 import { torneos } from './interfaz/vistas/torneos.js';
 import { torneo } from './interfaz/vistas/torneo.js';
 import { crearTorneoVista } from './interfaz/vistas/crear-torneo.js';
@@ -18,7 +19,7 @@ import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';
 import { ajustes } from './interfaz/vistas/ajustes.js';
 
-const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ajustes, creditos, crear, editar, escudos };
+const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ajustes, creditos, crear, editar, escudos };
 const raiz = document.getElementById('vista');
 
 // Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
@@ -52,7 +53,8 @@ const contexto = {
 function mostrar() {
   const [, nombre = 'inicio', parametro] = location.hash.split('/');
   const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
-  const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos' : ['torneo', 'crear-torneo'].includes(clave) ? 'torneos' : clave;
+  const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos' : ['torneo', 'crear-torneo'].includes(clave) ? 'torneos'
+    : clave === 'directo' ? (almacen.datos.directo?.torneo ? 'torneos' : 'cara-a-cara') : clave;
   document.querySelectorAll('.navegacion a').forEach((a) => {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

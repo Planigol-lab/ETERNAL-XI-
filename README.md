@@ -11,6 +11,7 @@ Web app para enfrentar clubes de fútbol desde el año 2000 y selecciones desde 
 - **Fase 4, aprobada:** apuestas con monedas ficticias (1X2, campeón, finalista, tercer puesto y clasificado de grupo), con cuotas calculadas al simular el torneo 10.000 veces.
 - **Fase 5, aprobada:** 53 equipos (32 clubes y 21 selecciones, desde Hungría 1954 hasta España 2026), app instalable en la pantalla de inicio, funciona sin conexión y avisa de las versiones nuevas.
 - **Equipos actuales:** a petición del usuario se quitaron las selecciones anteriores a 1995 y se añadieron 10 equipos de la temporada 2026-27. Hay 58 equipos: 42 clubes y 16 selecciones, de Alemania 1996 a España 2026, con todas las campeonas del Mundial y de la Eurocopa de esos años.
+- **Partido en directo:** desde Cara a cara y desde los torneos. El motor decide el resultado como siempre y el directo lo cuenta en unos 5 minutos, con narración, goles y estadísticas. Se puede pausar, acelerar, saltar al final y seguir más tarde.
 - **Portada nueva:** a pantalla completa, con jugadores modernos y clásicos que se turnan, y rótulo propio.
 
 ## Notas

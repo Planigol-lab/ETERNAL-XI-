@@ -4,6 +4,7 @@ import { DESEMPATES, FORMATOS, SORTEOS, calcular, estadisticasTorneo, explicar, 
 import { abrirBoleto, avisarCierre, botonCuota } from '../boleto.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisar, decimal, esc, nota3, porcentaje } from '../util.js';
+import { avisoDirecto } from './directo.js';
 import { equipoTorneo } from './torneos.js';
 
 // Pestaña y jornada que se estaban viendo en cada torneo.
@@ -39,7 +40,7 @@ export function torneo(raiz, contexto, id) {
   const visto = vistos.get(id) ?? { pestana: 'partidos', jornada: Math.max(0, e.actual < 0 ? e.jornadas.length - 1 : e.actual), ultimo: null };
   vistos.set(id, visto);
 
-  raiz.innerHTML = `<a class="volver" href="#/torneos">‹ Torneos</a><h1>${esc(t.nombre)}</h1>
+  raiz.innerHTML = `<a class="volver" href="#/torneos">‹ Torneos</a><h1>${esc(t.nombre)}</h1>${avisoDirecto(contexto, id)}
     <div id="cabecera"></div><div id="ultimo" aria-live="polite"></div>
     <div class="segmentos pestanas" role="group" aria-label="Partes del torneo">${pestanas.map(([v, n]) => `<button data-pestana="${v}">${n}</button>`).join('')}</div>
     <div id="contenido"></div>
@@ -85,6 +86,7 @@ export function torneo(raiz, contexto, id) {
     const quedan = j.partidos.filter((p) => !p.resultado).length;
     $('#cabecera').innerHTML = `<p class="cuenta">${esc(FORMATOS[formato])} · ${esc(j.titulo)} · ${e.jugados} de ${e.total} partidos</p><progress value="${e.jugados}" max="${e.total}" aria-label="Partidos jugados"></progress>
       <button class="boton principal" data-avanzar="partido">Jugar siguiente partido</button>
+      <button class="boton" data-avanzar="directo">Ver el siguiente en directo</button>
       <div class="dos avanzar">${quedan > 1 ? `<button class="boton" data-avanzar="jornada">Jugar ${/^Jornada/.test(j.titulo) ? 'la jornada' : 'la ronda'}</button>` : ''}<button class="boton" data-avanzar="todo">Hasta el final</button></div>
       <a class="boton apostar" href="#/apuestas/${esc(id)}">Apostar en este torneo</a>`;
   }
@@ -195,7 +197,7 @@ export function torneo(raiz, contexto, id) {
         <div class="barra-1x2" aria-hidden="true"><i class="a" style="flex:${x.a}"></i><i class="x" style="flex:${x.empate}"></i><i class="b" style="flex:${x.b}"></i></div>
         <dl class="valores-1x2"><div class="a"><dt>Gana</dt><dd>${porcentaje(x.a)}</dd></div><div class="x"><dt>Empate</dt><dd>${porcentaje(x.empate)}</dd></div><div class="b"><dt>Gana</dt><dd>${porcentaje(x.b)}</dd></div></dl>
         <p class="rotulo">Apostar al resultado a los 90 minutos</p><div class="trio">${trio.map(({ o, oferta }, i) => botonCuota(oferta, `data-apostar="${i}"`, ['1', 'X', '2'][i], o.texto)).join('')}</div>
-        ${jornada === e.actual ? '<button class="boton principal" data-jugar-este>Jugar este partido</button>' : '<p class="ayuda">Antes hay que terminar la jornada anterior.</p>'}`;
+        ${jornada === e.actual ? '<button class="boton principal" data-jugar-este>Jugar este partido</button><button class="boton" data-directo-este>Verlo en directo</button>' : '<p class="ayuda">Antes hay que terminar la jornada anterior.</p>'}`;
       hoja.querySelectorAll('[data-apostar]').forEach((boton) => boton.addEventListener('click', () => {
         const { o, oferta } = trio[boton.dataset.apostar];
         abrirBoleto(contexto, ctx, mercado, o, oferta, () => {});
@@ -206,17 +208,21 @@ export function torneo(raiz, contexto, id) {
     hoja.querySelector('[data-jugar-este]')?.addEventListener('click', () => {
       if (avanzar(jugarPartido(t, idPartido), idPartido)) abrirPartido(idPartido);
     });
+    hoja.querySelector('[data-directo-este]')?.addEventListener('click', () => { hoja.close(); enDirecto(idPartido); });
     if (!hoja.open) hoja.showModal();
     hoja.scrollTop = 0;
   }
 
   // --- Avanzar ---
-  function avanzar(nuevo, unPartido = null) {
+  // Con "directo", el partido se juega y se cobra ya, pero se ve después minuto a minuto: así nadie apuesta sabiendo cómo va.
+  function avanzar(nuevo, unPartido = null, directo = false) {
     const jornada = e.actual;
     const estado = calcular(nuevo);
     // El resultado y el cobro se guardan juntos.
     const { apuestas, cerradas } = liquidar(almacen.datos.apuestas, crearContexto(nuevo, null, estado));
-    if (!almacen.guardar({ torneos: almacen.datos.torneos.map((x) => (x.id === id ? nuevo : x)), apuestas })) {
+    const cambios = { torneos: almacen.datos.torneos.map((x) => (x.id === id ? nuevo : x)), apuestas };
+    if (directo) cambios.directo = { torneo: id, partido: unPartido, cobros: cerradas.map((x) => x.id), reloj: 0, velocidad: 1 };
+    if (!almacen.guardar(cambios)) {
       avisar('No hay espacio para guardar el resultado en este dispositivo.');
       return false;
     }
@@ -224,10 +230,15 @@ export function torneo(raiz, contexto, id) {
     e = estado;
     visto.jornada = e.terminado && !unPartido ? e.jornadas.length - 1 : jornada;
     visto.ultimo = unPartido;
+    if (directo) {
+      location.hash = '#/directo';
+      return true;
+    }
     pintar();
     avisarCierre(cerradas);
     return true;
   }
+  const enDirecto = (idPartido) => avanzar(jugarPartido(t, idPartido), idPartido, true);
 
   function pintarContenido() {
     raiz.querySelectorAll('[data-pestana]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.pestana === visto.pestana));
@@ -244,7 +255,8 @@ export function torneo(raiz, contexto, id) {
     if (que === 'partido') {
       const p = e.jornadas[e.actual].partidos.find((x) => !x.resultado);
       avanzar(jugarPartido(t, p.id), p.id);
-    } else if (que === 'jornada') avanzar(jugarJornada(t));
+    } else if (que === 'directo') enDirecto(e.jornadas[e.actual].partidos.find((x) => !x.resultado).id);
+    else if (que === 'jornada') avanzar(jugarJornada(t));
     else if (que === 'todo' && confirm(`Se jugarán los ${e.total - e.jugados} partidos que faltan. ¿Seguir?`)) avanzar(jugarTodo(t));
     // El botón se vuelve a pintar: se recupera el foco para seguir con teclado o VoiceOver.
     if (que) $(`[data-avanzar="${que}"]`)?.focus({ preventScroll: true });

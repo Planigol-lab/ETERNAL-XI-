@@ -3,10 +3,10 @@
 import { CONFIG } from '../config.js';
 
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 4;
+export const VERSION_DATOS = 5;
 
 export const apuestasIniciales = () => ({ saldoInicial: CONFIG.apuestas.saldoInicial, margen: CONFIG.apuestas.margen, lista: [] });
-const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {} }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales() });
+const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {} }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null });
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -17,6 +17,7 @@ function migrar(d) {
   if (r.version === 1) r = { ...r, version: 2, misEquipos: {} };
   if (r.version === 2) r = { ...r, version: 3, torneos: [] };
   if (r.version === 3) r = { ...r, version: 4, apuestas: apuestasIniciales() };
+  if (r.version === 4) r = { ...r, version: 5, directo: null };
   return r;
 }
 
@@ -24,6 +25,7 @@ function esValido(d) {
   return esObjeto(d) && d.version === VERSION_DATOS && esObjeto(d.ajustes) && esObjeto(d.ajustes.motor)
     && ['auto', 'claro', 'oscuro'].includes(d.ajustes.tema)
     && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido)
+    && (d.directo === null || esObjeto(d.directo))
     && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto)
     && Array.isArray(d.torneos) && d.torneos.every((t) => esObjeto(t) && typeof t.id === 'string' && typeof t.nombre === 'string')
     && esObjeto(d.apuestas) && Number.isInteger(d.apuestas.saldoInicial) && d.apuestas.margen >= 0 && d.apuestas.margen <= CONFIG.apuestas.margenMaximo
