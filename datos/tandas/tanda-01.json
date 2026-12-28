@@ -58,7 +58,7 @@
           "posicion": "POR",
           "dorsal": 1,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 8.7, "importancia": 8.6, "comparacion": 8.6, "titulos": 9.8 },
+          "valoracion": { "rendimiento": 8.9, "importancia": 8.8, "comparacion": 8.6, "titulos": 9.8 },
           "justificacion": "Trofeo Zamora y paradas decisivas en Europa, con un gran juego de pies."
         },
         {
@@ -67,7 +67,7 @@
           "posicion": "LD",
           "dorsal": 20,
           "nacionalidad": "Brasil",
-          "valoracion": { "rendimiento": 9.2, "importancia": 9.1, "comparacion": 9.6, "titulos": 9.7 },
+          "valoracion": { "rendimiento": 9.4, "importancia": 9.3, "comparacion": 9.6, "titulos": 9.7 },
           "justificacion": "El lateral más ofensivo del mundo; su banda con Messi fue un arma constante."
         },
         {
@@ -76,7 +76,7 @@
           "posicion": "DFC",
           "dorsal": 5,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 8.8, "importancia": 9.2, "comparacion": 9, "titulos": 9.8 },
+          "valoracion": { "rendimiento": 9, "importancia": 9.4, "comparacion": 9, "titulos": 9.8 },
           "justificacion": "Capitán y líder defensivo, útil como central y como lateral."
         },
         {
@@ -85,7 +85,7 @@
           "posicion": "DFC",
           "dorsal": 3,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 8.8, "importancia": 8.5, "comparacion": 8.6, "titulos": 9.7 },
+          "valoracion": { "rendimiento": 9, "importancia": 8.7, "comparacion": 8.6, "titulos": 9.7 },
           "justificacion": "Se hizo titular en su primer año y dio una salida de balón excelente."
         },
         {
@@ -94,7 +94,7 @@
           "posicion": "LI",
           "dorsal": 22,
           "nacionalidad": "Francia",
-          "valoracion": { "rendimiento": 8.3, "importancia": 8.1, "comparacion": 8.3, "titulos": 9.4 },
+          "valoracion": { "rendimiento": 8.5, "importancia": 8.3, "comparacion": 8.3, "titulos": 9.4 },
           "justificacion": "Lateral rápido y fiable que equilibraba las subidas de Alves."
         },
         {
@@ -103,7 +103,7 @@
           "posicion": "MC",
           "dorsal": 6,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 9.8, "importancia": 9.8, "comparacion": 9.9, "titulos": 9.9 },
+          "valoracion": { "rendimiento": 10, "importancia": 10, "comparacion": 9.9, "titulos": 9.9 },
           "justificacion": "Marcó el ritmo de todo el equipo; actuación memorable en el 2-6 y en la final de Roma."
         },
         {
@@ -112,7 +112,7 @@
           "posicion": "MCD",
           "dorsal": 24,
           "nacionalidad": "Costa de Marfil",
-          "valoracion": { "rendimiento": 8.6, "importancia": 8.3, "comparacion": 8.7, "titulos": 9.6 },
+          "valoracion": { "rendimiento": 8.8, "importancia": 8.5, "comparacion": 8.7, "titulos": 9.6 },
           "justificacion": "Potencia y criterio en el medio; jugó de central en la final de Roma."
         },
         {
@@ -121,7 +121,7 @@
           "posicion": "MC",
           "dorsal": 8,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 9.4, "importancia": 9.2, "comparacion": 9.6, "titulos": 9.8 },
+          "valoracion": { "rendimiento": 9.6, "importancia": 9.4, "comparacion": 9.6, "titulos": 9.8 },
           "justificacion": "Desequilibrio en espacios cortos y el gol de Stamford Bridge que dio la final."
         },
         {
@@ -130,7 +130,7 @@
           "posicion": "ED",
           "dorsal": 10,
           "nacionalidad": "Argentina",
-          "valoracion": { "rendimiento": 9.9, "importancia": 9.9, "comparacion": 10, "titulos": 10 },
+          "valoracion": { "rendimiento": 10, "importancia": 10, "comparacion": 10, "titulos": 10 },
           "justificacion": "El mejor jugador del mundo ese año, goleador de la final y Balón de Oro 2009."
         },
         {
@@ -139,7 +139,7 @@
           "posicion": "DC",
           "dorsal": 9,
           "nacionalidad": "Camerún",
-          "valoracion": { "rendimiento": 9.3, "importancia": 9.1, "comparacion": 9.4, "titulos": 9.8 },
+          "valoracion": { "rendimiento": 9.5, "importancia": 9.3, "comparacion": 9.4, "titulos": 9.8 },
           "justificacion": "Máximo goleador del equipo en la Liga y autor del primer gol en la final de Roma."
         },
         {
@@ -148,7 +148,7 @@
           "posicion": "EI",
           "dorsal": 14,
           "nacionalidad": "Francia",
-          "valoracion": { "rendimiento": 8.9, "importancia": 8.7, "comparacion": 9, "titulos": 9.7 },
+          "valoracion": { "rendimiento": 9.1, "importancia": 8.9, "comparacion": 9, "titulos": 9.7 },
           "justificacion": "Su mejor año en Barcelona, con muchos goles desde la izquierda."
         },
         {
@@ -157,7 +157,7 @@
           "posicion": "DFC",
           "dorsal": 4,
           "nacionalidad": "México",
-          "valoracion": { "rendimiento": 8.4, "importancia": 8.2, "comparacion": 8.5, "titulos": 9.3 },
+          "valoracion": { "rendimiento": 8.6, "importancia": 8.4, "comparacion": 8.5, "titulos": 9.3 },
           "justificacion": "Titular y gran pasador hasta su lesión en las semifinales europeas."
         },
         {
@@ -166,7 +166,7 @@
           "posicion": "MCD",
           "dorsal": 28,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 7.9, "importancia": 7.5, "comparacion": 7.7, "titulos": 9.4 },
+          "valoracion": { "rendimiento": 8.1, "importancia": 7.7, "comparacion": 7.7, "titulos": 9.4 },
           "justificacion": "Pasó del filial a ser titular en la final de la Liga de Campeones."
         },
         {
@@ -175,7 +175,7 @@
           "posicion": "MC",
           "dorsal": 15,
           "nacionalidad": "Malí",
-          "valoracion": { "rendimiento": 7.8, "importancia": 7.5, "comparacion": 7.6, "titulos": 9.3 },
+          "valoracion": { "rendimiento": 8, "importancia": 7.7, "comparacion": 7.6, "titulos": 9.3 },
           "justificacion": "Centrocampista completo, primer recambio del medio campo."
         },
         {
@@ -184,7 +184,7 @@
           "posicion": "LI",
           "dorsal": 16,
           "nacionalidad": "Brasil",
-          "valoracion": { "rendimiento": 7.2, "importancia": 6.8, "comparacion": 7, "titulos": 9.2 },
+          "valoracion": { "rendimiento": 7.4, "importancia": 7, "comparacion": 7, "titulos": 9.2 },
           "justificacion": "Veterano fiable que fue titular en la final de Roma."
         },
         {
@@ -194,7 +194,7 @@
           "posicion": "DC",
           "dorsal": 11,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 7.1, "importancia": 6.7, "comparacion": 6.8, "titulos": 9 },
+          "valoracion": { "rendimiento": 7.3, "importancia": 6.9, "comparacion": 6.8, "titulos": 9 },
           "justificacion": "Delantero de rotación, importante en la Copa del Rey."
         },
         {
@@ -203,7 +203,7 @@
           "posicion": "MCO",
           "dorsal": 7,
           "nacionalidad": "Islandia",
-          "valoracion": { "rendimiento": 6.8, "importancia": 6.4, "comparacion": 6.6, "titulos": 8.9 },
+          "valoracion": { "rendimiento": 7, "importancia": 6.6, "comparacion": 6.6, "titulos": 8.9 },
           "justificacion": "Recambio con oficio para el medio campo y el ataque."
         },
         {
@@ -212,7 +212,7 @@
           "posicion": "DFC",
           "dorsal": 2,
           "nacionalidad": "Uruguay",
-          "valoracion": { "rendimiento": 6.4, "importancia": 6, "comparacion": 6.2, "titulos": 8.8 },
+          "valoracion": { "rendimiento": 6.6, "importancia": 6.2, "comparacion": 6.2, "titulos": 8.8 },
           "justificacion": "Defensa joven de rotación, útil en varios puestos."
         },
         {
@@ -221,7 +221,7 @@
           "posicion": "POR",
           "dorsal": 13,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 7, "importancia": 6.4, "comparacion": 6.2, "titulos": 9 },
+          "valoracion": { "rendimiento": 7.2, "importancia": 6.6, "comparacion": 6.2, "titulos": 9 },
           "justificacion": "Portero suplente y titular en la Copa ganada."
         }
       ]
@@ -735,7 +735,7 @@
           "posicion": "POR",
           "dorsal": 1,
           "nacionalidad": "Alemania",
-          "valoracion": { "rendimiento": 8.3, "importancia": 8.4, "comparacion": 8.3, "titulos": 8.5 },
+          "valoracion": { "rendimiento": 8.6, "importancia": 8.6, "comparacion": 8.3, "titulos": 8.7 },
           "justificacion": "Jugó los 38 partidos de la liga invicta en su primer año en Londres."
         },
         {
@@ -744,7 +744,7 @@
           "posicion": "LD",
           "dorsal": 12,
           "nacionalidad": "Camerún",
-          "valoracion": { "rendimiento": 8.3, "importancia": 8.1, "comparacion": 8.4, "titulos": 8.4 },
+          "valoracion": { "rendimiento": 8.6, "importancia": 8.3, "comparacion": 8.4, "titulos": 8.6 },
           "justificacion": "Lateral duro y muy regular, de los mejores de la liga."
         },
         {
@@ -753,7 +753,7 @@
           "posicion": "DFC",
           "dorsal": 28,
           "nacionalidad": "Costa de Marfil",
-          "valoracion": { "rendimiento": 8.4, "importancia": 8.2, "comparacion": 8.2, "titulos": 8.4 },
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.4, "comparacion": 8.2, "titulos": 8.6 },
           "justificacion": "Se convirtió en central titular y destacó por velocidad y anticipación."
         },
         {
@@ -762,7 +762,7 @@
           "posicion": "DFC",
           "dorsal": 23,
           "nacionalidad": "Inglaterra",
-          "valoracion": { "rendimiento": 9, "importancia": 9.1, "comparacion": 9.2, "titulos": 8.6 },
+          "valoracion": { "rendimiento": 9.3, "importancia": 9.3, "comparacion": 9.2, "titulos": 8.8 },
           "justificacion": "Líder de la defensa y uno de los mejores centrales de Europa."
         },
         {
@@ -771,7 +771,7 @@
           "posicion": "LI",
           "dorsal": 3,
           "nacionalidad": "Inglaterra",
-          "valoracion": { "rendimiento": 9, "importancia": 8.7, "comparacion": 9.4, "titulos": 8.6 },
+          "valoracion": { "rendimiento": 9.3, "importancia": 8.9, "comparacion": 9.4, "titulos": 8.8 },
           "justificacion": "Lateral de élite, completo en ataque y en defensa."
         },
         {
@@ -780,7 +780,7 @@
           "posicion": "MD",
           "dorsal": 8,
           "nacionalidad": "Suecia",
-          "valoracion": { "rendimiento": 8, "importancia": 8.1, "comparacion": 8.3, "titulos": 8.4 },
+          "valoracion": { "rendimiento": 8.3, "importancia": 8.3, "comparacion": 8.3, "titulos": 8.6 },
           "justificacion": "Desmarques y llegada desde la derecha."
         },
         {
@@ -789,7 +789,7 @@
           "posicion": "MC",
           "dorsal": 4,
           "nacionalidad": "Francia",
-          "valoracion": { "rendimiento": 9.2, "importancia": 9.6, "comparacion": 9.6, "titulos": 8.8 },
+          "valoracion": { "rendimiento": 9.5, "importancia": 9.8, "comparacion": 9.6, "titulos": 9 },
           "justificacion": "Capitán y dominador del medio campo, aunque faltó por lesión en algunos tramos."
         },
         {
@@ -799,7 +799,7 @@
           "posicion": "MC",
           "dorsal": 19,
           "nacionalidad": "Brasil",
-          "valoracion": { "rendimiento": 8.3, "importancia": 8.4, "comparacion": 8.5, "titulos": 8.4 },
+          "valoracion": { "rendimiento": 8.6, "importancia": 8.6, "comparacion": 8.5, "titulos": 8.6 },
           "justificacion": "Equilibrio y orden por delante de la defensa."
         },
         {
@@ -808,7 +808,7 @@
           "posicion": "MI",
           "dorsal": 7,
           "nacionalidad": "Francia",
-          "valoracion": { "rendimiento": 9.2, "importancia": 9, "comparacion": 9.3, "titulos": 8.7 },
+          "valoracion": { "rendimiento": 9.5, "importancia": 9.2, "comparacion": 9.3, "titulos": 8.9 },
           "justificacion": "Muchos goles y pases decisivos llegando desde la izquierda."
         },
         {
@@ -817,7 +817,7 @@
           "posicion": "DC",
           "dorsal": 10,
           "nacionalidad": "Países Bajos",
-          "valoracion": { "rendimiento": 8.4, "importancia": 8.6, "comparacion": 8.8, "titulos": 8.4 },
+          "valoracion": { "rendimiento": 8.7, "importancia": 8.8, "comparacion": 8.8, "titulos": 8.6 },
           "justificacion": "Visión y último pase para conectar todo el ataque."
         },
         {
@@ -826,7 +826,7 @@
           "posicion": "DC",
           "dorsal": 14,
           "nacionalidad": "Francia",
-          "valoracion": { "rendimiento": 9.9, "importancia": 10, "comparacion": 9.9, "titulos": 9.3 },
+          "valoracion": { "rendimiento": 10, "importancia": 10, "comparacion": 9.9, "titulos": 9.5 },
           "justificacion": "Máximo goleador de la Premier con 30 goles y mejor jugador del campeonato."
         },
         {
@@ -835,7 +835,7 @@
           "posicion": "MC",
           "dorsal": 17,
           "nacionalidad": "Brasil",
-          "valoracion": { "rendimiento": 7.7, "importancia": 7.4, "comparacion": 7.5, "titulos": 8.1 },
+          "valoracion": { "rendimiento": 8, "importancia": 7.6, "comparacion": 7.5, "titulos": 8.3 },
           "justificacion": "Recambio de mucha calidad, clave en varios partidos europeos."
         },
         {
@@ -844,7 +844,7 @@
           "posicion": "MC",
           "dorsal": 15,
           "nacionalidad": "Inglaterra",
-          "valoracion": { "rendimiento": 7.3, "importancia": 7.2, "comparacion": 7.1, "titulos": 8 },
+          "valoracion": { "rendimiento": 7.6, "importancia": 7.4, "comparacion": 7.1, "titulos": 8.2 },
           "justificacion": "Veterano trabajador, útil en el centro y en la banda."
         },
         {
@@ -853,7 +853,7 @@
           "posicion": "EI",
           "dorsal": 9,
           "nacionalidad": "España",
-          "valoracion": { "rendimiento": 7.6, "importancia": 7.1, "comparacion": 7.6, "titulos": 7.9 },
+          "valoracion": { "rendimiento": 7.9, "importancia": 7.3, "comparacion": 7.6, "titulos": 8.1 },
           "justificacion": "Llegó en enero y aportó goles y desborde."
         },
         {
@@ -862,7 +862,7 @@
           "posicion": "DC",
           "dorsal": 11,
           "nacionalidad": "Francia",
-          "valoracion": { "rendimiento": 7, "importancia": 6.8, "comparacion": 7.3, "titulos": 7.7 },
+          "valoracion": { "rendimiento": 7.3, "importancia": 7, "comparacion": 7.3, "titulos": 7.9 },
           "justificacion": "Alternativa en ataque, con menos presencia que en años anteriores."
         },
         {
@@ -871,7 +871,7 @@
           "posicion": "DC",
           "dorsal": 25,
           "nacionalidad": "Nigeria",
-          "valoracion": { "rendimiento": 6.7, "importancia": 6.5, "comparacion": 7, "titulos": 7.7 },
+          "valoracion": { "rendimiento": 7, "importancia": 6.7, "comparacion": 7, "titulos": 7.9 },
           "justificacion": "Técnica y experiencia desde el banquillo."
         },
         {
@@ -880,7 +880,7 @@
           "posicion": "DFC",
           "dorsal": 5,
           "nacionalidad": "Inglaterra",
-          "valoracion": { "rendimiento": 6.7, "importancia": 6.5, "comparacion": 6.8, "titulos": 7.6 },
+          "valoracion": { "rendimiento": 7, "importancia": 6.7, "comparacion": 6.8, "titulos": 7.8 },
           "justificacion": "Veterano central de rotación en su última temporada en el club."
         },
         {
@@ -889,7 +889,7 @@
           "posicion": "DFC",
           "dorsal": 18,
           "nacionalidad": "Francia",
-          "valoracion": { "rendimiento": 6.7, "importancia": 6.6, "comparacion": 6.5, "titulos": 7.7 },
+          "valoracion": { "rendimiento": 7, "importancia": 6.8, "comparacion": 6.5, "titulos": 7.9 },
           "justificacion": "Primer recambio de los centrales."
         },
         {
@@ -898,7 +898,7 @@
           "posicion": "LI",
           "dorsal": 22,
           "nacionalidad": "Francia",
-          "valoracion": { "rendimiento": 6.6, "importancia": 6.1, "comparacion": 6.2, "titulos": 7.6 },
+          "valoracion": { "rendimiento": 6.9, "importancia": 6.3, "comparacion": 6.2, "titulos": 7.8 },
           "justificacion": "Lateral muy joven que cumplió como suplente de Cole."
         }
       ]

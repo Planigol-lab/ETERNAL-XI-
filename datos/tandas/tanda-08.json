@@ -4287,10 +4287,10 @@
      "dorsal": 1,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 9.4,
-      "comparacion": 9.1,
-      "titulos": 9.5
+      "rendimiento": 9,
+      "importancia": 9.3,
+      "comparacion": 9,
+      "titulos": 9.3
      },
      "justificacion": "Capitán y mejor portero del torneo."
     },
@@ -4302,10 +4302,10 @@
      "dorsal": 4,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 8.7,
-      "importancia": 8.6,
-      "comparacion": 8,
-      "titulos": 9.3
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 7.9,
+      "titulos": 9.1
      },
      "justificacion": "Titular en los seis partidos. Su gol eliminó a Uruguay."
     },
@@ -4317,10 +4317,10 @@
      "dorsal": 17,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 9.3,
-      "importancia": 9.4,
-      "comparacion": 8.4,
-      "titulos": 9.6
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 8.3,
+      "titulos": 9.4
      },
      "justificacion": "Central bajito y feroz, elegido en el equipo ideal."
     },
@@ -4332,10 +4332,10 @@
      "dorsal": 18,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7.9,
-      "importancia": 8,
-      "comparacion": 7.6,
-      "titulos": 9.1
+      "rendimiento": 7.8,
+      "importancia": 7.9,
+      "comparacion": 7.5,
+      "titulos": 8.9
      },
      "justificacion": "Titular hasta que lo sancionaron tras los cuartos."
     },
@@ -4347,10 +4347,10 @@
      "dorsal": 15,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 8.1,
-      "importancia": 8,
-      "comparacion": 7.6,
-      "titulos": 9.2
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 7.5,
+      "titulos": 9
      },
      "justificacion": "Titular por la izquierda en la final."
     },
@@ -4362,10 +4362,10 @@
      "dorsal": 20,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 9,
-      "importancia": 8.9,
-      "comparacion": 8.3,
-      "titulos": 9.4
+      "rendimiento": 8.9,
+      "importancia": 8.8,
+      "comparacion": 8.2,
+      "titulos": 9.2
      },
      "justificacion": "Dos goles a Bolivia y uno de los penaltis de la final."
     },
@@ -4377,10 +4377,10 @@
      "dorsal": 21,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 9,
-      "importancia": 9,
-      "comparacion": 8.2,
-      "titulos": 9.5
+      "rendimiento": 8.9,
+      "importancia": 8.9,
+      "comparacion": 8.1,
+      "titulos": 9.3
      },
      "justificacion": "Dio salida al juego y entró en el equipo ideal."
     },
@@ -4392,10 +4392,10 @@
      "dorsal": 8,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 9.4,
-      "importancia": 9.6,
-      "comparacion": 9.4,
-      "titulos": 9.8
+      "rendimiento": 9.3,
+      "importancia": 9.5,
+      "comparacion": 9.3,
+      "titulos": 9.6
      },
      "justificacion": "Tres goles y mejor jugador de la final."
     },
@@ -4407,10 +4407,10 @@
      "dorsal": 10,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 9,
-      "comparacion": 8,
-      "titulos": 9.4
+      "rendimiento": 9,
+      "importancia": 8.9,
+      "comparacion": 7.9,
+      "titulos": 9.2
      },
      "justificacion": "El mago de los pases, titular en los seis partidos."
     },
@@ -4422,10 +4422,10 @@
      "dorsal": 11,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 9.4,
-      "importancia": 9.3,
-      "comparacion": 8.3,
-      "titulos": 9.8
+      "rendimiento": 9.3,
+      "importancia": 9.2,
+      "comparacion": 8.2,
+      "titulos": 9.6
      },
      "justificacion": "Máximo goleador del torneo con cuatro tantos, empatado con Guerrero."
     },
@@ -4437,10 +4437,10 @@
      "dorsal": 7,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 9.1,
-      "importancia": 9.6,
-      "comparacion": 9.4,
-      "titulos": 9.8
+      "rendimiento": 9,
+      "importancia": 9.5,
+      "comparacion": 9.3,
+      "titulos": 9.6
      },
      "justificacion": "Marcó a lo Panenka el penalti que dio el título."
     },
@@ -4452,10 +4452,10 @@
      "dorsal": 2,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7.9,
-      "importancia": 7.7,
-      "comparacion": 7.6,
-      "titulos": 9
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 7.5,
+      "titulos": 8.8
      },
      "justificacion": "Cuatro partidos por la izquierda."
     },
@@ -4467,10 +4467,10 @@
      "dorsal": 14,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7.8,
-      "importancia": 7.5,
-      "comparacion": 8,
-      "titulos": 9.1
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 7.9,
+      "titulos": 8.9
      },
      "justificacion": "Entró en la final y marcó el primer penalti."
     },
@@ -4482,10 +4482,10 @@
      "dorsal": 16,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7.4,
-      "importancia": 7.1,
-      "comparacion": 8.1,
-      "titulos": 9
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 8,
+      "titulos": 8.8
      },
      "justificacion": "Cuatro apariciones como suplente."
     },
@@ -4497,10 +4497,10 @@
      "dorsal": 5,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7.7,
-      "importancia": 7.2,
-      "comparacion": 7.2,
-      "titulos": 9
+      "rendimiento": 7.6,
+      "importancia": 7.1,
+      "comparacion": 7.1,
+      "titulos": 8.8
      },
      "justificacion": "Titular como defensa en la final."
     },
@@ -4512,10 +4512,10 @@
      "dorsal": 3,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7.3,
-      "importancia": 7,
-      "comparacion": 7.2,
-      "titulos": 8.9
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 7.1,
+      "titulos": 8.7
      },
      "justificacion": "Dos partidos como titular."
     },
@@ -4527,10 +4527,10 @@
      "dorsal": 13,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7.3,
-      "importancia": 7,
-      "comparacion": 7.1,
-      "titulos": 8.9
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 7,
+      "titulos": 8.7
      },
      "justificacion": "Titular en la semifinal contra Perú."
     },
@@ -4542,10 +4542,10 @@
      "dorsal": 22,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.7,
-      "comparacion": 7.3,
-      "titulos": 8.9
+      "rendimiento": 6.9,
+      "importancia": 6.6,
+      "comparacion": 7.2,
+      "titulos": 8.7
      },
      "justificacion": "Dos apariciones como suplente."
     },
@@ -4557,10 +4557,10 @@
      "dorsal": 9,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 7,
-      "importancia": 6.7,
-      "comparacion": 7.6,
-      "titulos": 8.9
+      "rendimiento": 6.9,
+      "importancia": 6.6,
+      "comparacion": 7.5,
+      "titulos": 8.7
      },
      "justificacion": "Dos apariciones como suplente."
     },
@@ -4572,10 +4572,10 @@
      "dorsal": 19,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 6.9,
-      "importancia": 6.5,
-      "comparacion": 7.4,
-      "titulos": 8.9
+      "rendimiento": 6.8,
+      "importancia": 6.4,
+      "comparacion": 7.3,
+      "titulos": 8.7
      },
      "justificacion": "Una aparición como suplente."
     },
@@ -4587,10 +4587,10 @@
      "dorsal": 6,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 6.5,
-      "importancia": 6.1,
-      "comparacion": 7.1,
-      "titulos": 8.8
+      "rendimiento": 6.4,
+      "importancia": 6,
+      "comparacion": 7,
+      "titulos": 8.6
      },
      "justificacion": "Suplente, sin minutos."
     },
@@ -4602,10 +4602,10 @@
      "dorsal": 23,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 6.6,
-      "importancia": 6.1,
-      "comparacion": 7.2,
-      "titulos": 8.8
+      "rendimiento": 6.5,
+      "importancia": 6,
+      "comparacion": 7.1,
+      "titulos": 8.6
      },
      "justificacion": "Portero suplente, sin minutos."
     },
@@ -4617,10 +4617,10 @@
      "dorsal": 12,
      "nacionalidad": "Chile",
      "valoracion": {
-      "rendimiento": 6.5,
-      "importancia": 6,
-      "comparacion": 6.8,
-      "titulos": 8.8
+      "rendimiento": 6.4,
+      "importancia": 5.9,
+      "comparacion": 6.7,
+      "titulos": 8.6
      },
      "justificacion": "Tercer portero, sin minutos."
     }

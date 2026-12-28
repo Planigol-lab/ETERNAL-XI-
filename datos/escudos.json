@@ -583,5 +583,114 @@
   "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "origen": "https://commons.wikimedia.org/wiki/File:Princely_Crown_of_Monaco.svg",
   "nota": "Corona del Principado sobre fondo propio, no es el escudo oficial del club"
+ },
+ {
+  "club": "Flamengo",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "flamengo-1895.png",
+  "autor": "Clube de Regatas do Flamengo",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Flamengo-rowing-1895.svg",
+  "nota": "Emblema histórico de 1895, del club de remo, con un borde blanco añadido"
+ },
+ {
+  "club": "River Plate",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "river-2006.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Escudo_del_Club_Atl%C3%A9tico_River_Plate_(2006-2014).svg",
+  "nota": "Escudo usado hasta 2014, casi igual al de 2018"
+ },
+ {
+  "club": "Santos",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "santos-1912.png",
+  "autor": "Santos Futebol Clube",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Santos_FC_1912.png",
+  "nota": "Escudo histórico de 1912"
+ },
+ {
+  "club": "Schalke 04",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "schalke.png",
+  "autor": "FC Schalke 04",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:FC_Schalke_04_Logo.svg"
+ },
+ {
+  "club": "Real Sociedad",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "real-sociedad-1909.png",
+  "autor": "Brgesto",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Sociedad_SanSebasti%C3%A1n_1909.svg",
+  "nota": "Escudo histórico de 1909"
+ },
+ {
+  "club": "Celtic",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "celtic-1928.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Celtic-fc-1928-1929-logo.png",
+  "nota": "Escudo histórico de 1928"
+ },
+ {
+  "club": "PSV Eindhoven",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "psv-eindhoven-ciudad.png",
+  "autor": "Arch",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Eindhoven_wapen.svg",
+  "nota": "Escudo de la ciudad de Eindhoven, no es el oficial del club"
+ },
+ {
+  "club": "Zenit San Petersburgo",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "zenit-leningrado.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Zenit_Leningrad.png",
+  "nota": "Emblema de la época de Leningrado sobre fondo propio"
+ },
+ {
+  "club": "Tottenham",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "tottenham-gallo.png",
+  "autor": "Rehua y Ben23",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Rooster_silhouette.svg",
+  "nota": "Un gallo, símbolo del club, con el color cambiado y sobre fondo propio. No es el escudo oficial"
+ },
+ {
+  "club": "Atalanta",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "atalanta-bergamo.png",
+  "autor": "Luigi Chiesa",
+  "licencia": "CC0",
+  "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Bergamo-CoA.svg",
+  "nota": "Escudo de la ciudad de Bérgamo sobre rayas propias, no es el oficial del club"
  }
 ]

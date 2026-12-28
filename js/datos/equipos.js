@@ -22,7 +22,7 @@ export function prepararEquipo(crudo, fotos = {}, imagenes = new Map(), escudos 
     titulares,
     suplentes,
     nota: notaEquipo(titulares),
-    anio: Number(crudo.temporada.slice(0, 4)) + (crudo.tipo === 'seleccion' ? 0 : 1), // "Barcelona 2009" = 2008-09
+    anio: Number(crudo.temporada.slice(0, 4)) + (crudo.temporada.includes('-') ? 1 : 0), // "Barcelona 2009" = 2008-09
     nombre: `${crudo.nombreCorto} ${crudo.temporada}`,
   };
 }

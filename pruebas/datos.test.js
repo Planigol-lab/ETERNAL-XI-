@@ -59,11 +59,12 @@ test('el buscador entiende años, acentos y jugadores', () => {
   assert.deepEqual(ids({ texto: 'barcelona 2008' }), []);
   assert.equal(ids({ texto: 'barça' }).length, 6);
   assert.deepEqual(ids({ texto: 'modric', orden: 'temporada' }), ['real-madrid-2021-22', 'croacia-2018', 'real-madrid-2016-17', 'real-madrid-2013-14']);
-  assert.equal(ids({ pais: 'España' }).length, 24);
+  assert.equal(ids({ pais: 'España' }).length, 25);
   assert.equal(ids({ temporada: '2026-27' }).length, 10);
+  assert.deepEqual(ids({ texto: 'flamengo 2019' }), ['flamengo-2019']);
   assert.deepEqual(ids({ texto: 'españa 2010' }), ['espana-2010']);
   assert.equal(ids({ tipo: 'seleccion' }).length, 32);
-  assert.equal(ids({ tipo: 'club' }).length, 58);
+  assert.equal(ids({ tipo: 'club' }).length, 68);
   assert.equal(ids({ notaMinima: 9.9 }).length, 0);
 });
 
@@ -73,13 +74,15 @@ test('una selección lleva un solo año y un club, dos', () => {
   assert.notEqual(seleccion((e) => { e.temporada = '2001-02'; }), '');
   assert.notEqual(seleccion((e) => { e.temporada = '1929'; }), '');
   assert.equal(seleccion((e) => { e.temporada = '1970'; }), '');
-  assert.notEqual(seleccion((e) => { delete e.tipo; }), '');
+  assert.notEqual(seleccion((e) => { delete e.tipo; e.temporada = '1970'; }), '');
+  assert.equal(seleccion((e) => { delete e.tipo; e.temporada = '2019'; }), ''); // liga de enero a diciembre
+  assert.equal(prepararEquipo({ ...crudos[0], temporada: '2019' }).anio, 2019);
   assert.notEqual(seleccion((e) => { e.tipo = 'otra'; }), '');
   assert.equal(prepararEquipo({ ...crudos[0], tipo: 'seleccion', temporada: '2002' }).anio, 2002);
 });
 
-test('están los 90 equipos, sin selecciones anteriores a 1995, y ninguno oficial está marcado como propio', () => {
-  assert.equal(crudos.length, 90);
+test('están los 100 equipos, sin selecciones anteriores a 1995, y ninguno oficial está marcado como propio', () => {
+  assert.equal(crudos.length, 100);
   assert.ok(crudos.every((e) => !e.tipo || Number(e.temporada) >= 1995));
   assert.ok(crudos.every((e) => e.verificacion.estado !== 'propio'));
 });

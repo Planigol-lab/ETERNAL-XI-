@@ -1,0 +1,3788 @@
+{
+ "equipos": [
+  {
+   "id": "celtic-2002-03",
+   "club": "Celtic",
+   "nombreCorto": "Celtic",
+   "siglas": "CEL",
+   "pais": "Escocia",
+   "colores": [
+    "#ffffff",
+    "#018749"
+   ],
+   "patron": "liso",
+   "temporada": "2002-03",
+   "entrenador": "Martin O'Neill",
+   "formacion": "3-5-2",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2002–03_Celtic_F.C._season"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2003_UEFA_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "rab-douglas",
+    "johan-mjallby",
+    "bobo-balde",
+    "joos-valgaeren",
+    "didier-agathe",
+    "stiliyan-petrov",
+    "paul-lambert",
+    "neil-lennon",
+    "alan-thompson",
+    "henrik-larsson",
+    "chris-sutton"
+   ],
+   "plantilla": [
+    {
+     "id": "rab-douglas",
+     "nombre": "Rab Douglas",
+     "nombreCampo": "Douglas",
+     "posicion": "POR",
+     "dorsal": 20,
+     "nacionalidad": "Escocia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.4,
+      "comparacion": 7.7,
+      "titulos": 7.6
+     },
+     "justificacion": "Titular en los 14 partidos europeos."
+    },
+    {
+     "id": "johan-mjallby",
+     "nombre": "Johan Mjällby",
+     "nombreCampo": "Mjällby",
+     "posicion": "DFC",
+     "dorsal": 35,
+     "nacionalidad": "Suecia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.6,
+      "comparacion": 8.2,
+      "titulos": 7.6
+     },
+     "justificacion": "Vuelta clave tras su lesión, titular en la final."
+    },
+    {
+     "id": "bobo-balde",
+     "nombre": "Bobo Baldé",
+     "nombreCampo": "Baldé",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Guinea",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.7,
+      "comparacion": 8.1,
+      "titulos": 7.7
+     },
+     "justificacion": "Pura fuerza en 53 partidos."
+    },
+    {
+     "id": "joos-valgaeren",
+     "nombre": "Joos Valgaeren",
+     "nombreCampo": "Valgaeren",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 7.9,
+      "titulos": 7.6
+     },
+     "justificacion": "53 partidos y tres goles."
+    },
+    {
+     "id": "didier-agathe",
+     "nombre": "Didier Agathe",
+     "nombreCampo": "Agathe",
+     "posicion": "MD",
+     "dorsal": 17,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 7.8,
+      "titulos": 7.6
+     },
+     "justificacion": "Una flecha por la banda derecha."
+    },
+    {
+     "id": "stiliyan-petrov",
+     "nombre": "Stiliyan Petrov",
+     "nombreCampo": "S. Petrov",
+     "posicion": "MC",
+     "dorsal": 19,
+     "nacionalidad": "Bulgaria",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 8.4,
+      "titulos": 7.7
+     },
+     "justificacion": "14 goles desde el centro del campo."
+    },
+    {
+     "id": "paul-lambert",
+     "nombre": "Paul Lambert",
+     "nombreCampo": "Lambert",
+     "posicion": "MCD",
+     "dorsal": 14,
+     "nacionalidad": "Escocia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.9,
+      "comparacion": 8.4,
+      "titulos": 7.7
+     },
+     "justificacion": "Capitán en la final y temporada de seis goles."
+    },
+    {
+     "id": "neil-lennon",
+     "nombre": "Neil Lennon",
+     "nombreCampo": "Lennon",
+     "posicion": "MC",
+     "dorsal": 18,
+     "nacionalidad": "Irlanda del Norte",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.8,
+      "comparacion": 8.1,
+      "titulos": 7.6
+     },
+     "justificacion": "El que mandaba en el medio, 46 partidos."
+    },
+    {
+     "id": "alan-thompson",
+     "nombre": "Alan Thompson",
+     "nombreCampo": "A. Thompson",
+     "posicion": "MI",
+     "dorsal": 8,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.6,
+      "comparacion": 8,
+      "titulos": 7.7
+     },
+     "justificacion": "12 goles y una zurda de seda."
+    },
+    {
+     "id": "henrik-larsson",
+     "nombre": "Henrik Larsson",
+     "nombreCampo": "Larsson",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "Suecia",
+     "valoracion": {
+      "rendimiento": 9.8,
+      "importancia": 10,
+      "comparacion": 9.3,
+      "titulos": 8.4
+     },
+     "justificacion": "44 goles, dos de ellos en la final de Sevilla."
+    },
+    {
+     "id": "chris-sutton",
+     "nombre": "Chris Sutton",
+     "nombreCampo": "Sutton",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 8.2,
+      "titulos": 7.7
+     },
+     "justificacion": "19 goles y el mejor socio de Larsson."
+    },
+    {
+     "id": "john-hartson",
+     "nombre": "John Hartson",
+     "nombreCampo": "Hartson",
+     "posicion": "DC",
+     "dorsal": 10,
+     "nacionalidad": "Gales",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.1,
+      "titulos": 7.6
+     },
+     "justificacion": "25 goles. Una lesión le quitó la final."
+    },
+    {
+     "id": "jackie-mcnamara",
+     "nombre": "Jackie McNamara",
+     "nombreCampo": "McNamara",
+     "posicion": "MD",
+     "dorsal": 4,
+     "nacionalidad": "Escocia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 8,
+      "comparacion": 7.7,
+      "titulos": 7.4
+     },
+     "justificacion": "Sirve para todo, entró en la final."
+    },
+    {
+     "id": "shaun-maloney",
+     "nombre": "Shaun Maloney",
+     "nombreCampo": "Maloney",
+     "posicion": "DC",
+     "dorsal": 29,
+     "nacionalidad": "Escocia",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.5,
+      "comparacion": 7.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Cinco goles con 20 años."
+    },
+    {
+     "id": "ulrik-laursen",
+     "nombre": "Ulrik Laursen",
+     "nombreCampo": "Laursen",
+     "posicion": "DFC",
+     "dorsal": 16,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 7.4
+     },
+     "justificacion": "36 partidos y minutos en la final."
+    },
+    {
+     "id": "mohammed-sylla",
+     "nombre": "Mohammed Sylla",
+     "nombreCampo": "Sylla",
+     "posicion": "MD",
+     "dorsal": 3,
+     "nacionalidad": "Guinea",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.3,
+      "comparacion": 7.3,
+      "titulos": 7.3
+     },
+     "justificacion": "Cuatro goles en 31 partidos."
+    },
+    {
+     "id": "steve-guppy",
+     "nombre": "Steve Guppy",
+     "nombreCampo": "Guppy",
+     "posicion": "MI",
+     "dorsal": 30,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.2,
+      "comparacion": 7.3,
+      "titulos": 7.3
+     },
+     "justificacion": "25 partidos y buenos centros con la izquierda."
+    },
+    {
+     "id": "jamie-smith",
+     "nombre": "Jamie Smith",
+     "nombreCampo": "J. Smith",
+     "posicion": "MD",
+     "dorsal": 39,
+     "nacionalidad": "Escocia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 7.1,
+      "titulos": 7.3
+     },
+     "justificacion": "25 partidos y un gol."
+    },
+    {
+     "id": "david-fernandez",
+     "nombre": "David Fernández",
+     "nombreCampo": "D. Fernández",
+     "posicion": "DC",
+     "dorsal": 12,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 7.1,
+      "titulos": 7.3
+     },
+     "justificacion": "Un gol en 19 partidos."
+    },
+    {
+     "id": "stephen-crainey",
+     "nombre": "Stephen Crainey",
+     "nombreCampo": "Crainey",
+     "posicion": "LI",
+     "dorsal": 40,
+     "nacionalidad": "Escocia",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 7.1,
+      "titulos": 7.3
+     },
+     "justificacion": "19 partidos en la izquierda."
+    },
+    {
+     "id": "magnus-hedman",
+     "nombre": "Magnus Hedman",
+     "nombreCampo": "Hedman",
+     "posicion": "POR",
+     "dorsal": 21,
+     "nacionalidad": "Suecia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.4,
+      "titulos": 7.3
+     },
+     "justificacion": "Portero suplente con 10 partidos."
+    }
+   ]
+  },
+  {
+   "id": "real-sociedad-2002-03",
+   "club": "Real Sociedad",
+   "nombreCorto": "Real Sociedad",
+   "siglas": "RSO",
+   "pais": "España",
+   "colores": [
+    "#0067b1",
+    "#ffffff"
+   ],
+   "patron": "rayas",
+   "alias": [
+    "La Real"
+   ],
+   "temporada": "2002-03",
+   "entrenador": "Raynald Denoueix",
+   "formacion": "4-4-2",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2002–03_Real_Sociedad_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "sander-westerveld",
+    "aitor-lopez-rekarte",
+    "gabriel-schurrer",
+    "igor-jauregi",
+    "agustin-aranzabal",
+    "valery-karpin",
+    "xabi-alonso",
+    "mikel-aranburu",
+    "javier-de-pedro",
+    "darko-kovacevic",
+    "nihat-kahveci"
+   ],
+   "plantilla": [
+    {
+     "id": "sander-westerveld",
+     "nombre": "Sander Westerveld",
+     "nombreCampo": "Westerveld",
+     "posicion": "POR",
+     "dorsal": 25,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.7,
+      "comparacion": 8.2,
+      "titulos": 7.7
+     },
+     "justificacion": "Titular en 37 de las 38 jornadas."
+    },
+    {
+     "id": "aitor-lopez-rekarte",
+     "nombre": "Aitor López Rekarte",
+     "nombreCampo": "L. Rekarte",
+     "posicion": "LD",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 7.8,
+      "titulos": 7.6
+     },
+     "justificacion": "Jugó enteros los 37 partidos en que participó."
+    },
+    {
+     "id": "gabriel-schurrer",
+     "nombre": "Gabriel Schürrer",
+     "nombreCampo": "Schürrer",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.1,
+      "comparacion": 7.7,
+      "titulos": 7.6
+     },
+     "justificacion": "Central seguro en 23 partidos."
+    },
+    {
+     "id": "igor-jauregi",
+     "nombre": "Igor Jauregi",
+     "nombreCampo": "Jauregi",
+     "posicion": "DFC",
+     "dorsal": 7,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.4,
+      "comparacion": 7.7,
+      "titulos": 7.6
+     },
+     "justificacion": "El central más fijo, titular en 36 jornadas."
+    },
+    {
+     "id": "agustin-aranzabal",
+     "nombre": "Agustín Aranzábal",
+     "nombreCampo": "Aranzábal",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.5,
+      "comparacion": 8.1,
+      "titulos": 7.7
+     },
+     "justificacion": "Capitán y seguro por la izquierda."
+    },
+    {
+     "id": "valery-karpin",
+     "nombre": "Valery Karpin",
+     "nombreCampo": "Karpin",
+     "posicion": "MD",
+     "dorsal": 24,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9,
+      "comparacion": 8.4,
+      "titulos": 7.8
+     },
+     "justificacion": "Ocho goles y mucho carácter por la derecha."
+    },
+    {
+     "id": "xabi-alonso",
+     "nombre": "Xabi Alonso",
+     "posicion": "MC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.3,
+      "comparacion": 8.9,
+      "titulos": 7.8
+     },
+     "justificacion": "Dirigía al equipo con 21 años."
+    },
+    {
+     "id": "mikel-aranburu",
+     "nombre": "Mikel Aranburu",
+     "nombreCampo": "Aranburu",
+     "posicion": "MC",
+     "dorsal": 11,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.4,
+      "comparacion": 7.9,
+      "titulos": 7.6
+     },
+     "justificacion": "Trabajo y criterio en 34 partidos."
+    },
+    {
+     "id": "javier-de-pedro",
+     "nombre": "Javier de Pedro",
+     "nombreCampo": "De Pedro",
+     "posicion": "MI",
+     "dorsal": 10,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9,
+      "comparacion": 8.4,
+      "titulos": 7.8
+     },
+     "justificacion": "Seis goles y los mejores centros de la Liga."
+    },
+    {
+     "id": "darko-kovacevic",
+     "nombre": "Darko Kovačević",
+     "nombreCampo": "Kovačević",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Serbia",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 8.7,
+      "titulos": 7.9
+     },
+     "justificacion": "20 goles, casi imparable por arriba."
+    },
+    {
+     "id": "nihat-kahveci",
+     "nombre": "Nihat Kahveci",
+     "nombreCampo": "Nihat",
+     "posicion": "DC",
+     "dorsal": 15,
+     "nacionalidad": "Turquía",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.5,
+      "comparacion": 8.9,
+      "titulos": 8
+     },
+     "justificacion": "23 goles, solo Makaay marcó más en la Liga."
+    },
+    {
+     "id": "bjorn-tore-kvarme",
+     "nombre": "Bjørn Tore Kvarme",
+     "nombreCampo": "Kvarme",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Noruega",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 7.8,
+      "titulos": 7.4
+     },
+     "justificacion": "20 partidos en el centro de la defensa."
+    },
+    {
+     "id": "igor-gabilondo",
+     "nombre": "Igor Gabilondo",
+     "nombreCampo": "Gabilondo",
+     "posicion": "MI",
+     "dorsal": 17,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.5,
+      "titulos": 7.4
+     },
+     "justificacion": "24 partidos, casi siempre desde el banquillo."
+    },
+    {
+     "id": "tayfun-korkut",
+     "nombre": "Tayfun Korkut",
+     "nombreCampo": "Tayfun",
+     "posicion": "MCD",
+     "dorsal": 8,
+     "nacionalidad": "Turquía",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.6,
+      "titulos": 7.4
+     },
+     "justificacion": "Dos goles en 22 partidos."
+    },
+    {
+     "id": "dmitri-khokhlov",
+     "nombre": "Dmitri Khokhlov",
+     "nombreCampo": "Khokhlov",
+     "posicion": "MC",
+     "dorsal": 19,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 7.7,
+      "titulos": 7.4
+     },
+     "justificacion": "Dos goles saliendo del banquillo."
+    },
+    {
+     "id": "sergio-boris",
+     "nombre": "Sergio Boris",
+     "nombreCampo": "S. Boris",
+     "posicion": "DFC",
+     "dorsal": 23,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 7.4
+     },
+     "justificacion": "25 partidos como recambio en la defensa."
+    },
+    {
+     "id": "jose-barkero",
+     "nombre": "José Barkero",
+     "nombreCampo": "Barkero",
+     "posicion": "MCO",
+     "dorsal": 20,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 7.4,
+      "titulos": 7.3
+     },
+     "justificacion": "11 partidos, cinco de titular."
+    },
+    {
+     "id": "oscar-de-paula",
+     "nombre": "Óscar de Paula",
+     "nombreCampo": "De Paula",
+     "posicion": "DC",
+     "dorsal": 21,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.7,
+      "comparacion": 7.1,
+      "titulos": 7.3
+     },
+     "justificacion": "11 partidos, siempre desde el banquillo."
+    },
+    {
+     "id": "mikel-alonso",
+     "nombre": "Mikel Alonso",
+     "nombreCampo": "M. Alonso",
+     "posicion": "MC",
+     "dorsal": 28,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.6,
+      "comparacion": 7.1,
+      "titulos": 7.3
+     },
+     "justificacion": "Hermano de Xabi, marcó un gol en 9 partidos."
+    },
+    {
+     "id": "joseba-llorente",
+     "nombre": "Joseba Llorente",
+     "nombreCampo": "J. Llorente",
+     "posicion": "DC",
+     "dorsal": 16,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.4,
+      "comparacion": 7.2,
+      "titulos": 7.3
+     },
+     "justificacion": "Un gol en los 19 minutos que jugó."
+    },
+    {
+     "id": "zuhaitz-gurrutxaga",
+     "nombre": "Zuhaitz Gurrutxaga",
+     "nombreCampo": "Gurrutxaga",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.4,
+      "importancia": 6.1,
+      "comparacion": 6.7,
+      "titulos": 7.2
+     },
+     "justificacion": "Dos partidos en la temporada."
+    },
+    {
+     "id": "alberto-lopez",
+     "nombre": "Alberto López",
+     "nombreCampo": "Alberto",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.8,
+      "comparacion": 7.3,
+      "titulos": 7.3
+     },
+     "justificacion": "Portero suplente, solo jugó un partido."
+    }
+   ]
+  },
+  {
+   "id": "psv-2004-05",
+   "club": "PSV Eindhoven",
+   "nombreCorto": "PSV",
+   "siglas": "PSV",
+   "pais": "Países Bajos",
+   "colores": [
+    "#ed1c24",
+    "#ffffff"
+   ],
+   "patron": "rayas",
+   "alias": [
+    "Eindhoven"
+   ],
+   "temporada": "2004-05",
+   "entrenador": "Guus Hiddink",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Eredivisie",
+    "Copa de los Países Bajos"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2004–05_PSV_Eindhoven_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "heurelho-gomes",
+    "andre-ooijer",
+    "alex-costa",
+    "wilfred-bouma",
+    "lee-young-pyo",
+    "mark-van-bommel",
+    "johann-vogel",
+    "phillip-cocu",
+    "jefferson-farfan",
+    "jan-vennegoor-of-hesselink",
+    "park-ji-sung"
+   ],
+   "plantilla": [
+    {
+     "id": "heurelho-gomes",
+     "nombre": "Heurelho Gomes",
+     "nombreCampo": "Gomes",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 8.5,
+      "titulos": 8.9
+     },
+     "justificacion": "44 partidos y paradas de reflejos asombrosos."
+    },
+    {
+     "id": "andre-ooijer",
+     "nombre": "André Ooijer",
+     "nombreCampo": "Ooijer",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.4,
+      "comparacion": 8.2,
+      "titulos": 8.7
+     },
+     "justificacion": "Duro y fiable en la derecha de la defensa."
+    },
+    {
+     "id": "alex-costa",
+     "nombre": "Alex Costa",
+     "nombreCampo": "Alex",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 8.7,
+      "titulos": 8.8
+     },
+     "justificacion": "Un muro con un disparo tremendo a balón parado."
+    },
+    {
+     "id": "wilfred-bouma",
+     "nombre": "Wilfred Bouma",
+     "nombreCampo": "Bouma",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.3,
+      "titulos": 8.7
+     },
+     "justificacion": "39 partidos como pareja de Alex."
+    },
+    {
+     "id": "lee-young-pyo",
+     "nombre": "Lee Young-pyo",
+     "nombreCampo": "Lee Young-pyo",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Corea del Sur",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.6,
+      "comparacion": 8.4,
+      "titulos": 8.7
+     },
+     "justificacion": "Titular en 45 partidos, incansable por la izquierda."
+    },
+    {
+     "id": "mark-van-bommel",
+     "nombre": "Mark van Bommel",
+     "nombreCampo": "Van Bommel",
+     "posicion": "MC",
+     "dorsal": 6,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.5,
+      "comparacion": 8.9,
+      "titulos": 9
+     },
+     "justificacion": "El capitán, con llegada, gol y carácter."
+    },
+    {
+     "id": "johann-vogel",
+     "nombre": "Johann Vogel",
+     "nombreCampo": "Vogel",
+     "posicion": "MCD",
+     "dorsal": 14,
+     "nacionalidad": "Suiza",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.7,
+      "comparacion": 8.2,
+      "titulos": 8.7
+     },
+     "justificacion": "El ancla que daba equilibrio al medio."
+    },
+    {
+     "id": "phillip-cocu",
+     "nombre": "Phillip Cocu",
+     "nombreCampo": "Cocu",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.3,
+      "comparacion": 8.9,
+      "titulos": 9
+     },
+     "justificacion": "Marcó dos goles en la semifinal contra el Milan."
+    },
+    {
+     "id": "jefferson-farfan",
+     "nombre": "Jefferson Farfán",
+     "nombreCampo": "Farfán",
+     "posicion": "ED",
+     "dorsal": 17,
+     "nacionalidad": "Perú",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.4,
+      "comparacion": 8.3,
+      "titulos": 8.7
+     },
+     "justificacion": "Rápido y atrevido en su primer año en Europa."
+    },
+    {
+     "id": "jan-vennegoor-of-hesselink",
+     "nombre": "Jan Vennegoor of Hesselink",
+     "nombreCampo": "Vennegoor",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.9,
+      "comparacion": 8.3,
+      "titulos": 8.8
+     },
+     "justificacion": "22 goles, el máximo goleador del equipo."
+    },
+    {
+     "id": "park-ji-sung",
+     "nombre": "Park Ji-sung",
+     "nombreCampo": "Park",
+     "posicion": "EI",
+     "dorsal": 7,
+     "nacionalidad": "Corea del Sur",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9,
+      "comparacion": 8.6,
+      "titulos": 8.9
+     },
+     "justificacion": "Marcó al Milan en la semifinal de Champions."
+    },
+    {
+     "id": "damarcus-beasley",
+     "nombre": "DaMarcus Beasley",
+     "nombreCampo": "Beasley",
+     "posicion": "EI",
+     "dorsal": 11,
+     "nacionalidad": "Estados Unidos",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.9,
+      "comparacion": 7.9,
+      "titulos": 8.6
+     },
+     "justificacion": "Velocidad por la banda como alternativa."
+    },
+    {
+     "id": "theo-lucius",
+     "nombre": "Theo Lucius",
+     "nombreCampo": "Lucius",
+     "posicion": "LD",
+     "dorsal": 16,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.4,
+      "comparacion": 7.4,
+      "titulos": 8.5
+     },
+     "justificacion": "Comodín para la defensa y el medio."
+    },
+    {
+     "id": "ibrahim-afellay",
+     "nombre": "Ibrahim Afellay",
+     "posicion": "MC",
+     "dorsal": 32,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.8,
+      "titulos": 8.4
+     },
+     "justificacion": "Canterano que empezaba con 18 años."
+    },
+    {
+     "id": "gerald-sibon",
+     "nombre": "Gerald Sibon",
+     "nombreCampo": "Sibon",
+     "posicion": "DC",
+     "dorsal": 35,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.1,
+      "comparacion": 7.3,
+      "titulos": 8.4
+     },
+     "justificacion": "Delantero alto de recambio."
+    },
+    {
+     "id": "robert-de-pinho",
+     "nombre": "Robert de Pinho",
+     "nombreCampo": "Robert",
+     "posicion": "DC",
+     "dorsal": 29,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 7.4,
+      "titulos": 8.4
+     },
+     "justificacion": "Alternativa en el ataque."
+    },
+    {
+     "id": "kasper-bogelund",
+     "nombre": "Kasper Bøgelund",
+     "nombreCampo": "Bøgelund",
+     "posicion": "LD",
+     "dorsal": 30,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.9,
+      "comparacion": 7.3,
+      "titulos": 8.4
+     },
+     "justificacion": "Lateral de recambio."
+    },
+    {
+     "id": "eric-addo",
+     "nombre": "Eric Addo",
+     "nombreCampo": "Addo",
+     "posicion": "DFC",
+     "dorsal": 18,
+     "nacionalidad": "Ghana",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.9,
+      "comparacion": 7.1,
+      "titulos": 8.3
+     },
+     "justificacion": "Suplente en la defensa."
+    },
+    {
+     "id": "michael-lamey",
+     "nombre": "Michael Lamey",
+     "nombreCampo": "Lamey",
+     "posicion": "LD",
+     "dorsal": 19,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 7.1,
+      "titulos": 8.3
+     },
+     "justificacion": "Lateral de recambio."
+    },
+    {
+     "id": "john-de-jong",
+     "nombre": "John de Jong",
+     "nombreCampo": "J. de Jong",
+     "posicion": "MC",
+     "dorsal": 25,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 7.1,
+      "titulos": 8.3
+     },
+     "justificacion": "Centrocampista de rotación."
+    },
+    {
+     "id": "johan-vonlanthen",
+     "nombre": "Johan Vonlanthen",
+     "nombreCampo": "Vonlanthen",
+     "posicion": "DC",
+     "dorsal": 15,
+     "nacionalidad": "Suiza",
+     "valoracion": {
+      "rendimiento": 6.8,
+      "importancia": 6.6,
+      "comparacion": 7.2,
+      "titulos": 8.2
+     },
+     "justificacion": "Delantero muy joven, con pocos minutos."
+    },
+    {
+     "id": "edwin-zoetebier",
+     "nombre": "Edwin Zoetebier",
+     "nombreCampo": "Zoetebier",
+     "posicion": "POR",
+     "dorsal": 21,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 7.2,
+      "titulos": 8.4
+     },
+     "justificacion": "Portero suplente."
+    }
+   ]
+  },
+  {
+   "id": "zenit-2007-08",
+   "club": "Zenit San Petersburgo",
+   "nombreCorto": "Zenit",
+   "siglas": "ZEN",
+   "pais": "Rusia",
+   "colores": [
+    "#0093d5",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2007-08",
+   "entrenador": "Dick Advocaat",
+   "formacion": "4-3-3",
+   "titulos": [
+    "Copa de la UEFA",
+    "Liga de Rusia",
+    "Supercopa de Rusia"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2007_FC_Zenit_Saint_Petersburg_season"
+     },
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2008_FC_Zenit_Saint_Petersburg_season"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2008_UEFA_Cup_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "vyacheslav-malafeev",
+    "aleksandr-anyukov",
+    "ivica-krizanac",
+    "roman-shirokov",
+    "radek-sirl",
+    "konstantin-zyryanov",
+    "anatoliy-tymoshchuk",
+    "igor-denisov",
+    "viktor-fayzulin",
+    "pavel-pogrebnyak",
+    "andrey-arshavin"
+   ],
+   "plantilla": [
+    {
+     "id": "vyacheslav-malafeev",
+     "nombre": "Vyacheslav Malafeev",
+     "nombreCampo": "Malafeev",
+     "posicion": "POR",
+     "dorsal": 16,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.7,
+      "comparacion": 8,
+      "titulos": 9
+     },
+     "justificacion": "Portero titular en la final de la UEFA."
+    },
+    {
+     "id": "aleksandr-anyukov",
+     "nombre": "Aleksandr Anyukov",
+     "nombreCampo": "Anyukov",
+     "posicion": "LD",
+     "dorsal": 22,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.6,
+      "comparacion": 8.3,
+      "titulos": 9
+     },
+     "justificacion": "Un lateral con mucho recorrido."
+    },
+    {
+     "id": "ivica-krizanac",
+     "nombre": "Ivica Križanac",
+     "nombreCampo": "Križanac",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.4,
+      "comparacion": 7.8,
+      "titulos": 8.8
+     },
+     "justificacion": "Fuerte por arriba en toda la eliminatoria."
+    },
+    {
+     "id": "roman-shirokov",
+     "nombre": "Roman Shirokov",
+     "nombreCampo": "Shirokov",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.4,
+      "comparacion": 8.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Centrocampista que se adaptó de maravilla a central."
+    },
+    {
+     "id": "radek-sirl",
+     "nombre": "Radek Šírl",
+     "nombreCampo": "Šírl",
+     "posicion": "LI",
+     "dorsal": 11,
+     "nacionalidad": "República Checa",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 7.8,
+      "titulos": 8.8
+     },
+     "justificacion": "Constante por la izquierda, titular en la final."
+    },
+    {
+     "id": "konstantin-zyryanov",
+     "nombre": "Konstantin Zyryanov",
+     "nombreCampo": "Zyryanov",
+     "posicion": "MC",
+     "dorsal": 18,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9,
+      "comparacion": 8.4,
+      "titulos": 9.2
+     },
+     "justificacion": "Marcó el segundo gol de la final."
+    },
+    {
+     "id": "anatoliy-tymoshchuk",
+     "nombre": "Anatoliy Tymoshchuk",
+     "nombreCampo": "Tymoshchuk",
+     "posicion": "MCD",
+     "dorsal": 44,
+     "nacionalidad": "Ucrania",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.4,
+      "comparacion": 8.6,
+      "titulos": 9.2
+     },
+     "justificacion": "El capitán que levantó la Copa de la UEFA."
+    },
+    {
+     "id": "igor-denisov",
+     "nombre": "Igor Denisov",
+     "nombreCampo": "Denisov",
+     "posicion": "MC",
+     "dorsal": 27,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.6,
+      "comparacion": 8.2,
+      "titulos": 9.2
+     },
+     "justificacion": "Abrió la final con el primer gol."
+    },
+    {
+     "id": "viktor-fayzulin",
+     "nombre": "Viktor Fayzulin",
+     "nombreCampo": "Fayzulin",
+     "posicion": "ED",
+     "dorsal": 20,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.1,
+      "comparacion": 7.8,
+      "titulos": 8.8
+     },
+     "justificacion": "Llegó en 2008 y marcó en las semifinales al Bayern."
+    },
+    {
+     "id": "pavel-pogrebnyak",
+     "nombre": "Pavel Pogrebnyak",
+     "nombreCampo": "Pogrebnyak",
+     "posicion": "DC",
+     "dorsal": 8,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.2,
+      "comparacion": 8.3,
+      "titulos": 9.2
+     },
+     "justificacion": "10 goles en la UEFA, máximo goleador con Luca Toni. Sancionado en la final."
+    },
+    {
+     "id": "andrey-arshavin",
+     "nombre": "Andrey Arshavin",
+     "nombreCampo": "Arshavin",
+     "posicion": "EI",
+     "dorsal": 10,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.8,
+      "comparacion": 9.1,
+      "titulos": 9.4
+     },
+     "justificacion": "La estrella, mejor jugador de la final."
+    },
+    {
+     "id": "fatih-tekke",
+     "nombre": "Fatih Tekke",
+     "nombreCampo": "Tekke",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Turquía",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 7.9,
+      "titulos": 8.8
+     },
+     "justificacion": "Fue el delantero titular en la final."
+    },
+    {
+     "id": "alejandro-dominguez",
+     "nombre": "Alejandro Domínguez",
+     "nombreCampo": "A. Domínguez",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.1,
+      "comparacion": 8.1,
+      "titulos": 8.7
+     },
+     "justificacion": "11 goles en la liga ganada en 2007."
+    },
+    {
+     "id": "kim-dong-jin",
+     "nombre": "Kim Dong-jin",
+     "nombreCampo": "Kim Dong-jin",
+     "posicion": "LI",
+     "dorsal": 5,
+     "nacionalidad": "Corea del Sur",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 7.6,
+      "titulos": 8.6
+     },
+     "justificacion": "Titular en la liga de 2007."
+    },
+    {
+     "id": "nicolas-lombaerts",
+     "nombre": "Nicolas Lombaerts",
+     "nombreCampo": "Lombaerts",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.9,
+      "comparacion": 8,
+      "titulos": 8.5
+     },
+     "justificacion": "Central joven que se lesionó de gravedad."
+    },
+    {
+     "id": "martin-skrtel",
+     "nombre": "Martin Škrtel",
+     "nombreCampo": "Škrtel",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Eslovaquia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.3,
+      "titulos": 8.4
+     },
+     "justificacion": "Campeón de liga, se fue al Liverpool en enero."
+    },
+    {
+     "id": "fernando-ricksen",
+     "nombre": "Fernando Ricksen",
+     "nombreCampo": "Ricksen",
+     "posicion": "MC",
+     "dorsal": 25,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.2,
+      "comparacion": 7.6,
+      "titulos": 8.5
+     },
+     "justificacion": "Comodín veterano, suplente en la final."
+    },
+    {
+     "id": "vladislav-radimov",
+     "nombre": "Vladislav Radimov",
+     "nombreCampo": "Radimov",
+     "posicion": "MC",
+     "dorsal": 2,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 8.6
+     },
+     "justificacion": "Veterano muy querido por la afición."
+    },
+    {
+     "id": "tomas-hubocan",
+     "nombre": "Tomáš Hubočan",
+     "nombreCampo": "Hubočan",
+     "posicion": "DFC",
+     "dorsal": 14,
+     "nacionalidad": "Eslovaquia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 7.3,
+      "titulos": 8.3
+     },
+     "justificacion": "Defensa joven que llegó en 2008."
+    },
+    {
+     "id": "sebastien-puygrenier",
+     "nombre": "Sébastien Puygrenier",
+     "nombreCampo": "Puygrenier",
+     "posicion": "DFC",
+     "dorsal": 28,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 6.9,
+      "comparacion": 7.4,
+      "titulos": 8.2
+     },
+     "justificacion": "Central francés de recambio."
+    },
+    {
+     "id": "oleksandr-horshkov",
+     "nombre": "Oleksandr Horshkov",
+     "nombreCampo": "Horshkov",
+     "posicion": "MCD",
+     "dorsal": 88,
+     "nacionalidad": "Ucrania",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.9,
+      "comparacion": 7.1,
+      "titulos": 8.4
+     },
+     "justificacion": "Veterano para refrescar el medio."
+    },
+    {
+     "id": "kamil-contofalsky",
+     "nombre": "Kamil Čontofalský",
+     "nombreCampo": "Čontofalský",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Eslovaquia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 7.4,
+      "titulos": 8.6
+     },
+     "justificacion": "Portero de la fase de grupos de la UEFA."
+    }
+   ]
+  },
+  {
+   "id": "schalke-2010-11",
+   "club": "Schalke 04",
+   "nombreCorto": "Schalke",
+   "siglas": "S04",
+   "pais": "Alemania",
+   "colores": [
+    "#004d9d",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "alias": [
+    "Schalke 04"
+   ],
+   "temporada": "2010-11",
+   "entrenador": "Ralf Rangnick",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Copa de Alemania"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2010–11_FC_Schalke_04_season"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2011_DFB-Pokal_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "manuel-neuer",
+    "atsuto-uchida",
+    "benedikt-howedes",
+    "christoph-metzelder",
+    "lukas-schmitz",
+    "peer-kluge",
+    "kyriakos-papadopoulos",
+    "jefferson-farfan",
+    "raul",
+    "jose-manuel-jurado",
+    "klaas-jan-huntelaar"
+   ],
+   "plantilla": [
+    {
+     "id": "manuel-neuer",
+     "nombre": "Manuel Neuer",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.6,
+      "comparacion": 9.4,
+      "titulos": 8.8
+     },
+     "justificacion": "Sus paradas metieron al equipo en semifinales de la Champions."
+    },
+    {
+     "id": "atsuto-uchida",
+     "nombre": "Atsuto Uchida",
+     "nombreCampo": "Uchida",
+     "posicion": "LD",
+     "dorsal": 22,
+     "nacionalidad": "Japón",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.1,
+      "comparacion": 7.9,
+      "titulos": 8.2
+     },
+     "justificacion": "Primer japonés en unas semifinales de la Champions."
+    },
+    {
+     "id": "benedikt-howedes",
+     "nombre": "Benedikt Höwedes",
+     "nombreCampo": "Höwedes",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8.3,
+      "titulos": 8.4
+     },
+     "justificacion": "Cuatro goles, uno en la final de Copa."
+    },
+    {
+     "id": "christoph-metzelder",
+     "nombre": "Christoph Metzelder",
+     "nombreCampo": "Metzelder",
+     "posicion": "DFC",
+     "dorsal": 21,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8.2,
+      "comparacion": 8.1,
+      "titulos": 8.3
+     },
+     "justificacion": "47 partidos poniendo orden atrás."
+    },
+    {
+     "id": "lukas-schmitz",
+     "nombre": "Lukas Schmitz",
+     "nombreCampo": "L. Schmitz",
+     "posicion": "LI",
+     "dorsal": 13,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 8.1
+     },
+     "justificacion": "36 partidos en la banda izquierda."
+    },
+    {
+     "id": "peer-kluge",
+     "nombre": "Peer Kluge",
+     "nombreCampo": "Kluge",
+     "posicion": "MC",
+     "dorsal": 12,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 8,
+      "comparacion": 7.7,
+      "titulos": 8.2
+     },
+     "justificacion": "Trabajo constante en el centro del campo."
+    },
+    {
+     "id": "kyriakos-papadopoulos",
+     "nombre": "Kyriakos Papadopoulos",
+     "nombreCampo": "K. Papadopoulos",
+     "posicion": "MC",
+     "dorsal": 14,
+     "nacionalidad": "Grecia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.1,
+      "comparacion": 7.9,
+      "titulos": 8.4
+     },
+     "justificacion": "Con 19 años se impuso en defensa y en el medio."
+    },
+    {
+     "id": "jefferson-farfan",
+     "nombre": "Jefferson Farfán",
+     "nombreCampo": "Farfán",
+     "posicion": "ED",
+     "dorsal": 17,
+     "nacionalidad": "Perú",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.9,
+      "comparacion": 8.6,
+      "titulos": 8.6
+     },
+     "justificacion": "10 goles y desborde por la derecha."
+    },
+    {
+     "id": "raul",
+     "nombre": "Raúl González",
+     "nombreCampo": "Raúl",
+     "posicion": "MCO",
+     "dorsal": 7,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.5,
+      "comparacion": 9.2,
+      "titulos": 8.8
+     },
+     "justificacion": "19 goles, cinco de ellos en la Champions."
+    },
+    {
+     "id": "jose-manuel-jurado",
+     "nombre": "José Manuel Jurado",
+     "nombreCampo": "Jurado",
+     "posicion": "EI",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8,
+      "titulos": 8.4
+     },
+     "justificacion": "Ocho goles, tres de ellos en la Champions."
+    },
+    {
+     "id": "klaas-jan-huntelaar",
+     "nombre": "Klaas-Jan Huntelaar",
+     "nombreCampo": "Huntelaar",
+     "posicion": "DC",
+     "dorsal": 25,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.7,
+      "comparacion": 8.8,
+      "titulos": 8.8
+     },
+     "justificacion": "13 goles, dos de ellos en la final de Copa."
+    },
+    {
+     "id": "julian-draxler",
+     "nombre": "Julian Draxler",
+     "nombreCampo": "Draxler",
+     "posicion": "MI",
+     "dorsal": 31,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.8,
+      "comparacion": 8.2,
+      "titulos": 8.5
+     },
+     "justificacion": "Con 17 años marcó en la final de Copa."
+    },
+    {
+     "id": "eduardo-goncalves",
+     "nombre": "Eduardo Gonçalves",
+     "nombreCampo": "Edu",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.9,
+      "comparacion": 7.7,
+      "titulos": 8.2
+     },
+     "justificacion": "Dos goles en la noche del 2-5 en Milán."
+    },
+    {
+     "id": "joel-matip",
+     "nombre": "Joël Matip",
+     "posicion": "DFC",
+     "dorsal": 32,
+     "nacionalidad": "Camerún",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 8,
+      "titulos": 8.2
+     },
+     "justificacion": "41 partidos entre la defensa y el medio."
+    },
+    {
+     "id": "ivan-rakitic",
+     "nombre": "Ivan Rakitić",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.9,
+      "comparacion": 8.4,
+      "titulos": 8
+     },
+     "justificacion": "Se marchó al Sevilla en enero."
+    },
+    {
+     "id": "hans-sarpei",
+     "nombre": "Hans Sarpei",
+     "nombreCampo": "Sarpei",
+     "posicion": "LI",
+     "dorsal": 2,
+     "nacionalidad": "Ghana",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.8,
+      "comparacion": 7.3,
+      "titulos": 8.2
+     },
+     "justificacion": "Titular en los partidos grandes de la primavera."
+    },
+    {
+     "id": "jermaine-jones",
+     "nombre": "Jermaine Jones",
+     "nombreCampo": "J. Jones",
+     "posicion": "MCD",
+     "dorsal": 23,
+     "nacionalidad": "Estados Unidos",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.8,
+      "titulos": 7.9
+     },
+     "justificacion": "16 partidos antes de salir cedido en enero."
+    },
+    {
+     "id": "alexander-baumjohann",
+     "nombre": "Alexander Baumjohann",
+     "nombreCampo": "Baumjohann",
+     "posicion": "MCO",
+     "dorsal": 11,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.4,
+      "titulos": 8
+     },
+     "justificacion": "13 partidos, sobre todo al final."
+    },
+    {
+     "id": "christoph-moritz",
+     "nombre": "Christoph Moritz",
+     "nombreCampo": "Moritz",
+     "posicion": "MC",
+     "dorsal": 28,
+     "nacionalidad": "Alemania",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.9,
+      "comparacion": 7.1,
+      "titulos": 7.9
+     },
+     "justificacion": "17 partidos en el medio."
+    },
+    {
+     "id": "sergio-escudero",
+     "nombre": "Sergio Escudero",
+     "nombreCampo": "S. Escudero",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.9,
+      "comparacion": 7.3,
+      "titulos": 8
+     },
+     "justificacion": "12 partidos y minutos en la final de Copa."
+    },
+    {
+     "id": "mario-gavranovic",
+     "nombre": "Mario Gavranović",
+     "nombreCampo": "Gavranović",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "Suiza",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.1,
+      "titulos": 8
+     },
+     "justificacion": "Marcó contra el Valencia en la Champions."
+    },
+    {
+     "id": "anthony-annan",
+     "nombre": "Anthony Annan",
+     "nombreCampo": "Annan",
+     "posicion": "MCD",
+     "dorsal": 40,
+     "nacionalidad": "Ghana",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.9,
+      "comparacion": 7.2,
+      "titulos": 7.9
+     },
+     "justificacion": "Llegó en enero y jugó 10 partidos."
+    }
+   ]
+  },
+  {
+   "id": "santos-2011",
+   "club": "Santos",
+   "nombreCorto": "Santos",
+   "siglas": "SAN",
+   "pais": "Brasil",
+   "colores": [
+    "#ffffff",
+    "#15151a",
+    "#c9a24b"
+   ],
+   "patron": "liso",
+   "temporada": "2011",
+   "entrenador": "Muricy Ramalho",
+   "formacion": "4-3-1-2",
+   "titulos": [
+    "Copa Libertadores",
+    "Campeonato Paulista"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2011_Santos_FC_season"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2011_Copa_Libertadores_finals"
+     }
+    ],
+    "nota": "Los dorsales son los de la Copa Libertadores. Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "rafael-cabral",
+    "danilo",
+    "edu-dracena",
+    "durval",
+    "leo-bastos",
+    "arouca",
+    "adriano-bispo",
+    "elano-blumer",
+    "paulo-henrique-ganso",
+    "neymar",
+    "ze-eduardo"
+   ],
+   "plantilla": [
+    {
+     "id": "rafael-cabral",
+     "nombre": "Rafael Cabral",
+     "nombreCampo": "Rafael",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.7,
+      "comparacion": 8,
+      "titulos": 8.9
+     },
+     "justificacion": "Titular en los 14 partidos de la Libertadores."
+    },
+    {
+     "id": "danilo",
+     "nombre": "Danilo",
+     "posicion": "LD",
+     "dorsal": 22,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.9,
+      "comparacion": 8.4,
+      "titulos": 9.2
+     },
+     "justificacion": "Marcó el segundo gol de la final."
+    },
+    {
+     "id": "edu-dracena",
+     "nombre": "Edu Dracena",
+     "nombreCampo": "E. Dracena",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 9,
+      "comparacion": 8.1,
+      "titulos": 9
+     },
+     "justificacion": "Capitán y líder de la defensa, con 61 partidos."
+    },
+    {
+     "id": "durval",
+     "nombre": "Durval",
+     "nombreCampo": "Durval",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.5,
+      "comparacion": 7.7,
+      "titulos": 8.9
+     },
+     "justificacion": "Titular en toda la Libertadores."
+    },
+    {
+     "id": "leo-bastos",
+     "nombre": "Léo Bastos",
+     "nombreCampo": "Léo",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.5,
+      "comparacion": 8,
+      "titulos": 8.9
+     },
+     "justificacion": "Un histórico del club, con 35 años."
+    },
+    {
+     "id": "arouca",
+     "nombre": "Arouca",
+     "nombreCampo": "Arouca",
+     "posicion": "MC",
+     "dorsal": 5,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8,
+      "titulos": 9
+     },
+     "justificacion": "Su carrera acabó en el primer gol de la final."
+    },
+    {
+     "id": "adriano-bispo",
+     "nombre": "Adriano Bispo",
+     "nombreCampo": "Adriano",
+     "posicion": "MCD",
+     "dorsal": 15,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.4,
+      "comparacion": 7.7,
+      "titulos": 8.9
+     },
+     "justificacion": "El que cubría a los de arriba, 54 partidos."
+    },
+    {
+     "id": "elano-blumer",
+     "nombre": "Elano Blumer",
+     "nombreCampo": "Elano",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.7,
+      "comparacion": 8.4,
+      "titulos": 8.9
+     },
+     "justificacion": "12 goles y un gran golpeo de balón."
+    },
+    {
+     "id": "paulo-henrique-ganso",
+     "nombre": "Paulo Henrique Ganso",
+     "nombreCampo": "Ganso",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 9.1,
+      "comparacion": 8.6,
+      "titulos": 9
+     },
+     "justificacion": "Clase y último pase. Volvió para la final."
+    },
+    {
+     "id": "neymar",
+     "nombre": "Neymar",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.9,
+      "comparacion": 9.3,
+      "titulos": 9.6
+     },
+     "justificacion": "24 goles y mejor jugador de América con 19 años."
+    },
+    {
+     "id": "ze-eduardo",
+     "nombre": "Zé Eduardo",
+     "nombreCampo": "Zé Eduardo",
+     "posicion": "DC",
+     "dorsal": 20,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 8,
+      "comparacion": 7.6,
+      "titulos": 8.8
+     },
+     "justificacion": "Ocho goles en el año y 13 partidos de Libertadores."
+    },
+    {
+     "id": "alex-sandro",
+     "nombre": "Alex Sandro",
+     "nombreCampo": "Alex Sandro",
+     "posicion": "LI",
+     "dorsal": 16,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 7.9,
+      "comparacion": 8.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Con 20 años fue titular en la ida de la final."
+    },
+    {
+     "id": "para",
+     "nombre": "Pará",
+     "nombreCampo": "Pará",
+     "posicion": "LD",
+     "dorsal": 21,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.7,
+      "comparacion": 7.4,
+      "titulos": 8.7
+     },
+     "justificacion": "48 partidos en los dos laterales."
+    },
+    {
+     "id": "alan-patrick",
+     "nombre": "Alan Patrick",
+     "nombreCampo": "A. Patrick",
+     "posicion": "MCO",
+     "dorsal": 25,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.5,
+      "titulos": 8.7
+     },
+     "justificacion": "Entró en la ida de la final."
+    },
+    {
+     "id": "bruno-rodrigo",
+     "nombre": "Bruno Rodrigo",
+     "nombreCampo": "B. Rodrigo",
+     "posicion": "DFC",
+     "dorsal": 14,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.5,
+      "comparacion": 7.4,
+      "titulos": 8.7
+     },
+     "justificacion": "Central de recambio, titular en Montevideo."
+    },
+    {
+     "id": "maikon-leite",
+     "nombre": "Maikon Leite",
+     "nombreCampo": "M. Leite",
+     "posicion": "ED",
+     "dorsal": 17,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.6,
+      "comparacion": 7.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Ocho goles antes de irse al Palmeiras."
+    },
+    {
+     "id": "keirrison",
+     "nombre": "Keirrison",
+     "nombreCampo": "Keirrison",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7,
+      "comparacion": 7.4,
+      "titulos": 8.6
+     },
+     "justificacion": "Siete goles en 20 partidos."
+    },
+    {
+     "id": "jonathan-cicero",
+     "nombre": "Jonathan Cícero",
+     "nombreCampo": "Jonathan",
+     "posicion": "LD",
+     "dorsal": 4,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.4,
+      "comparacion": 7.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Dos goles en 20 partidos como lateral."
+    },
+    {
+     "id": "diogo",
+     "nombre": "Diogo",
+     "nombreCampo": "Diogo",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 7.2,
+      "titulos": 8.6
+     },
+     "justificacion": "Un gol en 20 partidos."
+    },
+    {
+     "id": "rodrigo-possebon",
+     "nombre": "Rodrigo Possebon",
+     "nombreCampo": "Possebon",
+     "posicion": "MC",
+     "dorsal": 18,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.9,
+      "comparacion": 7.1,
+      "titulos": 8.6
+     },
+     "justificacion": "29 partidos en el medio."
+    },
+    {
+     "id": "bruno-aguiar",
+     "nombre": "Bruno Aguiar",
+     "nombreCampo": "B. Aguiar",
+     "posicion": "DFC",
+     "dorsal": 13,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.9,
+      "comparacion": 7,
+      "titulos": 8.6
+     },
+     "justificacion": "29 partidos y dos goles."
+    },
+    {
+     "id": "aranha",
+     "nombre": "Aranha",
+     "nombreCampo": "Aranha",
+     "posicion": "POR",
+     "dorsal": 12,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.6,
+      "comparacion": 7.1,
+      "titulos": 8.5
+     },
+     "justificacion": "Portero suplente."
+    }
+   ]
+  },
+  {
+   "id": "river-plate-2018",
+   "club": "River Plate",
+   "nombreCorto": "River Plate",
+   "siglas": "RIV",
+   "pais": "Argentina",
+   "colores": [
+    "#ffffff",
+    "#e4002b",
+    "#15151a"
+   ],
+   "patron": "liso",
+   "alias": [
+    "River"
+   ],
+   "temporada": "2018",
+   "entrenador": "Marcelo Gallardo",
+   "formacion": "4-2-3-1",
+   "titulos": [
+    "Copa Libertadores",
+    "Supercopa Argentina"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2018–19_Club_Atlético_River_Plate_season"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2018_Copa_Libertadores_finals"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "franco-armani",
+    "gonzalo-montiel",
+    "jonatan-maidana",
+    "javier-pinola",
+    "milton-casco",
+    "enzo-perez",
+    "leonardo-ponzio",
+    "ignacio-fernandez",
+    "exequiel-palacios",
+    "pity-martinez",
+    "lucas-pratto"
+   ],
+   "plantilla": [
+    {
+     "id": "franco-armani",
+     "nombre": "Franco Armani",
+     "nombreCampo": "Armani",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 8.5,
+      "titulos": 9.2
+     },
+     "justificacion": "Sus paradas sostuvieron al equipo en toda la Copa."
+    },
+    {
+     "id": "gonzalo-montiel",
+     "nombre": "Gonzalo Montiel",
+     "nombreCampo": "Montiel",
+     "posicion": "LD",
+     "dorsal": 29,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Lateral de la cantera, titular en las dos finales."
+    },
+    {
+     "id": "jonatan-maidana",
+     "nombre": "Jonatan Maidana",
+     "nombreCampo": "Maidana",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.9,
+      "comparacion": 8.1,
+      "titulos": 9
+     },
+     "justificacion": "Subcapitán y jefe de la defensa."
+    },
+    {
+     "id": "javier-pinola",
+     "nombre": "Javier Pinola",
+     "nombreCampo": "Pinola",
+     "posicion": "DFC",
+     "dorsal": 22,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8,
+      "titulos": 9
+     },
+     "justificacion": "Con 35 años, uno de los mejores centrales de la Copa."
+    },
+    {
+     "id": "milton-casco",
+     "nombre": "Milton Casco",
+     "nombreCampo": "Casco",
+     "posicion": "LI",
+     "dorsal": 20,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.2,
+      "comparacion": 7.8,
+      "titulos": 8.8
+     },
+     "justificacion": "Titular en las dos finales contra Boca."
+    },
+    {
+     "id": "enzo-perez",
+     "nombre": "Enzo Pérez",
+     "nombreCampo": "Enzo Pérez",
+     "posicion": "MC",
+     "dorsal": 24,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.6,
+      "titulos": 8.9
+     },
+     "justificacion": "Equilibrio y salida en el centro del campo."
+    },
+    {
+     "id": "leonardo-ponzio",
+     "nombre": "Leonardo Ponzio",
+     "nombreCampo": "Ponzio",
+     "posicion": "MC",
+     "dorsal": 23,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 9.1,
+      "comparacion": 8,
+      "titulos": 9.1
+     },
+     "justificacion": "El capitán que levantó la Copa en Madrid."
+    },
+    {
+     "id": "ignacio-fernandez",
+     "nombre": "Ignacio Fernández",
+     "nombreCampo": "Nacho Fernández",
+     "posicion": "ED",
+     "dorsal": 26,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.9,
+      "comparacion": 8.2,
+      "titulos": 9
+     },
+     "justificacion": "Dio el pase del empate en la final de Madrid."
+    },
+    {
+     "id": "exequiel-palacios",
+     "nombre": "Exequiel Palacios",
+     "nombreCampo": "Palacios",
+     "posicion": "MCO",
+     "dorsal": 15,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.7,
+      "comparacion": 8.4,
+      "titulos": 8.9
+     },
+     "justificacion": "Descaro y llegada con 20 años."
+    },
+    {
+     "id": "pity-martinez",
+     "nombre": "Pity Martínez",
+     "nombreCampo": "Pity Martínez",
+     "posicion": "EI",
+     "dorsal": 10,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.5,
+      "comparacion": 8.5,
+      "titulos": 9.5
+     },
+     "justificacion": "Mejor jugador de América en 2018. Cerró la final con el 3-1."
+    },
+    {
+     "id": "lucas-pratto",
+     "nombre": "Lucas Pratto",
+     "nombreCampo": "Pratto",
+     "posicion": "DC",
+     "dorsal": 27,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.1,
+      "comparacion": 8.2,
+      "titulos": 9.4
+     },
+     "justificacion": "Marcó en los dos partidos de la final."
+    },
+    {
+     "id": "juan-fernando-quintero",
+     "nombre": "Juan Fernando Quintero",
+     "nombreCampo": "Quintero",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "Colombia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.8,
+      "comparacion": 8.4,
+      "titulos": 9.5
+     },
+     "justificacion": "Su zurdazo en la prórroga decidió la final."
+    },
+    {
+     "id": "rafael-santos-borre",
+     "nombre": "Rafael Santos Borré",
+     "nombreCampo": "Borré",
+     "posicion": "DC",
+     "dorsal": 19,
+     "nacionalidad": "Colombia",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8,
+      "titulos": 8.9
+     },
+     "justificacion": "Marcó en la semifinal contra el Gremio. Sancionado en la vuelta de la final."
+    },
+    {
+     "id": "lucas-martinez-quarta",
+     "nombre": "Lucas Martínez Quarta",
+     "nombreCampo": "M. Quarta",
+     "posicion": "DFC",
+     "dorsal": 28,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8,
+      "comparacion": 7.9,
+      "titulos": 8.8
+     },
+     "justificacion": "Titular en la ida de la final."
+    },
+    {
+     "id": "ignacio-scocco",
+     "nombre": "Ignacio Scocco",
+     "nombreCampo": "Scocco",
+     "posicion": "DC",
+     "dorsal": 32,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8,
+      "comparacion": 7.9,
+      "titulos": 8.7
+     },
+     "justificacion": "Gol y experiencia como recambio en ataque."
+    },
+    {
+     "id": "julian-alvarez",
+     "nombre": "Julián Álvarez",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.3,
+      "comparacion": 8,
+      "titulos": 8.8
+     },
+     "justificacion": "Con 18 años jugó la prórroga de la final."
+    },
+    {
+     "id": "camilo-mayada",
+     "nombre": "Camilo Mayada",
+     "nombreCampo": "Mayada",
+     "posicion": "LD",
+     "dorsal": 18,
+     "nacionalidad": "Uruguay",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.4,
+      "comparacion": 7.3,
+      "titulos": 8.7
+     },
+     "justificacion": "Comodín por la derecha, entró en la final."
+    },
+    {
+     "id": "bruno-zuculini",
+     "nombre": "Bruno Zuculini",
+     "nombreCampo": "Zuculini",
+     "posicion": "MCD",
+     "dorsal": 5,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.3,
+      "comparacion": 7.4,
+      "titulos": 8.7
+     },
+     "justificacion": "Refresco en el medio en las dos finales."
+    },
+    {
+     "id": "rodrigo-mora",
+     "nombre": "Rodrigo Mora",
+     "nombreCampo": "R. Mora",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "Uruguay",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.5,
+      "comparacion": 7.6,
+      "titulos": 8.7
+     },
+     "justificacion": "Uno de los capitanes, frenado por las lesiones."
+    },
+    {
+     "id": "nicolas-de-la-cruz",
+     "nombre": "Nicolás de la Cruz",
+     "nombreCampo": "N. de la Cruz",
+     "posicion": "MCO",
+     "dorsal": 11,
+     "nacionalidad": "Uruguay",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.2,
+      "comparacion": 7.6,
+      "titulos": 8.6
+     },
+     "justificacion": "Mediapunta joven que empezaba a asomar."
+    },
+    {
+     "id": "jorge-moreira",
+     "nombre": "Jorge Moreira",
+     "nombreCampo": "Moreira",
+     "posicion": "LD",
+     "dorsal": 4,
+     "nacionalidad": "Paraguay",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.3,
+      "comparacion": 7.5,
+      "titulos": 8.6
+     },
+     "justificacion": "Lateral titular hasta su lesión."
+    },
+    {
+     "id": "luciano-lollo",
+     "nombre": "Luciano Lollo",
+     "nombreCampo": "Lollo",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7,
+      "importancia": 6.8,
+      "comparacion": 7.2,
+      "titulos": 8.5
+     },
+     "justificacion": "Central de recambio."
+    },
+    {
+     "id": "german-lux",
+     "nombre": "Germán Lux",
+     "nombreCampo": "Lux",
+     "posicion": "POR",
+     "dorsal": 14,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 7.3,
+      "titulos": 8.6
+     },
+     "justificacion": "Portero suplente en las dos finales."
+    }
+   ]
+  },
+  {
+   "id": "tottenham-2018-19",
+   "club": "Tottenham",
+   "nombreCorto": "Tottenham",
+   "siglas": "TOT",
+   "pais": "Inglaterra",
+   "colores": [
+    "#ffffff",
+    "#132257"
+   ],
+   "patron": "liso",
+   "alias": [
+    "Spurs"
+   ],
+   "temporada": "2018-19",
+   "entrenador": "Mauricio Pochettino",
+   "formacion": "4-2-3-1",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2018–19_Tottenham_Hotspur_F.C._season"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2019_UEFA_Champions_League_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "hugo-lloris",
+    "kieran-trippier",
+    "toby-alderweireld",
+    "jan-vertonghen",
+    "danny-rose",
+    "moussa-sissoko",
+    "harry-winks",
+    "lucas-moura",
+    "christian-eriksen",
+    "son-heung-min",
+    "harry-kane"
+   ],
+   "plantilla": [
+    {
+     "id": "hugo-lloris",
+     "nombre": "Hugo Lloris",
+     "nombreCampo": "Lloris",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 9,
+      "comparacion": 8.9,
+      "titulos": 7.9
+     },
+     "justificacion": "Capitán, paró un penalti decisivo contra el Arsenal."
+    },
+    {
+     "id": "kieran-trippier",
+     "nombre": "Kieran Trippier",
+     "nombreCampo": "Trippier",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.6,
+      "titulos": 7.7
+     },
+     "justificacion": "38 partidos y buenos centros por la derecha."
+    },
+    {
+     "id": "toby-alderweireld",
+     "nombre": "Toby Alderweireld",
+     "nombreCampo": "Alderweireld",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9,
+      "comparacion": 8.9,
+      "titulos": 7.8
+     },
+     "justificacion": "Titular en los 12 partidos que jugó en la Champions."
+    },
+    {
+     "id": "jan-vertonghen",
+     "nombre": "Jan Vertonghen",
+     "nombreCampo": "Vertonghen",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.9,
+      "comparacion": 8.9,
+      "titulos": 7.8
+     },
+     "justificacion": "Gol y exhibición contra el Dortmund en Wembley."
+    },
+    {
+     "id": "danny-rose",
+     "nombre": "Danny Rose",
+     "nombreCampo": "D. Rose",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.4,
+      "titulos": 7.7
+     },
+     "justificacion": "Titular en la final y muy profundo por la izquierda."
+    },
+    {
+     "id": "moussa-sissoko",
+     "nombre": "Moussa Sissoko",
+     "nombreCampo": "M. Sissoko",
+     "posicion": "MC",
+     "dorsal": 17,
+     "nacionalidad": "Francia",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.3,
+      "titulos": 7.7
+     },
+     "justificacion": "Su mejor temporada, un motor en el centro."
+    },
+    {
+     "id": "harry-winks",
+     "nombre": "Harry Winks",
+     "nombreCampo": "Winks",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 8,
+      "titulos": 7.6
+     },
+     "justificacion": "41 partidos dando salida al balón."
+    },
+    {
+     "id": "lucas-moura",
+     "nombre": "Lucas Moura",
+     "nombreCampo": "Lucas Moura",
+     "posicion": "ED",
+     "dorsal": 27,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9,
+      "comparacion": 8.6,
+      "titulos": 8.1
+     },
+     "justificacion": "Sus tres goles al Ajax llevaron al equipo a la final."
+    },
+    {
+     "id": "christian-eriksen",
+     "nombre": "Christian Eriksen",
+     "posicion": "MCO",
+     "dorsal": 23,
+     "nacionalidad": "Dinamarca",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.3,
+      "comparacion": 9.2,
+      "titulos": 7.8
+     },
+     "justificacion": "El que creaba el juego, con 10 goles y 51 partidos."
+    },
+    {
+     "id": "son-heung-min",
+     "nombre": "Son Heung-min",
+     "nombreCampo": "Son",
+     "posicion": "EI",
+     "dorsal": 7,
+     "nacionalidad": "Corea del Sur",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.5,
+      "comparacion": 9.3,
+      "titulos": 8
+     },
+     "justificacion": "20 goles, tres de ellos al City en los cuartos."
+    },
+    {
+     "id": "harry-kane",
+     "nombre": "Harry Kane",
+     "posicion": "DC",
+     "dorsal": 10,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 9.6,
+      "titulos": 7.8
+     },
+     "justificacion": "24 goles pese a dos lesiones de tobillo."
+    },
+    {
+     "id": "dele-alli",
+     "nombre": "Dele Alli",
+     "posicion": "MCO",
+     "dorsal": 20,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.6,
+      "comparacion": 8.6,
+      "titulos": 7.7
+     },
+     "justificacion": "Siete goles y titular en la final."
+    },
+    {
+     "id": "davinson-sanchez",
+     "nombre": "Davinson Sánchez",
+     "posicion": "DFC",
+     "dorsal": 6,
+     "nacionalidad": "Colombia",
+     "valoracion": {
+      "rendimiento": 8.2,
+      "importancia": 8.1,
+      "comparacion": 8.2,
+      "titulos": 7.6
+     },
+     "justificacion": "37 partidos como tercer central."
+    },
+    {
+     "id": "fernando-llorente",
+     "nombre": "Fernando Llorente",
+     "nombreCampo": "Llorente",
+     "posicion": "DC",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8.1,
+      "comparacion": 8,
+      "titulos": 7.9
+     },
+     "justificacion": "Su gol en Mánchester clasificó para las semifinales."
+    },
+    {
+     "id": "ben-davies",
+     "nombre": "Ben Davies",
+     "nombreCampo": "B. Davies",
+     "posicion": "LI",
+     "dorsal": 33,
+     "nacionalidad": "Gales",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 7.9,
+      "titulos": 7.5
+     },
+     "justificacion": "40 partidos en la izquierda."
+    },
+    {
+     "id": "eric-dier",
+     "nombre": "Eric Dier",
+     "posicion": "MCD",
+     "dorsal": 15,
+     "nacionalidad": "Inglaterra",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 7.8,
+      "comparacion": 8.1,
+      "titulos": 7.5
+     },
+     "justificacion": "Tres goles, uno de ellos al Arsenal."
+    },
+    {
+     "id": "erik-lamela",
+     "nombre": "Erik Lamela",
+     "nombreCampo": "Lamela",
+     "posicion": "ED",
+     "dorsal": 11,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.6,
+      "comparacion": 8,
+      "titulos": 7.5
+     },
+     "justificacion": "Seis goles en 33 partidos."
+    },
+    {
+     "id": "victor-wanyama",
+     "nombre": "Victor Wanyama",
+     "nombreCampo": "Wanyama",
+     "posicion": "MCD",
+     "dorsal": 12,
+     "nacionalidad": "Kenia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 7.5,
+      "comparacion": 7.8,
+      "titulos": 7.5
+     },
+     "justificacion": "Titular en la vuelta contra el Ajax."
+    },
+    {
+     "id": "serge-aurier",
+     "nombre": "Serge Aurier",
+     "nombreCampo": "Aurier",
+     "posicion": "LD",
+     "dorsal": 24,
+     "nacionalidad": "Costa de Marfil",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.2,
+      "comparacion": 7.8,
+      "titulos": 7.4
+     },
+     "justificacion": "17 partidos, frenado por las lesiones."
+    },
+    {
+     "id": "juan-foyth",
+     "nombre": "Juan Foyth",
+     "nombreCampo": "Foyth",
+     "posicion": "DFC",
+     "dorsal": 21,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7.1,
+      "comparacion": 7.5,
+      "titulos": 7.4
+     },
+     "justificacion": "Central joven, también lateral."
+    },
+    {
+     "id": "mousa-dembele",
+     "nombre": "Mousa Dembélé",
+     "nombreCampo": "M. Dembélé",
+     "posicion": "MC",
+     "dorsal": 19,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.5,
+      "comparacion": 8.5,
+      "titulos": 7.4
+     },
+     "justificacion": "Se marchó a China en enero."
+    },
+    {
+     "id": "paulo-gazzaniga",
+     "nombre": "Paulo Gazzaniga",
+     "nombreCampo": "Gazzaniga",
+     "posicion": "POR",
+     "dorsal": 22,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 7.6,
+      "titulos": 7.5
+     },
+     "justificacion": "11 partidos cumpliendo siempre en las copas."
+    },
+    {
+     "id": "michel-vorm",
+     "nombre": "Michel Vorm",
+     "nombreCampo": "Vorm",
+     "posicion": "POR",
+     "dorsal": 13,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 6.9,
+      "importancia": 6.6,
+      "comparacion": 7.3,
+      "titulos": 7.4
+     },
+     "justificacion": "Cuatro partidos como suplente."
+    }
+   ]
+  },
+  {
+   "id": "flamengo-2019",
+   "club": "Flamengo",
+   "nombreCorto": "Flamengo",
+   "siglas": "FLA",
+   "pais": "Brasil",
+   "colores": [
+    "#c3281e",
+    "#15151a",
+    "#ffffff"
+   ],
+   "patron": "liso",
+   "temporada": "2019",
+   "entrenador": "Jorge Jesus",
+   "formacion": "4-4-2",
+   "titulos": [
+    "Campeonato Brasileño",
+    "Copa Libertadores",
+    "Campeonato Carioca"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2019_CR_Flamengo_season"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2019_Copa_Libertadores_final"
+     }
+    ],
+    "nota": "Los dorsales son los del campeonato brasileño (en la Libertadores algunos llevaron otro). Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "diego-alves",
+    "rafinha-marcio",
+    "rodrigo-caio",
+    "pablo-mari",
+    "filipe-luis",
+    "everton-ribeiro",
+    "willian-arao",
+    "gerson-santos",
+    "giorgian-de-arrascaeta",
+    "gabriel-barbosa",
+    "bruno-henrique"
+   ],
+   "plantilla": [
+    {
+     "id": "diego-alves",
+     "nombre": "Diego Alves",
+     "nombreCampo": "Diego Alves",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.8,
+      "comparacion": 8.2,
+      "titulos": 9.2
+     },
+     "justificacion": "Titular en 62 partidos, seguro en los penaltis."
+    },
+    {
+     "id": "rafinha-marcio",
+     "nombre": "Márcio Rafinha",
+     "nombreCampo": "Rafinha",
+     "posicion": "LD",
+     "dorsal": 13,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.4,
+      "comparacion": 8.3,
+      "titulos": 9.1
+     },
+     "justificacion": "Llegó del Bayern en verano y dio calidad por la derecha."
+    },
+    {
+     "id": "rodrigo-caio",
+     "nombre": "Rodrigo Caio",
+     "nombreCampo": "R. Caio",
+     "posicion": "DFC",
+     "dorsal": 3,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.8,
+      "comparacion": 8.2,
+      "titulos": 9.2
+     },
+     "justificacion": "El central más regular, con 60 partidos."
+    },
+    {
+     "id": "pablo-mari",
+     "nombre": "Pablo Marí",
+     "nombreCampo": "P. Marí",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8,
+      "titulos": 9.1
+     },
+     "justificacion": "Llegó en julio y ordenó la defensa."
+    },
+    {
+     "id": "filipe-luis",
+     "nombre": "Filipe Luís",
+     "posicion": "LI",
+     "dorsal": 16,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.5,
+      "titulos": 9.1
+     },
+     "justificacion": "Experiencia y salida de balón por la izquierda."
+    },
+    {
+     "id": "everton-ribeiro",
+     "nombre": "Éverton Ribeiro",
+     "nombreCampo": "É. Ribeiro",
+     "posicion": "MD",
+     "dorsal": 7,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 9.1,
+      "comparacion": 8.4,
+      "titulos": 9.3
+     },
+     "justificacion": "Capitán y cerebro por la derecha en 61 partidos."
+    },
+    {
+     "id": "willian-arao",
+     "nombre": "Willian Arão",
+     "nombreCampo": "W. Arão",
+     "posicion": "MC",
+     "dorsal": 5,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.6,
+      "comparacion": 8,
+      "titulos": 9.1
+     },
+     "justificacion": "63 partidos, el que más jugó del equipo."
+    },
+    {
+     "id": "gerson-santos",
+     "nombre": "Gerson Santos",
+     "nombreCampo": "Gerson",
+     "posicion": "MC",
+     "dorsal": 8,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.8,
+      "comparacion": 8.3,
+      "titulos": 9.1
+     },
+     "justificacion": "Llegó en julio y dio fuerza y criterio al medio."
+    },
+    {
+     "id": "giorgian-de-arrascaeta",
+     "nombre": "Giorgian de Arrascaeta",
+     "nombreCampo": "De Arrascaeta",
+     "posicion": "MI",
+     "dorsal": 14,
+     "nacionalidad": "Uruguay",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.2,
+      "comparacion": 8.6,
+      "titulos": 9.3
+     },
+     "justificacion": "Dio el pase del empate en la final de la Libertadores."
+    },
+    {
+     "id": "gabriel-barbosa",
+     "nombre": "Gabriel Barbosa",
+     "nombreCampo": "Gabigol",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.6,
+      "importancia": 9.8,
+      "comparacion": 8.7,
+      "titulos": 9.7
+     },
+     "justificacion": "43 goles en el año y los dos de la final."
+    },
+    {
+     "id": "bruno-henrique",
+     "nombre": "Bruno Henrique",
+     "nombreCampo": "B. Henrique",
+     "posicion": "DC",
+     "dorsal": 27,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.5,
+      "importancia": 9.5,
+      "comparacion": 8.6,
+      "titulos": 9.5
+     },
+     "justificacion": "Elegido mejor jugador de la Libertadores."
+    },
+    {
+     "id": "diego-ribas",
+     "nombre": "Diego Ribas",
+     "nombreCampo": "Diego",
+     "posicion": "MCO",
+     "dorsal": 10,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.9,
+      "importancia": 8,
+      "comparacion": 8.2,
+      "titulos": 8.9
+     },
+     "justificacion": "Volvió de una lesión grave y entró en la final."
+    },
+    {
+     "id": "rene",
+     "nombre": "Renê",
+     "nombreCampo": "Renê",
+     "posicion": "LI",
+     "dorsal": 6,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.8,
+      "importancia": 7.7,
+      "comparacion": 7.4,
+      "titulos": 8.8
+     },
+     "justificacion": "48 partidos, titular hasta que llegó Filipe Luís."
+    },
+    {
+     "id": "rodinei",
+     "nombre": "Rodinei",
+     "nombreCampo": "Rodinei",
+     "posicion": "LD",
+     "dorsal": 2,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7.1,
+      "comparacion": 7.2,
+      "titulos": 8.7
+     },
+     "justificacion": "27 partidos en el lateral."
+    },
+    {
+     "id": "vitinho",
+     "nombre": "Vitinho",
+     "nombreCampo": "Vitinho",
+     "posicion": "EI",
+     "dorsal": 11,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.5,
+      "comparacion": 7.5,
+      "titulos": 8.8
+     },
+     "justificacion": "51 partidos, 32 de ellos saliendo del banquillo."
+    },
+    {
+     "id": "robert-piris-da-motta",
+     "nombre": "Robert Piris da Motta",
+     "nombreCampo": "Piris da Motta",
+     "posicion": "MCD",
+     "dorsal": 25,
+     "nacionalidad": "Paraguay",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.3,
+      "comparacion": 7.3,
+      "titulos": 8.8
+     },
+     "justificacion": "40 partidos como relevo en el medio."
+    },
+    {
+     "id": "reinier",
+     "nombre": "Reinier",
+     "nombreCampo": "Reinier",
+     "posicion": "MCO",
+     "dorsal": 19,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.2,
+      "comparacion": 7.5,
+      "titulos": 8.7
+     },
+     "justificacion": "Con 17 años se hizo un sitio al final del año."
+    },
+    {
+     "id": "matheus-thuler",
+     "nombre": "Matheus Thuler",
+     "nombreCampo": "Thuler",
+     "posicion": "DFC",
+     "dorsal": 26,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 7,
+      "comparacion": 7.1,
+      "titulos": 8.7
+     },
+     "justificacion": "Central de la cantera, 17 partidos."
+    },
+    {
+     "id": "rhodolfo",
+     "nombre": "Rhodolfo",
+     "nombreCampo": "Rhodolfo",
+     "posicion": "DFC",
+     "dorsal": 44,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7,
+      "comparacion": 7.2,
+      "titulos": 8.7
+     },
+     "justificacion": "13 partidos como central de recambio."
+    },
+    {
+     "id": "orlando-berrio",
+     "nombre": "Orlando Berrío",
+     "nombreCampo": "Berrío",
+     "posicion": "ED",
+     "dorsal": 28,
+     "nacionalidad": "Colombia",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.9,
+      "comparacion": 7.2,
+      "titulos": 8.7
+     },
+     "justificacion": "22 partidos, casi siempre desde el banquillo."
+    },
+    {
+     "id": "lincoln",
+     "nombre": "Lincoln",
+     "nombreCampo": "Lincoln",
+     "posicion": "DC",
+     "dorsal": 29,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 7.1,
+      "titulos": 8.7
+     },
+     "justificacion": "Delantero joven con 17 partidos."
+    },
+    {
+     "id": "cesar",
+     "nombre": "César",
+     "nombreCampo": "César",
+     "posicion": "POR",
+     "dorsal": 37,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 7.3,
+      "importancia": 6.9,
+      "comparacion": 7.2,
+      "titulos": 8.7
+     },
+     "justificacion": "Portero suplente, con 12 partidos."
+    }
+   ]
+  },
+  {
+   "id": "atalanta-2023-24",
+   "club": "Atalanta",
+   "nombreCorto": "Atalanta",
+   "siglas": "ATA",
+   "pais": "Italia",
+   "colores": [
+    "#1e71b8",
+    "#15151a",
+    "#ffffff"
+   ],
+   "patron": "rayas",
+   "temporada": "2023-24",
+   "entrenador": "Gian Piero Gasperini",
+   "formacion": "3-4-1-2",
+   "titulos": [
+    "Liga Europa"
+   ],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2023–24_Atalanta_BC_season"
+     },
+     {
+      "nombre": "Wikipedia, final",
+      "url": "https://en.wikipedia.org/wiki/2024_UEFA_Europa_League_final"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "juan-musso",
+    "berat-djimsiti",
+    "isak-hien",
+    "sead-kolasinac",
+    "davide-zappacosta",
+    "ederson-dos-santos",
+    "teun-koopmeiners",
+    "matteo-ruggeri",
+    "charles-de-ketelaere",
+    "gianluca-scamacca",
+    "ademola-lookman"
+   ],
+   "plantilla": [
+    {
+     "id": "juan-musso",
+     "nombre": "Juan Musso",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.5,
+      "comparacion": 8.2,
+      "titulos": 8.9
+     },
+     "justificacion": "El portero de la Europa League, titular en la final."
+    },
+    {
+     "id": "berat-djimsiti",
+     "nombre": "Berat Djimsiti",
+     "nombreCampo": "Djimsiti",
+     "posicion": "DFC",
+     "dorsal": 19,
+     "nacionalidad": "Albania",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.9,
+      "comparacion": 8.1,
+      "titulos": 8.9
+     },
+     "justificacion": "Capitán en la final y el que más jugó, 54 partidos."
+    },
+    {
+     "id": "isak-hien",
+     "nombre": "Isak Hien",
+     "nombreCampo": "Hien",
+     "posicion": "DFC",
+     "dorsal": 4,
+     "nacionalidad": "Suecia",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.4,
+      "comparacion": 8.3,
+      "titulos": 8.9
+     },
+     "justificacion": "Llegó en enero y se hizo dueño de la defensa."
+    },
+    {
+     "id": "sead-kolasinac",
+     "nombre": "Sead Kolašinac",
+     "nombreCampo": "Kolašinac",
+     "posicion": "DFC",
+     "dorsal": 23,
+     "nacionalidad": "Bosnia y Herzegovina",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.2,
+      "titulos": 8.8
+     },
+     "justificacion": "Fuerza y experiencia en 43 partidos."
+    },
+    {
+     "id": "davide-zappacosta",
+     "nombre": "Davide Zappacosta",
+     "nombreCampo": "Zappacosta",
+     "posicion": "MD",
+     "dorsal": 77,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8.1,
+      "titulos": 8.8
+     },
+     "justificacion": "Suyo fue el pase del primer gol de la final."
+    },
+    {
+     "id": "ederson-dos-santos",
+     "nombre": "Éderson dos Santos",
+     "nombreCampo": "Éderson",
+     "posicion": "MC",
+     "dorsal": 13,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.1,
+      "comparacion": 8.6,
+      "titulos": 8.9
+     },
+     "justificacion": "Siete goles y una fuerza enorme en el medio."
+    },
+    {
+     "id": "teun-koopmeiners",
+     "nombre": "Teun Koopmeiners",
+     "nombreCampo": "Koopmeiners",
+     "posicion": "MC",
+     "dorsal": 7,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 9.2,
+      "importancia": 9.4,
+      "comparacion": 8.8,
+      "titulos": 9
+     },
+     "justificacion": "15 goles jugando en el centro del campo."
+    },
+    {
+     "id": "matteo-ruggeri",
+     "nombre": "Matteo Ruggeri",
+     "nombreCampo": "Ruggeri",
+     "posicion": "MI",
+     "dorsal": 22,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 8,
+      "titulos": 8.8
+     },
+     "justificacion": "48 partidos en su mejor año por la izquierda."
+    },
+    {
+     "id": "charles-de-ketelaere",
+     "nombre": "Charles De Ketelaere",
+     "nombreCampo": "De Ketelaere",
+     "posicion": "MCO",
+     "dorsal": 17,
+     "nacionalidad": "Bélgica",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.5,
+      "titulos": 8.9
+     },
+     "justificacion": "14 goles y mucha calidad entre líneas."
+    },
+    {
+     "id": "gianluca-scamacca",
+     "nombre": "Gianluca Scamacca",
+     "nombreCampo": "Scamacca",
+     "posicion": "DC",
+     "dorsal": 90,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 9,
+      "importancia": 8.9,
+      "comparacion": 8.6,
+      "titulos": 9
+     },
+     "justificacion": "19 goles, dos de ellos en el 0-3 de Liverpool."
+    },
+    {
+     "id": "ademola-lookman",
+     "nombre": "Ademola Lookman",
+     "posicion": "DC",
+     "dorsal": 11,
+     "nacionalidad": "Nigeria",
+     "valoracion": {
+      "rendimiento": 9.4,
+      "importancia": 9.5,
+      "comparacion": 8.8,
+      "titulos": 9.7
+     },
+     "justificacion": "Marcó los tres goles de la final."
+    },
+    {
+     "id": "marten-de-roon",
+     "nombre": "Marten de Roon",
+     "nombreCampo": "De Roon",
+     "posicion": "MCD",
+     "dorsal": 15,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.9,
+      "comparacion": 8.2,
+      "titulos": 8.9
+     },
+     "justificacion": "Uno de los líderes. Una lesión le quitó la final."
+    },
+    {
+     "id": "marco-carnesecchi",
+     "nombre": "Marco Carnesecchi",
+     "nombreCampo": "Carnesecchi",
+     "posicion": "POR",
+     "dorsal": 29,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.2,
+      "comparacion": 8.1,
+      "titulos": 8.6
+     },
+     "justificacion": "El portero de la liga, con 27 partidos."
+    },
+    {
+     "id": "giorgio-scalvini",
+     "nombre": "Giorgio Scalvini",
+     "nombreCampo": "Scalvini",
+     "posicion": "DFC",
+     "dorsal": 42,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.2,
+      "comparacion": 8.3,
+      "titulos": 8.7
+     },
+     "justificacion": "44 partidos con solo 20 años."
+    },
+    {
+     "id": "mario-pasalic",
+     "nombre": "Mario Pašalić",
+     "posicion": "MCO",
+     "dorsal": 8,
+     "nacionalidad": "Croacia",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 8.1,
+      "titulos": 8.7
+     },
+     "justificacion": "Ocho goles llegando desde atrás."
+    },
+    {
+     "id": "aleksei-miranchuk",
+     "nombre": "Aleksei Miranchuk",
+     "nombreCampo": "Miranchuk",
+     "posicion": "MCO",
+     "dorsal": 59,
+     "nacionalidad": "Rusia",
+     "valoracion": {
+      "rendimiento": 8,
+      "importancia": 7.8,
+      "comparacion": 7.9,
+      "titulos": 8.5
+     },
+     "justificacion": "Cuatro goles en 42 partidos."
+    },
+    {
+     "id": "hans-hateboer",
+     "nombre": "Hans Hateboer",
+     "nombreCampo": "Hateboer",
+     "posicion": "MD",
+     "dorsal": 33,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.5,
+      "comparacion": 7.6,
+      "titulos": 8.6
+     },
+     "justificacion": "32 partidos y minutos en la final."
+    },
+    {
+     "id": "rafael-toloi",
+     "nombre": "Rafael Tolói",
+     "nombreCampo": "Tolói",
+     "posicion": "DFC",
+     "dorsal": 2,
+     "nacionalidad": "Italia",
+     "valoracion": {
+      "rendimiento": 7.6,
+      "importancia": 8,
+      "comparacion": 7.9,
+      "titulos": 8.7
+     },
+     "justificacion": "Capitán del equipo, 24 partidos."
+    },
+    {
+     "id": "emil-holm",
+     "nombre": "Emil Holm",
+     "nombreCampo": "Holm",
+     "posicion": "MD",
+     "dorsal": 3,
+     "nacionalidad": "Suecia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 7.6,
+      "titulos": 8.4
+     },
+     "justificacion": "32 partidos en el carril derecho."
+    },
+    {
+     "id": "mitchel-bakker",
+     "nombre": "Mitchel Bakker",
+     "nombreCampo": "Bakker",
+     "posicion": "MI",
+     "dorsal": 20,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 7.1,
+      "importancia": 6.8,
+      "comparacion": 7.4,
+      "titulos": 8.3
+     },
+     "justificacion": "Un gol en 20 partidos."
+    },
+    {
+     "id": "el-bilal-toure",
+     "nombre": "El Bilal Touré",
+     "nombreCampo": "E. B. Touré",
+     "posicion": "DC",
+     "dorsal": 10,
+     "nacionalidad": "Malí",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.1,
+      "comparacion": 7.6,
+      "titulos": 8.5
+     },
+     "justificacion": "Volvió de una lesión y marcó en la semifinal."
+    },
+    {
+     "id": "luis-muriel",
+     "nombre": "Luis Muriel",
+     "nombreCampo": "Muriel",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Colombia",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.4,
+      "comparacion": 8,
+      "titulos": 8.4
+     },
+     "justificacion": "Seis goles antes de irse en febrero."
+    }
+   ]
+  }
+ ]
+}

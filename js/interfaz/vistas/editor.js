@@ -19,6 +19,8 @@ const temporadas = Array.from({ length: 28 }, (_, i) => {
 }).reverse();
 const ultimoAnio = Number(temporadas[0].slice(0, 4)) + 1;
 const anios = Array.from({ length: ultimoAnio - CONFIG.equipos.primerAnioSelecciones + 1 }, (_, i) => String(ultimoAnio - i));
+// Un club lleva temporada (2009-10) o un solo año (2019, como en Sudamérica); una selección, un año.
+const fechas = (e) => (e.tipo ? anios : [...temporadas, ...anios.filter((a) => a >= CONFIG.equipos.primerAnio)]);
 const opciones = (lista, elegida) => lista.map(([v, t]) => `<option value="${esc(v)}"${v === elegida ? ' selected' : ''}>${esc(t)}</option>`).join('');
 
 const original = (contexto, id) => contexto.originales.crudos.find((e) => e.id === id);
@@ -102,7 +104,7 @@ export function editar(raiz, contexto, id) {
     const entrada = (nombre, etiqueta, maximo) => `<label class="campo-form">${etiqueta}<input name="${nombre}" value="${esc(e[nombre])}" maxlength="${maximo}"></label>`;
     $('#datos').innerHTML = `<label class="campo-form">Tipo<select name="tipo">${opciones([['club', 'Club'], ['seleccion', 'Selección']], e.tipo ?? 'club')}</select></label>
       ${entrada('club', e.tipo ? 'Selección' : 'Club', 40)}${entrada('nombreCorto', 'Nombre corto', 24)}${entrada('siglas', 'Siglas del escudo', 4)}
-      <label class="campo-form">${e.tipo ? 'Año' : 'Temporada'}<select name="temporada">${opciones((e.tipo ? anios : temporadas).map((t) => [t, t]), e.temporada)}</select></label>
+      <label class="campo-form">${e.tipo ? 'Año' : 'Temporada'}<select name="temporada">${opciones(fechas(e).map((t) => [t, t]), e.temporada)}</select></label>
       ${entrada('pais', 'País', 30)}${entrada('entrenador', 'Entrenador', 40)}
       <div class="dos"><label class="campo-form">Color 1<input type="color" name="color0" value="${esc(e.colores[0])}"></label><label class="campo-form">Color 2<input type="color" name="color1" value="${esc(e.colores[1])}"></label></div>
       <label class="campo-form">Dibujo del escudo<select name="patron">${opciones(Object.entries(PATRONES), e.patron)}</select></label>
@@ -119,10 +121,10 @@ export function editar(raiz, contexto, id) {
     if (name === 'titulos') e.titulos = value.split('\n').map((t) => t.trim()).filter(Boolean);
     else if (name.startsWith('color')) e.colores = e.colores.map((c, i) => (i === Number(name.at(-1)) ? value : c));
     else if (name === 'tipo') {
-      // Un club lleva temporada (2009-10) y una selección, un año (2010).
-      const i = Math.max(0, (e.tipo ? anios : temporadas).indexOf(e.temporada));
+      const anio = Number(e.temporada.slice(0, 4)) + (e.temporada.includes('-') ? 1 : 0); // el año en que termina
       if (value === 'seleccion') e.tipo = value;
       else delete e.tipo;
+      const i = Math.max(0, anios.indexOf(String(anio)));
       e.temporada = (e.tipo ? anios : temporadas)[i] ?? temporadas.at(-1);
     } else e[name] = value.trimStart();
     cambiar(e);
