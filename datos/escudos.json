@@ -375,5 +375,104 @@
   "licenciaUrl": "",
   "origen": "",
   "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Países Bajos",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "paises-bajos.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Croacia",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "croacia.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Turquía",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "turquia.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "República Checa",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "republica-checa.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Uruguay",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "uruguay.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Chile",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "chile.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Bélgica",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "belgica.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Inglaterra",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "inglaterra.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Marruecos",
+  "desde": "1900",
+  "hasta": "2099",
+  "archivo": "marruecos.png",
+  "autor": "Eternal XI",
+  "licencia": "Dibujo propio",
+  "licenciaUrl": "",
+  "origen": "",
+  "nota": "Dibujo propio, no es el escudo oficial"
  }
 ]

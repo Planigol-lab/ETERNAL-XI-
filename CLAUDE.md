@@ -18,7 +18,7 @@
 - Comprobar con `npm run validar` y `npm test`, y mirar la app en un navegador con tamaño iPhone.
 
 ## Datos
-- Equipo = club + temporada. "Barcelona 2009" = 2008-09. Las selecciones llevan `tipo: "seleccion"` y `temporada` de un solo año ("2010"); los clubes no llevan `tipo`. Clubes solo desde 2000 (`primerAnio`). Selecciones solo desde 1995 (tanda-07: 16, todas las campeonas del Mundial y de la Eurocopa de Alemania 1996 a España 2026; "2020" es la Eurocopa jugada en 2021): el usuario pidió quitar las anteriores, no volver a incluirlas. Su escudo es un dibujo propio con la bandera.
+- Equipo = club + temporada. "Barcelona 2009" = 2008-09. Las selecciones llevan `tipo: "seleccion"` y `temporada` de un solo año ("2010"); los clubes no llevan `tipo`. Clubes solo desde 2000 (`primerAnio`). Selecciones solo desde 1995 (tanda-07: 16, todas las campeonas del Mundial y de la Eurocopa de Alemania 1996 a España 2026; "2020" es la Eurocopa jugada en 2021): el usuario pidió quitar las anteriores, no volver a incluirlas. La tanda-08 (pedida por el usuario) añade 16 que no ganaron Mundial ni Eurocopa. Su escudo es un dibujo propio con la bandera.
 - No inventar. Sin contrastar con fuentes: `verificacion.estado = "pendiente"`. Verificado exige fuentes.
 - La nota NO se escribe: se calcula de `valoracion` (40/25/20/15). Un campo `nota` explícito la sustituye (para el editor).
 - Escala: 10 histórica, 9 élite mundial, 8 estrella, 7 buen titular, 6 correcto, 5 o menos bajo. Porteros y defensas por su función. Mismo criterio en todas las épocas.
@@ -49,5 +49,5 @@
 - Editor: `js/interfaz/vistas/editor.js` (pantallas) y `js/datos/mis-equipos.js` (lógica). Los originales no se tocan: `almacen.datos.misEquipos[id]` guarda una copia completa que los sustituye; restaurar = borrarla. Verificación de lo propio: `estado: "propio"`.
 - Imágenes del usuario: IndexedDB (`js/guardado/imagenes.js`), claves `club:Nombre` (escudo de todo el club, pantalla `#/escudos`), `idEquipo` (escudo de un solo equipo, manda sobre el del club) e `idEquipo/idJugador`. Van dentro de la copia de seguridad.
 - Equipos 2026-27 (tanda-06, pedidos por el usuario: Barcelona, Madrid, Bayern, PSG, Atlético, Arsenal, City, United, Como y Brighton): temporada EN CURSO, datos de Wikipedia a finales de diciembre de 2026. Notas por lo jugado; "titulos" es igual para toda la plantilla según trofeos y posición. Sus comentarios llevan partidos y goles hasta diciembre: al actualizarlos, rehacerlos todos a la vez, y al acabar la temporada poner los títulos.
-- Los 58 equipos están verificados con Wikipedia (dorsales, plantilla, entrenador y títulos). Truco: leer la página normal con curl y una petición cada vez; si responde 429, esperar.
+- Los 74 equipos están verificados con Wikipedia (dorsales, plantilla, entrenador y títulos). Truco: leer la página normal con curl y una petición cada vez; si responde 429, esperar.
 - Publicación: GitHub Pages lo activa el usuario a mano (la sesión no tiene permiso para hacerlo).

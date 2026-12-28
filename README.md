@@ -11,6 +11,7 @@ Web app para enfrentar clubes de fútbol desde el año 2000 y selecciones desde 
 - **Fase 4, aprobada:** apuestas con monedas ficticias (1X2, campeón, finalista, tercer puesto y clasificado de grupo), con cuotas calculadas al simular el torneo 10.000 veces.
 - **Fase 5, aprobada:** 53 equipos (32 clubes y 21 selecciones, desde Hungría 1954 hasta España 2026), app instalable en la pantalla de inicio, funciona sin conexión y avisa de las versiones nuevas.
 - **Equipos actuales:** a petición del usuario se quitaron las selecciones anteriores a 1995 y se añadieron 10 equipos de la temporada 2026-27. Hay 58 equipos: 42 clubes y 16 selecciones, de Alemania 1996 a España 2026, con todas las campeonas del Mundial y de la Eurocopa de esos años.
+- **16 selecciones más:** finalistas, semifinalistas y sorpresas de 1998 a 2022, de Brasil 1998 a Marruecos 2022. Hay 74 equipos: 42 clubes y 32 selecciones, así que se puede jugar un Mundial de 32.
 - **Partido en directo:** desde Cara a cara y desde los torneos. El motor decide el resultado como siempre y el directo lo cuenta en unos 5 minutos, con narración, goles, estadísticas y los onces de los dos equipos. Se puede pausar, acelerar, saltar al final y seguir más tarde.
 - **Portada nueva:** a pantalla completa, con jugadores modernos y clásicos que se turnan, y rótulo propio.
 
@@ -18,7 +19,7 @@ Web app para enfrentar clubes de fútbol desde el año 2000 y selecciones desde 
 Cada jugador recibe de 1 a 10 en cuatro criterios: rendimiento (40 %), importancia en el equipo (25 %), nivel frente a los mejores de su puesto (20 %) y títulos y premios (15 %). La nota del equipo es la media de sus 11 titulares. Son valoraciones propias, no datos oficiales.
 
 ## Datos
-La plantilla, los dorsales, el entrenador y los títulos de los 58 equipos están contrastados con Wikipedia. Los de la 2026-27 son una temporada en curso, con datos de finales de diciembre de 2026. Un equipo nuevo sin contrastar se marca como "pendiente de verificar". Lo que se edita en la app se guarda solo en el dispositivo.
+La plantilla, los dorsales, el entrenador y los títulos de los 74 equipos están contrastados con Wikipedia. Los de la 2026-27 son una temporada en curso, con datos de finales de diciembre de 2026. Un equipo nuevo sin contrastar se marca como "pendiente de verificar". Lo que se edita en la app se guarda solo en el dispositivo.
 
 Para añadir una tanda: crear `datos/tandas/tanda-NN.json` con el mismo formato que `tanda-01.json`, apuntarla en `datos/indice.json` y ejecutar `npm run validar`. Las selecciones llevan `"tipo": "seleccion"` y un solo año en `temporada`, desde 1995.
 
