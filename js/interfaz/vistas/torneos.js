@@ -1,8 +1,17 @@
 import { FORMATOS, calcular } from '../../torneos/index.js';
+import { FORMACIONES } from '../../datos/formaciones.js';
 import { escudo } from '../componentes.js';
 import { esc } from '../util.js';
 
 const fecha = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+// Los torneos creados antes de la 0.12 no guardaban la formación: la del equipo si no ha cambiado su once, o la que mejor encaje.
+function formacionDe(e, vivo) {
+  if (e.formacion) return e.formacion;
+  if (vivo && e.titulares.every((j, i) => vivo.titulares[i]?.id === j.id)) return vivo.formacion;
+  const encajan = (f) => FORMACIONES[f].filter(([puesto], i) => puesto === e.titulares[i]?.posicion).length;
+  return Object.keys(FORMACIONES).reduce((mejor, f) => (encajan(f) > encajan(mejor) ? f : mejor));
+}
 
 // Equipo tal como empezó el torneo, con la foto, el escudo y las imágenes que tenga ahora.
 export function equipoTorneo(torneo, id, equipos) {
@@ -12,7 +21,7 @@ export function equipoTorneo(torneo, id, equipos) {
     const ahora = vivo?.plantilla.find((x) => x.id === j.id);
     return { ...j, foto: ahora?.foto ?? null, imagen: ahora?.imagen ?? null };
   });
-  return { ...e, titulares, plantilla: titulares, escudo: vivo?.escudo ?? null, imagen: vivo?.imagen ?? null };
+  return { ...e, formacion: formacionDe(e, vivo), titulares, plantilla: titulares, escudo: vivo?.escudo ?? null, imagen: vivo?.imagen ?? null };
 }
 
 export function filaTorneo(t, equipos, enlace = `#/torneo/${t.id}`) {

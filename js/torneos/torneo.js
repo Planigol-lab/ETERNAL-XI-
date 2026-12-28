@@ -8,9 +8,9 @@ import { clasificar, compararEntreGrupos } from './clasificacion.js';
 
 // Copia del equipo al empezar: editarlo o borrarlo después no cambia un torneo ya creado.
 function congelar(e) {
-  const { id, nombre, nombreCorto, club, temporada, siglas, colores, patron, nota } = e;
+  const { id, nombre, nombreCorto, club, temporada, siglas, colores, patron, nota, formacion } = e;
   return {
-    id, nombre, nombreCorto, club, temporada, siglas, colores, patron, nota,
+    id, nombre, nombreCorto, club, temporada, siglas, colores, patron, nota, ...(formacion && { formacion }),
     titulares: e.titulares.map((j) => ({ id: j.id, nombre: j.nombre, ...(j.nombreCampo && { nombreCampo: j.nombreCampo }), posicion: j.posicion, nota: j.nota })),
   };
 }

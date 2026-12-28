@@ -54,13 +54,14 @@ const nombreEnCampo = (j) => {
   return /^[a-z]/.test(partes.at(-2)) ? partes.slice(-2).join(' ') : partes.at(-1);
 };
 
-export function campo(equipo, etiqueta = 'Once ideal') {
+// "goles": Map de id a goles, para señalar a quien ha marcado en un partido.
+export function campo(equipo, etiqueta = 'Once ideal', goles = new Map()) {
   const puestos = FORMACIONES[equipo.formacion];
   return `<div class="campo" style="--club:${esc(equipo.colores[0])}" role="group" aria-label="${etiqueta}, ${esc(equipo.formacion)}">
     <svg class="lineas" viewBox="0 0 100 170" aria-hidden="true"><path d="M3 3h94v164H3zM3 85h94M22 3v27h56V3M22 167v-27h56v27M37 3v10h26V3M37 167v-10h26v10M41 30a10 10 0 0 0 18 0M41 140a10 10 0 0 1 18 0M3 6a3 3 0 0 0 3-3M94 3a3 3 0 0 0 3 3M97 164a3 3 0 0 0-3 3M6 167a3 3 0 0 0-3-3"/><circle cx="50" cy="85" r="14"/><path class="punto" d="M50 85h0M50 22h0M50 148h0"/></svg>
     ${equipo.titulares.map((j, i) => `<button class="ficha-campo" data-jugador="${esc(j.id)}" data-puesto="${i}" style="left:${puestos[i][1]}%;top:${puestos[i][2]}%"
-      aria-label="${esc(j.nombre)}, ${POSICIONES[puestos[i][0]]}, nota ${nota3(j.nota)}">
-      <span class="retrato">${figura(j, equipo)}<i>${nota3(j.nota)}</i></span><b${nombreEnCampo(j).length > 9 ? ' class="largo"' : ''}>${esc(nombreEnCampo(j))}</b></button>`).join('')}
+      aria-label="${esc(j.nombre)}, ${POSICIONES[puestos[i][0]]}, nota ${nota3(j.nota)}${goles.has(j.id) ? `, ${goles.get(j.id)} ${goles.get(j.id) === 1 ? 'gol' : 'goles'}` : ''}">
+      <span class="retrato">${figura(j, equipo)}<i>${nota3(j.nota)}</i>${goles.has(j.id) ? `<em>${goles.get(j.id) > 1 ? `${goles.get(j.id)} ` : ''}⚽</em>` : ''}</span><b${nombreEnCampo(j).length > 9 ? ' class="largo"' : ''}>${esc(nombreEnCampo(j))}</b></button>`).join('')}
   </div>`;
 }
 

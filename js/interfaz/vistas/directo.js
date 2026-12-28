@@ -1,9 +1,10 @@
 import { CONFIG } from '../../config.js';
 import { crearGuion, estadoEn } from '../../directo/index.js';
 import { calcular, golesPartido, semillaPartido } from '../../torneos/index.js';
+import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
-import { avatar, escudo, listaGoles } from '../componentes.js';
-import { esc } from '../util.js';
+import { avatar, campo, escudo, listaGoles } from '../componentes.js';
+import { esc, nota3 } from '../util.js';
 import { equipoTorneo } from './torneos.js';
 
 const P = CONFIG.directo;
@@ -87,11 +88,17 @@ export function directo(raiz, contexto) {
         <button class="boton" data-final>Ir al final</button>
       </div>
       <div id="fin"></div>
-      <div class="segmentos pestanas" role="group" aria-label="Partes del directo"><button data-ver="narracion">Narración</button><button data-ver="datos">Estadísticas</button></div>
+      <div class="segmentos pestanas" role="group" aria-label="Partes del directo"><button data-ver="narracion">Narración</button><button data-ver="datos">Estadísticas</button><button data-ver="onces">Onces</button></div>
       <div class="columnas">
         <ol class="narracion" role="log" aria-live="polite" aria-label="Narración"></ol>
         <section class="panel datos-directo"><h2>Estadísticas</h2><div id="datos-directo"></div></section>
       </div>
+      <section class="onces-directo" data-once="a">
+        <div class="segmentos" role="group" aria-label="Equipo">${[['a', a], ['b', b]].map(([l, e]) => `<button data-lado="${l}">${escudo(e, 22)}${corto(e)}</button>`).join('')}</div>
+        <div class="dos-onces">${[['a', a], ['b', b]].map(([l, e]) => `<div class="once-${l}"><h2>${corto(e)} <small>${esc(e.formacion)} · nota ${nota3(e.nota)}</small></h2><div data-campo="${l}"></div></div>`).join('')}</div>
+        <p class="ayuda">El balón señala a quien ha marcado. Toca a un jugador para ver su ficha.</p>
+      </section>
+      <dialog class="hoja" aria-labelledby="nombre-jugador"></dialog>
     </div>`;
   const $ = (s) => raiz.querySelector(s);
   const caja = $('.directo');
@@ -118,6 +125,39 @@ export function directo(raiz, contexto) {
       ${listaGoles(goles.slice(0, e.datos.a.goles + e.datos.b.goles), a, b)}`;
   }
 
+  // --- Onces ---
+  const marcados = (lado) => {
+    const cuenta = new Map();
+    for (const g of goles.slice(0, golesVistos)) if (g.lado === lado) cuenta.set(g.id, (cuenta.get(g.id) ?? 0) + 1);
+    return cuenta;
+  };
+  let golesVistos = -1;
+  function pintarOnces(cuantos) {
+    if (cuantos === golesVistos) return; // solo cambia cuando hay un gol
+    golesVistos = cuantos;
+    for (const [lado, e] of [['a', a], ['b', b]]) $(`[data-campo=${lado}]`).innerHTML = campo(e, `Once de ${esc(e.nombre)}`, marcados(lado));
+  }
+  const hoja = $('dialog');
+  $('.dos-onces').addEventListener('click', (ev) => {
+    const boton = ev.target.closest('[data-jugador]');
+    if (!boton) return;
+    const lado = boton.closest('[data-campo]').dataset.campo;
+    const e = lado === 'a' ? a : b;
+    const j = e.titulares.find((y) => y.id === boton.dataset.jugador);
+    const suyos = goles.slice(0, golesVistos).filter((g) => g.lado === lado && g.id === j.id);
+    hoja.innerHTML = `<div class="hoja-cabecera">${avatar(j, e)}<div><h2 id="nombre-jugador">${esc(j.nombre)}</h2><p>${POSICIONES[j.posicion]} · ${esc(e.nombre)}</p></div><strong>${nota3(j.nota)}</strong></div>
+      <p>${suyos.length ? `Goles en este partido: ${suyos.map((g) => `${g.minuto}'`).join(', ')}.` : 'Sin goles en este partido.'}</p>
+      <form method="dialog"><button class="boton principal">Cerrar</button></form>`;
+    hoja.showModal();
+  });
+  hoja.addEventListener('click', (ev) => { if (ev.target === hoja) hoja.close(); });
+  const verOnce = (lado) => {
+    $('.onces-directo').dataset.once = lado;
+    raiz.querySelectorAll('[data-lado]').forEach((y) => y.setAttribute('aria-pressed', y.dataset.lado === lado));
+  };
+  raiz.querySelectorAll('[data-lado]').forEach((y) => y.addEventListener('click', () => verOnce(y.dataset.lado)));
+  verOnce('a');
+
   function pintarMandos() {
     const texto = enMarcha ? 'Pausa' : 'Seguir';
     $('[data-pausa]').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="${ICONOS[enMarcha ? 'pausa' : 'seguir']}"/></svg>${texto}`;
@@ -142,6 +182,7 @@ export function directo(raiz, contexto) {
     $('[data-tramo]').textContent = e.terminado ? (partido.penaltis ? `Penaltis ${partido.penaltis.a}-${partido.penaltis.b}` : '') : e.tramo;
     $('progress').value = reloj;
     if (nuevos.length || !vistos || !e.parado) pintarDatos(e);
+    pintarOnces(e.datos.a.goles + e.datos.b.goles);
     vistos = e.eventos.length;
     return nuevos.length > 0;
   }
