@@ -5,7 +5,7 @@ import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
 import { PROPORCION, crearDibujo } from '../campo2d.js';
 import { activarSonido, sonarGrada, temblar, vibrar } from '../efectos.js';
-import { avatar, campo, escudo, listaGoles } from '../componentes.js';
+import { avatar, campo, escudo, listaGoles, nombreEnCampo } from '../componentes.js';
 import { esc, nota3 } from '../util.js';
 import { equipoTorneo } from './torneos.js';
 
@@ -79,9 +79,9 @@ export function directo(raiz, contexto) {
   raiz.innerHTML = `<div class="titulo-directo"><a class="volver" href="${esc(x.volver)}">‹ Salir</a><div><h1>Partido en directo</h1><small>${esc(x.titulo)}</small></div></div>
     <div class="directo" data-vista="campo">
       <div class="tablero" style="--club-a:${esc(a.colores[0])};--club-b:${esc(b.colores[0])}">
-        <div class="lado">${escudo(a, 48)}<span><i data-color="a"></i>${corto(a)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(a.temporada)}</small>`}</span></div>
+        <div class="lado">${escudo(a, 48)}<span><i data-color="a"></i>${corto(a)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(a.temporada)}</small>`}</span><p class="marcan" data-marcan="a"></p></div>
         <div class="centro"><strong><span data-goles="a">0</span><i aria-hidden="true">-</i><span data-goles="b">0</span></strong><b data-minuto></b><small data-tramo></small></div>
-        <div class="lado">${escudo(b, 48)}<span><i data-color="b"></i>${corto(b)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(b.temporada)}</small>`}</span></div>
+        <div class="lado">${escudo(b, 48)}<span><i data-color="b"></i>${corto(b)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(b.temporada)}</small>`}</span><p class="marcan" data-marcan="b"></p></div>
         <progress max="${guion.duracion}" aria-label="Avance del partido"></progress>
       </div>
       <div class="mandos">
@@ -155,9 +155,22 @@ export function directo(raiz, contexto) {
     return cuenta;
   };
   let golesVistos = -1;
+  // Quién ha marcado y cuándo, debajo de cada equipo en el marcador.
+  function pintarMarcadores() {
+    for (const [lado, e] of [['a', a], ['b', b]]) {
+      const suyos = goles.slice(0, golesVistos).filter((g) => g.lado === lado);
+      const ids = [...new Set(suyos.map((g) => g.id))];
+      $(`[data-marcan=${lado}]`).innerHTML = ids.map((id) => {
+        const j = e.titulares.find((y) => y.id === id);
+        return `<span>${esc(j ? nombreEnCampo(j) : '')} <b>${suyos.filter((g) => g.id === id).map((g) => `${g.minuto}'`).join(', ')}</b></span>`;
+      }).join('');
+    }
+    $('.tablero').classList.toggle('con-goles', golesVistos > 0);
+  }
   function pintarOnces(cuantos) {
     if (cuantos === golesVistos) return; // solo cambia cuando hay un gol
     golesVistos = cuantos;
+    pintarMarcadores();
     for (const [lado, e] of [['a', a], ['b', b]]) $(`[data-campo=${lado}]`).innerHTML = campo(e, `Once de ${esc(e.nombre)}`, marcados(lado));
   }
   const hoja = $('dialog');
