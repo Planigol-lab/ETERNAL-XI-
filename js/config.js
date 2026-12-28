@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.14.0' },
+  app: { nombre: 'Eternal XI', version: '0.15.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },

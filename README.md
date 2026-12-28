@@ -13,6 +13,7 @@ Web app para enfrentar clubes de fútbol desde la temporada 1999-2000 y seleccio
 - **Equipos actuales:** a petición del usuario se quitaron las selecciones anteriores a 1995 y se añadieron 10 equipos de la temporada 2026-27. Hay 58 equipos: 42 clubes y 16 selecciones, de Alemania 1996 a España 2026, con todas las campeonas del Mundial y de la Eurocopa de esos años.
 - **16 selecciones más:** finalistas, semifinalistas y sorpresas de 1998 a 2022, de Brasil 1998 a Marruecos 2022. Hay 32 selecciones, así que se puede jugar un Mundial de 32.
 - **16 clubes más:** del Deportivo 1999-00 al Real Madrid 2021-22, diez de ellos clubes nuevos. En total, 90 equipos: 58 clubes y 32 selecciones.
+- **Fotos de los equipos nuevos:** en total ya hay 1224 jugadores con foto libre; el resto muestra sus iniciales.
 - **Partido en directo:** desde Cara a cara y desde los torneos. El motor decide el resultado como siempre y el directo lo cuenta en unos 5 minutos, con narración, goles, estadísticas y los onces de los dos equipos. Se puede pausar, acelerar, saltar al final y seguir más tarde.
 - **Portada nueva:** a pantalla completa, con jugadores modernos y clásicos que se turnan, y rótulo propio.
 
