@@ -24,7 +24,8 @@ export function coloresPartido(a, b) {
   return { a: propio, b: rival, porteros: { a: guardaA, b: guardaB } };
 }
 
-export function crearDibujo(lienzo, a, b) {
+// zoom: cuánto se acerca la cámara a la portería derecha en los penaltis (1 = nada).
+export function crearDibujo(lienzo, a, b, zoom = 1) {
   const equipos = { a, b };
   const colores = coloresPartido(a, b);
   const fuente = getComputedStyle(document.body).fontFamily;
@@ -32,8 +33,9 @@ export function crearDibujo(lienzo, a, b) {
   let ancho = 0;
   let escala = 1;
   let fondo = null;
-  const X = (x) => (x + MARGEN_X) * escala;
-  const Y = (y) => (y + MARGEN_Y) * escala;
+  let vista = { x: 0, y: 0 }; // esquina de lo que se ve, en metros desde el borde del dibujo
+  const X = (x) => (x + MARGEN_X - vista.x) * escala;
+  const Y = (y) => (y + MARGEN_Y - vista.y) * escala;
 
   function medir() {
     const w = lienzo.clientWidth;
@@ -42,12 +44,13 @@ export function crearDibujo(lienzo, a, b) {
     if (w === ancho && fondo) return true;
     ancho = w;
     escala = w / (LARGO + 2 * MARGEN_X);
+    vista = { x: 0, y: 0 };
     const alto = w / PROPORCION;
     fondo = document.createElement('canvas');
-    for (const c of [lienzo, fondo]) { c.width = Math.round(w * densidad); c.height = Math.round(alto * densidad); }
+    for (const [c, k] of [[lienzo, 1], [fondo, zoom]]) { c.width = Math.round(w * densidad * k); c.height = Math.round(alto * densidad * k); }
     g.setTransform(densidad, 0, 0, densidad, 0, 0);
     const f = fondo.getContext('2d');
-    f.scale(densidad, densidad);
+    f.scale(densidad * zoom, densidad * zoom);
     pintarCesped(f, w, alto);
     return true;
   }
@@ -76,6 +79,13 @@ export function crearDibujo(lienzo, a, b) {
       punto(x + 11 * s, ANCHO / 2);
       circulo(x + 11 * s, ANCHO / 2, 9.15, giro - arco, giro + arco);
     }
+    for (const x of [0, LARGO]) for (const y of [0, ANCHO]) {
+      const giro = Math.atan2(y ? -1 : 1, x ? -1 : 1) - Math.PI / 4;
+      circulo(x, y, 1.6, giro, giro + Math.PI / 2);
+      f.fillStyle = '#e4ff3a';
+      f.beginPath(); f.moveTo(X(x), Y(y) - escala * 3); f.lineTo(X(x) + escala * 1.9, Y(y) - escala * 2.2); f.lineTo(X(x), Y(y) - escala * 1.4); f.fill();
+      f.beginPath(); f.moveTo(X(x), Y(y)); f.lineTo(X(x), Y(y) - escala * 3); f.stroke();
+    }
     for (const x of [0, LARGO]) porteria(f, x, 'rgba(255,255,255,.28)', 'rgba(255,255,255,.95)');
   }
 
@@ -101,8 +111,17 @@ export function crearDibujo(lienzo, a, b) {
   function pintar(e, { calma = false } = {}) {
     if (!medir()) return;
     const alto = ancho / PROPORCION;
+    // Cámara: en los penaltis se acerca a la portería.
+    const [totalX, totalY] = [LARGO + 2 * MARGEN_X, ANCHO + 2 * MARGEN_Y];
+    const z = 1 + (zoom - 1) * e.camara;
+    escala = (ancho / totalX) * z;
+    vista = { x: totalX - totalX / z, y: (totalY - totalY / z) / 2 };
     const radio = Math.max(7.2, escala * 1.75);
-    g.drawImage(fondo, 0, 0, ancho, alto);
+    const [fx, fy] = [fondo.width / totalX, fondo.height / totalY];
+    g.drawImage(fondo, vista.x * fx, vista.y * fy, fondo.width / z, fondo.height / z, 0, 0, ancho, alto);
+    const gestos = new Map(e.gestos.map((q) => [q.lado + q.i, q]));
+    const destaca = e.celebra ?? e.tanda?.tira ?? null;
+    const senalado = (lado, i) => [e.dueno, destaca].some((q) => q?.lado === lado && q.i === i);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     // La portería se enciende con el gol.
@@ -110,9 +129,16 @@ export function crearDibujo(lienzo, a, b) {
 
     for (const lado of ['a', 'b']) e[lado].forEach((q, i) => {
       const color = i ? colores[lado] : colores.porteros[lado];
-      const [x, y] = [X(q.x), Y(q.y)];
-      const conBalon = e.dueno?.lado === lado && e.dueno.i === i;
+      const [x, y] = [0, 0];
+      const conBalon = senalado(lado, i);
+      const gesto = gestos.get(lado + i);
+      const salto = gesto?.tipo === 'salta' && !calma ? Math.abs(Math.sin(gesto.t * 8 + i)) * radio * 0.7 : 0;
+      g.save();
+      g.translate(X(q.x), Y(q.y));
       g.beginPath(); g.ellipse(x, y + radio * 0.85, radio * 0.9, radio * 0.35, 0, 0, 7); g.fillStyle = 'rgba(0,0,0,.25)'; g.fill();
+      g.translate(0, -salto);
+      if (gesto?.tipo === 'vuela') g.scale(0.82, 1.4); // el portero se estira
+      if (gesto?.tipo === 'suelo') { g.rotate(-0.5); g.scale(1.25, 0.72); } // en el suelo
       g.beginPath(); g.arc(x, y, radio, 0, 7); g.fillStyle = color; g.fill();
       g.lineWidth = conBalon ? 2.4 : 1.3;
       g.strokeStyle = conBalon ? '#e4ff3a' : texto(color) === '#ffffff' ? 'rgba(255,255,255,.9)' : 'rgba(16,24,31,.85)';
@@ -120,14 +146,15 @@ export function crearDibujo(lienzo, a, b) {
       g.font = `800 ${radio * 1.2}px ${fuente}`;
       g.fillStyle = texto(color);
       g.fillText(String(equipos[lado].titulares[i].dorsal ?? ''), x, y + radio * 0.07);
+      g.restore();
     });
     // En el iPhone de pie solo cabe el nombre de quien lleva el balón; con más ancho, el de todos.
-    const todos = ancho >= 600;
+    const todos = ancho >= 600 && e.camara < 0.5;
     for (const lado of ['a', 'b']) e[lado].forEach((q, i) => {
-      const conBalon = e.dueno?.lado === lado && e.dueno.i === i;
+      const conBalon = senalado(lado, i);
       if (!todos && !conBalon) return;
       const nombre = nombreEnCampo(equipos[lado].titulares[i]);
-      const tamano = conBalon ? Math.max(12, escala * 2.1) : Math.max(9.5, escala * 1.5);
+      const tamano = conBalon ? Math.max(12, Math.min(18, escala * 2.1)) : Math.max(9.5, escala * 1.5);
       g.font = `700 ${tamano}px ${fuente}`;
       const medio = g.measureText(nombre).width / 2 + 3;
       const y = Y(q.y) + (Y(q.y) > alto - radio * 3.4 ? -1 : 1) * (radio + tamano * 0.75);
@@ -144,12 +171,76 @@ export function crearDibujo(lienzo, a, b) {
 
     if (e.gol) {
       const j = equipos[e.gol.lado].titulares.find((y) => y.id === e.gol.id);
-      const grande = Math.min(48, ancho * 0.085); // arriba, para no tapar la portería
+      const grande = Math.min(48, ancho * 0.085);
+      const y0 = e.cartelAbajo ? alto - grande * 1.9 : 0; // al lado contrario de la celebración
+      if (!calma) confeti(e, alto);
       g.fillStyle = 'rgba(8,20,14,.78)';
-      g.fillRect(0, 0, ancho, grande * 1.9);
-      rotulo('¡GOL!', ancho / 2, grande * 0.62, grande, '#e4ff3a');
-      rotulo(`${j?.nombre ?? ''} · ${e.gol.a}-${e.gol.b}`, ancho / 2, grande * 1.45, grande * 0.55, '#fff');
+      g.fillRect(0, y0, ancho, grande * 1.9);
+      rotulo('¡GOL!', ancho / 2, y0 + grande * 0.62, grande, '#e4ff3a');
+      rotulo(`${j?.nombre ?? ''} · ${e.gol.a}-${e.gol.b}`, ancho / 2, y0 + grande * 1.45, grande * 0.55, '#fff');
+    } else if (e.aviso) cartelito(e.aviso, alto);
+    if (e.tanda) pintarTanda(e.tanda, alto);
+  }
+  // Papelitos con los colores del equipo; dependen solo del tiempo desde el gol.
+  function confeti(e, alto) {
+    const tonos = [...equipos[e.gol.lado].colores, '#e4ff3a', '#ffffff'];
+    const t = e.desdeGol;
+    g.globalAlpha = Math.max(0, Math.min(1, 3 - t));
+    for (let n = 0; n < 60; n++) {
+      const [r1, r2, r3] = [(n * 0.618) % 1, (n * 0.377) % 1, (n * 0.171) % 1];
+      const y = ((t * (0.35 + r2 * 0.35) - r3 * 0.8) * alto);
+      if (y < 0) continue;
+      g.save();
+      g.translate(r1 * ancho + Math.sin(t * 3 + n) * 8, y);
+      g.rotate(t * 4 + n);
+      g.fillStyle = tonos[n % tonos.length];
+      g.fillRect(-3, -1.6, 6, 3.2);
+      g.restore();
     }
+    g.globalAlpha = 1;
+  }
+
+  function cartelito(aviso, alto) {
+    const tamano = Math.max(13, Math.min(20, ancho * 0.036));
+    g.font = `800 ${tamano}px ${fuente}`;
+    const dentro = g.measureText(aviso.texto).width;
+    const [w, h] = [dentro + tamano * 2.6, tamano * 1.9];
+    const [x, y] = [(ancho - w) / 2, aviso.abajo ? alto - h - 8 : 8];
+    g.fillStyle = 'rgba(8,20,14,.85)';
+    g.beginPath(); g.moveTo(x + h / 2, y); g.arcTo(x + w, y, x + w, y + h, h / 2); g.arcTo(x + w, y + h, x, y + h, h / 2); g.arcTo(x, y + h, x, y, h / 2); g.arcTo(x, y, x + w, y, h / 2); g.fill();
+    g.beginPath(); g.arc(x + tamano * 1.1, y + h / 2, tamano * 0.36, 0, 7); g.fillStyle = colores[aviso.lado]; g.fill();
+    g.lineWidth = 1.2; g.strokeStyle = '#fff'; g.stroke();
+    g.fillStyle = '#fff';
+    g.fillText(aviso.texto, x + tamano * 1.8 + dentro / 2, y + h / 2 + 1);
+  }
+
+  // Tanda: un punto por gol y un aspa por fallo, cada equipo a su lado.
+  function pintarTanda(tanda, alto) {
+    const paso = Math.max(15, Math.min(26, ancho * 0.043));
+    const h = paso * 1.7;
+    g.fillStyle = 'rgba(8,20,14,.85)';
+    g.fillRect(0, 0, ancho, h);
+    for (const lado of ['a', 'b']) {
+      const signo = lado === 'a' ? 1 : -1;
+      const x0 = lado === 'a' ? paso : ancho - paso;
+      g.beginPath(); g.arc(x0, h / 2, paso * 0.4, 0, 7); g.fillStyle = colores[lado]; g.fill();
+      g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke();
+      const lista = tanda[lado].slice(-8);
+      for (let n = 0; n < Math.max(5, lista.length); n++) {
+        const x = x0 + signo * paso * (n + 1.5);
+        const r = paso * 0.27;
+        g.lineWidth = 2;
+        if (lista[n] === false) {
+          g.strokeStyle = '#ff7b7b';
+          g.beginPath(); g.moveTo(x - r, h / 2 - r); g.lineTo(x + r, h / 2 + r); g.moveTo(x + r, h / 2 - r); g.lineTo(x - r, h / 2 + r); g.stroke();
+        } else {
+          g.beginPath(); g.arc(x, h / 2, r, 0, 7);
+          g.fillStyle = '#4fe08f'; g.strokeStyle = 'rgba(255,255,255,.45)';
+          if (lista[n]) g.fill(); else g.stroke();
+        }
+      }
+    }
+    if (tanda.texto) rotulo(tanda.texto, ancho / 2, alto - paso * 1.4, Math.min(40, ancho * 0.075), tanda.texto === '¡GOL!' ? '#e4ff3a' : '#fff');
   }
   return { pintar, colores };
 }

@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.16.0' },
+  app: { nombre: 'Eternal XI', version: '0.17.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -58,7 +58,7 @@ export const CONFIG = {
     posesionMaxima: 40,
     jugadas: { parada: 5, fuera: 6, poste: 0.5, bloqueo: 3.5, corner: 4, falta: 4, robo: 3, dominio: 3 },
     // Campo 2D: solo dibujo, en metros y segundos.
-    campo: { separacion: 5, velocidadPase: 34, turno: 3.4, suavizado: 3, festejo: 2.6 },
+    campo: { separacion: 5, separacionPenaltis: 3.6, velocidadPase: 34, turno: 3.4, suavizado: 3, festejo: 3.2, zoomPenaltis: 1.9 },
   },
 
   // Monedas ficticias: ni dinero real, ni pagos, ni premios.

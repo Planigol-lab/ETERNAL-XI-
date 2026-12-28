@@ -107,3 +107,43 @@ test('en el campo 2D nadie se sale ni da saltos, y siempre se ve igual', () => {
     }
   }
 });
+
+test('córners, faltas, celebraciones y penaltis del campo 2D', () => {
+  const visto = { corner: 0, falta: 0, celebra: 0, tanda: 0 };
+  const lejos = (q, x, y) => Math.hypot(q.x - x, q.y - y);
+  for (let i = 0; i < 60; i++) {
+    const x = jugar(i);
+    const campo = crear(x);
+    const jugadas = x.guion.eventos.filter((e) => e.tipo !== 'aviso');
+    jugadas.forEach((e, n) => {
+      const hueco = (jugadas[n + 1]?.s ?? Infinity) - e.s;
+      const pasos = Array.from({ length: 45 }, (_, k) => campo.escena(e.s + k / 10));
+      if (e.tipo === 'corner' && hueco > 7.7) {
+        visto.corner++;
+        const meta = e.lado === 'a' ? LARGO : 0;
+        assert.ok(pasos.some((p) => Math.min(lejos(p.balon, meta, 0), lejos(p.balon, meta, ANCHO)) < 1), 'se saca desde la esquina');
+        assert.ok(pasos.some((p) => p.aviso?.texto === 'Córner' && p.aviso.lado === e.lado));
+        assert.ok(pasos.every((p) => (e.lado === 'a' ? p.balon.x <= LARGO + 2 : p.balon.x >= -2) && !p.gol), 'no es gol');
+      }
+      if (e.tipo === 'falta' && hueco > 5.7) {
+        visto.falta++;
+        assert.ok(pasos.some((p) => p.gestos.some((g) => g.tipo === 'suelo' && g.lado === e.lado && x[e.lado].titulares[g.i].id === e.quien.j)));
+      }
+      if (e.tipo === 'gol' && hueco > 9.5) {
+        visto.celebra++;
+        const p = campo.escena(e.s + 2.6);
+        assert.equal(x[e.lado].titulares[p.celebra.i].id, e.id);
+        const suyo = p[e.lado][p.celebra.i];
+        assert.ok(p[e.lado].filter((q) => lejos(q, suyo.x, suyo.y) < 9).length >= 5, 'le rodean los suyos');
+      }
+      if (e.penaltis) {
+        visto.tanda++;
+        const { tanda, camara } = campo.escena(e.s + 0.01);
+        assert.equal(camara, 1);
+        assert.deepEqual({ a: tanda.a.filter(Boolean).length, b: tanda.b.filter(Boolean).length }, e.penaltis);
+        assert.equal(tanda.texto === '¡GOL!', e.tipo === 'penaltiGol');
+      }
+    });
+  }
+  for (const [k, n] of Object.entries(visto)) assert.ok(n > 5, `${k}: ${n}`);
+});

@@ -134,7 +134,7 @@ export function directo(raiz, contexto) {
   // --- Campo ---
   const lienzo = $('canvas');
   const recreo = crearCampo(guion, a, b, { semilla: x.semilla, parametros: P.campo });
-  const dibujo = crearDibujo(lienzo, a, b);
+  const dibujo = crearDibujo(lienzo, a, b, partido.penaltis ? P.campo.zoomPenaltis : 1);
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
   raiz.querySelectorAll('[data-color]').forEach((y) => { y.style.background = dibujo.colores[y.dataset.color]; });
   // Entre un paso del reloj y el siguiente, el campo sigue moviéndose.
