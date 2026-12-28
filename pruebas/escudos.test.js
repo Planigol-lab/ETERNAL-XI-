@@ -10,7 +10,7 @@ const carpeta = new URL('../imagenes/escudos/', import.meta.url);
 test('cada escudo existe, es libre o dibujo propio y tiene crédito', () => {
   for (const e of escudos) {
     assert.ok(existsSync(new URL(e.archivo, carpeta)), e.archivo);
-    assert.ok(['Public domain', 'CC BY-SA 4.0', 'CC0', 'Dibujo propio'].includes(e.licencia), e.archivo);
+    assert.ok(['Public domain', 'CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC0', 'Dibujo propio'].includes(e.licencia), e.archivo);
     assert.ok(e.autor);
     // Un dibujo propio avisa de que no es el escudo oficial; lo demás enlaza a su original.
     if (e.licencia === 'Dibujo propio') assert.match(e.nota, /no es el escudo oficial/);
@@ -36,7 +36,7 @@ test('el escudo puesto a un club vale para todas sus temporadas, salvo que un eq
   const mapa = new Map([[claveClub('FC Barcelona'), 'club'], ['barcelona-2010-11', 'equipo']]);
   const lista = montarEquipos({ crudos: leerTodos(), fotos: {}, escudos }, {}, mapa);
   const barcelonas = lista.filter((e) => e.club === 'FC Barcelona');
-  assert.equal(barcelonas.length, 5);
+  assert.equal(barcelonas.length, 6);
   for (const e of barcelonas) assert.equal(e.imagen, e.id === 'barcelona-2010-11' ? 'equipo' : 'club');
   assert.ok(lista.filter((e) => e.club !== 'FC Barcelona').every((e) => e.imagen === null));
 });

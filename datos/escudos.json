@@ -474,5 +474,114 @@
   "licenciaUrl": "",
   "origen": "",
   "nota": "Dibujo propio, no es el escudo oficial"
+ },
+ {
+  "club": "Athletic Club",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "athletic-1922.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Athletic_Club_crest_1922.png",
+  "nota": "Escudo histórico de 1922"
+ },
+ {
+  "club": "Boca Juniors",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "boca-1960.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Boca_jrs_logo_1960.png",
+  "nota": "Escudo de los años 60"
+ },
+ {
+  "club": "Deportivo de La Coruña",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "deportivo-ciudad.png",
+  "autor": "HansenBCN",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Escudo_de_A_Coru%C3%B1a.svg",
+  "nota": "Escudo de la ciudad de A Coruña, no es el escudo oficial del club"
+ },
+ {
+  "club": "Galatasaray",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "galatasaray-1905.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Old_logo_of_Galatasaray_SK.svg",
+  "nota": "Primer escudo del club, de hacia 1905"
+ },
+ {
+  "club": "Lazio",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "lazio-1900.png",
+  "autor": "Mrmw",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Logo_Societ%C3%A0_Podistica_Lazio_1900.svg",
+  "nota": "Escudo histórico de 1900"
+ },
+ {
+  "club": "Sevilla",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "sevilla-1908.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:Escudo_sevilla_fc_1908.png",
+  "nota": "Escudo histórico de 1908"
+ },
+ {
+  "club": "Villarreal",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "villarreal-ciudad.png",
+  "autor": "Macondo",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Escut_de_Vila-real.svg",
+  "nota": "Escudo de la ciudad de Vila-real, no es el escudo oficial del club"
+ },
+ {
+  "club": "Werder Bremen",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "werder.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "origen": "https://commons.wikimedia.org/wiki/File:SV-Werder-Bremen-Logo.svg"
+ },
+ {
+  "club": "Leeds United",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "leeds-rosa.png",
+  "autor": "Booyabazooka",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Yorkshire_rose.svg",
+  "nota": "Rosa blanca de Yorkshire, la región de Leeds, sobre fondo azul propio. No es el escudo oficial del club"
+ },
+ {
+  "club": "Mónaco",
+  "desde": "1899-00",
+  "hasta": "2099-00",
+  "archivo": "monaco-corona.png",
+  "autor": "Glasshouse",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "origen": "https://commons.wikimedia.org/wiki/File:Princely_Crown_of_Monaco.svg",
+  "nota": "Corona del Principado sobre fondo propio, no es el escudo oficial del club"
  }
 ]
