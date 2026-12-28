@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.17.0' },
+  app: { nombre: 'Eternal XI', version: '0.18.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -46,10 +46,10 @@ export const CONFIG = {
 
   caraACara: { simulaciones: [100, 1000, 10000], simulacionesPorDefecto: 1000, historialMaximo: 20, maximosGoleadores: 6 },
 
-  // Partido en directo: 90 minutos y el descanso duran unos 5 minutos. La narración no influye en el resultado.
+  // Partido en directo: 90 minutos y el descanso duran 3 minutos en total (lo pidió el usuario). La narración no influye en el resultado.
   directo: {
-    segundosPorMinuto: 3.2,
-    descanso: 8,          // segundos
+    segundosPorMinuto: 1.94,
+    descanso: 5,          // segundos
     penalti: 3.5,         // segundos entre lanzamientos
     velocidades: [1, 2],
     ritmo: 0.36,          // probabilidad de que se cuente algo en un minuto sin goles
@@ -58,7 +58,8 @@ export const CONFIG = {
     posesionMaxima: 40,
     jugadas: { parada: 5, fuera: 6, poste: 0.5, bloqueo: 3.5, corner: 4, falta: 4, robo: 3, dominio: 3 },
     // Campo 2D: solo dibujo, en metros y segundos.
-    campo: { separacion: 5, separacionPenaltis: 3.6, velocidadPase: 34, turno: 3.4, suavizado: 3, festejo: 3.2, zoomPenaltis: 1.9 },
+    campo: { separacion: 5, separacionPenaltis: 3.6, velocidadPase: 34, turno: 3.4, suavizado: 3, festejo: 2.6, zoomPenaltis: 1.9, prisa: 0.75 }, // prisa: cuánto se acortan córners, faltas y celebraciones
+    vibracion: { gol: [220, 90, 220, 90, 420], penalti: [160] }, // milisegundos; solo Android
   },
 
   // Monedas ficticias: ni dinero real, ni pagos, ni premios.

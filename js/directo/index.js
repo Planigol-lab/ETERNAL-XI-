@@ -104,7 +104,7 @@ export function crearGuion(partido, goles, a, b, { semilla, parametros: p, pesos
       suyos.forEach((g, i) => {
         const j = equipos[g.lado].titulares.find((x) => x.id === g.id);
         const c = uno(sin(gente[g.lado].campo, j));
-        const parte = 0.5 + (0.45 * i) / suyos.length;
+        const parte = suyos.length > 1 ? 0.5 + (0.48 * i) / suyos.length : 0.75;
         if (!i && azar() < p.probAviso) anotar(momento(0.02), minuto, 'aviso', frase('aviso', g.lado, null, c), { lado: g.lado, quien });
         marcador[g.lado]++;
         anotar(momento(parte), minuto, 'gol', `${frase('gol', g.lado, j, c)} ${contexto(g.lado)}`, { lado: g.lado, id: g.id, a: marcador.a, b: marcador.b, quien });
@@ -117,7 +117,7 @@ export function crearGuion(partido, goles, a, b, { semilla, parametros: p, pesos
       const j = remata ? conPeso(campo, (x) => pesos[x.posicion] ?? 0) : uno(tipo === 'robo' ? defensas : campo);
       const c = uno(sin(campo, j));
       if (remata && azar() < p.probAviso) anotar(momento(0.02), minuto, 'aviso', frase('aviso', lado, null, c), { lado, quien });
-      anotar(momento(0.5), minuto, tipo, frase(tipo, lado, j, c), { lado, quien });
+      anotar(momento(0.75), minuto, tipo, frase(tipo, lado, j, c), { lado, quien });
     }
     return fin;
   }

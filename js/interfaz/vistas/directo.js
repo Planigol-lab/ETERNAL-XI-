@@ -4,6 +4,7 @@ import { calcular, golesPartido, semillaPartido } from '../../torneos/index.js';
 import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
 import { PROPORCION, crearDibujo } from '../campo2d.js';
+import { activarSonido, sonarGrada, temblar, vibrar } from '../efectos.js';
 import { avatar, campo, escudo, listaGoles } from '../componentes.js';
 import { esc, nota3 } from '../util.js';
 import { equipoTorneo } from './torneos.js';
@@ -87,6 +88,7 @@ export function directo(raiz, contexto) {
         <button class="boton principal" data-pausa></button>
         <button class="boton" data-velocidad></button>
         <button class="boton" data-final>Ir al final</button>
+        <button class="boton" data-sonido></button>
       </div>
       <div id="fin"></div>
       <div class="segmentos pestanas" role="group" aria-label="Partes del directo"><button data-ver="campo">Campo</button><button data-ver="narracion">Narración</button><button data-ver="datos">Estadísticas</button><button data-ver="onces">Onces</button></div>
@@ -184,6 +186,10 @@ export function directo(raiz, contexto) {
     $('[data-pausa]').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="${ICONOS[enMarcha ? 'pausa' : 'seguir']}"/></svg>${texto}`;
     $('[data-velocidad]').textContent = `×${velocidad}`;
     $('[data-velocidad]').setAttribute('aria-label', `Velocidad ×${velocidad}. Cambiar`);
+    const suena = Boolean(almacen.datos.ajustes.sonido);
+    $('[data-sonido]').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="${suena ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4' : 'M16 9.5l5 5M21 9.5l-5 5'}"/></svg>`;
+    $('[data-sonido]').setAttribute('aria-pressed', suena);
+    $('[data-sonido]').setAttribute('aria-label', 'Sonido de gol');
     $('.mandos').hidden = acabado;
   }
 
@@ -197,6 +203,15 @@ export function directo(raiz, contexto) {
       t.classList.remove('celebra');
       void t.offsetWidth;
       t.classList.add('celebra');
+    }
+    if (celebrar && vistos) {
+      const tipo = ['gol', 'penaltiGol'].find((t) => nuevos.some((y) => y.tipo === t));
+      if (tipo) {
+        const fuerza = tipo === 'gol' ? 1 : 0.5;
+        sonarGrada(fuerza);
+        vibrar(tipo === 'gol' ? P.vibracion.gol : P.vibracion.penalti);
+        if (!calma.matches) temblar(lienzo, fuerza);
+      }
     }
     for (const lado of ['a', 'b']) $(`[data-goles=${lado}]`).textContent = e.datos[lado].goles;
     $('[data-minuto]').textContent = e.terminado ? 'Final' : e.tramo === 'Penaltis' ? (e.penaltis ? `${e.penaltis.a}-${e.penaltis.b}` : '0-0') : `${e.minuto}'`;
@@ -268,6 +283,13 @@ export function directo(raiz, contexto) {
     guardar();
     pintarMandos();
   });
+  $('[data-sonido]').addEventListener('click', () => {
+    const sonido = !almacen.datos.ajustes.sonido;
+    almacen.guardar({ ajustes: { ...almacen.datos.ajustes, sonido } });
+    activarSonido(sonido);
+    if (sonido) setTimeout(() => sonarGrada(0.5), 150); // una muestra, para saber que suena
+    pintarMandos();
+  });
   $('[data-final]').addEventListener('click', () => {
     reloj = guion.duracion;
     pintar(false);
@@ -279,6 +301,7 @@ export function directo(raiz, contexto) {
   };
   raiz.querySelectorAll('[data-ver]').forEach((y) => y.addEventListener('click', () => ver(y.dataset.ver)));
   ver('campo');
+  activarSonido(Boolean(almacen.datos.ajustes.sonido));
   pintarMandos();
   pintar();
   const medidor = new ResizeObserver(() => { if (lienzo.clientWidth) pintarCampo(); }); // girar el iPhone o volver a la pestaña

@@ -38,10 +38,10 @@ test('el directo cuenta exactamente el resultado del motor, con sus goleadores y
   assert.ok(conPenaltis > 20);
 });
 
-test('dura unos cinco minutos y no adelanta nada', () => {
+test('dura tres minutos y no adelanta nada', () => {
   for (let i = 1; i < 60; i += 2) {
     const { guion } = jugar(i);
-    assert.ok(guion.duracion > 285 && guion.duracion < 315, String(guion.duracion));
+    assert.ok(guion.duracion > 178 && guion.duracion < 182, String(guion.duracion));
     let antes = 0;
     for (let s = 0; s <= guion.duracion; s += 7) {
       const e = estadoEn(guion, s);
@@ -118,20 +118,20 @@ test('córners, faltas, celebraciones y penaltis del campo 2D', () => {
     jugadas.forEach((e, n) => {
       const hueco = (jugadas[n + 1]?.s ?? Infinity) - e.s;
       const pasos = Array.from({ length: 45 }, (_, k) => campo.escena(e.s + k / 10));
-      if (e.tipo === 'corner' && hueco > 7.7) {
+      if (e.tipo === 'corner' && hueco > 6) {
         visto.corner++;
         const meta = e.lado === 'a' ? LARGO : 0;
         assert.ok(pasos.some((p) => Math.min(lejos(p.balon, meta, 0), lejos(p.balon, meta, ANCHO)) < 1), 'se saca desde la esquina');
         assert.ok(pasos.some((p) => p.aviso?.texto === 'Córner' && p.aviso.lado === e.lado));
         assert.ok(pasos.every((p) => (e.lado === 'a' ? p.balon.x <= LARGO + 2 : p.balon.x >= -2) && !p.gol), 'no es gol');
       }
-      if (e.tipo === 'falta' && hueco > 5.7) {
+      if (e.tipo === 'falta' && hueco > 4.5) {
         visto.falta++;
         assert.ok(pasos.some((p) => p.gestos.some((g) => g.tipo === 'suelo' && g.lado === e.lado && x[e.lado].titulares[g.i].id === e.quien.j)));
       }
-      if (e.tipo === 'gol' && hueco > 9.5) {
+      if (e.tipo === 'gol' && hueco > 7.1) {
         visto.celebra++;
-        const p = campo.escena(e.s + 2.6);
+        const p = campo.escena(e.s + 2);
         assert.equal(x[e.lado].titulares[p.celebra.i].id, e.id);
         const suyo = p[e.lado][p.celebra.i];
         assert.ok(p[e.lado].filter((q) => lejos(q, suyo.x, suyo.y) < 9).length >= 5, 'le rodean los suyos');

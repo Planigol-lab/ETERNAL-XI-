@@ -45,7 +45,7 @@ test('los datos de la versión 1 se conservan al actualizar la app', () => {
   m.setItem('eternal-xi', JSON.stringify(v1));
   const a = crearAlmacen(m);
   assert.equal(a.aviso, null);
-  assert.deepEqual(a.datos, { ...v1, version: 5, directo: null, misEquipos: {}, torneos: [], apuestas: { saldoInicial: 1000, margen: 0.05, lista: [] } });
+  assert.deepEqual(a.datos, { ...v1, version: 6, ajustes: { ...v1.ajustes, sonido: false }, directo: null, misEquipos: {}, torneos: [], apuestas: { saldoInicial: 1000, margen: 0.05, lista: [] } });
   assert.deepEqual(a.leerCopia(JSON.stringify({ app: 'eternal-xi', datos: v1 })).datos.historial, [partido]);
 });
 
@@ -53,4 +53,14 @@ test('si falla el guardado, los datos en memoria no cambian', () => {
   const a = crearAlmacen({ getItem: () => null, setItem: () => { throw new Error('lleno'); } });
   a.guardar({ misEquipos: { x: {} } });
   assert.deepEqual(a.datos.misEquipos, {});
+});
+
+test('un directo a medias de la versión de 5 minutos sigue por el mismo sitio en la de 3', () => {
+  const v5 = { version: 5, ajustes: { tema: 'claro', motor: {} }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: { saldoInicial: 1000, margen: 0.05, lista: [] }, directo: { torneo: 't', partido: 'p', reloj: 148, velocidad: 1 } };
+  const m = memoria();
+  m.setItem('eternal-xi', JSON.stringify(v5));
+  const a = crearAlmacen(m);
+  assert.ok(Math.abs(a.datos.directo.reloj - 90) < 1);
+  assert.equal(a.datos.directo.partido, 'p');
+  assert.equal(a.datos.ajustes.tema, 'claro');
 });

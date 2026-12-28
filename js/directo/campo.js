@@ -36,7 +36,9 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
   const ordenes = { a: puestos.a.map(() => []), b: puestos.b.map(() => []) }; // carreras concretas de un jugador
   const saques = [];   // ratos en los que todos vuelven a su campo
   const bola = [];     // tramos del balón, uno detrás de otro
-  const goles = guion.eventos.filter((e) => e.tipo === 'gol');
+  // El cartel de gol se quita si llega antes la jugada siguiente.
+  const deJuego = guion.eventos.filter((e) => e.lado && e.tipo !== 'aviso');
+  const goles = deJuego.map((e, n) => ({ ...e, hasta: Math.min(e.s + p.festejo, deJuego[n + 1]?.s ?? Infinity) })).filter((e) => e.tipo === 'gol');
   const gestos = [];   // { s0, s1, lado, i, tipo }
   const avisos = [];   // { s0, s1, texto, lado, abajo }
   const apartarse = []; // faltas: los rivales, a distancia del balón
@@ -189,6 +191,8 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
   const portero = (lado) => ({ lado, i: 0 });
   const ANTES = { robo: 0.7, dominio: 1, falta: 1.2 };
   const DESPUES = { gol: 6.2, parada: 0.9, fuera: 1.3, poste: 0.6, bloqueo: 0.6, corner: 4.6, falta: 2.6, robo: 0.3, dominio: 0.2, saque: 0.6 };
+  const LARGAS = ['gol', 'corner', 'falta'];
+  const trasJugada = (tipo, hueco) => Math.min(DESPUES[tipo] * (LARGAS.includes(tipo) ? p.prisa : 1), Math.max(hueco * 0.55, hueco - 2.4));
   const jugadas = [];
   guion.tramos.filter((t) => t.hasta > t.desde).forEach((t, n) => {
     const saca = n % 2 ? 'b' : 'a';
@@ -209,7 +213,7 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
     const antes = jugadas[n - 1];
     if (k.tipo === 'saque') return;
     const hueco = k.T - antes.T;
-    antes.despues = Math.min(DESPUES[antes.tipo], Math.max(hueco * 0.55, hueco - 3));
+    antes.despues = trasJugada(antes.tipo, hueco);
     k.antes = k.tipo === 'fin' ? 0 : Math.min(ANTES[k.tipo] ?? (k.inicia ? 3 : 2.4), hueco - antes.despues);
     const [desde, hasta] = [antes.T + antes.despues, k.T - k.antes];
     k.empieza = k.tipo === 'robo' ? otro[k.lado] : k.lado;
@@ -228,7 +232,7 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
     apuntar(k.T - k.antes * 0.4, k.lado, k.x, k.y);
     apuntar(k.T + 0.05, k.lado, k.x, k.y);
     if (['corner', 'falta'].includes(k.tipo)) {
-      k.despues = Math.min(DESPUES[k.tipo], Math.max((jugadas[n + 1].T - k.T) * 0.55, jugadas[n + 1].T - k.T - 3));
+      k.despues = trasJugada(k.tipo, jugadas[n + 1].T - k.T);
       apuntar(k.T + k.despues * 0.8, k.lado, k.x, k.y);
     }
   });
@@ -483,7 +487,7 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
       const parte = k.s1 > k.s0 ? limitar((t - k.s0) / (k.s1 - k.s0), 0, 1) : 1;
       balon = { x: mezclar(k.p.x, k.q.x, parte), y: mezclar(k.p.y, k.q.y, parte), alto: 4 * parte * (1 - parte) * (k.alto ?? 0) };
     }
-    const gol = goles.findLast((e) => e.s <= t && t < e.s + p.festejo) ?? null;
+    const gol = goles.findLast((e) => e.s <= t && t < e.hasta) ?? null;
     const festejo = gol && festejos.get(gol.s);
     return {
       ...gente,
