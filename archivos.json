@@ -1,5 +1,5 @@
 {
- "version": "d07f3a3b6555",
+ "version": "7d5fc51122b6",
  "base": {
   "css/estilos.css": "0b870ca35a17c3fb46cc25d36deb399bf2a1663faaeaaa181aa35d531d5f32c2",
   "datos/escudos.json": "dfacdfa8f2d48a203db187bfcf9350b9a74a1e812b588ba354839521cf53af19",
@@ -29,12 +29,12 @@
   "js/apuestas/mercados/resultado.js": "fb40dbe92b3c20a880dd8a06a34186652b99ad061e8aacafeb32b9f5ad4b11c9",
   "js/apuestas/mercados/tercero.js": "99b1a0f41822df88def2bd9a0d60effa95742599f126b3877c54b48762279fe3",
   "js/apuestas/trabajador.js": "de29f336ac384255732be22a9c5081e81d9bf66bda5e7b442d684cb0dd320a8e",
-  "js/config.js": "a8bc9a49496469743cfc1af875c27f2348b367853fd2b9cc7798489a5bac5650",
+  "js/config.js": "f03a41253441486bcc891626643b7f4b162dfbef7871190b12fe066bedde8e09",
   "js/datos/equipos.js": "f1fe9b19a1a72395a910526b2bebe965a4ba3c337672cbd6d6b128bfd5fe1e6d",
   "js/datos/formaciones.js": "564bf2776b8a2da0a9fb5423b17fdd073e678f3b6d77019f49c546a6bae98d26",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
   "js/datos/notas.js": "9c63339c40f719431ca443339ddfe163a9a6a8e7228b4aa8c7efdcac78a29206",
-  "js/datos/portada.js": "a583297923cf2ff2e8f6c0621fb7d4ad8fb6533c4ab84ab3f866444b1cec6209",
+  "js/datos/portada.js": "03715b501b78da7f01bbbecc00baca03086404833cd2094da5c7d204bd5e8a7f",
   "js/datos/validador.js": "dcbd4e301d59e8e094cb72a9d292e1c20e2d0068d24be6c4869496146014dd3c",
   "js/directo/frases.js": "f0238c57995c6f3274324c7f8829cf11d47a0990d3c5d2dee5926f4a34b3fb26",
   "js/directo/index.js": "c24c9866d4f63b5f4b4222040140e6943ed713d96b786c841ebb507774c8bc7c",
@@ -2579,11 +2579,13 @@
   "imagenes/portada/bergkamp.webp": "7b2fc00e05f464c64ac65b608c6b58f26b45004dffa4b630ceb068ab0c128325",
   "imagenes/portada/cannavaro.webp": "ff0f5316fbb43a50e889c08434530a2866609bdbe722d4f11140d2d792ff59ed",
   "imagenes/portada/cristiano.webp": "e5d02d9b2df8d172f60af15e0f0daee8c932c434bf1554f48292f4cfe4130845",
+  "imagenes/portada/gerrard.webp": "92382c279f7465f7c611728d95d01a203afd04352309c1196f5abd4150ed5736",
   "imagenes/portada/haaland.webp": "8049de0fa3b7d679181756d52b368823603050b63778dbca02d8661030ec6899",
   "imagenes/portada/humo.webp": "9ac7917908741811b44fe143ec04615c92bd8eef014ad4df5b1ac2e5cdbe20c5",
   "imagenes/portada/lamine-yamal.webp": "85b5ed70eda88512d00434a8396e9728b8e14650112abb6da5cc2be57da7e6dc",
   "imagenes/portada/mbappe.webp": "b006a4654b8ad608249f9e3376905cecad0a751a0a2e58b2857fb4cec954dce1",
   "imagenes/portada/messi.webp": "f4a91f0e87fbb6852ef30b20ce734b76a23daf8ba2e342878e6ff0d9b3f90033",
+  "imagenes/portada/raul.webp": "ac3b987a069576a2482108c13e669ac14cb6aa42de0562f07e484c0de0fa270f",
   "imagenes/portada/ronaldo.webp": "27e2e16cad6267bbbc0672697881bec71a297a0b563f5a0022efec11068efb2f",
   "imagenes/portada/zidane.webp": "097e49f38b9ea2897c0d2344a34a8ea2dee0e29dad172baf611ada4037a9598f"
  }
