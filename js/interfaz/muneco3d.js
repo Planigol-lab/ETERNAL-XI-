@@ -1,81 +1,84 @@
 // Los muñecos del visor 3D: 23 figuras sencillas (22 jugadores y el árbitro) que corren, saltan y se tumban.
 // Cada pieza del cuerpo se dibuja de una vez para todos, así que mover a los 23 cuesta muy poco.
-// Nadie se parece a nadie a propósito: misma cara, piel y pelo para todos; solo cambian los colores y el dorsal.
-import { BufferAttribute, BufferGeometry, CapsuleGeometry, Color, CylinderGeometry, CanvasTexture, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace, SphereGeometry, Vector3 } from '../terceros/three.js';
+// A propósito, misma cara, piel y pelo para todos: no representan a personas reales. Solo cambian los colores, el nombre y el dorsal.
+import { BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, Vector3 } from '../terceros/three.js';
+import { PIEZAS, enTorso, telas } from './cuerpo3d.js';
 import { postura } from './posturas3d.js';
 
 const PIEL = '#c98f68';
 const PELO = '#2b211c';
 const N = 23;
+const COLUMNAS = 6; // el dorsal se curva con la espalda
 const limitar = (v, min, max) => Math.max(min, Math.min(max, v));
 const mezclar = (x, y, p) => x + (y - x) * p;
 const NADA = [0, 0, 0];
 const suave = (v) => { const q = limitar(v, 0, 1); return q * q * (3 - 2 * q); };
 
-// Piezas: geometría ya colocada para que su articulación quede en el origen. Medidas para una persona de 1,80 m.
-const abajo = (g, y) => g.translate(0, y, 0);
-const PIEZAS = {
-  pecho: [1, () => abajo(new CapsuleGeometry(0.2, 0.3, 4, 12), 0.33).scale(1.08, 1, 0.68)],
-  cadera: [1, () => new CapsuleGeometry(0.17, 0.08, 3, 12).scale(1.08, 1, 0.78)],
-  cabeza: [1, () => abajo(new SphereGeometry(0.155, 14, 12).scale(0.92, 1.12, 1), 0.86)],
-  pelo: [1, () => abajo(new SphereGeometry(0.168, 14, 8, 0, Math.PI * 2, 0, 1.32).scale(0.95, 1.1, 1.04).rotateX(-0.5), 0.885)],
-  cuello: [1, () => abajo(new CylinderGeometry(0.065, 0.075, 0.14, 8), 0.7)],
-  pernera: [2, () => abajo(new CylinderGeometry(0.105, 0.135, 0.3, 10), -0.13)],
-  muslo: [2, () => abajo(new CapsuleGeometry(0.082, 0.3, 3, 8), -0.23)],
-  media: [2, () => abajo(new CapsuleGeometry(0.066, 0.3, 3, 8), -0.2)],
-  bota: [2, () => new CapsuleGeometry(0.06, 0.15, 3, 8).rotateX(Math.PI / 2).translate(0, -0.41, 0.06)],
-  manga: [2, () => abajo(new CapsuleGeometry(0.068, 0.15, 3, 8), -0.1)],
-  brazo: [2, () => abajo(new CapsuleGeometry(0.046, 0.34, 3, 8), -0.14)],
-};
-
-// Todos los dorsales en una sola imagen de 8 x 3 casillas.
-function hojaDorsales(textos) {
+// Nombre y dorsal de cada uno, en una sola imagen de 8 x 3 casillas.
+function hojaDorsales(vestidos) {
   const c = document.createElement('canvas');
-  [c.width, c.height] = [1024, 384];
+  [c.width, c.height] = [2048, 768];
   const g = c.getContext('2d');
+  const fuente = getComputedStyle(document.body).fontFamily;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.font = `800 104px ${getComputedStyle(document.body).fontFamily}`;
-  textos.forEach(([t, color], i) => { g.fillStyle = color; g.fillText(t, (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 70, 120); });
+  vestidos.forEach((v, i) => {
+    const [x, y] = [(i % 8) * 256 + 128, Math.floor(i / 8) * 256];
+    g.fillStyle = v.tinta;
+    g.font = `800 40px ${fuente}`;
+    if (v.nombre) g.fillText(v.nombre, x, y + 32, 236);
+    g.font = `800 196px ${fuente}`;
+    g.fillText(v.dorsal, x, y + 160, 220);
+  });
   const r = new CanvasTexture(c);
   r.colorSpace = SRGBColorSpace;
-  r.anisotropy = 4;
+  r.anisotropy = 8;
   return r;
 }
 
-// vestidos: 23 x { camiseta, pantalon, medias, dorsal, tinta }
+// vestidos: 23 x { camiseta, detalle, pantalon, medias, dorsal, nombre, tinta, guantes, botas }
 export function crearMunecos(escenario, vestidos, escala) {
   const mallas = {};
-  for (const [nombre, [veces, forma]] of Object.entries(PIEZAS)) {
-    const m = new InstancedMesh(forma(), new MeshLambertMaterial(), N * veces);
+  const mapas = telas();
+  const RUDEZA = { piel: 0.62, cara: 0.62, pelo: 0.8, camiseta: 0.78, pantalon: 0.8, media: 0.9, lisa: 0.6 };
+  for (const [nombre, [veces, forma, tejido]] of Object.entries(PIEZAS)) {
+    const m = new InstancedMesh(forma(), new MeshStandardMaterial({ map: mapas[tejido], roughness: RUDEZA[tejido], side: tejido === 'pantalon' || tejido === 'camiseta' ? DoubleSide : 0 }), N * veces);
     m.frustumCulled = false;
+    m.castShadow = !['ribete', 'cuello', 'bajo', 'vuelta', 'puno', 'suela', 'mano', 'cabeza'].includes(nombre); // estas no cambian la silueta
     vestidos.forEach((v, i) => {
-      const color = new Color({ pecho: v.camiseta, manga: v.camiseta, cadera: v.pantalon, pernera: v.pantalon, media: v.medias, bota: '#15181b', pelo: PELO }[nombre] ?? PIEL);
+      const color = new Color({
+        pecho: v.camiseta, manga: v.camiseta, ribete: v.detalle, puno: v.detalle, cadera: v.pantalon, pernera: v.pantalon, bajo: v.detalle,
+        media: v.medias, vuelta: v.detalle, bota: v.botas, suela: '#e9edf0', pelo: PELO, mano: v.guantes,
+      }[nombre] ?? PIEL);
       for (let k = 0; k < veces; k++) m.setColorAt(i * veces + k, color);
     });
     escenario.add(m);
     mallas[nombre] = m;
   }
   // Sombras de los cuatro focos: una redonda bajo los pies y cuatro alargadas muy suaves.
-  const sombra = new InstancedMesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: manchon(), transparent: true, depthWrite: false, color: '#04120a' }), N * 5);
+  const sombra = new InstancedMesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: manchon(), transparent: true, depthWrite: false, color: '#04120a', opacity: 0.62 }), N * 5);
   sombra.frustumCulled = false;
   sombra.renderOrder = 1;
   escenario.add(sombra);
 
+  // Dorsales: un parche curvo en la espalda (nombre y número) y otro pequeño en el pecho (número), por persona.
+  const parche = [];
+  for (const [delante, abre, y0, y1, v0, v1] of [[false, 0.95, 0.2, 0.51, 0, 1], [true, 0.36, 0.3, 0.42, 0, 0.76]]) {
+    for (const [y, vv] of [[y1, v1], [(y0 + y1) / 2, (v0 + v1) / 2], [y0, v0]]) for (let k = 0; k <= COLUMNAS; k++) parche.push({ p: enTorso((1 - (2 * k) / COLUMNAS) * abre * -1, y, delante), u: k / COLUMNAS, v: vv });
+  }
+  const fila = COLUMNAS + 1;
   const dorsales = new BufferGeometry();
-  const puntos = new Float32Array(N * 2 * 4 * 3);
-  const uv = new Float32Array(N * 2 * 4 * 2);
+  const puntos = new Float32Array(N * parche.length * 3);
+  const uv = new Float32Array(N * parche.length * 2);
   const indices = [];
-  for (let q = 0; q < N * 2; q++) {
-    const casilla = q >> 1;
-    const [u, v] = [(casilla % 8) / 8, 1 - Math.floor(casilla / 8) / 3];
-    uv.set([u, v, u + 1 / 8, v, u, v - 1 / 3, u + 1 / 8, v - 1 / 3], q * 8);
-    indices.push(q * 4, q * 4 + 2, q * 4 + 1, q * 4 + 1, q * 4 + 2, q * 4 + 3);
+  for (let i = 0; i < N; i++) {
+    parche.forEach((q, k) => { uv[(i * parche.length + k) * 2] = ((i % 8) + q.u) / 8; uv[(i * parche.length + k) * 2 + 1] = 1 - (Math.floor(i / 8) + 1 - q.v) / 3; });
+    for (const f of [0, 1, 3, 4]) for (let k = 0; k < COLUMNAS; k++) { const n = i * parche.length + f * fila + k; indices.push(n, n + fila, n + 1, n + 1, n + fila, n + fila + 1); }
   }
   dorsales.setAttribute('position', new BufferAttribute(puntos, 3));
   dorsales.setAttribute('uv', new BufferAttribute(uv, 2));
   dorsales.setIndex(indices);
-  const numeros = new Mesh(dorsales, new MeshBasicMaterial({ map: hojaDorsales(vestidos.map((v) => [v.dorsal, v.tinta])), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  const numeros = new Mesh(dorsales, new MeshBasicMaterial({ map: hojaDorsales(vestidos), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
   numeros.frustumCulled = false;
   numeros.renderOrder = 2;
   escenario.add(numeros);
@@ -118,8 +121,8 @@ export function crearMunecos(escenario, vestidos, escala) {
       if (g) raiz.multiply(giro.makeRotationZ(g.giraZ * peso)).multiply(giro.makeRotationX(g.giraX * peso));
       poner('cadera', i, raiz);
       tronco.copy(raiz).multiply(giro.makeRotationX(mezclar(corre * 0.2, g?.troncoX ?? 0, peso)));
-      poner('pecho', i, tronco); poner('cuello', i, tronco);
-      n.copy(tronco).multiply(m.makeTranslation(0, 0.7, 0)).multiply(giro.makeRotationX((g?.cabezaX ?? 0) * peso)).multiply(m.makeTranslation(0, -0.7, 0));
+      for (const x of ['pecho', 'cuello', 'ribete']) poner(x, i, tronco);
+      n.copy(tronco).multiply(m.makeTranslation(0, 0.66, 0)).multiply(giro.makeRotationX((g?.cabezaX ?? 0) * peso)).multiply(m.makeTranslation(0, -0.66, 0));
       poner('cabeza', i, n); poner('pelo', i, n);
 
       for (const lado of [0, 1]) {
@@ -130,22 +133,16 @@ export function crearMunecos(escenario, vestidos, escala) {
         const [bx, bz, codo] = g?.brazos[lado] ?? NADA;
         // Pierna: muslo desde la cadera y media desde la rodilla.
         n.copy(raiz).multiply(m.makeTranslation(0.105 * s, -0.03, 0)).multiply(giro.makeRotationZ(pz * piernasDe * s)).multiply(giro.makeRotationX(mezclar(-fase * 0.78 * corre - 0.12 * corre, px, piernasDe)));
-        poner('pernera', k, n); poner('muslo', k, n);
+        for (const x of ['pernera', 'bajo', 'muslo']) poner(x, k, n);
         n.multiply(m.makeTranslation(0, -0.45, 0)).multiply(giro.makeRotationX(mezclar(corre * (0.35 + 0.85 * Math.max(0, Math.cos(e.zancada) * s)), rodilla, piernasDe)));
-        poner('media', k, n); poner('bota', k, n);
+        for (const x of ['media', 'vuelta', 'bota', 'suela']) poner(x, k, n);
         // Brazo: al correr, contrario a la pierna.
-        n.copy(tronco).multiply(m.makeTranslation(0.255 * s, 0.53, 0)).multiply(giro.makeRotationZ(s * mezclar(0.16, bz, peso))).multiply(giro.makeRotationX(mezclar(fase * 0.85 * corre, bx, peso)));
-        poner('manga', k, n);
+        n.copy(tronco).multiply(m.makeTranslation(0.225 * s, 0.485, 0)).multiply(giro.makeRotationZ(s * mezclar(0.16, bz, peso))).multiply(giro.makeRotationX(mezclar(fase * 0.85 * corre, bx, peso)));
+        for (const x of ['manga', 'puno', 'biceps']) poner(x, k, n);
         n.multiply(m.makeTranslation(0, -0.24, 0)).multiply(giro.makeRotationX(mezclar(-corre * 1.25 - 0.15, codo, peso)));
-        poner('brazo', k, n);
+        poner('brazo', k, n); poner('mano', k, n);
       }
-      // Dorsal en la espalda y, más pequeño, en el pecho.
-      for (const [c, ancho, y, z] of [[0, 0.17, 0.4, -0.15], [1, -0.085, 0.42, 0.15]]) {
-        const alto = Math.abs(ancho) * 0.95;
-        [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([sx, sy], p) => {
-          punto.set(sx * ancho, y + sy * alto, z).applyMatrix4(tronco).toArray(puntos, (i * 8 + c * 4 + p) * 3);
-        });
-      }
+      parche.forEach((r, k) => punto.set(r.p[0], r.p[1], r.p[2]).applyMatrix4(tronco).toArray(puntos, (i * parche.length + k) * 3));
       // Sombras
       const alza = 1 + Math.max(0, sube) * 0.6;
       const tumbado = g ? Math.max(Math.abs(g.giraZ), Math.abs(g.giraX)) * peso * 0.8 : 0;

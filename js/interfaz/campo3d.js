@@ -3,12 +3,14 @@
 // Enseña el resumen (js/directo/resumen.js): solo jugadas que acaban en remate, a velocidad real.
 //   crearVisor3d(lienzo, recreo, a, b, { colores, parametros, alPerder }) -> { pintar(segundo), enPantalla, cerrar }
 import { ANCHO, LARGO, crearCamara } from '../directo/index.js';
-import { CanvasTexture, Color, DirectionalLight, Fog, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
+import { CanvasTexture, Color, DirectionalLight, Fog, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
 import { distancia, texto } from './campo2d.js';
+import { nombreEnCampo } from './componentes.js';
 import { crearEstadio } from './estadio3d.js';
 import { crearMunecos, manchon } from './muneco3d.js';
 
 const [L2, A2] = [LARGO / 2, ANCHO / 2];
+const BOTAS = ['#15181b', '#f2f4f5', '#15181b', '#e8562f', '#1f8fe0', '#d8e639'];
 const PASO = 0.12; // segundos para medir la velocidad de cada uno
 
 function texturaBalon() {
@@ -31,10 +33,18 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
   const escenario = new Scene();
   escenario.background = cielo;
   escenario.fog = new Fog(cielo, 120, 260);
-  escenario.add(new HemisphereLight('#eaf6ff', '#4a7a55', 2.1));
-  const foco = new DirectionalLight('#ffffff', 1.9);
-  foco.position.set(-30, 60, 50);
-  escenario.add(foco);
+  // Luz de noche con focos: ambiente frío, un foco principal con sombras de verdad y dos a contraluz que recortan las figuras.
+  escenario.add(new HemisphereLight('#dcecff', '#4d7a52', 1.7));
+  const foco = new DirectionalLight('#fff8ea', 2.3);
+  foco.castShadow = true;
+  foco.shadow.mapSize.set(1536, 1536);
+  Object.assign(foco.shadow.camera, { left: -38, right: 38, top: 30, bottom: -30, near: 10, far: 140 });
+  foco.shadow.bias = -0.0008;
+  foco.shadow.normalBias = 0.03;
+  foco.shadow.intensity = 0.6;
+  escenario.add(foco, foco.target);
+  for (const [x, luz] of [[-60, 1.3], [60, 1.1]]) { const c = new DirectionalLight('#cfe4ff', luz); c.position.set(x, 34, -70); escenario.add(c); }
+  pintor.shadowMap.enabled = true;
   crearEstadio(escenario, { a, b });
 
   // El pantalón, con otro color del club si no se confunde con el césped.
@@ -43,18 +53,20 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
     const pantalon = [...e.colores, '#ffffff', '#15151a'].find((c) => distancia(c, camiseta) > 60 && distancia(c, '#2f8545') > 60) ?? '#ffffff';
     return e.titulares.map((j, i) => {
       const c = i ? camiseta : colores.porteros[lado];
-      return { camiseta: c, pantalon: i ? pantalon : '#15181b', medias: c, dorsal: String(j.dorsal ?? ''), tinta: texto(c) };
+      const detalle = [...e.colores, '#ffffff', '#15151a'].find((x) => distancia(x, c) > 60) ?? '#ffffff';
+      return { camiseta: c, detalle, pantalon: i ? pantalon : '#15181b', medias: c, dorsal: String(j.dorsal ?? ''), nombre: nombreEnCampo(j).toLocaleUpperCase('es'), tinta: texto(c), guantes: i ? undefined : '#eef2f4', botas: BOTAS[(i * 5 + (lado === 'a' ? 0 : 2)) % BOTAS.length] };
     });
   };
-  const munecos = crearMunecos(escenario, [...equipar(a, 'a'), ...equipar(b, 'b'), { camiseta: colores.arbitro, pantalon: '#15181b', medias: '#15181b', dorsal: '', tinta: '#fff' }], p.escala);
+  const munecos = crearMunecos(escenario, [...equipar(a, 'a'), ...equipar(b, 'b'), { camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' }], p.escala);
 
   const RADIO = 0.2 * p.escala;
-  const balon = new Mesh(new SphereGeometry(RADIO, 18, 14), new MeshLambertMaterial({ map: texturaBalon(), emissive: '#55595c' }));
+  const balon = new Mesh(new SphereGeometry(RADIO, 18, 14), new MeshStandardMaterial({ map: texturaBalon(), roughness: 0.45, emissive: '#2c2f31' }));
   const sombra = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: manchon(), color: '#04120a', transparent: true, depthWrite: false }));
   sombra.renderOrder = 1;
   // Aro bajo quien lleva el balón, como en el 2D.
   const aro = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: anillo(), transparent: true, depthWrite: false }));
   aro.renderOrder = 1;
+  balon.castShadow = true;
   escenario.add(balon, sombra, aro);
 
   const camara = new PerspectiveCamera(20, 1.5, 5, 400);
@@ -65,6 +77,20 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
   let plano = null;
   let tamano = '';
   let cuadro = null;
+  // Si el dispositivo no llega a unos 30 dibujos por segundo, se baja la calidad: primero la nitidez, luego las sombras.
+  const rebajas = [() => pintor.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), () => { foco.castShadow = false; }, () => pintor.setPixelRatio(1)];
+  let [anterior, lentos, total] = [0, 0, 0];
+  function vigilar() {
+    const ahora = performance.now();
+    const paso = ahora - anterior;
+    anterior = ahora;
+    if (paso > 400 || !rebajas.length) return; // pausa o cambio de pestaña
+    total++;
+    if (paso > 36) lentos++;
+    if (total < 60) return;
+    if (lentos > 36) { rebajas.shift()(); tamano = ''; }
+    [lentos, total] = [0, 0];
+  }
 
   function pintar(s) {
     const [w, h] = [lienzo.clientWidth, lienzo.clientHeight];
@@ -99,7 +125,10 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
     camara.fov = (2 * Math.atan(c.ancho / 2 / camara.aspect / lejos) * 180) / Math.PI;
     camara.updateProjectionMatrix();
     camara.lookAt(c.mira.x - L2, 1, c.mira.y - A2);
+    foco.target.position.set(c.mira.x - L2, 0, c.mira.y - A2 + 4);
+    foco.position.copy(foco.target.position).add(v.set(-26, 62, 34));
     pintor.render(escenario, camara);
+    vigilar();
     cuadro = { w, h };
     return e;
   }
