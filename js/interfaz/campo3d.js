@@ -1,23 +1,24 @@
 // Visor 3D del directo: estadio, futbolistas, balón y las cámaras de js/directo/camara.js.
 // Igual que el 2D, NO decide nada: dibuja lo que calcula js/directo/. Se carga solo si el usuario elige el 3D.
 // Enseña el resumen (js/directo/resumen.js): solo jugadas que acaban en remate, y cada gol repetido a cámara lenta.
-//   crearVisor3d(lienzo, recreo, a, b, { colores, parametros, alPerder }) -> { pintar(segundo), enPantalla, cerrar }
-import { ANCHO, LARGO, crearCamara } from '../directo/index.js';
-import { CanvasTexture, Color, Fog, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
+//   crearVisor3d(lienzo, recreo, a, b, { colores, parametros, semilla, alPerder }) -> { pintar(segundo), enPantalla, cerrar }
+import { ANCHO, LARGO, crearCamara, elegirAmbiente } from '../directo/index.js';
+import { CanvasTexture, Fog, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
+import { aspecto, dibujoCamiseta } from './aspecto3d.js';
 import { distancia, texto } from './campo2d.js';
 import { nombreEnCampo } from './componentes.js';
-import { crearEstadio, crearLuces } from './estadio3d.js';
+import { LUCES, crearCielo, crearEstadio, crearLuces, crearTiempo } from './estadio3d.js';
 import { crearMunecos, manchon } from './muneco3d.js';
 
 const [L2, A2] = [LARGO / 2, ANCHO / 2];
 const BOTAS = ['#15181b', '#f2f4f5', '#15181b', '#e8562f', '#1f8fe0', '#d8e639'];
 const PASO = 0.12; // segundos para medir la velocidad de cada uno
 
-function texturaBalon() {
+function texturaBalon(fondo) {
   const c = document.createElement('canvas');
   [c.width, c.height] = [128, 64];
   const g = c.getContext('2d');
-  g.fillStyle = '#ffffff';
+  g.fillStyle = fondo;
   g.fillRect(0, 0, 128, 64);
   g.fillStyle = '#1a2024';
   for (const [x, y] of [[0, 32], [43, 32], [85, 32], [128, 32], [21, 14], [64, 14], [107, 14], [21, 50], [64, 50], [107, 50]]) { g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); }
@@ -27,31 +28,46 @@ function texturaBalon() {
 }
 
 // Qué lleva puesto cada titular. El pantalón, con otro color del club si no se confunde con el césped.
-export function vestir(e, lado, colores) {
+// liso: sin dibujo en la camiseta.
+export function vestir(e, lado, colores, liso = false) {
   const camiseta = colores[lado];
   const pantalon = [...e.colores, '#ffffff', '#15151a'].find((c) => distancia(c, camiseta) > 60 && distancia(c, '#2f8545') > 60) ?? '#ffffff';
+  const estampado = (i, c) => {
+    const d = i && !liso ? dibujoCamiseta(e, c) : { dibujo: 'liso' };
+    return { ...d, ...(!['liso', 'mangas'].includes(d.dibujo) && { borde: texto(c) === '#ffffff' ? '#10181f' : '#ffffff' }) };
+  };
   return e.titulares.map((j, i) => {
     const c = i ? camiseta : colores.porteros[lado];
     const detalle = [...e.colores, '#ffffff', '#15151a'].find((x) => distancia(x, c) > 60) ?? '#ffffff';
-    return { camiseta: c, detalle, pantalon: i ? pantalon : '#15181b', medias: c, dorsal: String(j.dorsal ?? ''), nombre: nombreEnCampo(j).toLocaleUpperCase('es'), tinta: texto(c), guantes: i ? undefined : '#eef2f4', botas: BOTAS[(i * 5 + (lado === 'a' ? 0 : 2)) % BOTAS.length] };
+    return { camiseta: c, detalle, pantalon: i ? pantalon : '#15181b', medias: c, dorsal: String(j.dorsal ?? ''), nombre: nombreEnCampo(j).toLocaleUpperCase('es'), tinta: texto(c), ...estampado(i, c), ...aspecto(j.id ?? j.nombre, !i), guantes: i ? undefined : '#eef2f4', botas: BOTAS[(i * 5 + (lado === 'a' ? 0 : 2)) % BOTAS.length] };
   });
 }
 
-export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alPerder }) {
+// Si los dos llevan los mismos colores al revés (rojo y blanco contra blanco y rojo), quien va a rayas, aros o cuadros juega de liso.
+export function vestirPartido(a, b, colores) {
+  const [x, y] = [dibujoCamiseta(a, colores.a), dibujoCamiseta(b, colores.b)];
+  const cruzados = [x, y].every((d) => d.dibujo !== 'liso') && distancia(x.segundo, colores.b) < 60 && distancia(y.segundo, colores.a) < 60;
+  const liso = (d) => cruzados && ['rayas', 'aros', 'cuadros'].includes(d.dibujo);
+  return [...vestir(a, 'a', colores, liso(x)), ...vestir(b, 'b', colores, liso(y))];
+}
+
+export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, semilla = '', alPerder }) {
+  const ambiente = elegirAmbiente(semilla, p.ambiente);
+  const luces = LUCES[ambiente.tiempo === 'claro' ? ambiente.hora : `${ambiente.hora}Cubierto`];
   const pintor = new WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
   pintor.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  const cielo = new Color('#0b1a22');
   const escenario = new Scene();
-  escenario.background = cielo;
-  escenario.fog = new Fog(cielo, 120, 260);
-  const foco = crearLuces(escenario);
+  escenario.background = crearCielo(luces);
+  escenario.fog = new Fog(luces.niebla, 120, 260);
+  const foco = crearLuces(escenario, luces);
   pintor.shadowMap.enabled = true;
-  const estadio = crearEstadio(escenario, { a, b });
+  const estadio = crearEstadio(escenario, { a, b, luces, tiempo: ambiente.tiempo });
+  const tiempo = crearTiempo(escenario, ambiente.tiempo);
 
-  const munecos = crearMunecos(escenario, [...vestir(a, 'a', colores), ...vestir(b, 'b', colores), { camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' }], p.escala);
+  const munecos = crearMunecos(escenario, [...vestirPartido(a, b, colores), { camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' }], p.escala);
 
   const RADIO = 0.2 * p.escala;
-  const balon = new Mesh(new SphereGeometry(RADIO, 18, 14), new MeshStandardMaterial({ map: texturaBalon(), roughness: 0.45, emissive: '#2c2f31' }));
+  const balon = new Mesh(new SphereGeometry(RADIO, 18, 14), new MeshStandardMaterial({ map: texturaBalon(ambiente.tiempo === 'nieve' ? '#ff8a2b' : '#ffffff'), roughness: 0.45, emissive: '#2c2f31' }));
   const sombra = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: manchon(), color: '#04120a', transparent: true, depthWrite: false }));
   sombra.renderOrder = 1;
   // Aro bajo quien lleva el balón, como en el 2D.
@@ -126,7 +142,8 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
     });
     if (fiesta) gana = fiesta.lado;
     foco.target.position.set(c.mira.x - L2, 0, c.mira.y - A2 + 4);
-    foco.position.copy(foco.target.position).add(v.set(-26, 62, 34));
+    foco.position.copy(foco.target.position).add(v.set(...luces.sol));
+    tiempo?.mover(s, c.mira.x - L2, c.mira.y - A2, calma);
     pintor.render(escenario, camara);
     vigilar();
     cuadro = { w, h };
@@ -142,6 +159,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
   const perdido = (ev) => { ev.preventDefault(); alPerder?.(); };
   lienzo.addEventListener('webglcontextlost', perdido);
   function cerrar() {
+    escenario.background.dispose();
     lienzo.removeEventListener('webglcontextlost', perdido);
     escenario.traverse((o) => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.dispose(); } });
     pintor.dispose();

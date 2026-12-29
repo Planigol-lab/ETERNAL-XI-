@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
-import { ANCHO, LARGO, crearCamara, crearCampo, crearGuion, crearResumen, estadoEn } from '../js/directo/index.js';
+import { ANCHO, LARGO, crearCamara, crearCampo, crearGuion, crearResumen, elegirAmbiente, estadoEn } from '../js/directo/index.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
+import { PEINADOS, aspecto, dibujoCamiseta } from '../js/interfaz/aspecto3d.js';
 import { ALZA, GOLPEO, TIPOS, manosCopa, postura } from '../js/interfaz/posturas3d.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
@@ -379,4 +380,37 @@ test('la copa va en las manos: sube de golpe y nunca atraviesa la cabeza', () =>
   assert.ok(manosCopa(0).y < 1.5 && manosCopa(0).z > 0.3); // delante del pecho
   for (let t = ALZA; t < 12; t += 0.05) assert.ok(manosCopa(t).y > 1.85, String(t)); // por encima de la cabeza
   for (let t = 0; t < 12; t += 0.01) { const [p, q] = [manosCopa(t), manosCopa(t + 0.01)]; assert.ok(Math.hypot(p.y - q.y, p.z - q.z) < 0.12); }
+});
+
+test('el ambiente del 3D es siempre el mismo con la misma semilla y salen todos', () => {
+  const pesos = CONFIG.directo.campo3d.ambiente;
+  const vistos = new Map();
+  for (let i = 0; i < 2000; i++) {
+    const x = elegirAmbiente(`s${i}`, pesos);
+    assert.deepEqual(x, elegirAmbiente(`s${i}`, pesos));
+    const k = `${x.hora} ${x.tiempo}`;
+    vistos.set(k, (vistos.get(k) ?? 0) + 1);
+  }
+  assert.deepEqual([...vistos.keys()].sort(), ['atardecer claro', 'dia claro', 'dia lluvia', 'dia nieve', 'noche claro', 'noche lluvia', 'noche nieve']);
+  assert.ok([...vistos.values()].every((n) => n > 30));
+});
+
+test('cada muñeco tiene siempre el mismo aspecto y los peinados están repartidos', () => {
+  const vistos = new Map();
+  for (let i = 0; i < 1000; i++) {
+    const x = aspecto(`jugador-${i}`);
+    assert.deepEqual(x, aspecto(`jugador-${i}`));
+    assert.ok(x.alto >= 0.95 && x.alto <= 1.06 && x.ancho >= 0.95 && x.ancho <= 1.07);
+    vistos.set(x.peinado, (vistos.get(x.peinado) ?? 0) + 1);
+  }
+  assert.deepEqual([...vistos.keys()].sort(), Object.keys(PEINADOS).sort());
+});
+
+test('el dibujo de la camiseta usa los colores del club y va de liso si juega con otro color', () => {
+  const e = { id: 'x', patron: 'rayas', colores: ['#a50044', '#004d98'] };
+  assert.deepEqual(dibujoCamiseta(e, '#a50044'), { dibujo: 'rayas', segundo: '#004d98' });
+  assert.equal(dibujoCamiseta(e, '#ffffff').dibujo, 'liso');
+  assert.equal(dibujoCamiseta({ ...e, patron: 'liso' }, '#a50044').dibujo, 'liso');
+  assert.equal(dibujoCamiseta({ ...e, id: 'river-plate-2018', patron: 'liso' }, '#a50044').dibujo, 'banda');
+  assert.equal(dibujoCamiseta({ ...e, colores: ['#a50044'] }, '#a50044').dibujo, 'liso');
 });

@@ -1,8 +1,10 @@
 // Los muñecos del visor 3D: 23 figuras sencillas (22 jugadores y el árbitro) que corren, saltan y se tumban.
 // Cada pieza del cuerpo se dibuja de una vez para todos, así que mover a los 23 cuesta muy poco.
-// A propósito, misma cara, piel y pelo para todos: no representan a personas reales. Solo cambian los colores, el nombre y el dorsal.
+// A propósito, misma cara y piel para todos: no representan a personas reales. Cambian la ropa, el nombre, el dorsal y,
+// al azar, el peinado, la barba y la estatura (aspecto3d.js).
 import { BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, Vector3 } from '../terceros/three.js';
-import { PIEZAS, enTorso, telas } from './cuerpo3d.js';
+import { DIBUJOS } from './aspecto3d.js';
+import { PELUQUERIA, PIEZAS, enTorso, telas } from './cuerpo3d.js';
 import { postura } from './posturas3d.js';
 
 const PIEL = '#c98f68';
@@ -25,10 +27,13 @@ function hojaDorsales(vestidos) {
   vestidos.forEach((v, i) => {
     const [x, y] = [(i % 8) * 256 + 128, Math.floor(i / 8) * 256];
     g.fillStyle = v.tinta;
+    g.strokeStyle = v.borde ?? v.tinta; // con rayas, un borde para que se lea
+    g.lineJoin = 'round';
+    const escribir = (t, alto, ancho, grueso) => { if (v.borde) { g.lineWidth = grueso; g.strokeText(t, x, alto, ancho); } g.fillText(t, x, alto, ancho); };
     g.font = `800 40px ${fuente}`;
-    if (v.nombre) g.fillText(v.nombre, x, y + 32, 236);
-    g.font = `800 196px ${fuente}`;
-    g.fillText(v.dorsal, x, y + 160, 220);
+    if (v.nombre) escribir(v.nombre, y + 32, 230, 12);
+    g.font = `800 ${v.borde ? 176 : 196}px ${fuente}`;
+    escribir(v.dorsal, y + 160, 210, 26);
   });
   const r = new CanvasTexture(c);
   r.colorSpace = SRGBColorSpace;
@@ -36,7 +41,38 @@ function hojaDorsales(vestidos) {
   return r;
 }
 
-// vestidos: 23 x { camiseta, detalle, pantalon, medias, dorsal, nombre, tinta, guantes, botas }
+// El dibujo de la camiseta se pinta en la tarjeta gráfica: "u" da la vuelta al cuerpo (0 = centro del pecho) y "v" sube.
+function estampar(malla, vestidos, veces, pares) {
+  const Atributo = malla.instanceColor.constructor;
+  const [cual, segundo] = [new Float32Array(N * veces), new Float32Array(N * veces * 3)];
+  vestidos.forEach((v, i) => {
+    const c = new Color(v.segundo ?? v.camiseta);
+    for (let k = i * veces; k < (i + 1) * veces; k++) { cual[k] = Math.max(0, DIBUJOS.indexOf(v.dibujo)); segundo.set([c.r, c.g, c.b], k * 3); }
+  });
+  malla.geometry.setAttribute('aDibujo', new Atributo(cual, 1));
+  malla.geometry.setAttribute('aSegundo', new Atributo(segundo, 3));
+  malla.material.onBeforeCompile = (s) => {
+    s.uniforms.uPares = { value: pares }; // rayas y aros por pieza
+    s.vertexShader = `attribute float aDibujo;\nattribute vec3 aSegundo;\nvarying float vDibujo;\nvarying vec3 vSegundo;\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvDibujo = aDibujo; vSegundo = aSegundo;');
+    s.fragmentShader = `varying float vDibujo;\nvarying vec3 vSegundo;\nuniform vec2 uPares;
+      float raya(float x) { float d = abs(fract(x) - 0.5) - 0.25, f = min(fwidth(x), 0.5); return smoothstep(f, -f, d); }
+      float tira(float x, float ancho) { float f = fwidth(x); return smoothstep(ancho + f, ancho - f, abs(x)); }
+      ${s.fragmentShader}`.replace('#include <color_fragment>', `
+      float u = vMapUv.x, v = vMapUv.y, m = 0.0;
+      float rayas = raya(u * uPares.x), aros = raya(v * uPares.y);
+      bool torso = uPares.x > 6.0;
+      if (vDibujo > 5.5) m = torso ? 0.0 : 1.0;
+      else if (vDibujo > 4.5) m = torso ? tira(v - 0.55, 0.1) : 0.0;
+      else if (vDibujo > 3.5) m = torso ? tira(sin(u * 6.2832) * 0.62 * (cos(u * 6.2832) > 0.0 ? -1.0 : 1.0) + (v - 0.52), 0.12) : 0.0;
+      else if (vDibujo > 2.5) m = rayas * (1.0 - aros) + aros * (1.0 - rayas);
+      else if (vDibujo > 1.5) m = aros;
+      else if (vDibujo > 0.5) m = rayas;
+      diffuseColor.rgb *= mix(vColor.rgb, vSegundo, m);`);
+  };
+}
+
+// vestidos: 23 x { camiseta, detalle, pantalon, medias, dorsal, nombre, tinta, guantes, botas } y, si se quiere,
+// { dibujo, segundo, borde } (camiseta) y { peinado, pelo, barba, alto, ancho } (aspecto)
 export function crearMunecos(escenario, vestidos, escala) {
   const mallas = {};
   const mapas = telas();
@@ -48,12 +84,29 @@ export function crearMunecos(escenario, vestidos, escala) {
     vestidos.forEach((v, i) => {
       const color = new Color({
         pecho: v.camiseta, manga: v.camiseta, ribete: v.detalle, puno: v.detalle, cadera: v.pantalon, pernera: v.pantalon, bajo: v.detalle,
-        media: v.medias, vuelta: v.detalle, bota: v.botas, suela: '#e9edf0', pelo: PELO, mano: v.guantes,
+        media: v.medias, vuelta: v.detalle, bota: v.botas, suela: '#e9edf0', mano: v.guantes,
       }[nombre] ?? PIEL);
       for (let k = 0; k < veces; k++) m.setColorAt(i * veces + k, color);
     });
+    if (tejido === 'camiseta') estampar(m, vestidos, veces, veces === 1 ? { x: 8, y: 5 } : { x: 3, y: 2.5 });
     escenario.add(m);
     mallas[nombre] = m;
+  }
+  // Peinados y barbas: una malla por tipo, solo con quien lo lleva.
+  const cabezas = [];
+  for (const [nombre, forma] of Object.entries(PELUQUERIA)) {
+    const quien = vestidos.flatMap((v, i) => ((nombre === 'barba' ? v.barba : (v.peinado ?? 'corto') === nombre) ? [i] : []));
+    if (!quien.length) continue;
+    const m = new InstancedMesh(forma(), new MeshStandardMaterial({ map: mapas.pelo, roughness: RUDEZA.pelo }), quien.length);
+    m.frustumCulled = false;
+    m.castShadow = nombre !== 'barba';
+    quien.forEach((i, k) => {
+      const color = new Color(vestidos[i].pelo ?? PELO);
+      m.setColorAt(k, nombre === 'barba' ? color.lerp(new Color(PIEL), 0.18) : color);
+    });
+    escenario.add(m);
+    mallas[nombre] = m;
+    quien.forEach((i, k) => (cabezas[i] ??= []).push([m, k]));
   }
   // Sombras de los cuatro focos: una redonda bajo los pies y cuatro alargadas muy suaves.
   const sombra = new InstancedMesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: manchon(), transparent: true, depthWrite: false, color: '#04120a', opacity: 0.62 }), N * 5);
@@ -116,14 +169,15 @@ export function crearMunecos(escenario, vestidos, escala) {
       const paso = Math.sin(e.zancada);
       const sube = mezclar(corre * (Math.abs(Math.cos(e.zancada)) * 0.07 - 0.03), g?.sube ?? 0, piernasDe);
 
-      raiz.makeTranslation(q.x, 0, q.z).multiply(giro.makeRotationY(e.giro)).scale(punto.set(escala, escala, escala));
+      raiz.makeTranslation(q.x, 0, q.z).multiply(giro.makeRotationY(e.giro)).scale(punto.set(escala * (vestidos[i].alto ?? 1) * (vestidos[i].ancho ?? 1), escala * (vestidos[i].alto ?? 1), escala * (vestidos[i].alto ?? 1) * (vestidos[i].ancho ?? 1)));
       raiz.multiply(m.makeTranslation((g?.lado ?? 0) * peso, 0.93 + sube, 0));
       if (g) raiz.multiply(giro.makeRotationZ(g.giraZ * peso)).multiply(giro.makeRotationX(g.giraX * peso));
       poner('cadera', i, raiz);
       tronco.copy(raiz).multiply(giro.makeRotationX(mezclar(corre * 0.2, g?.troncoX ?? 0, peso)));
       for (const x of ['pecho', 'cuello', 'ribete']) poner(x, i, tronco);
       n.copy(tronco).multiply(m.makeTranslation(0, 0.66, 0)).multiply(giro.makeRotationX((g?.cabezaX ?? 0) * peso)).multiply(m.makeTranslation(0, -0.66, 0));
-      poner('cabeza', i, n); poner('pelo', i, n);
+      poner('cabeza', i, n);
+      for (const [malla, k] of cabezas[i] ?? []) malla.setMatrixAt(k, n);
 
       for (const lado of [0, 1]) {
         const s = lado ? 1 : -1;

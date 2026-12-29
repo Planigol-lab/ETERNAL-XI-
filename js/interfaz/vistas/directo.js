@@ -201,7 +201,7 @@ export function directo(raiz, contexto) {
       visor.prepend(nuevo);
       resumen ??= crearResumen(guion, recreo, a, b, { semilla: x.semilla, parametros: P.resumen });
       pelicula = resumen.desde(reloj);
-      tresD = crearVisor3d(nuevo, resumen, a, b, { colores: dibujo.colores, parametros: P.campo3d, alPerder: () => { quitar3d(); if (caja.isConnected) poner3d(); } });
+      tresD = crearVisor3d(nuevo, resumen, a, b, { colores: dibujo.colores, parametros: P.campo3d, semilla: x.semilla, alPerder: () => { quitar3d(); if (caja.isConnected) poner3d(); } });
     } catch {
       quitar3d();
       if (caja.isConnected) { avisar('Este dispositivo no puede mostrar el 3D. Sigue el 2D.'); elegirVisor('2d'); }

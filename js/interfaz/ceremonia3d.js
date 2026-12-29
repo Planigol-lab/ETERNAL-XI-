@@ -45,7 +45,8 @@ export function crearCeremonia3d(lienzo, campeon, segundo) {
   const estadio = crearEstadio(escenario, { a: campeon, b: segundo });
   const colores = coloresPartido(campeon, segundo);
   const negro = { camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' };
-  const munecos = crearMunecos(escenario, [...vestir(campeon, 'a', colores), ...vestir(segundo, 'b', colores), negro], ESCALA);
+  const vestidos = vestir(campeon, 'a', colores);
+  const munecos = crearMunecos(escenario, [...vestidos, ...vestir(segundo, 'b', colores), negro], ESCALA);
   const copa = crearCopa();
   escenario.add(...copa);
 
@@ -115,8 +116,9 @@ export function crearCeremonia3d(lienzo, campeon, segundo) {
     })), antes < 0 ? -1 : t - antes);
     antes = t;
     const m = manosCopa(t);
+    const alto = ESCALA * vestidos[mejor].alto;
     const quien = gente[mejor];
-    for (const x of copa) { x.position.set(quien.x, m.y * ESCALA, quien.z + m.z * ESCALA); x.scale.setScalar(ESCALA); x.rotation.y = fiesta > 0 ? Math.sin(fiesta * 0.9) * 0.4 : 0; }
+    for (const x of copa) { x.position.set(quien.x, m.y * alto, quien.z + m.z * alto); x.scale.setScalar(ESCALA); x.rotation.y = fiesta > 0 ? Math.sin(fiesta * 0.9) * 0.4 : 0; }
 
     // La cámara espera cerca de la copa y se abre cuando sube, siempre moviéndose despacio.
     const lejos = mezclar(5.6, 11.5, suave((t - ALZA) / 1.8));

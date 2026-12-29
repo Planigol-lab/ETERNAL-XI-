@@ -19,7 +19,7 @@ export function lienzo(ancho, alto, pintar, repetir) {
 }
 
 const FUERA = 9; // metros de césped alrededor del campo
-function pintarCesped(g, w, h) {
+const pintarCesped = (tiempo) => (g, w, h) => {
   const k = w / (LARGO + 2 * FUERA);
   const X = (x) => (x + FUERA) * k;
   const azar = crearAzar('cesped');
@@ -43,6 +43,16 @@ function pintarCesped(g, w, h) {
     g.fillStyle = azar() < 0.5 ? 'rgba(255,255,220,.05)' : 'rgba(0,30,10,.08)';
     g.fillRect(azar() * w, azar() * h, 2, 3 + azar() * 3);
   }
+  if (tiempo === 'nieve') { // una capa fina, a manchas: se tiene que ver el balón y las líneas
+    g.fillStyle = 'rgba(232,242,248,.26)';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) {
+      const [x, y, r] = [azar() * w, azar() * h, 30 + azar() * 120];
+      const m = g.createRadialGradient(x, y, 0, x, y, r);
+      m.addColorStop(0, 'rgba(240,247,252,.2)'); m.addColorStop(1, 'rgba(240,247,252,0)');
+      g.fillStyle = m; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+  }
   g.strokeStyle = g.fillStyle = 'rgba(255,255,255,.92)';
   g.lineWidth = 0.2 * k;
   const caja = (x, y, dx, dy) => g.strokeRect(X(x), X(y), dx * k, dy * k);
@@ -60,7 +70,7 @@ function pintarCesped(g, w, h) {
     arco(x + 11 * s, A2, 9.15, giro - corte, giro + corte);
     for (const y of [0, ANCHO]) { const a = Math.atan2(y ? -1 : 1, s) - Math.PI / 4; arco(x, y, 1, a, a + Math.PI / 2); }
   }
-}
+};
 
 // Filas de asientos, vistas desde el campo.
 const pintarAsientos = (color) => (g, w, h) => {
@@ -144,26 +154,83 @@ function grada(p0, p1, [ox, oz], fondo, y0, y1, material, metros = 32) {
   return new Mesh(g, material);
 }
 
-// Luz de noche con focos: ambiente frío, un foco principal con sombras de verdad y dos a contraluz que recortan las figuras.
-export function crearLuces(escenario) {
-  escenario.add(new HemisphereLight('#dcecff', '#4d7a52', 1.7));
-  const foco = new DirectionalLight('#fff8ea', 2.3);
+// Las luces según la hora. general: [cielo, suelo, fuerza]; foco: [color, fuerza]; sol: de dónde viene; contra: luces que
+// recortan las figuras; focos: cuánto brillan los del estadio; publico: cuánta luz le da a la gente.
+export const LUCES = {
+  noche: { cielo: ['#050b12', '#12303c'], niebla: '#0b1a22', general: ['#dcecff', '#4d7a52', 1.7], foco: ['#fff8ea', 2.3], sol: [-26, 62, 34], sombra: 0.6, contra: 1, focos: 1, publico: 1, cesped: '#ffffff' },
+  dia: { cielo: ['#3f8fd6', '#cfe8f7'], niebla: '#b5d6ea', general: ['#f2f8ff', '#7f9a6c', 1.9], foco: ['#fff4dc', 3.1], sol: [-30, 60, 26], sombra: 0.72, contra: 0.35, focos: 0, publico: 1.3, cesped: '#e4e6cc' },
+  atardecer: { cielo: ['#4a4d86', '#ff9a4d'], niebla: '#c98a68', general: ['#ffd2b0', '#5f6d4c', 1.85], foco: ['#ffab5e', 3.2], sol: [-62, 34, 16], sombra: 0.7, contra: 0.8, focos: 0.45, publico: 1.08, cesped: '#fff0d8' },
+  diaCubierto: { cielo: ['#74818c', '#b9c4cb'], niebla: '#a3afb7', general: ['#e6eef4', '#6d8a6c', 2.3], foco: ['#eef3f7', 1.4], sol: [-20, 66, 24], sombra: 0.35, contra: 0.4, focos: 0.35, publico: 1.05, cesped: '#dfe9e4' },
+  nocheCubierto: { cielo: ['#070c12', '#1b2b36'], niebla: '#14222b', general: ['#d3e2f2', '#46684e', 1.6], foco: ['#f2f6ff', 2], sol: [-26, 62, 34], sombra: 0.5, contra: 1.1, focos: 1, publico: 0.9, cesped: '#d8e4e4' },
+};
+export function crearCielo({ cielo: [arriba, abajo] }) {
+  return lienzo(8, 256, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h * 0.6); r.addColorStop(0, arriba); r.addColorStop(1, abajo); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+}
+
+// Un foco (o el sol) con sombras de verdad y dos luces a contraluz que recortan las figuras.
+export function crearLuces(escenario, luces = LUCES.noche) {
+  escenario.add(new HemisphereLight(...luces.general));
+  const foco = new DirectionalLight(...luces.foco);
   foco.castShadow = true;
   foco.shadow.mapSize.set(1536, 1536);
   Object.assign(foco.shadow.camera, { left: -38, right: 38, top: 30, bottom: -30, near: 10, far: 140 });
   foco.shadow.bias = -0.0008;
   foco.shadow.normalBias = 0.03;
-  foco.shadow.intensity = 0.6;
+  foco.shadow.intensity = luces.sombra;
   escenario.add(foco, foco.target);
-  for (const [x, luz] of [[-60, 1.3], [60, 1.1]]) { const c = new DirectionalLight('#cfe4ff', luz); c.position.set(x, 34, -70); escenario.add(c); }
+  for (const [x, luz] of [[-60, 1.3], [60, 1.1]]) { const c = new DirectionalLight('#cfe4ff', luz * luces.contra); c.position.set(x, 34, -70); escenario.add(c); }
   return foco;
 }
 
-export function crearEstadio(escenario, { a, b }) {
-  const cesped = new Mesh(new PlaneGeometry(LARGO + 2 * FUERA, ANCHO + 2 * FUERA).rotateX(-Math.PI / 2), new MeshLambertMaterial({ map: lienzo(3072, Math.round((3072 * (ANCHO + 2 * FUERA)) / (LARGO + 2 * FUERA)), pintarCesped) }));
+// Lluvia o nieve alrededor de lo que mira la cámara. Cae sola en la tarjeta gráfica: la misma gota vuelve a salir por arriba.
+const CAIDA = {
+  lluvia: { cuantas: 1500, vel: 21, viento: 2.6, ancho: 0.0011, largo: 1.25, color: '#dcebf5', opacidad: 0.34 },
+  nieve: { cuantas: 2200, vel: 2.6, viento: 0.7, ancho: 0.0085, largo: 0, color: '#ffffff', opacidad: 0.95 },
+};
+export function crearTiempo(escenario, tiempo) {
+  const c = CAIDA[tiempo];
+  if (!c) return null;
+  const azar = crearAzar(tiempo);
+  const [p, uv, idx] = [[], [], []];
+  for (let n = 0; n < c.cuantas; n++) {
+    const [x, y, z] = [azar() * 76, azar() * 26, azar() * 72];
+    for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { p.push(x, y, z); uv.push(u, v); }
+    idx.push(n * 4, n * 4 + 1, n * 4 + 2, n * 4 + 2, n * 4 + 1, n * 4 + 3);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new BufferAttribute(new Float32Array(p), 3));
+  g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
+  g.setIndex(idx);
+  const u = { uTiempo: { value: 0 }, uCentro: { value: new Vector3() } };
+  const material = new MeshBasicMaterial({ color: c.color, map: tiempo === 'nieve' ? resplandor() : null, transparent: true, opacity: c.opacidad, depthWrite: false, side: DoubleSide, fog: false });
+  const n = (x) => x.toFixed(4);
+  material.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = `uniform float uTiempo;\nuniform vec3 uCentro;\n${s.vertexShader}`.replace('#include <begin_vertex>', `
+      vec3 caja = vec3(76.0, 26.0, 72.0), q = position;
+      float azar = fract(position.x * 7.31);
+      q.y -= uTiempo * ${n(c.vel)} * (0.85 + 0.3 * azar);
+      q.x += uTiempo * ${n(c.viento)} ${tiempo === 'nieve' ? '+ sin(uTiempo * 1.1 + position.z) * 0.8' : ''};
+      vec3 esquina = uCentro - caja * vec3(0.5, 0.0, 0.5);
+      q = mod(q - esquina, caja) + esquina;
+      float lejos = distance(q, cameraPosition);
+      float ancho = lejos * ${n(c.ancho)} * (0.7 + 0.6 * azar);
+      vec3 derecha = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
+      vec3 arriba = ${tiempo === 'nieve' ? 'vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]) * ancho' : `normalize(vec3(${n(-c.viento)}, ${n(c.vel)}, 0.0)) * ${n(c.largo)}`};
+      vec3 transformed = q + derecha * (uv.x - 0.5) * ancho + arriba * (uv.y - 0.5);`);
+  };
+  const malla = new Mesh(g, material);
+  malla.frustumCulled = false;
+  malla.renderOrder = 6;
+  escenario.add(malla);
+  return { mover(s, x, z, quieto) { malla.visible = !quieto; u.uTiempo.value = s; u.uCentro.value.set(x, 0, z); } };
+}
+
+export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'claro' }) {
+  const cesped = new Mesh(new PlaneGeometry(LARGO + 2 * FUERA, ANCHO + 2 * FUERA).rotateX(-Math.PI / 2), new MeshLambertMaterial({ map: lienzo(3072, Math.round((3072 * (ANCHO + 2 * FUERA)) / (LARGO + 2 * FUERA)), pintarCesped(tiempo)), color: luces.cesped }));
   cesped.receiveShadow = true;
   escenario.add(cesped);
-  const suelo = new Mesh(new PlaneGeometry(320, 260).rotateX(-Math.PI / 2), new MeshLambertMaterial({ color: '#1c2a26' }));
+  const suelo = new Mesh(new PlaneGeometry(320, 260).rotateX(-Math.PI / 2), new MeshLambertMaterial({ color: tiempo === 'nieve' ? '#8b9a9f' : '#1c2a26' }));
   suelo.position.y = -0.06;
   escenario.add(suelo);
 
@@ -272,7 +339,7 @@ export function crearEstadio(escenario, { a, b }) {
   const azar = crearAzar('asientos');
   const FONDO = 17;
   const pisos = [[0, 1.6, 10], [15, 13, 21.4]]; // [retranqueo, altura abajo, altura arriba]
-  const brillo = new MeshBasicMaterial({ map: resplandor(), blending: AdditiveBlending, transparent: true, depthWrite: false, fog: false });
+  const brillo = new MeshBasicMaterial({ map: resplandor(), blending: AdditiveBlending, transparent: true, depthWrite: false, fog: false, opacity: luces.focos });
   const lados = [[[-GX, -GZ], [GX, -GZ], [0, -1], [0.4, 0.5]], [[-GX, GZ + 14], [-GX, -GZ], [-1, 0], [0.75, 0.1]], [[GX, -GZ], [GX, GZ + 14], [1, 0], [0.08, 0.78]]];
   for (const [p0, p1, hacia, reparto] of lados) {
     const mueve = (p, f) => [p[0] + hacia[0] * f, p[1] + hacia[1] * f];
@@ -299,7 +366,8 @@ export function crearEstadio(escenario, { a, b }) {
       halo.position.set(lx - hacia[0] * 0.6, 28.2, lz - hacia[1] * 0.6);
       halo.rotation.y = hacia[0] ? -hacia[0] * Math.PI / 2 : 0;
       halo.renderOrder = 4;
-      escenario.add(l, halo);
+      escenario.add(l);
+      if (luces.focos) escenario.add(halo);
     }
   }
   // Esquinas: abanicos que cierran el estadio.
@@ -339,6 +407,7 @@ export function crearEstadio(escenario, { a, b }) {
   // La gente respira, y salta cuando marca su equipo. Se mueve en la tarjeta gráfica: no cuesta nada.
   const animo = { uTiempo: { value: 0 }, uSalto: { value: new Vector3() } };
   const publico = new MeshBasicMaterial({ map: hojaPublico(a, b), vertexColors: true, alphaTest: 0.5, side: DoubleSide });
+  publico.color.multiplyScalar(luces.publico);
   publico.onBeforeCompile = (sombreador) => {
     Object.assign(sombreador.uniforms, animo);
     sombreador.vertexShader = `attribute vec2 aFase;\nuniform float uTiempo;\nuniform vec3 uSalto;\n${sombreador.vertexShader}`.replace('#include <begin_vertex>', `#include <begin_vertex>

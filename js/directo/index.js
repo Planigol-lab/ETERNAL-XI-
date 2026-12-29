@@ -4,6 +4,7 @@
 //   crearCampo(guion, a, b, opciones)          -> el mismo partido visto desde arriba (campo.js)
 //   crearCamara(campo, parametros)            -> hacia dónde mira la cámara de televisión del 3D (camara.js)
 //   crearResumen(guion, campo, a, b, opciones) -> solo las jugadas de remate, a velocidad real, para el 3D (resumen.js)
+//   elegirAmbiente(semilla, pesos)            -> hora y tiempo del 3D, solo decorado (ambiente.js)
 //   estadoEn(guion, segundos)                  -> marcador, minuto, estadísticas y eventos vistos hasta ese momento
 import { crearAzar } from '../motor/index.js';
 import { FRASES } from './frases.js';
@@ -11,6 +12,7 @@ import { FRASES } from './frases.js';
 export { crearCampo, LARGO, ANCHO } from './campo.js';
 export { crearCamara } from './camara.js';
 export { crearResumen } from './resumen.js';
+export { elegirAmbiente } from './ambiente.js';
 
 const otro = { a: 'b', b: 'a' };
 const DEFENSAS = ['DFC', 'LD', 'LI', 'MCD'];
