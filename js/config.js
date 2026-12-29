@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.35.0' },
+  app: { nombre: 'Eternal XI', version: '0.36.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -101,6 +101,9 @@ export const CONFIG = {
     puntos: { signo: 3, exacto: 4, goleador: 3 },
     ultimos: 10,           // retos que se enseñan en la lista
   },
+
+  // Modo Rachas. Los rivales de cada nivel están en js/rachas/niveles.js.
+  rachas: { mejores: 10 }, // equipos que salen en la lista de mejores rachas
 
   torneos: {
     minimoEquipos: 2,

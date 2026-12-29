@@ -32,7 +32,7 @@ export function enlaceReto(contexto) {
   const hoy = fechaReto();
   if (contexto.almacen.datos.reto.some((x) => x.fecha === hoy)) return '';
   const { a, b } = retoDe(hoy, contexto.equiposOriginales());
-  return `<a class="enlace-reto" href="#/reto"><b>Reto del día</b><span>${sinCorte(a.nombreCorto)} - ${sinCorte(b.nombreCorto)}</span><i aria-hidden="true">›</i></a>`;
+  return `<a class="enlace-modo" href="#/reto"><b>Reto del día</b><span>${sinCorte(a.nombreCorto)} - ${sinCorte(b.nombreCorto)}</span></a>`;
 }
 
 export function reto(raiz, contexto) {

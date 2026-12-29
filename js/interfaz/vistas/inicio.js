@@ -2,6 +2,7 @@ import { instalada } from '../instalar.js';
 import { esc } from '../util.js';
 import { filaEquipo } from '../componentes.js';
 import { htmlPortada, moverPortada } from '../portada.js';
+import { enlaceRachas } from './rachas.js';
 import { enlaceReto, tarjetaReto } from './reto.js';
 import { estaTerminado, filaTorneo } from './torneos.js';
 
@@ -12,7 +13,7 @@ export function inicio(raiz, contexto) {
   const porId = new Map(equipos.map((e) => [e.id, e]));
   const enJuego = almacen.datos.torneos.filter((t) => !estaTerminado(t)).slice(0, 3);
   raiz.innerHTML = `
-    ${htmlPortada(enlaceReto(contexto))}
+    ${htmlPortada(`<div class="modos">${enlaceReto(contexto)}${enlaceRachas(contexto)}</div>`)}
     ${tarjetaReto(contexto)}
     ${enJuego.length ? `<section><h2>Torneos en juego</h2><ul class="lista">${enJuego.map((t) => filaTorneo(t, equipos)).join('')}</ul></section>` : ''}
     <section><h2>Últimos partidos</h2>

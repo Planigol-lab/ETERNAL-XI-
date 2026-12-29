@@ -53,10 +53,11 @@ function leerDirecto({ almacen, equipos, equiposOriginales, configMotor }) {
       vivas = apuestasEnVivo({ lista: almacen.datos.apuestas.lista, torneo: t, estado, partido: p, cobros: d.cobros });
     } else {
       ({ partido, goles, semilla } = d);
-      const lista = d.reto ? equiposOriginales() : equipos;
+      const lista = d.reto || d.racha ? equiposOriginales() : equipos;
       [a, b] = [d.a, d.b].map((id) => lista.find((e) => e.id === id));
-      motor = d.reto ? CONFIG.motor : configMotor();
-      volver = d.reto ? '#/reto' : '#/cara-a-cara';
+      motor = d.reto || d.racha ? CONFIG.motor : configMotor();
+      volver = d.reto ? '#/reto' : d.racha ? '#/rachas' : '#/cara-a-cara';
+      if (d.racha) titulo = `Rachas · Nivel ${almacen.datos.rachas.ultimo.nivel}`;
       if (d.reto) {
         titulo = 'Reto del día';
         pronostico = almacen.datos.reto.find((y) => y.fecha === d.reto)?.pronostico ?? null;
@@ -70,10 +71,10 @@ function leerDirecto({ almacen, equipos, equiposOriginales, configMotor }) {
   }
 }
 
-// Aviso para seguir viendo un partido que se dejó a medias. torneo: su id, 'reto' o nada si es un cara a cara.
+// Aviso para seguir viendo un partido que se dejó a medias. torneo: su id, 'reto', 'racha' o nada si es un cara a cara.
 export function avisoDirecto(contexto, torneo) {
   const d = contexto.almacen.datos.directo;
-  if (!d || (d.reto ? 'reto' : d.torneo) !== torneo) return '';
+  if (!d || (d.reto ? 'reto' : d.racha ? 'racha' : d.torneo) !== torneo) return '';
   const x = leerDirecto(contexto);
   return x && d.reloj < x.guion.duracion ? '<a class="boton seguir-directo" href="#/directo"><i aria-hidden="true"></i>Seguir el partido en directo</a>' : '';
 }
@@ -372,13 +373,14 @@ export function directo(raiz, contexto) {
     soltar();
     pintarCampo();
     pintarMandos();
-    $('#fin').innerHTML = `${htmlFigura()}${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : x.d.reto ? 'Ver mis puntos' : 'Volver a Cara a cara'}</a>`;
+    const deRacha = x.d.racha ? `<p class="fin-racha ${partido.ganador === 'a' ? 'gana' : 'pierde'}">${partido.ganador === 'a' ? `¡Nivel ${almacen.datos.rachas.ultimo.nivel} superado!` : 'Fin de la racha'}</p>` : '';
+    $('#fin').innerHTML = `${deRacha}${htmlFigura()}${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : x.d.reto ? 'Ver mis puntos' : x.d.racha ? (partido.ganador === 'a' ? 'Seguir la racha' : 'Ver mi racha') : 'Volver a Cara a cara'}</a>`;
     // Las apuestas se cobraron al empezar; se cuentan ahora para no estropear el partido.
     const cerradas = almacen.datos.apuestas.lista.filter((y) => x.d.cobros?.includes(y.id));
     if (almacen.datos.directo) {
       // Hasta ahora este partido no contaba en el ranking: se ve qué cambia al contarlo.
       const guardado = almacen.datos.ranking ?? rankingVacio();
-      $('#fin').insertAdjacentHTML('beforeend', htmlNovedades(contexto, calcularRanking(guardado, claveDirecto(x.d)), calcularRanking(guardado), [a.id, b.id]));
+      if (!x.d.racha) $('#fin').insertAdjacentHTML('beforeend', htmlNovedades(contexto, calcularRanking(guardado, claveDirecto(x.d)), calcularRanking(guardado), [a.id, b.id]));
       almacen.guardar({ directo: null });
       // El récord puede quedar más abajo de lo que se ve; si hay copa o cobro, esos avisos mandan.
       const nuevo = $('.nuevo-record small');
