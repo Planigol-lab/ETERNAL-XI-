@@ -204,15 +204,30 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
       rotulo(t, Math.max(medio, Math.min(ancho - medio, nombre.x)), Math.max(tamano, nombre.y - tamano * 0.6), tamano, '#fff');
     }
     pintarCarteles(e, alto, calma);
+    if (e.repeticion) pintarRepeticion();
     if (!e.carta) return;
     // Corte entre jugadas del resumen.
     g.globalAlpha = Math.max(0, Math.min(1, e.carta.alfa));
     g.fillStyle = '#0b1712';
+    if (e.carta.velo < 1) g.globalAlpha *= e.carta.velo;
     g.fillRect(0, 0, ancho, alto);
+    g.globalAlpha = Math.max(0, Math.min(1, e.carta.alfa));
     const grande = Math.min(54, ancho * 0.09);
     rotulo(e.carta.titulo, ancho / 2, alto * 0.45, grande, '#e4ff3a');
     rotulo(e.carta.texto, ancho / 2, alto * 0.45 + grande * 1.15, grande * 0.5, '#fff');
     g.globalAlpha = 1;
+  }
+
+  function pintarRepeticion() {
+    const t = Math.max(12, Math.min(18, ancho * 0.03));
+    g.font = `800 ${t}px ${fuente}`;
+    const w = g.measureText('REPETICIÓN').width + t * 2.6;
+    g.fillStyle = 'rgba(8,20,14,.85)';
+    g.fillRect(10, 10, w, t * 1.9);
+    g.fillStyle = '#e4ff3a';
+    g.beginPath(); g.moveTo(10 + t * 0.7, 10 + t * 0.5); g.lineTo(10 + t * 1.5, 10 + t * 0.95); g.lineTo(10 + t * 0.7, 10 + t * 1.4); g.fill();
+    g.fillStyle = '#fff';
+    g.fillText('REPETICIÓN', 10 + t * 0.95 + w / 2, 10 + t * 1);
   }
 
   // El árbitro: más pequeño que los jugadores, sin dorsal, con un silbato, y unas ondas cuando pita.

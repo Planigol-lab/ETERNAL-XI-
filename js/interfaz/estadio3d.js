@@ -2,7 +2,7 @@
 // Centro del campo en (0, 0): X a lo largo, Z a lo ancho (la cámara está en Z positiva), Y hacia arriba.
 import { ANCHO, LARGO } from '../directo/index.js';
 import { crearAzar } from '../motor/index.js';
-import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CylinderGeometry, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace } from '../terceros/three.js';
+import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Vector3 } from '../terceros/three.js';
 
 const [L2, A2] = [LARGO / 2, ANCHO / 2];
 export const ALTO_PORTERIA = 3.3; // algo más alta que la real, como los muñecos
@@ -121,6 +121,8 @@ function sentarFila(gente, c0, c1, y, luz, reparto, azar) {
     const t = 0.5 + 0.4 * luz + azar() * 0.12; // más luz cerca del campo
     for (let c = 0; c < 4; c++) gente.c.push(t, t, t * 1.03);
     gente.i.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+    const fase = azar() * 6.28;
+    for (let c = 0; c < 4; c++) gente.f.push(fase, Math.floor(n / 8)); // cuándo salta y de quién es
   }
 }
 function sentar(gente, p0, p1, [ox, oz], fondo, y0, y1, reparto, azar) {
@@ -154,13 +156,35 @@ export function crearEstadio(escenario, { a, b }) {
   const blanco = new MeshLambertMaterial({ color: '#ffffff', emissive: '#8a8f94' });
   const red = lienzo(64, 64, (g) => { g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 9; g.strokeRect(0, 0, 64, 64); }, [1, 1]);
   const tejido = new MeshBasicMaterial({ map: red, transparent: true, side: DoubleSide, depthWrite: false, opacity: 0.75 });
+  // El fondo de la red, con malla fina para que se hinche donde entra el balón.
+  const redes = {};
+  function fondoRed(s, [p0, p1, p2, p3], u, v) {
+    const [nx, ny] = [24, 10];
+    const g = new BufferGeometry();
+    const [pos, uv, idx] = [[], [], []];
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+      const [q, r] = [i / nx, j / ny];
+      pos.push(...[0, 1, 2].map((k) => (p0[k] * (1 - q) + p1[k] * q) * (1 - r) + (p2[k] * (1 - q) + p3[k] * q) * r));
+      uv.push(q * u, r * v);
+      if (i < nx && j < ny) { const n = j * (nx + 1) + i; idx.push(n, n + 1, n + nx + 1, n + nx + 1, n + 1, n + nx + 2); }
+    }
+    g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
+    g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
+    g.setIndex(idx);
+    const m = new Mesh(g, tejido);
+    m.renderOrder = 3;
+    m.frustumCulled = false;
+    escenario.add(m);
+    redes[s] = { g, base: pos, hinchada: false };
+  }
   for (const s of [-1, 1]) {
     const x = s * L2;
     const palo = (alto, dx, dy, dz, tumbado) => { const m = new Mesh(new CylinderGeometry(0.11, 0.11, alto, 10), blanco); if (tumbado) m.rotation.x = Math.PI / 2; m.position.set(dx, dy, dz); escenario.add(m); };
     for (const z of [-3.66, 3.66]) palo(ALTO_PORTERIA, x, ALTO_PORTERIA / 2, z);
     palo(7.54, x, ALTO_PORTERIA, 0, true);
     const [f1, f2] = [1.1 * s, 2.7 * s]; // la red cae hacia atrás
-    const pano = (puntos, u, v) => {
+    const pano = (puntos, u, v, malla) => {
+      if (malla) return fondoRed(s, puntos, u, v);
       const g = new BufferGeometry();
       g.setAttribute('position', new BufferAttribute(new Float32Array(puntos.flat()), 3));
       g.setAttribute('uv', new BufferAttribute(new Float32Array([0, 0, u, 0, 0, v, u, v]), 2));
@@ -170,7 +194,7 @@ export function crearEstadio(escenario, { a, b }) {
       escenario.add(m);
     };
     const [H, W] = [ALTO_PORTERIA, 3.66];
-    pano([[x + f1, H, -W], [x + f1, H, W], [x + f2, 0, -W], [x + f2, 0, W]], 18, 9);
+    pano([[x + f1, H, -W], [x + f1, H, W], [x + f2, 0, -W], [x + f2, 0, W]], 18, 9, true);
     pano([[x, H, -W], [x, H, W], [x + f1, H, -W], [x + f1, H, W]], 18, 3);
     for (const z of [-W, W]) pano([[x, H, z], [x + f1, H, z], [x, 0, z], [x + f2, 0, z]], 5, 8);
   }
@@ -229,7 +253,7 @@ export function crearEstadio(escenario, { a, b }) {
   const asientos = new MeshBasicMaterial({ map: lienzo(1024, 512, pintarAsientos(a.colores[0]), [1, 1]), side: DoubleSide });
   const muro = new MeshLambertMaterial({ color: '#33434b', side: DoubleSide });
   const [GX, GZ] = [VX + 2.5, VZ + 2.5];
-  const gente = { p: [], uv: [], c: [], i: [] };
+  const gente = { p: [], uv: [], c: [], i: [], f: [] };
   const azar = crearAzar('asientos');
   const FONDO = 17;
   const pisos = [[0, 1.6, 10], [15, 13, 21.4]]; // [retranqueo, altura abajo, altura arriba]
@@ -278,22 +302,120 @@ export function crearEstadio(escenario, { a, b }) {
         const r = f + FONDO * kf;
         const [c0, c1] = [punta(k, r), punta(k + 1, r)];
         if (Math.hypot(c1[0] - c0[0], c1[1] - c0[1]) < ASIENTO) continue;
-        const fila1 = { p: [], uv: [], c: [], i: [] };
+        const fila1 = { p: [], uv: [], c: [], i: [], f: [] };
         sentarFila(fila1, c0, c1, y0 + (y1 - y0) * kf, 1 - kf, s < 0 ? [0.6, 0.3] : [0.2, 0.7], azar);
         const base = gente.p.length / 3;
-        gente.p.push(...fila1.p); gente.uv.push(...fila1.uv); gente.c.push(...fila1.c); gente.i.push(...fila1.i.map((n) => n + base));
+        gente.p.push(...fila1.p); gente.uv.push(...fila1.uv); gente.c.push(...fila1.c); gente.f.push(...fila1.f); gente.i.push(...fila1.i.map((n) => n + base));
       }
     }
     const [w0, w1] = [punta(k, FONDO), punta(k + 1, FONDO)];
     escenario.add(grada(w0, w1, [0, 0], 0, 10, 13, muro));
   }
+  // La grada de la cámara: solo se ve cuando la cámara está dentro del campo.
+  const cerca = [];
+  const vecinos = { p: [], uv: [], c: [], i: [], f: [] };
+  for (const [f, y0, y1] of pisos) {
+    const [p0, p1] = [[GX, GZ + f], [-GX, GZ + f]];
+    cerca.push(grada(p0, p1, [0, 1], FONDO, y0, y1, asientos, 32 * ASIENTO));
+    sentar(vecinos, p0, p1, [0, 1], FONDO, y0, y1, [0.45, 0.5], azar);
+  }
+  cerca.push(grada([GX, GZ], [-GX, GZ], [0, 1], 0.01, 0, 1.6, muro), grada([GX, GZ + FONDO], [-GX, GZ + FONDO], [0, 1], 0.01, 10, 13, muro));
+
+  // La gente respira, y salta cuando marca su equipo. Se mueve en la tarjeta gráfica: no cuesta nada.
+  const animo = { uTiempo: { value: 0 }, uSalto: { value: new Vector3() } };
+  const publico = new MeshBasicMaterial({ map: hojaPublico(a, b), vertexColors: true, alphaTest: 0.5, side: DoubleSide });
+  publico.onBeforeCompile = (sombreador) => {
+    Object.assign(sombreador.uniforms, animo);
+    sombreador.vertexShader = `attribute vec2 aFase;\nuniform float uTiempo;\nuniform vec3 uSalto;\n${sombreador.vertexShader}`.replace('#include <begin_vertex>', `#include <begin_vertex>
+      float salto = aFase.y < 0.5 ? uSalto.x : aFase.y < 1.5 ? uSalto.y : uSalto.z;
+      transformed.y += abs(sin(uTiempo * (5.0 + fract(aFase.x) * 1.5) + aFase.x)) * salto * 0.6 + sin(uTiempo * 1.3 + aFase.x) * 0.035;`);
+  };
+  const sentados = (q) => {
+    const g = new BufferGeometry();
+    for (const [nombre, v, n] of [['position', q.p, 3], ['uv', q.uv, 2], ['color', q.c, 3], ['aFase', q.f, 2]]) g.setAttribute(nombre, new BufferAttribute(new Float32Array(v), n));
+    g.setIndex(q.i);
+    return new Mesh(g, publico);
+  };
+  escenario.add(sentados(gente));
+  cerca.push(sentados(vecinos));
+  escenario.add(...cerca);
+
+  // Banderas grandes entre la gente, de los colores de cada equipo.
+  const banderas = { p: [], c: [], i: [], f: [] };
+  const color = new Color();
+  for (let n = 0; n < 34; n++) {
+    const equipo = n % 2 ? b : a;
+    const fila = 2 + Math.floor(azar() * 11);
+    const [y, retira] = [1.6 + (8.4 * fila) / FILAS, (FONDO * fila) / FILAS];
+    // A los dos lados del fondo de enfrente y detrás de cada portería.
+    const fondo = n % 3 === 0;
+    const lado = n % 2 ? 1 : -1;
+    const [x, z] = fondo ? [lado * (GX + retira), -GZ + 8 + azar() * (2 * GZ - 12)] : [lado * (6 + azar() * (GX - 10)), -GZ - retira];
+    const [ux, uz] = fondo ? [0, 1] : [1, 0];
+    const [w, h] = [2.6 + azar(), 1.7 + azar() * 0.5];
+    const fase = azar() * 6.28;
+    for (let k = 0; k < 6; k++) for (const [v, t] of [[0, 0], [0.5, 0], [0.5, 1], [1, 1]]) {
+      const u = k / 5;
+      banderas.p.push(x + ux * u * w, y + 2.4 + v * h, z + uz * u * w);
+      color.set(equipo.colores[t % equipo.colores.length]);
+      banderas.c.push(color.r, color.g, color.b);
+      banderas.f.push(fase, u);
+    }
+    for (let k = 0; k < 5; k++) for (const v of [0, 2]) { const m = n * 24 + k * 4 + v; banderas.i.push(m, m + 4, m + 1, m + 1, m + 4, m + 5); }
+  }
+  const telaBandera = new MeshBasicMaterial({ vertexColors: true, side: DoubleSide });
+  telaBandera.onBeforeCompile = (sombreador) => {
+    sombreador.uniforms.uTiempo = animo.uTiempo;
+    sombreador.vertexShader = `attribute vec2 aFase;\nuniform float uTiempo;\n${sombreador.vertexShader}`.replace('#include <begin_vertex>', `#include <begin_vertex>
+      float onda = sin(uTiempo * 5.0 + aFase.x - aFase.y * 4.5) * aFase.y;
+      transformed.y += onda * 0.3 + sin(uTiempo * 1.7 + aFase.x) * 0.35;
+      transformed.z += onda * 0.35; vColor.rgb *= 0.82 + onda * 0.18;`);
+  };
   const g = new BufferGeometry();
-  g.setAttribute('position', new BufferAttribute(new Float32Array(gente.p), 3));
-  g.setAttribute('uv', new BufferAttribute(new Float32Array(gente.uv), 2));
-  g.setAttribute('color', new BufferAttribute(new Float32Array(gente.c), 3));
-  g.setIndex(gente.i);
-  escenario.add(new Mesh(g, new MeshBasicMaterial({ map: hojaPublico(a, b), vertexColors: true, alphaTest: 0.5, side: DoubleSide })));
+  for (const [nombre, v, n] of [['position', banderas.p, 3], ['color', banderas.c, 3], ['aFase', banderas.f, 2]]) g.setAttribute(nombre, new BufferAttribute(new Float32Array(v), n));
+  g.setIndex(banderas.i);
+  escenario.add(new Mesh(g, telaBandera));
+
+  // Flashes de cámaras entre el público.
+  const flashes = new InstancedMesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: resplandor(), blending: AdditiveBlending, transparent: true, depthWrite: false, fog: false }), 40);
+  flashes.frustumCulled = false;
+  flashes.renderOrder = 4;
+  escenario.add(flashes);
+  const sitios = Array.from({ length: 40 }, () => { const n = Math.floor(azar() * (gente.p.length / 12)) * 12; return [gente.p[n], gente.p[n + 1] - 0.3, gente.p[n + 2], azar()]; });
+  const matriz = new Matrix4();
+
+  // s: segundo de película. salta: 'a', 'b' o null. balon: dónde está si ha entrado en la red. quieto: sin movimiento ni flashes.
+  function animar(s, { salta = null, fuerza = 1, brillan = false, balon = null, quieto = false, dentro = false, camara }) {
+    animo.uTiempo.value = quieto ? 0 : s;
+    animo.uSalto.value.set(salta === 'a' && !quieto ? fuerza : 0, salta === 'b' && !quieto ? fuerza : 0, 0);
+    for (const m of cerca) m.visible = dentro;
+    sitios.forEach(([x, y, z, r], n) => {
+      const ciclo = (s * (0.5 + r) + r * 9) % 1;
+      const luce = !quieto && brillan && ciclo < 0.1;
+      matriz.makeRotationFromQuaternion(camara.quaternion).setPosition(x, y, z);
+      if (luce) matriz.scale(tamanoFlash); else matriz.scale(NADA);
+      flashes.setMatrixAt(n, matriz);
+    });
+    flashes.instanceMatrix.needsUpdate = true;
+    for (const s2 of [-1, 1]) {
+      const r = redes[s2];
+      const toca = balon && balon.x * s2 > L2;
+      if (!toca && !r.hinchada) continue;
+      r.hinchada = Boolean(toca);
+      const p = r.g.attributes.position;
+      for (let n = 0; n < p.count; n++) {
+        const [x, y, z] = [r.base[n * 3], r.base[n * 3 + 1], r.base[n * 3 + 2]];
+        const d2 = toca ? (y - balon.y) ** 2 + (z - balon.z) ** 2 : 99;
+        const empuja = toca ? Math.exp(-d2 / 1.1) * 0.75 * Math.min(1, (balon.x * s2 - L2) / 1.2) : 0;
+        p.setXYZ(n, x + s2 * empuja, y, z);
+      }
+      p.needsUpdate = true;
+    }
+  }
+  return { animar, dentroDe: GZ - 1 };
 }
+const tamanoFlash = new Vector3(2.6, 2.6, 2.6);
+const NADA = new Vector3(0, 0, 0);
 
 function resplandor() {
   return lienzo(128, 128, (g) => {

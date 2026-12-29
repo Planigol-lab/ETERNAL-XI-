@@ -290,15 +290,29 @@ test('la cámara del 3D siempre enseña el balón, sin tirones, y solo depende d
     const campo = resumir(x);
     const camara = crearCamara(campo, p);
     let antes = null;
-    let plano = null;
+    let toma = null;
     const pasos = [];
     for (let s = 0; s < campo.duracion; s += 0.1) {
       const c = camara(s, 360);
       const b = campo.rastro(s);
-      if (campo.tramo(s).t0 !== plano) { plano = campo.tramo(s).t0; antes = null; } // en los cortes sí salta
-      assert.ok(Math.abs(b.x - c.mira.x) <= c.ancho * 0.5, `${i} ${s}`);
-      if (antes !== null) pasos.push(Math.abs(c.mira.x - antes) / c.ancho);
-      antes = c.mira.x;
+      const t = campo.toma(s);
+      if (t.tipo !== toma?.tipo || t.t0 !== toma.t0) { toma = t; antes = null; } // en los cortes sí salta
+      if (t.tipo === 'panoramica') continue;
+      assert.ok(c.desde.alto > 2 && c.ancho > 2);
+      if (t.tipo === 'tele') {
+        assert.ok(Math.abs(b.x - c.mira.x) <= c.ancho * 0.5, `${i} ${s}`);
+        if (antes !== null) pasos.push(Math.abs(c.mira.x - antes) / c.ancho);
+        antes = c.mira.x;
+      } else if (s - t.t0 > 0.1) {
+        // Las demás cámaras: el balón (o quien celebra), delante y dentro del cuadro a lo ancho.
+        const [dx, dy] = [c.mira.x - c.desde.x, c.mira.y - c.desde.y];
+        const d = Math.hypot(dx, dy);
+        const [bx, by] = [b.x - c.desde.x, b.y - c.desde.y];
+        const fondo = (bx * dx + by * dy) / d;
+        const lado = (by * dx - bx * dy) / d;
+        const cubre = c.ancho / 2 / Math.hypot(d, c.desde.alto - (c.mira.alto ?? 1));
+        assert.ok(fondo > 1.5 && Math.abs(lado) / fondo < cubre * 0.98, `${i} ${t.tipo} ${(s - t.t0).toFixed(1)}`);
+      }
     }
     pasos.sort((q, r) => q - r);
     const casiTodos = pasos[Math.floor(pasos.length * 0.95)]; // parte de la pantalla que se mueve en una décima
@@ -332,4 +346,31 @@ test('los gestos del 3D: todos existen, son suaves y encajan con la jugada', () 
       antes = plano;
     }
   }
+});
+
+test('cada gol se repite a cámara lenta sin mover el reloj ni el marcador', () => {
+  const tipos = new Set();
+  for (let i = 0; i < 20; i++) {
+    const x = jugar(i);
+    const r = resumir(x);
+    let repetidos = 0;
+    const goles = r.jugadas.filter((j) => j.evento.tipo === 'gol');
+    for (const j of goles) {
+      const e = r.escena(j.t1 + 1);
+      if (!e.repeticion) continue;
+      repetidos++;
+      const m = r.toma(j.t1 + 1);
+      tipos.add(m.tipo);
+      assert.equal(m.t0, j.t1);
+      assert.ok(m.t1 - m.t0 < 4.5, 'una repetición corta');
+      assert.equal(r.reloj(m.t0), r.reloj(m.t1 - 0.01));
+      assert.ok(r.reloj(m.t1) < x.guion.duracion || r.duracion > m.t1);
+      // Se ve el remate y el balón dentro; sin carteles de gol nuevos.
+      const fin = r.escena(m.t1 - 0.05);
+      assert.ok(fin.enRed && !fin.gol && !fin.aviso && (fin.balon.x < 0 || fin.balon.x > LARGO));
+      assert.ok(!r.escena(m.t0 + 0.2).enRed);
+    }
+    assert.ok(goles.length > 5 || repetidos === goles.length, `${i}: ${repetidos} de ${goles.length}`);
+  }
+  for (const t of ['porteria', 'tirador', 'contraria']) assert.ok(tipos.has(t), t);
 });

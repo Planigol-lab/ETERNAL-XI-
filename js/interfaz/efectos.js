@@ -1,4 +1,4 @@
-// Efectos de gol: grada (sonido fabricado aquí mismo, sin archivos), vibración y temblor del campo.
+// Efectos del directo: grada, murmullo, «uy» y silbato (sonido fabricado aquí mismo, sin archivos), vibración y temblor del campo.
 import { crearAzar } from '../motor/index.js';
 
 const DURA = 2.8; // segundos de grada
@@ -64,8 +64,93 @@ function despertar() {
 export function activarSonido(si) {
   pedido = si;
   if (si) despertar();
-  else audio?.suspend().catch(() => {});
+  else { murmurar(false); audio?.suspend().catch(() => {}); }
 }
+
+// Ruido de miles de personas, para el murmullo y el «uy».
+function ruidoDe(ctx, segundos, semilla) {
+  const azar = crearAzar(semilla);
+  const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * segundos), ctx.sampleRate);
+  const datos = buffer.getChannelData(0);
+  for (let i = 0; i < datos.length; i++) datos[i] = azar() * 2 - 1;
+  // El final se funde con el principio, para que al repetirse no se note el corte.
+  const n = Math.floor(ctx.sampleRate * 0.3);
+  for (let i = 0; i < n; i++) { const u = i / n; datos[i] = datos[i] * u + datos[datos.length - n + i] * (1 - u); }
+  const f = ctx.createBufferSource();
+  f.buffer = buffer;
+  f.loop = true;
+  f.loopEnd = segundos - 0.3;
+  return f;
+}
+export function montarMurmullo(ctx) {
+  const salida = ctx.createGain();
+  salida.gain.setValueAtTime(0.0001, ctx.currentTime);
+  salida.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + 1);
+  const ruido = ruidoDe(ctx, 4, 'murmullo');
+  for (const [hz, q, g] of [[330, 0.7, 1], [720, 0.9, 0.55]]) {
+    const f = ctx.createBiquadFilter();
+    f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = q;
+    const v = ctx.createGain();
+    v.gain.value = g;
+    ruido.connect(f).connect(v).connect(salida);
+  }
+  // Va y viene, como la grada.
+  const ola = ctx.createOscillator();
+  ola.frequency.value = 0.13;
+  const cuanto = ctx.createGain();
+  cuanto.gain.value = 0.02;
+  ola.connect(cuanto).connect(salida.gain);
+  salida.connect(ctx.destination);
+  ruido.start(); ola.start();
+  return { parar() { salida.gain.cancelScheduledValues(ctx.currentTime); salida.gain.setTargetAtTime(0, ctx.currentTime, 0.15); ruido.stop(ctx.currentTime + 0.8); ola.stop(ctx.currentTime + 0.8); } };
+}
+let murmullo = null;
+// Se puede llamar a menudo: solo cambia algo si hace falta.
+export function murmurar(si) {
+  try {
+    if (si && pedido && audio?.state === 'running') murmullo ??= montarMurmullo(audio);
+    else if (murmullo) { murmullo.parar(); murmullo = null; }
+  } catch { murmullo = null; }
+}
+
+// El «uy» de una ocasión fallada: sube y se desinfla.
+export function montarUy(ctx, cuando = ctx.currentTime) {
+  const salida = ctx.createGain();
+  salida.gain.setValueAtTime(0.0001, cuando);
+  salida.gain.exponentialRampToValueAtTime(1, cuando + 0.18);
+  salida.gain.exponentialRampToValueAtTime(0.0001, cuando + 1.3);
+  const f = ctx.createBiquadFilter();
+  f.type = 'bandpass'; f.Q.value = 2.2;
+  f.frequency.setValueAtTime(420, cuando);
+  f.frequency.linearRampToValueAtTime(760, cuando + 0.25);
+  f.frequency.linearRampToValueAtTime(330, cuando + 1.2);
+  const ruido = ruidoDe(ctx, 1.6, 'uy');
+  ruido.connect(f).connect(salida).connect(ctx.destination);
+  ruido.start(cuando);
+  ruido.stop(cuando + 1.35);
+}
+// Silbato del árbitro: `veces` pitidos cortos y el último largo.
+export function montarSilbato(ctx, veces = 1, cuando = ctx.currentTime) {
+  for (let n = 0; n < veces; n++) {
+    const [t, dura] = [cuando + n * 0.34, n === veces - 1 ? 0.55 : 0.2];
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+    g.gain.setValueAtTime(0.07, t + dura - 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
+    g.connect(ctx.destination);
+    const bolita = ctx.createOscillator(); // el temblor de la bolita
+    bolita.frequency.value = 38;
+    const vibra = ctx.createGain();
+    vibra.gain.value = 130;
+    bolita.connect(vibra);
+    for (const hz of [2850, 3080]) { const o = ctx.createOscillator(); o.frequency.value = hz; vibra.connect(o.frequency); o.connect(g); o.start(t); o.stop(t + dura); }
+    bolita.start(t); bolita.stop(t + dura);
+  }
+}
+const sonar = (montar, ...mas) => { if (!pedido || audio?.state !== 'running') return; try { montar(audio, ...mas); } catch { /* sin sonido, el partido sigue */ } };
+export const sonarUy = () => sonar(montarUy);
+export const sonarSilbato = (veces) => sonar(montarSilbato, veces);
 if (typeof document !== 'undefined') document.addEventListener('click', despertar, true);
 
 export function sonarGrada(volumen = 1) {

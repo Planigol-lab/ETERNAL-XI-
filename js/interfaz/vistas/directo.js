@@ -4,7 +4,7 @@ import { calcular, golesPartido, semillaPartido } from '../../torneos/index.js';
 import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
 import { PROPORCION, crearDibujo } from '../campo2d.js';
-import { activarSonido, sonarGrada, temblar, vibrar } from '../efectos.js';
+import { activarSonido, murmurar, sonarGrada, sonarSilbato, sonarUy, temblar, vibrar } from '../efectos.js';
 import { avatar, campo, escudo, listaGoles, nombreEnCampo } from '../componentes.js';
 import { avisar, esc, nota3 } from '../util.js';
 import { equipoTorneo } from './torneos.js';
@@ -145,7 +145,7 @@ export function directo(raiz, contexto) {
   const pendiente = () => (enMarcha && !cargando ? Math.min(1, Math.max(0, performance.now() - antes) / 1000) * velocidad : 0);
   let cambiados = null;
   function pintarCampo() {
-    const en3d = tresD?.pintar(Math.min(resumen.duracion, pelicula + pendiente()));
+    const en3d = tresD?.pintar(Math.min(resumen.duracion, pelicula + pendiente()), { calma: calma.matches });
     const e = en3d ?? recreo.escena(reloj + pendiente());
     if (en3d) {
       const q = e.dueno ?? e.celebra ?? e.tanda?.tira;
@@ -263,7 +263,7 @@ export function directo(raiz, contexto) {
     const suena = Boolean(almacen.datos.ajustes.sonido);
     $('[data-sonido]').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="${suena ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4' : 'M16 9.5l5 5M21 9.5l-5 5'}"/></svg>`;
     $('[data-sonido]').setAttribute('aria-pressed', suena);
-    $('[data-sonido]').setAttribute('aria-label', 'Sonido de gol');
+    $('[data-sonido]').setAttribute('aria-label', 'Sonido del partido');
     $('.mandos').hidden = acabado;
   }
 
@@ -285,7 +285,9 @@ export function directo(raiz, contexto) {
         sonarGrada(fuerza);
         vibrar(tipo === 'gol' ? P.vibracion.gol : P.vibracion.penalti);
         if (!calma.matches) temblar(visor, fuerza);
-      }
+      } else if (nuevos.some((y) => ['fuera', 'poste', 'parada', 'penaltiFallo'].includes(y.tipo))) sonarUy();
+      const pita = nuevos.findLast((y) => y.tipo === 'silbato' || y.tipo === 'falta');
+      if (pita) sonarSilbato(/^Final/.test(pita.texto) ? 3 : 1);
     }
     for (const lado of ['a', 'b']) $(`[data-goles=${lado}]`).textContent = e.datos[lado].goles;
     $('[data-minuto]').textContent = e.terminado ? 'Final' : e.tramo === 'Penaltis' ? (e.penaltis ? `${e.penaltis.a}-${e.penaltis.b}` : '0-0') : `${e.minuto}'`;
@@ -342,8 +344,9 @@ export function directo(raiz, contexto) {
     else if (hayNuevos) guardar();
   }
   const intervalo = setInterval(() => {
-    if (caja.isConnected) { avanzar(); return; }
+    if (caja.isConnected) { avanzar(); murmurar(enMarcha && !document.hidden); return; }
     clearInterval(intervalo);
+    murmurar(false);
     medidor.disconnect();
     quitar3d();
     soltar();

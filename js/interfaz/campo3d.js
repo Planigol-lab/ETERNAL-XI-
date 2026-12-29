@@ -1,6 +1,6 @@
-// Visor 3D del directo (fase 1): estadio, muñecos que corren, balón y cámara de televisión.
+// Visor 3D del directo: estadio, futbolistas, balón y las cámaras de js/directo/camara.js.
 // Igual que el 2D, NO decide nada: dibuja lo que calcula js/directo/. Se carga solo si el usuario elige el 3D.
-// Enseña el resumen (js/directo/resumen.js): solo jugadas que acaban en remate, a velocidad real.
+// Enseña el resumen (js/directo/resumen.js): solo jugadas que acaban en remate, y cada gol repetido a cámara lenta.
 //   crearVisor3d(lienzo, recreo, a, b, { colores, parametros, alPerder }) -> { pintar(segundo), enPantalla, cerrar }
 import { ANCHO, LARGO, crearCamara } from '../directo/index.js';
 import { CanvasTexture, Color, DirectionalLight, Fog, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
@@ -45,7 +45,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
   escenario.add(foco, foco.target);
   for (const [x, luz] of [[-60, 1.3], [60, 1.1]]) { const c = new DirectionalLight('#cfe4ff', luz); c.position.set(x, 34, -70); escenario.add(c); }
   pintor.shadowMap.enabled = true;
-  crearEstadio(escenario, { a, b });
+  const estadio = crearEstadio(escenario, { a, b });
 
   // El pantalón, con otro color del club si no se confunde con el césped.
   const equipar = (e, lado) => {
@@ -69,7 +69,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
   balon.castShadow = true;
   escenario.add(balon, sombra, aro);
 
-  const camara = new PerspectiveCamera(20, 1.5, 5, 400);
+  const camara = new PerspectiveCamera(20, 1.5, 1, 400);
   const tele = crearCamara(recreo, p);
   const eje = new Vector3();
   const v = new Vector3();
@@ -77,6 +77,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
   let plano = null;
   let tamano = '';
   let cuadro = null;
+  let gana = null; // quién ha marcado el último gol visto
   // Si el dispositivo no llega a unos 30 dibujos por segundo, se baja la calidad: primero la nitidez, luego las sombras.
   const rebajas = [() => pintor.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), () => { foco.castShadow = false; }, () => pintor.setPixelRatio(1)];
   let [anterior, lentos, total] = [0, 0, 0];
@@ -92,7 +93,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
     [lentos, total] = [0, 0];
   }
 
-  function pintar(s) {
+  function pintar(s, { calma = false } = {}) {
     const [w, h] = [lienzo.clientWidth, lienzo.clientHeight];
     if (!w || !h || pintor.getContext().isContextLost()) return null;
     if (tamano !== `${w}x${h}`) { tamano = `${w}x${h}`; pintor.setSize(w, h, false); camara.aspect = w / h; }
@@ -112,7 +113,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
     balon.position.set(e.balon.x - L2, alto, e.balon.y - A2);
     const [bx, bz] = [delante.balon.x - atras.balon.x, delante.balon.y - atras.balon.y];
     const rueda = Math.hypot(bx, bz);
-    if (rueda > 0.05) balon.rotateOnWorldAxis(eje.set(bz / rueda, 0, -bx / rueda), 0.22);
+    if (rueda > 0.05) balon.rotateOnWorldAxis(eje.set(bz / rueda, 0, -bx / rueda), Math.min(0.22, rueda * 0.12));
     sombra.position.set(balon.position.x, 0.035, balon.position.z);
     sombra.scale.setScalar(RADIO * 4 * (1 + e.balon.alto * 0.7));
     const q = e.dueno ?? e.celebra ?? e.tanda?.tira;
@@ -121,10 +122,18 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
 
     const c = tele(s, w);
     camara.position.set(c.desde.x - L2, c.desde.alto, c.desde.y - A2);
-    const lejos = Math.hypot(c.desde.x - c.mira.x, c.desde.alto, c.desde.y - c.mira.y);
+    const lejos = Math.hypot(c.desde.x - c.mira.x, c.desde.alto - (c.mira.alto ?? 0), c.desde.y - c.mira.y);
     camara.fov = (2 * Math.atan(c.ancho / 2 / camara.aspect / lejos) * 180) / Math.PI;
     camara.updateProjectionMatrix();
-    camara.lookAt(c.mira.x - L2, 1, c.mira.y - A2);
+    camara.lookAt(c.mira.x - L2, c.mira.alto ?? 1, c.mira.y - A2);
+    const toma = recreo.toma?.(s).tipo;
+    const fiesta = e.gol ?? null;
+    estadio.animar(s, {
+      salta: fiesta?.lado ?? (e.enRed ? gana : null), fuerza: fiesta ? Math.min(1, e.desdeGol * 3) : 0.8,
+      brillan: Boolean(e.enRed || fiesta || toma === 'panoramica'), balon: e.enRed ? balon.position : null,
+      quieto: calma, dentro: c.desde.y - A2 < estadio.dentroDe, camara,
+    });
+    if (fiesta) gana = fiesta.lado;
     foco.target.position.set(c.mira.x - L2, 0, c.mira.y - A2 + 4);
     foco.position.copy(foco.target.position).add(v.set(-26, 62, 34));
     pintor.render(escenario, camara);
