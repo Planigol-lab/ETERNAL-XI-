@@ -4,7 +4,7 @@ import { nuevaSemilla } from '../../motor/index.js';
 import { NIVELES, empezarRacha, grupoDe, jugarRacha, mejorRacha, motorRachas, nivelDe, rachasVistas, siguientePartido, verResultado } from '../../rachas/index.js';
 import { conCartas, notaCon, ordenadas, premiosGrupo, poner, ponerMejores, puestasEn, quitarTodas } from '../../cartas/index.js';
 import { avatar, campo, escudo, listaGoles, marcador, nombreEnCampo } from '../componentes.js';
-import { avanceHoy, cobrarCartas, htmlCarta, htmlExistencias, htmlPremio, htmlPremiosGrupo, mejoraCarta, nombreCarta, quedan, textoCartas } from '../cartas.js';
+import { avanceHoy, cobrarCartas, htmlCarta, htmlExistencias, htmlPremio, htmlPremiosGrupo, htmlTiraPremios, mejoraCarta, nombreCarta, quedan, textoCartas } from '../cartas.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -114,7 +114,7 @@ export function rachas(raiz, contexto) {
   raiz.innerHTML = `<a class="volver" href="#/inicio">‹ Inicio</a>
     <header class="cabeza-rachas${resultado ? ' breve' : enPartido ? ' breve con-cuenta' : ''}"><h1>Rachas</h1><p>${enJuego || resultado ? '' : 'Gana todos los partidos que puedas con el mismo equipo. Cada victoria sube un nivel.'}</p>
       ${enJuego && !resultado ? `<div class="cuenta-racha">${LLAMA}<strong>${entero(victorias)}</strong><span>${victorias === 1 ? 'victoria' : 'victorias'}<br>Nivel ${nivel} de ${NIVELES.length}</span></div>` : ''}</header>
-    ${torre}
+    ${torre}${enPartido ? htmlTiraPremios(grupoDe(actual.equipo), nivel, dados) : ''}
     ${resultado || enPartido ? '' : `<section class="panel tus-cartas sueltas"><h2>Tus cartas</h2>${htmlExistencias(cartas)}${misCartas}</section>`}
     <div class="columnas"><div><section class="panel">${resultado ? htmlResultado() : enJuego ? htmlJuego() : htmlEmpezar()}</section>${hayUltimo && ultimo.visto ? '<button class="boton anterior-racha" data-visto="false">Ver el partido anterior</button>' : ''}${enPartido ? htmlOnce() : ''}</div>
     <div><section class="panel"><h2>Niveles alcanzados</h2>${htmlContador()}</section>

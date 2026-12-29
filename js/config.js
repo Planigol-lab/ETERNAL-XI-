@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.41.0' },
+  app: { nombre: 'Eternal XI', version: '0.42.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -121,13 +121,14 @@ export const CONFIG = {
     torneo: { equipos: 8, rareza: 'plata' },
     // Premios de Rachas según el grupo del equipo elegido, del 1 (los mejores) al 10 (los más flojos): cuanto peor es el
     // equipo, mejor es el premio (lo pidió el usuario). Cada letra es una carta: B bronce, P plata, O oro, D diamante.
+    // Se reparten las cuatro rarezas (también lo pidió): el diamante es escaso a propósito.
     niveles: { // al llegar a ese nivel
-      3: ['B', 'P', 'O', 'PB', 'OB', 'OP', 'DB', 'DP', 'DO', 'DD'],
-      5: ['P', 'O', 'OP', 'DB', 'DO', 'DD', 'DDB', 'DDO', 'DDD', 'DDDP'],
-      7: ['O', 'D', 'DP', 'DO', 'DD', 'DDO', 'DDD', 'DDDO', 'DDDD', 'DDDDD'],
-      9: ['D', 'DO', 'DD', 'DDO', 'DDD', 'DDDD', 'DDDDD', 'DDDDDD', 'DDDDDDD', 'DDDDDDDD'],
+      3: ['B', 'P', 'BB', 'PB', 'PBB', 'PPB', 'OPB', 'OPBB', 'OPPB', 'OPPBB'],
+      5: ['P', 'PB', 'OB', 'OBB', 'OPB', 'OPBB', 'OPPB', 'OOPB', 'OOPBB', 'DOPBB'],
+      7: ['O', 'OB', 'OP', 'OPB', 'OOP', 'DOB', 'DOP', 'DOPB', 'DOPBB', 'DOOPB'],
+      9: ['D', 'DB', 'DP', 'DO', 'DOP', 'DOPB', 'DOPBB', 'DOOPB', 'DOOPBB', 'DDOPPBB'],
     },
-    cima: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => 'D'.repeat(n)), // al superar el último nivel
+    cima: ['DOPB', 'DOPPB', 'DOPPBB', 'DOOPPB', 'DOOPPBB', 'DDOOPPB', 'DDOOPPBB', 'DDOOOPPBB', 'DDOOOPPPBBB', 'DDDOOOPPPBBB'], // al superar el último nivel
   },
 
   torneos: {

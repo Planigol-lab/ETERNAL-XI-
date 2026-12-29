@@ -132,12 +132,12 @@ test('actividad: 3 cara a cara dan un bronce y un torneo una plata, una vez al d
 
 const trasGanar = (victorias, gana = true) => ({ ...rachasVacias(), ultimo: { equipo: 'espana-2010', gana, previas: victorias - (gana ? 1 : 0), premio: null } });
 
-test('niveles de racha: 3, 5, 7 y 9 dan carta al llegar, y superar el 10 da tres diamantes', () => {
+test('niveles de racha: 3, 5, 7 y 9 dan carta al llegar, y superar el 10 da una de cada', () => {
   const premios = {};
   for (let v = 1; v <= 14; v++) premios[v] = entregarCartas(base({ rachas: trasGanar(v) }), { dia: HOY });
   const dados = Object.fromEntries(Object.entries(premios).filter(([, r]) => r.nuevas.length).map(([v, r]) => [v, r.rachas.ultimo.premio]));
-  assert.deepEqual(dados, { 2: ['bronce'], 4: ['plata'], 6: ['oro'], 8: ['diamante'], 10: ['diamante', 'diamante', 'diamante'] });
-  assert.equal(new Set(premios[10].cartas.lista.map((c) => c.id)).size, 3);
+  assert.deepEqual(dados, { 2: ['bronce'], 4: ['plata'], 6: ['oro'], 8: ['diamante'], 10: ['diamante', 'oro', 'plata', 'bronce'] });
+  assert.equal(new Set(premios[10].cartas.lista.map((c) => c.id)).size, 4);
   for (const v of [2, 4, 10]) assert.deepEqual(entregarCartas(base({ rachas: trasGanar(v, false) }), { dia: HOY }).nuevas, []);
 });
 
@@ -180,12 +180,18 @@ test('cuanto más flojo es el equipo elegido, mejor es el premio de cada nivel',
   const valor = (cartas) => cartas.reduce((n, r) => n + CONFIG.cartas.rarezas[r].mejora, 0);
   const grupos = NIVELES.map((_, i) => premiosGrupo(i + 1));
   // El grupo 1 conserva la tabla que aprobó el usuario.
-  assert.deepEqual(grupos[0].map((p) => [p.clave, p.cartas]), [['nivel3', ['bronce']], ['nivel5', ['plata']], ['nivel7', ['oro']], ['nivel9', ['diamante']], ['cima', ['diamante', 'diamante', 'diamante']]]);
+  assert.deepEqual(grupos[0].map((p) => [p.clave, p.cartas]), [['nivel3', ['bronce']], ['nivel5', ['plata']], ['nivel7', ['oro']], ['nivel9', ['diamante']], ['cima', ['diamante', 'oro', 'plata', 'bronce']]]);
   grupos.forEach((g, i) => g.forEach((p, k) => {
     assert.ok(p.cartas.every(Boolean));
     if (i) assert.ok(valor(p.cartas) > valor(grupos[i - 1][k].cartas), `grupo ${i + 1}, ${p.clave}`);
     if (k) assert.ok(valor(p.cartas) > valor(g[k - 1].cartas), `grupo ${i + 1}, ${p.clave}`); // y más nivel, más premio
   }));
   const r = { ...trasGanar(4), ultimo: { ...trasGanar(4).ultimo, equipo: 'manchester-united-2026-27' } };
-  assert.deepEqual(entregarCartas(base({ rachas: r }), { dia: HOY }).rachas.ultimo.premio, ['diamante', 'diamante', 'diamante', 'plata']);
+  assert.deepEqual(entregarCartas(base({ rachas: r }), { dia: HOY }).rachas.ultimo.premio, ['diamante', 'oro', 'plata', 'bronce', 'bronce']);
+  // Se reparten las cuatro rarezas y el diamante es la más escasa.
+  const todas = grupos.flat().flatMap((p) => p.cartas);
+  const parte = (x) => todas.filter((y) => y === x).length / todas.length;
+  assert.ok(['bronce', 'plata', 'oro'].every((x) => parte(x) >= 0.2), 'alguna rareza sale poco');
+  assert.ok(parte('diamante') < Math.min(parte('bronce'), parte('plata'), parte('oro')));
+  for (const g of grupos) assert.equal(new Set(g.flatMap((p) => p.cartas)).size, 4);
 });

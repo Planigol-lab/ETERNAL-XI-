@@ -35,10 +35,10 @@ export function motivoCarta(origen) {
 // ['diamante', 'diamante', 'oro'] -> [['diamante', 2], ['oro', 1]]
 const contar = (lista) => [...new Set(lista)].map((r) => [r, lista.filter((x) => x === r).length]);
 // "2 diamantes y 1 oro"; si son todas iguales, "una carta oro" o "3 cartas diamante".
-export const textoCartas = (lista) => contar(lista).map(([r, n]) => `${n} ${nombreCarta(r).toLowerCase()}${n > 1 ? 's' : ''}`).join(' y ');
+export const textoCartas = (lista) => contar(lista).map(([r, n]) => `${n} ${nombreCarta(r).toLowerCase()}${n > 1 ? 's' : ''}`).join(', ').replace(/, ([^,]*)$/, ' y $1');
 const cuantasSon = (lista) => (new Set(lista).size > 1 ? `${lista.length} cartas: ${textoCartas(lista)}` : `${lista.length === 1 ? 'una carta' : `${lista.length} cartas`} ${nombreCarta(lista[0]).toLowerCase()}`);
 // Cartas pequeñas con su cantidad, para las tablas de premios.
-export const htmlFichas = (lista) => `<span class="fichas">${contar(lista).map(([r, n]) => `<span class="carta ${r}" role="img" aria-label="${n} ${nombreCarta(r).toLowerCase()}"><b>${n}</b></span>`).join('')}</span>`;
+export const htmlFichas = (lista) => `<span class="fichas">${contar(lista).map(([r, n]) => `<span class="carta ${r}" role="img" aria-label="${n} ${nombreCarta(r).toLowerCase()}"><b>×${n}</b></span>`).join('')}</span>`;
 
 export function htmlPremio(lista, origen = 'reto') {
   const distintas = contar(lista);
@@ -50,6 +50,16 @@ export const htmlPremios = (nuevas) => porMotivo(nuevas).map(([o, lista]) => htm
 export function textoPremios(nuevas) {
   const [[origen, lista], otro] = porMotivo(nuevas);
   return otro ? `Has ganado ${nuevas.length} cartas para Rachas.` : `${motivoCarta(origen)}: ${cuantasSon(lista)} para Rachas.`;
+}
+
+// Durante la racha, debajo de los niveles: qué se gana en cada uno. "nivel": el que se está jugando; se resalta el próximo premio.
+export function htmlTiraPremios(grupo, nivel, dados = []) {
+  const premios = premiosGrupo(grupo);
+  const proximo = premios.find((p) => (p.clave === 'cima' || p.nivel > nivel) && !dados.includes(p.clave));
+  return `<ul class="tira-premios" aria-label="Premios de esta racha">${premios.map((p) => {
+    const hoy = dados.includes(p.clave);
+    return `<li class="${hoy ? 'dado' : p === proximo ? 'proximo' : ''}"><b>${p.clave === 'cima' ? `Superar ${p.nivel}` : `Nivel ${p.nivel}`}</b>${htmlFichas(p.cartas)}<small>${hoy ? '✓ Hoy ya' : textoCartas(p.cartas)}</small></li>`;
+  }).join('')}</ul>`;
 }
 
 // Premios de Rachas con un equipo de ese grupo, señalando los que ya se han ganado hoy.
