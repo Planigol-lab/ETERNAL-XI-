@@ -22,6 +22,7 @@ import { rachas } from './interfaz/vistas/rachas.js';
 import { cartas } from './interfaz/vistas/cartas.js';
 import { cobrarCartas } from './interfaz/cartas.js';
 import { entregar } from './interfaz/entrega.js';
+import { fondoRachas } from './interfaz/fondo.js';
 import { creditos } from './interfaz/vistas/creditos.js';
 import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';
@@ -79,6 +80,7 @@ function mostrar() {
   document.body.classList.toggle('en-portada', clave === 'inicio');
   const enRachas = ['rachas', 'cartas'].includes(clave) || (clave === 'directo' && Boolean(almacen.datos.directo?.racha)); // el modo Rachas tiene sus propios colores
   document.body.classList.toggle('en-rachas', enRachas);
+  fondoRachas(enRachas && clave !== 'directo');
   document.querySelectorAll('meta[name=theme-color]').forEach((m) => {
     m.dataset.color ??= m.content;
     m.content = clave === 'inicio' ? '#060a08' : enRachas ? '#150907' : m.dataset.color;

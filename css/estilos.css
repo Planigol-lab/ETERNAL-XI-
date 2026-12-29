@@ -618,3 +618,8 @@ body.en-rachas { --logo-1: #ffd257; --logo-2: #ff5a1f; --fondo: #150907; --panel
 /* Iconos del menú: dibujos propios a todo color; el de la sección abierta, algo más grande */
 .navegacion svg { width: 30px; height: 30px; fill: none; } .navegacion a { gap: 1px; padding: 3px 0 6px; } .navegacion a[aria-current]:not(.estrella) svg { transform: scale(1.16); filter: drop-shadow(0 2px 4px rgb(0 0 0 / .3)); }
 @media (prefers-reduced-motion: no-preference) { .navegacion svg { transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); } }
+/* Fondo de Rachas y Cartas: un jugador difuminado y los recuadros algo transparentes para que se intuya */
+body.con-fondo { isolation: isolate; } #fondo { display: none; position: fixed; z-index: -1; inset: calc(env(safe-area-inset-top) + 58px) 0 0; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); } .con-fondo #fondo { display: block; }
+#fondo img { position: absolute; top: 0; left: 50%; width: auto; max-width: none; height: max(78vh, 100vw); transform: translateX(-50%); opacity: 0; filter: grayscale(1) sepia(1) saturate(3.2) hue-rotate(-20deg) brightness(1.05) blur(2.5px); } #fondo img.lista { opacity: .4; }
+@media (prefers-reduced-motion: no-preference) { #fondo img { transition: opacity .6s; } }
+.con-fondo .panel { background: rgb(38 18 13 / .7); } .con-fondo .tira-premios li:not(.proximo) { background: rgb(38 18 13 / .6); } .con-fondo .torre li:not(.hecho, .ahora) { background: rgb(48 23 16 / .8); } .con-fondo .boton.principal:is([data-jugar], [data-visto]) { box-shadow: none; }
