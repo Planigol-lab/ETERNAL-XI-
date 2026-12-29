@@ -7,7 +7,8 @@ import { crearAzar } from '../motor/index.js';
 import { coloresPartido } from './campo2d.js';
 import { vestir } from './campo3d.js';
 import { tubo } from './cuerpo3d.js';
-import { crearEstadio, crearLuces, lienzo as pintarLienzo, resplandor } from './estadio3d.js';
+import { LUCES, crearEstadio, crearLuces, lienzo as pintarLienzo, resplandor } from './estadio3d.js';
+import { crearHaces } from './haces3d.js';
 import { crearMunecos } from './muneco3d.js';
 import { ALZA, manosCopa } from './posturas3d.js';
 
@@ -43,6 +44,7 @@ export function crearCeremonia3d(lienzo, campeon, segundo) {
   foco.target.position.set(0, 0, 0);
   foco.position.set(-18, 46, 40);
   const estadio = crearEstadio(escenario, { a: campeon, b: segundo });
+  const haces = crearHaces(escenario, { luces: LUCES.noche, ceremonia: true });
   const colores = coloresPartido(campeon, segundo);
   const negro = { camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' };
   const vestidos = vestir(campeon, 'a', colores);
@@ -156,14 +158,15 @@ export function crearCeremonia3d(lienzo, campeon, segundo) {
       });
     });
     chispas.instanceMatrix.needsUpdate = true;
-    estadio.animar(t, { salta: fiesta > 0 ? 'a' : null, fuerza: suave(fiesta / 0.5), brillan: true, dentro: true, camara });
+    estadio.animar(t, { penumbra: haces.penumbra(alzada) * 0.35, salta: fiesta > 0 ? 'a' : null, fuerza: suave(fiesta / 0.5), brillan: true, dentro: true, camara });
+    haces.animar(t, { fuerza: mezclar(0.35, 1, alzada) }); // se encienden al subir la copa
     pintor.render(escenario, camara);
 
     // Si va a tirones, menos nitidez y sin sombras.
     const ahora = performance.now();
     if (ahora - reloj < 400) { cuadros++; if (ahora - reloj > 36) lentos++; }
     reloj = ahora;
-    if (cuadros === 50 && lentos > 28) { pintor.setPixelRatio(1); foco.castShadow = false; tamano = ''; }
+    if (cuadros === 50 && lentos > 28) { haces.apagar(); pintor.setPixelRatio(1); foco.castShadow = false; tamano = ''; }
     return Math.max(0, Math.floor((fiesta - 0.5) / CADA) + 1);
   }
   function cerrar() {

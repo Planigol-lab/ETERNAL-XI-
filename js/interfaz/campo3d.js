@@ -8,6 +8,7 @@ import { aspecto, dibujoCamiseta } from './aspecto3d.js';
 import { distancia, texto } from './campo2d.js';
 import { nombreEnCampo } from './componentes.js';
 import { LUCES, crearCielo, crearEstadio, crearLuces, crearTiempo } from './estadio3d.js';
+import { crearHaces } from './haces3d.js';
 import { crearMunecos, manchon } from './muneco3d.js';
 
 const [L2, A2] = [LARGO / 2, ANCHO / 2];
@@ -63,6 +64,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
   pintor.shadowMap.enabled = true;
   const estadio = crearEstadio(escenario, { a, b, luces, tiempo: ambiente.tiempo });
   const tiempo = crearTiempo(escenario, ambiente.tiempo);
+  const haces = crearHaces(escenario, { luces, tiempo: ambiente.tiempo });
 
   const munecos = crearMunecos(escenario, [...vestirPartido(a, b, colores), ...Array.from({ length: 3 }, () => ({ camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' }))], p.escala);
   // Lo que llevan en la mano: la tarjeta del árbitro y las banderas de los jueces de línea.
@@ -104,8 +106,8 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
   let tamano = '';
   let cuadro = null;
   let gana = null; // quién ha marcado el último gol visto
-  // Si el dispositivo no llega a unos 30 dibujos por segundo, se baja la calidad: primero la nitidez, luego las sombras.
-  const rebajas = [() => pintor.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), () => { foco.castShadow = false; }, () => pintor.setPixelRatio(1)];
+  // Si el dispositivo no llega a unos 30 dibujos por segundo, se baja la calidad: primero los haces de luz, luego la nitidez y las sombras.
+  const rebajas = [() => haces.apagar(), () => pintor.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), () => { foco.castShadow = false; }, () => pintor.setPixelRatio(1)];
   let [anterior, lentos, total] = [0, 0, 0];
   function vigilar() {
     const ahora = performance.now();
@@ -161,7 +163,9 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
     estela.pintar(calma ? [] : recreo.estela?.(s) ?? [], RADIO, camara);
     const toma = recreo.toma?.(s).tipo;
     const fiesta = e.gol ?? null;
-    estadio.animar(s, {
+    const luz = p.haces[{ tele: 'juego', salida: 'cine', panoramica: 'cine' }[toma] ?? 'cerca'];
+    haces.animar(s, { fuerza: luz, tunel: toma === 'salida' ? 1 : 0, quieto: calma });
+    estadio.animar(s, { penumbra: haces.penumbra(luz) * p.haces.penumbra,
       salta: fiesta?.lado ?? (e.enRed ? gana : e.saliendo ? 'todos' : null), fuerza: fiesta ? Math.min(1, e.desdeGol * 3) : e.saliendo ? 0.45 : 0.8,
       brillan: Boolean(e.enRed || fiesta || ['panoramica', 'salida'].includes(toma)), balon: e.enRed ? balon.position : null,
       quieto: calma, dentro: c.desde.y - A2 < estadio.dentroDe, camara,

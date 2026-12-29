@@ -86,6 +86,13 @@ function pintarCharcos(g, w, h) {
   }
 }
 
+// El brillo tiene tope: visto a ras de suelo, el reflejo de un foco taparía la jugada.
+function mojado(datos) {
+  const m = new MeshStandardMaterial(datos);
+  m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directSpecular = 0.2 * (1.0 - exp(-reflectedLight.directSpecular * 5.0));'); };
+  return m;
+}
+
 // Filas de asientos, vistas desde el campo.
 const pintarAsientos = (color) => (g, w, h) => {
   g.fillStyle = '#161d22';
@@ -242,7 +249,7 @@ export function crearTiempo(escenario, tiempo) {
 
 export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'claro' }) {
   // Con lluvia el césped brilla a contraluz y a manchas, como mojado; en seco, mate.
-  const telaCesped = tiempo === 'lluvia' ? (mas) => new MeshStandardMaterial({ ...mas, color: '#c4dcc4', roughness: 1, metalness: 0, roughnessMap: lienzo(512, 512, pintarCharcos) }) : (mas) => new MeshLambertMaterial(mas);
+  const telaCesped = tiempo === 'lluvia' ? (mas) => mojado({ ...mas, color: '#c4dcc4', roughness: 1, metalness: 0, roughnessMap: lienzo(512, 512, pintarCharcos) }) : (mas) => new MeshLambertMaterial(mas);
   const cesped = new Mesh(new PlaneGeometry(LARGO + 2 * FUERA, ANCHO + 2 * FUERA).rotateX(-Math.PI / 2), telaCesped({ map: lienzo(3072, Math.round((3072 * (ANCHO + 2 * FUERA)) / (LARGO + 2 * FUERA)), pintarCesped(tiempo)), color: luces.cesped }));
   cesped.receiveShadow = true;
   escenario.add(cesped);
@@ -498,7 +505,10 @@ export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'c
   const matriz = new Matrix4();
 
   // s: segundo de película. salta: 'a', 'b', 'todos' o null. balon: dónde está si ha entrado en la red. quieto: sin movimiento ni flashes.
-  function animar(s, { salta = null, fuerza = 1, brillan = false, balon = null, quieto = false, dentro = false, camara }) {
+  const claros = [[publico, publico.color.clone()], [asientos, asientos.color.clone()]];
+  // penumbra: cuánto se oscurece la grada (0 a 1) para que resalten los haces de luz y las figuras.
+  function animar(s, { penumbra = 0, salta = null, fuerza = 1, brillan = false, balon = null, quieto = false, dentro = false, camara }) {
+    for (const [m, c] of claros) m.color.copy(c).multiplyScalar(1 - penumbra);
     animo.uTiempo.value = quieto ? 0 : s;
     const saltan = (l) => (!quieto && (salta === l || salta === 'todos') ? fuerza : 0);
     animo.uSalto.value.set(saltan('a'), saltan('b'), 0);
