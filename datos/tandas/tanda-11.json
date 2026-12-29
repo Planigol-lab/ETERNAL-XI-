@@ -1,0 +1,374 @@
+{
+ "equipos": [
+  {
+   "id": "girona-2023-24",
+   "club": "Girona FC",
+   "nombreCorto": "Girona",
+   "siglas": "GIR",
+   "pais": "España",
+   "colores": [
+    "#cd2534",
+    "#ffffff"
+   ],
+   "patron": "rayas",
+   "temporada": "2023-24",
+   "entrenador": "Míchel",
+   "formacion": "4-2-3-1",
+   "titulos": [],
+   "verificacion": {
+    "estado": "verificado",
+    "fuentes": [
+     {
+      "nombre": "Wikipedia, temporada",
+      "url": "https://en.wikipedia.org/wiki/2023–24_Girona_FC_season"
+     }
+    ],
+    "nota": "Plantilla, dorsales, entrenador y títulos contrastados. El 11 ideal, las notas y sus comentarios son valoración propia."
+   },
+   "once": [
+    "paulo-gazzaniga",
+    "yan-couto",
+    "eric-garcia",
+    "daley-blind",
+    "miguel-gutierrez",
+    "aleix-garcia",
+    "yangel-herrera",
+    "viktor-tsygankov",
+    "ivan-martin",
+    "savio-moreira",
+    "artem-dovbyk"
+   ],
+   "plantilla": [
+    {
+     "id": "paulo-gazzaniga",
+     "nombre": "Paulo Gazzaniga",
+     "nombreCampo": "Gazzaniga",
+     "posicion": "POR",
+     "dorsal": 13,
+     "nacionalidad": "Argentina",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.6,
+      "comparacion": 7.9,
+      "titulos": 7.6
+     },
+     "justificacion": "Titular en los 38 partidos de liga."
+    },
+    {
+     "id": "yan-couto",
+     "nombre": "Yan Couto",
+     "posicion": "LD",
+     "dorsal": 20,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.4,
+      "comparacion": 8,
+      "titulos": 7.6
+     },
+     "justificacion": "Profundidad por la derecha, 39 partidos entre liga y copa."
+    },
+    {
+     "id": "eric-garcia",
+     "nombre": "Eric García",
+     "nombreCampo": "Eric García",
+     "posicion": "DFC",
+     "dorsal": 25,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.5,
+      "comparacion": 8,
+      "titulos": 7.6
+     },
+     "justificacion": "Titular en 30 jornadas y cinco goles, muchos para un central."
+    },
+    {
+     "id": "daley-blind",
+     "nombre": "Daley Blind",
+     "nombreCampo": "Blind",
+     "posicion": "DFC",
+     "dorsal": 17,
+     "nacionalidad": "Países Bajos",
+     "valoracion": {
+      "rendimiento": 8.7,
+      "importancia": 8.9,
+      "comparacion": 8.2,
+      "titulos": 7.6
+     },
+     "justificacion": "Salida de balón y mando atrás en 37 partidos."
+    },
+    {
+     "id": "miguel-gutierrez",
+     "nombre": "Miguel Gutiérrez",
+     "nombreCampo": "M. Gutiérrez",
+     "posicion": "LI",
+     "dorsal": 3,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.9,
+      "importancia": 8.9,
+      "comparacion": 8.5,
+      "titulos": 7.6
+     },
+     "justificacion": "Lateral que jugaba como un centrocampista más, 40 partidos."
+    },
+    {
+     "id": "aleix-garcia",
+     "nombre": "Aleix García",
+     "nombreCampo": "Aleix",
+     "posicion": "MC",
+     "dorsal": 14,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.3,
+      "comparacion": 8.6,
+      "titulos": 7.6
+     },
+     "justificacion": "El cerebro del equipo, titular en 36 jornadas."
+    },
+    {
+     "id": "yangel-herrera",
+     "nombre": "Yangel Herrera",
+     "nombreCampo": "Y. Herrera",
+     "posicion": "MC",
+     "dorsal": 21,
+     "nacionalidad": "Venezuela",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.5,
+      "comparacion": 8.1,
+      "titulos": 7.6
+     },
+     "justificacion": "Fuerza y llegada, con cinco goles en liga."
+    },
+    {
+     "id": "viktor-tsygankov",
+     "nombre": "Viktor Tsygankov",
+     "nombreCampo": "Tsygankov",
+     "posicion": "ED",
+     "dorsal": 8,
+     "nacionalidad": "Ucrania",
+     "valoracion": {
+      "rendimiento": 8.8,
+      "importancia": 8.7,
+      "comparacion": 8.3,
+      "titulos": 7.6
+     },
+     "justificacion": "Ocho goles en liga desde la derecha."
+    },
+    {
+     "id": "ivan-martin",
+     "nombre": "Iván Martín",
+     "nombreCampo": "I. Martín",
+     "posicion": "MCO",
+     "dorsal": 23,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.5,
+      "importancia": 8.4,
+      "comparacion": 7.9,
+      "titulos": 7.6
+     },
+     "justificacion": "Llegada desde atrás, cinco goles en liga."
+    },
+    {
+     "id": "savio-moreira",
+     "nombre": "Sávio Moreira",
+     "nombreCampo": "Sávio",
+     "posicion": "EI",
+     "dorsal": 16,
+     "nacionalidad": "Brasil",
+     "valoracion": {
+      "rendimiento": 9.1,
+      "importancia": 9.1,
+      "comparacion": 8.6,
+      "titulos": 7.6
+     },
+     "justificacion": "El regate del equipo, nueve goles en liga y dos en copa."
+    },
+    {
+     "id": "artem-dovbyk",
+     "nombre": "Artem Dovbyk",
+     "nombreCampo": "Dovbyk",
+     "posicion": "DC",
+     "dorsal": 9,
+     "nacionalidad": "Ucrania",
+     "valoracion": {
+      "rendimiento": 9.3,
+      "importancia": 9.4,
+      "comparacion": 8.7,
+      "titulos": 7.6
+     },
+     "justificacion": "Máximo goleador de la liga, con 24 goles."
+    },
+    {
+     "id": "cristhian-stuani",
+     "nombre": "Cristhian Stuani",
+     "nombreCampo": "Stuani",
+     "posicion": "DC",
+     "dorsal": 7,
+     "nacionalidad": "Uruguay",
+     "valoracion": {
+      "rendimiento": 8.6,
+      "importancia": 8.7,
+      "comparacion": 8,
+      "titulos": 7.6
+     },
+     "justificacion": "Capitán y revulsivo, 14 goles entre liga y copa."
+    },
+    {
+     "id": "cristian-portu",
+     "nombre": "Cristian Portu",
+     "nombreCampo": "Portu",
+     "posicion": "ED",
+     "dorsal": 24,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.3,
+      "importancia": 8.2,
+      "comparacion": 7.8,
+      "titulos": 7.6
+     },
+     "justificacion": "Siete goles en liga, casi siempre saliendo del banquillo."
+    },
+    {
+     "id": "david-lopez-silva",
+     "nombre": "David López Silva",
+     "nombreCampo": "David López",
+     "posicion": "DFC",
+     "dorsal": 5,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.4,
+      "importancia": 8.3,
+      "comparacion": 7.9,
+      "titulos": 7.6
+     },
+     "justificacion": "Titular en 25 jornadas, con tres goles."
+    },
+    {
+     "id": "arnau-martinez",
+     "nombre": "Arnau Martínez",
+     "nombreCampo": "Arnau",
+     "posicion": "LD",
+     "dorsal": 4,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 8.1,
+      "importancia": 8,
+      "comparacion": 7.8,
+      "titulos": 7.6
+     },
+     "justificacion": "Alternó la titularidad en la derecha, 26 partidos."
+    },
+    {
+     "id": "juan-pedro-ramirez",
+     "nombre": "Juan Pedro Ramírez",
+     "nombreCampo": "Juanpe",
+     "posicion": "DFC",
+     "dorsal": 15,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.7,
+      "comparacion": 7.4,
+      "titulos": 7.6
+     },
+     "justificacion": "Relevo en la defensa, 21 partidos."
+    },
+    {
+     "id": "valery-fernandez",
+     "nombre": "Valery Fernández",
+     "nombreCampo": "Valery",
+     "posicion": "MI",
+     "dorsal": 11,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.7,
+      "importancia": 7.6,
+      "comparacion": 7.3,
+      "titulos": 7.6
+     },
+     "justificacion": "Recambio en la banda, cuatro goles en 32 partidos."
+    },
+    {
+     "id": "pablo-torre",
+     "nombre": "Pablo Torre",
+     "nombreCampo": "P. Torre",
+     "posicion": "MCO",
+     "dorsal": 18,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.5,
+      "importancia": 7.4,
+      "comparacion": 7.4,
+      "titulos": 7.6
+     },
+     "justificacion": "Cedido por el Barcelona, 29 partidos."
+    },
+    {
+     "id": "jhon-solis",
+     "nombre": "Jhon Solís",
+     "nombreCampo": "Solís",
+     "posicion": "MC",
+     "dorsal": 22,
+     "nacionalidad": "Colombia",
+     "valoracion": {
+      "rendimiento": 7.4,
+      "importancia": 7.3,
+      "comparacion": 7.2,
+      "titulos": 7.6
+     },
+     "justificacion": "Joven de recambio en el medio, 22 partidos."
+    },
+    {
+     "id": "toni-villa",
+     "nombre": "Toni Villa",
+     "nombreCampo": "Toni Villa",
+     "posicion": "EI",
+     "dorsal": 19,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.6,
+      "importancia": 6.4,
+      "comparacion": 6.8,
+      "titulos": 7.6
+     },
+     "justificacion": "Solo pudo jugar dos partidos."
+    },
+    {
+     "id": "juan-carlos-martin",
+     "nombre": "Juan Carlos Martín",
+     "nombreCampo": "Juan Carlos",
+     "posicion": "POR",
+     "dorsal": 1,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 7.2,
+      "importancia": 7,
+      "comparacion": 7,
+      "titulos": 7.6
+     },
+     "justificacion": "Portero de la copa, tres partidos."
+    },
+    {
+     "id": "toni-fuidias",
+     "nombre": "Toni Fuidias",
+     "nombreCampo": "Fuidias",
+     "posicion": "POR",
+     "dorsal": 26,
+     "nacionalidad": "España",
+     "valoracion": {
+      "rendimiento": 6.7,
+      "importancia": 6.5,
+      "comparacion": 6.7,
+      "titulos": 7.6
+     },
+     "justificacion": "Jugó dos partidos de copa."
+    }
+   ]
+  }
+ ]
+}
