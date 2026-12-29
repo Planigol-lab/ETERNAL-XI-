@@ -43,7 +43,7 @@ export function ajustes(raiz, contexto) {
       </form>
     </section></div>
     <a class="boton" href="#/escudos">Escudos de los equipos</a>
-    <a class="boton" href="#/creditos">Créditos de las imágenes</a>
+    <a class="boton" href="#/creditos">Créditos</a>
     <p class="ayuda">${esc(CONFIG.app.nombre)} ${esc(CONFIG.app.version)}. App de aficionado, sin relación con ningún club ni federación. Las notas son opiniones. Los escudos son marcas de sus dueños.</p>`;
 
   raiz.querySelectorAll('[data-tema-elegido]').forEach((x) => x.addEventListener('click', () => {

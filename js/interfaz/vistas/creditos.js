@@ -8,7 +8,8 @@ export function creditos(raiz, { equipos }) {
   const lista = [...vistos.values()].sort(([x], [y]) => x.nombre.localeCompare(y.nombre, 'es'));
   const escudos = [...new Map(equipos.filter((e) => e.escudo && !e.imagen).map((e) => [e.escudo.archivo, e])).values()].sort((a, b) => a.club.localeCompare(b.club, 'es'));
   const licencia = (f) => `Autor: ${esc(f.autor)}<br>Licencia: ${f.licenciaUrl ? `<a href="${esc(f.licenciaUrl)}" target="_blank" rel="noopener">${esc(f.licencia)}</a>` : esc(f.licencia)}${f.origen ? ` · <a href="${esc(f.origen)}" target="_blank" rel="noopener">Ver original</a>` : ''}`;
-  raiz.innerHTML = `<a class="volver" href="#/ajustes">‹ Ajustes</a><h1>Créditos de las imágenes</h1>
+  raiz.innerHTML = `<a class="volver" href="#/ajustes">‹ Ajustes</a><h1>Créditos</h1>
+    <h2>Visor 3D</h2><p>El 3D del partido en directo usa <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>, de sus autores, con <a href="js/terceros/three-LICENCIA.txt" target="_blank" rel="noopener">licencia MIT</a>. El estadio y los muñecos son propios y no representan a personas reales.</p>
     <h2>Portada</h2><p>Fotos de licencia libre a las que se ha quitado el fondo. El humo, la luz y el rótulo son propios. Los recortes conservan la licencia de su original.</p>
     <ul class="lista rejilla">${PORTADA.map((p) => `<li class="credito"><img src="imagenes/portada/${p.archivo}" width="42" height="48" alt="" style="object-fit:contain"><span class="fila-texto"><b>${esc(p.nombre)}</b><small>${licencia(p)}</small></span></li>`).join('')}</ul>
     ${escudos.length ? `<h2>Escudos</h2><p>Los escudos son marcas de sus dueños. Aquí solo sirven para identificar a cada equipo: esta app no es oficial ni tiene relación con ellos.</p>

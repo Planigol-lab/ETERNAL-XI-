@@ -2,11 +2,13 @@
 // la narración minuto a minuto. Con la misma semilla cuenta siempre lo mismo.
 //   crearGuion(partido, goles, a, b, opciones) -> { eventos, tramos, duracion, posesion }
 //   crearCampo(guion, a, b, opciones)          -> el mismo partido visto desde arriba (campo.js)
+//   crearCamara(campo, parametros)            -> hacia dónde mira la cámara de televisión del 3D (camara.js)
 //   estadoEn(guion, segundos)                  -> marcador, minuto, estadísticas y eventos vistos hasta ese momento
 import { crearAzar } from '../motor/index.js';
 import { FRASES } from './frases.js';
 
 export { crearCampo, LARGO, ANCHO } from './campo.js';
+export { crearCamara } from './camara.js';
 
 const otro = { a: 'b', b: 'a' };
 const DEFENSAS = ['DFC', 'LD', 'LI', 'MCD'];

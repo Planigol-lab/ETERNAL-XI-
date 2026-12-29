@@ -3,10 +3,10 @@
 import { CONFIG } from '../config.js';
 
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 6;
+export const VERSION_DATOS = 7;
 
 export const apuestasIniciales = () => ({ saldoInicial: CONFIG.apuestas.saldoInicial, margen: CONFIG.apuestas.margen, lista: [] });
-const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null });
+const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null });
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -20,12 +20,13 @@ function migrar(d) {
   if (r.version === 4) r = { ...r, version: 5, directo: null };
   // El partido en directo pasa de 5 a 3 minutos: el que esté a medias sigue por el mismo sitio.
   if (r.version === 5) r = { ...r, version: 6, ajustes: esObjeto(r.ajustes) ? { ...r.ajustes, sonido: false } : r.ajustes, directo: esObjeto(r.directo) ? { ...r.directo, reloj: r.directo.reloj * 0.608 } : r.directo };
+  if (r.version === 6) r = { ...r, version: 7, ajustes: esObjeto(r.ajustes) ? { ...r.ajustes, visor: '2d' } : r.ajustes };
   return r;
 }
 
 function esValido(d) {
   return esObjeto(d) && d.version === VERSION_DATOS && esObjeto(d.ajustes) && esObjeto(d.ajustes.motor)
-    && ['auto', 'claro', 'oscuro'].includes(d.ajustes.tema) && typeof (d.ajustes.sonido ?? false) === 'boolean'
+    && ['auto', 'claro', 'oscuro'].includes(d.ajustes.tema) && typeof (d.ajustes.sonido ?? false) === 'boolean' && ['2d', '3d'].includes(d.ajustes.visor ?? '2d')
     && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido)
     && (d.directo === null || esObjeto(d.directo))
     && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto)

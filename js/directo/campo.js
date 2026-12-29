@@ -1,5 +1,6 @@
 // Campo 2D del directo. NO decide nada: recrea en el campo lo que ya cuenta el guion.
-//   crearCampo(guion, a, b, { semilla, parametros }) -> { escena(segundos) }
+//   crearCampo(guion, a, b, { semilla, parametros }) -> { escena(segundos), rastro(segundos) }
+//   rastro(s) -> { x, y } del balón
 //   escena(s) -> { a: [{ x, y } x11], b: [...], balon: { x, y, alto }, dueno: { lado, i } | null,
 //     gol: evento | null, desdeGol: segundos, cartelAbajo, celebra: { lado, i } | null,
 //     aviso: { texto, lado, abajo } | null  (córner, falta o cambio de campo),
@@ -457,6 +458,14 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
         enviar(q, llega);
       });
       tener(T - 0.4);
+      if (k.tipo === 'gol' || k.tipo === 'fuera') {
+        // Que cruce la línea por donde debe: el gol entre los palos y el tiro fuera, por fuera, también desde muy escorado.
+        const [desde, fin] = [donde(k.j, ahora), k.fin].map((q) => situar(k.lado, q.x, q.y));
+        const cruza = mezclar(desde.y, fin.y, limitar((LARGO - desde.x) / (fin.x - desde.x), 0, 1)) - MEDIO;
+        const palo = Math.sign(fin.y - MEDIO);
+        const corrige = k.tipo === 'gol' ? limitar(cruza, -3.2, 3.2) - cruza : palo * Math.max(0, 4.6 - cruza * palo);
+        k.fin = situar(k.lado, fin.x, fin.y + corrige * 1.15);
+      }
       if (k.tipo === 'bloqueo') enviar(k.d, T); else enviar(k.fin, T, k.tipo === 'corner' ? 0 : 0.5);
       if (k.tipo === 'gol') {
         if (k.despues < 1.5) { tener(T + 0.15); return; } // otra jugada encima: el balón sigue en la red
@@ -639,5 +648,11 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
       tanda: tanda && t > tanda.s + 3 ? marcadorTanda(t) : null,
     };
   }
-  return { escena };
+  // Solo el balón, sin calcular lo demás (para la cámara del 3D).
+  function rastro(s) {
+    const t = limitar(s, 0, guion.duracion);
+    const { x, y } = balonEn(t);
+    return cambiadosEn(t) ? vuelta({ x, y }) : { x, y };
+  }
+  return { escena, rastro };
 }

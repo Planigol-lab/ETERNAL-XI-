@@ -6,7 +6,7 @@ import { avisarCierre } from '../boleto.js';
 import { PROPORCION, crearDibujo } from '../campo2d.js';
 import { activarSonido, sonarGrada, temblar, vibrar } from '../efectos.js';
 import { avatar, campo, escudo, listaGoles, nombreEnCampo } from '../componentes.js';
-import { esc, nota3 } from '../util.js';
+import { avisar, esc, nota3 } from '../util.js';
 import { equipoTorneo } from './torneos.js';
 
 const P = CONFIG.directo;
@@ -87,13 +87,14 @@ export function directo(raiz, contexto) {
       <div class="mandos">
         <button class="boton principal" data-pausa></button>
         <button class="boton" data-velocidad></button>
+        <button class="boton" data-visor></button>
         <button class="boton" data-final>Ir al final</button>
         <button class="boton" data-sonido></button>
       </div>
       <div id="fin"></div>
       <div class="segmentos pestanas" role="group" aria-label="Partes del directo"><button data-ver="campo">Campo</button><button data-ver="narracion">Narración</button><button data-ver="datos">Estadísticas</button><button data-ver="onces">Onces</button></div>
       <section class="campo-directo">
-        <canvas role="img" aria-label="Campo visto desde arriba" style="aspect-ratio:${PROPORCION}"></canvas>
+        <div class="visor" style="aspect-ratio:${PROPORCION}"><canvas role="img" aria-label="Campo"></canvas></div>
         <div class="leyenda"><span data-hacia="derecha"></span><span class="juez"><i data-color="arbitro"></i>Árbitro</span><span data-hacia="izquierda"></span></div>
         <p class="frase" data-frase></p>
       </section>
@@ -134,6 +135,7 @@ export function directo(raiz, contexto) {
   }
 
   // --- Campo ---
+  const visor = $('.visor');
   const lienzo = $('canvas');
   const recreo = crearCampo(guion, a, b, { semilla: x.semilla, parametros: P.campo });
   const dibujo = crearDibujo(lienzo, a, b, partido.penaltis ? P.campo.zoomPenaltis : 1);
@@ -144,14 +146,54 @@ export function directo(raiz, contexto) {
   let cambiados = null;
   function pintarCampo() {
     const e = recreo.escena(reloj + pendiente());
-    dibujo.pintar(e, { calma: calma.matches });
+    const en3d = tresD?.pintar(reloj + pendiente());
+    if (en3d) {
+      const q = e.dueno ?? e.celebra ?? e.tanda?.tira;
+      dibujo.rotular(e, { calma: calma.matches, nombre: q && { ...q, ...tresD.enPantalla(e[q.lado][q.i].x, e[q.lado][q.i].y, 2) } });
+    } else dibujo.pintar(e, { calma: calma.matches });
     if (e.cambiados === cambiados) return;
     cambiados = e.cambiados; // tras el descanso, cada equipo ataca hacia el otro lado
     const [der, izq] = cambiados ? ['b', 'a'] : ['a', 'b'];
     const punto = (l) => `<i style="background:${dibujo.colores[l]}"></i>`;
     $('[data-hacia=derecha]').innerHTML = `${punto(der)}${corto(der === 'a' ? a : b)} →`;
     $('[data-hacia=izquierda]').innerHTML = `← ${corto(izq === 'a' ? a : b)}${punto(izq)}`;
-    lienzo.setAttribute('aria-label', `Campo visto desde arriba. ${(der === 'a' ? a : b).nombre} ataca hacia la derecha y ${(der === 'a' ? b : a).nombre}, hacia la izquierda.`);
+    lienzo.setAttribute('aria-label', `Partido en directo. ${(der === 'a' ? a : b).nombre} ataca hacia la derecha y ${(der === 'a' ? b : a).nombre}, hacia la izquierda.`);
+  }
+  // --- Visor 3D: se carga solo si se elige, y si el dispositivo no puede se vuelve al 2D ---
+  let tresD = null;
+  let cargando = false;
+  function quitar3d() {
+    const viejo = tresD;
+    tresD = null;
+    visor.querySelector('.tres-d')?.remove();
+    viejo?.cerrar();
+  }
+  function elegirVisor(cual, guardarlo = true) {
+    if (guardarlo) almacen.guardar({ ajustes: { ...almacen.datos.ajustes, visor: cual } });
+    if (cual === '2d') quitar3d();
+    else if (!tresD && !cargando) poner3d();
+    pintarMandos();
+    pintarCampo();
+  }
+  async function poner3d() {
+    cargando = true;
+    visor.classList.add('cargando');
+    try {
+      const { crearVisor3d } = await import('../campo3d.js');
+      if (!caja.isConnected || almacen.datos.ajustes.visor !== '3d') return;
+      const nuevo = document.createElement('canvas');
+      nuevo.className = 'tres-d';
+      nuevo.setAttribute('aria-hidden', 'true');
+      visor.prepend(nuevo);
+      tresD = crearVisor3d(nuevo, recreo, a, b, { colores: dibujo.colores, parametros: P.campo3d, alPerder: () => { quitar3d(); if (caja.isConnected) poner3d(); } });
+    } catch {
+      quitar3d();
+      if (caja.isConnected) { avisar('Este dispositivo no puede mostrar el 3D. Sigue el 2D.'); elegirVisor('2d'); }
+    } finally {
+      cargando = false;
+      visor.classList.remove('cargando');
+      if (caja.isConnected) { pintarMandos(); pintarCampo(); }
+    }
   }
   function animar() {
     if (!caja.isConnected) return;
@@ -210,6 +252,9 @@ export function directo(raiz, contexto) {
     $('[data-pausa]').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="${ICONOS[enMarcha ? 'pausa' : 'seguir']}"/></svg>${texto}`;
     $('[data-velocidad]').textContent = `×${velocidad}`;
     $('[data-velocidad]').setAttribute('aria-label', `Velocidad ×${velocidad}. Cambiar`);
+    const es3d = almacen.datos.ajustes.visor === '3d';
+    $('[data-visor]').textContent = es3d ? '2D' : '3D';
+    $('[data-visor]').setAttribute('aria-label', es3d ? 'Ver el campo en 2D' : 'Ver el campo en 3D');
     const suena = Boolean(almacen.datos.ajustes.sonido);
     $('[data-sonido]').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="${suena ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4' : 'M16 9.5l5 5M21 9.5l-5 5'}"/></svg>`;
     $('[data-sonido]').setAttribute('aria-pressed', suena);
@@ -234,7 +279,7 @@ export function directo(raiz, contexto) {
         const fuerza = tipo === 'gol' ? 1 : 0.5;
         sonarGrada(fuerza);
         vibrar(tipo === 'gol' ? P.vibracion.gol : P.vibracion.penalti);
-        if (!calma.matches) temblar(lienzo, fuerza);
+        if (!calma.matches) temblar(visor, fuerza);
       }
     }
     for (const lado of ['a', 'b']) $(`[data-goles=${lado}]`).textContent = e.datos[lado].goles;
@@ -291,6 +336,7 @@ export function directo(raiz, contexto) {
     if (caja.isConnected) { avanzar(); return; }
     clearInterval(intervalo);
     medidor.disconnect();
+    quitar3d();
     soltar();
   }, 200);
 
@@ -314,6 +360,7 @@ export function directo(raiz, contexto) {
     if (sonido) setTimeout(() => sonarGrada(0.5), 150); // una muestra, para saber que suena
     pintarMandos();
   });
+  $('[data-visor]').addEventListener('click', () => { ver('campo'); elegirVisor(almacen.datos.ajustes.visor === '3d' ? '2d' : '3d'); });
   $('[data-final]').addEventListener('click', () => {
     reloj = guion.duracion;
     pintar(false);
@@ -330,6 +377,7 @@ export function directo(raiz, contexto) {
   pintar();
   const medidor = new ResizeObserver(() => { if (lienzo.clientWidth) pintarCampo(); }); // girar el iPhone o volver a la pestaña
   medidor.observe(lienzo);
+  if (almacen.datos.ajustes.visor === '3d') elegirVisor('3d', false);
   if (acabado) terminar();
   animar();
 }

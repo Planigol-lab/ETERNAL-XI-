@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
-import { ANCHO, LARGO, crearCampo, crearGuion, estadoEn } from '../js/directo/index.js';
+import { ANCHO, LARGO, crearCamara, crearCampo, crearGuion, estadoEn } from '../js/directo/index.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
@@ -203,4 +203,45 @@ test('nadie pasa el balón a un rival: cambia de equipo con un remate, un despej
     }
   }
   assert.ok(robos > 200, String(robos));
+});
+
+test('al cruzar la línea, el gol va entre los palos y el tiro fuera no', () => {
+  for (let i = 0; i < 25; i++) {
+    const x = jugar(i);
+    const campo = crear(x);
+    for (const e of x.guion.eventos.filter((y) => y.tipo === 'gol' || y.tipo === 'fuera')) {
+      const dentro = (q) => q.x > 0 && q.x < LARGO;
+      for (let s = e.s - 0.35; s < e.s; s += 0.02) {
+        const [p, q] = [campo.rastro(s), campo.rastro(s + 0.02)];
+        if (!dentro(p) || dentro(q)) continue;
+        const porDentro = Math.abs(q.y - ANCHO / 2) < 3.66;
+        assert.equal(porDentro, e.tipo === 'gol', `${i} ${e.tipo} ${e.s}`);
+      }
+    }
+  }
+});
+
+test('la cámara del 3D siempre enseña el balón, sin tirones, y solo depende del reloj', () => {
+  const p = CONFIG.directo.campo3d;
+  for (let i = 0; i < 6; i++) {
+    const x = jugar(i);
+    const campo = crear(x);
+    const camara = crearCamara(campo, p);
+    let antes = null;
+    const pasos = [];
+    for (let s = 0; s < x.guion.duracion; s += 0.1) {
+      const c = camara(s, 360);
+      const b = campo.rastro(s);
+      const e = campo.escena(s);
+      assert.deepEqual(b, { x: e.balon.x, y: e.balon.y });
+      assert.ok(Math.abs(b.x - c.mira.x) <= c.ancho * 0.5, `${i} ${s}`);
+      if (antes !== null) pasos.push(Math.abs(c.mira.x - antes) / c.ancho);
+      antes = c.mira.x;
+    }
+    pasos.sort((q, r) => q - r);
+    const casiTodos = pasos[Math.floor(pasos.length * 0.95)]; // parte de la pantalla que se mueve en una décima
+    assert.ok(casiTodos < 0.07, `cámara nerviosa en ${i}: ${casiTodos}`);
+    assert.ok(pasos.at(-1) < 0.45, `tirón en ${i}: ${pasos.at(-1)}`);
+    assert.deepEqual(camara(50, 360), crearCamara(crear(x), p)(50, 360));
+  }
 });

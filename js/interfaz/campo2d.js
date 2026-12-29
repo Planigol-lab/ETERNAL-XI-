@@ -11,8 +11,8 @@ const ARBITROS = ['#10181f', '#f4d13d', '#ff5fa8', '#35c9d6', '#ff8a3d']; // nun
 const PORTEROS = ['#f4d13d', '#ff8a3d', '#b06cf0', '#35c9d6', '#10181f'];
 
 const rgb = (c) => { const h = c.replace('#', ''); const t = h.length === 3 ? [...h].map((x) => x + x).join('') : h; return [0, 2, 4].map((i) => parseInt(t.slice(i, i + 2), 16) || 0); };
-const distancia = (x, y) => { const [p, q] = [rgb(x), rgb(y)]; return Math.hypot((p[0] - q[0]) * 0.8, (p[1] - q[1]) * 1.1, (p[2] - q[2]) * 0.7); };
-const texto = (c) => { const [r, g, b] = rgb(c); return r * 0.299 + g * 0.587 + b * 0.114 > 150 ? '#10181f' : '#ffffff'; };
+export const distancia = (x, y) => { const [p, q] = [rgb(x), rgb(y)]; return Math.hypot((p[0] - q[0]) * 0.8, (p[1] - q[1]) * 1.1, (p[2] - q[2]) * 0.7); };
+export const texto = (c) => { const [r, g, b] = rgb(c); return r * 0.299 + g * 0.587 + b * 0.114 > 150 ? '#10181f' : '#ffffff'; };
 
 // Colores que no se confundan: ni entre los equipos ni con el césped.
 export function coloresPartido(a, b) {
@@ -172,6 +172,11 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     g.lineWidth = 1.2; g.strokeStyle = '#10181f'; g.stroke();
     g.beginPath(); g.arc(bx, by - sube, rb * 0.38, 0, 7); g.fillStyle = '#10181f'; g.fill();
 
+    pintarCarteles(e, alto, calma);
+  }
+
+  // Lo que va por encima del campo, igual en 2D y en 3D: gol, avisos y tanda de penaltis.
+  function pintarCarteles(e, alto, calma) {
     if (e.gol) {
       const j = equipos[e.gol.lado].titulares.find((y) => y.id === e.gol.id);
       const grande = Math.min(48, ancho * 0.085);
@@ -184,6 +189,23 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     } else if (e.aviso) cartelito(e.aviso, alto);
     if (e.tanda) pintarTanda(e.tanda, alto);
   }
+  // Para el visor 3D, este lienzo va encima, transparente, con el nombre de quien lleva el balón y los carteles.
+  function rotular(e, { calma = false, nombre = null } = {}) {
+    if (!medir()) return;
+    const alto = ancho / PROPORCION;
+    g.clearRect(0, 0, ancho, alto);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    if (nombre) {
+      const tamano = Math.max(12, Math.min(18, ancho * 0.026));
+      const t = nombreEnCampo(equipos[nombre.lado].titulares[nombre.i]);
+      g.font = `700 ${tamano}px ${fuente}`;
+      const medio = g.measureText(t).width / 2 + 3;
+      rotulo(t, Math.max(medio, Math.min(ancho - medio, nombre.x)), Math.max(tamano, nombre.y - tamano * 0.6), tamano, '#fff');
+    }
+    pintarCarteles(e, alto, calma);
+  }
+
   // El árbitro: más pequeño que los jugadores, sin dorsal, con un silbato, y unas ondas cuando pita.
   function pintarArbitro({ x, y, pita }, radio) {
     const r = radio * 0.78;
@@ -267,5 +289,5 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     }
     if (tanda.texto) rotulo(tanda.texto, ancho / 2, alto - paso * 1.4, Math.min(40, ancho * 0.075), tanda.texto === '¡GOL!' ? '#e4ff3a' : '#fff');
   }
-  return { pintar, colores };
+  return { pintar, rotular, colores };
 }
