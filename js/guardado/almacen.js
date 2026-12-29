@@ -1,10 +1,10 @@
 // Ajustes, partidos y equipos propios: todo lo que se guarda como texto en el dispositivo pasa por aquí.
 // Las imágenes van aparte, en imagenes.js, porque ocupan más.
 import { CONFIG } from '../config.js';
-import { rachasVacias } from '../rachas/index.js';
+import { contarAntiguas, rachasVacias } from '../rachas/index.js';
 
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 10;
+export const VERSION_DATOS = 11;
 
 export const apuestasIniciales = () => ({ saldoInicial: CONFIG.apuestas.saldoInicial, margen: CONFIG.apuestas.margen, lista: [] });
 const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null, ranking: null, reto: [], rachas: rachasVacias() });
@@ -26,6 +26,7 @@ function migrar(d) {
   if (r.version === 7) r = { ...r, version: 8, ranking: null };
   if (r.version === 8) r = { ...r, version: 9, reto: [] }; // reto del día
   if (r.version === 9) r = { ...r, version: 10, rachas: rachasVacias() };
+  if (r.version === 10) r = { ...r, version: 11, rachas: contarAntiguas(r.rachas) }; // veces que se alcanza cada nivel
   return r;
 }
 
@@ -52,6 +53,8 @@ const esRanking = (r) => {
 };
 const cuenta = (n) => Number.isInteger(n) && n >= 0;
 const esRachas = (r) => esObjeto(r) && esObjeto(r.mejores) && Object.values(r.mejores).every(cuenta) && cuenta(r.jugadas)
+  && [r.veces, r.primeras].every((l) => Array.isArray(l) && l.length === rachasVacias().veces.length) && r.veces.every(cuenta)
+  && r.primeras.every((x) => x === null || (esObjeto(x) && [x.equipo, x.fecha].every((v) => typeof v === 'string')))
   && (r.actual === null || (esObjeto(r.actual) && [r.actual.equipo, r.actual.semilla].every((v) => typeof v === 'string') && cuenta(r.actual.victorias) && Array.isArray(r.actual.rivales)))
   && (r.ultimo === null || (esObjeto(r.ultimo) && [r.ultimo.equipo, r.ultimo.rival].every((v) => typeof v === 'string') && [r.ultimo.nivel, r.ultimo.golesA, r.ultimo.golesB, r.ultimo.previas].every(cuenta)));
 const esReto = (x) => esObjeto(x) && /^\d{4}-\d\d-\d\d$/.test(x.fecha) && [x.a, x.b].every((v) => typeof v === 'string') && esObjeto(x.pronostico)

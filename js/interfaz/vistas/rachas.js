@@ -67,15 +67,29 @@ export function rachas(raiz, contexto) {
       <p class="ayuda">Jugarás siempre con él: no podrás cambiarlo hasta que la racha se acabe.</p>`;
   }
 
+  // Veces que se ha llegado a cada nivel: llegar al nivel n es tener n - 1 victorias en una racha.
+  const veces = (n) => `${entero(n)} ${n === 1 ? 'vez' : 'veces'}`;
+  const fechaCorta = (f) => new Date(f).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  const primera = (v) => { const x = datos.primeras[v]; return x ? `Primera vez: ${sinCorte(equipo(x.equipo)?.nombre ?? 'Equipo')}, ${esc(fechaCorta(x.fecha))}` : ''; };
+  function htmlContador() {
+    const tope = datos.veces.reduce((alto, n, v) => (n ? v : alto), -1);
+    if (tope < 0) return '<p class="ayuda">Empieza una racha y aquí verás las veces que llegas a cada nivel.</p>';
+    const superado = tope === NIVELES.length;
+    return `<div class="tope-racha${superado ? ' superado' : ''}"><small>Tu nivel más alto</small><strong>Nivel ${Math.min(tope + 1, NIVELES.length)}${superado ? ' superado' : ''}</strong><span>${veces(datos.veces[tope])}${primera(tope) ? `<br>${primera(tope)}` : ''}</span></div>
+      <ol class="contador-rachas">${NIVELES.map((_, i) => `<li class="${datos.veces[i] ? 'si' : ''}"><small>Nivel ${i + 1}</small><b>${entero(datos.veces[i])}</b><small>${datos.veces[i] === 1 ? 'vez' : 'veces'}</small></li>`).join('')}</ol>
+      <p class="ayuda">Llegas a un nivel al ganar el anterior. Nivel 10 superado: ${veces(datos.veces[NIVELES.length])}.</p>`;
+  }
+
   const suyas = Object.entries(datos.mejores).filter(([id, n]) => n && equipo(id)).sort((x, y) => y[1] - x[1]).slice(0, CONFIG.rachas.mejores);
   raiz.innerHTML = `<a class="volver" href="#/inicio">‹ Inicio</a>
     <header class="cabeza-rachas"><h1>Rachas</h1><p>${enJuego ? '' : 'Gana todos los partidos que puedas con el mismo equipo. Cada victoria sube un nivel.'}</p>
       ${enJuego ? `<div class="cuenta-racha">${LLAMA}<strong>${entero(victorias)}</strong><span>${victorias === 1 ? 'victoria' : 'victorias'}<br>Nivel ${nivel} de ${NIVELES.length}</span></div>` : ''}</header>
     ${torre}
     <div class="columnas"><div>${htmlUltimo()}<section class="panel">${enJuego ? htmlJuego() : htmlEmpezar()}</section></div>
-    <div><section class="panel"><h2>Tus mejores rachas</h2>${mejor ? `<ol class="mejores-rachas">${suyas.map(([id, n]) => `<li>${escudo(equipo(id), 32)}<span>${sinCorte(equipo(id).nombre)}</span><b>${LLAMA}${entero(n)}</b></li>`).join('')}</ol>` : '<p class="ayuda">Todavía no has ganado ningún partido en este modo.</p>'}
+    <div><section class="panel"><h2>Niveles alcanzados</h2>${htmlContador()}</section>
+    <section class="panel"><h2>Tus mejores rachas</h2>${mejor ? `<ol class="mejores-rachas">${suyas.map(([id, n]) => `<li>${escudo(equipo(id), 32)}<span>${sinCorte(equipo(id).nombre)}</span><b>${LLAMA}${entero(n)}</b></li>`).join('')}</ol>` : '<p class="ayuda">Todavía no has ganado ningún partido en este modo.</p>'}
       ${datos.jugadas ? `<p class="ayuda">Rachas terminadas: ${entero(datos.jugadas)}</p>` : ''}</section>
-    <section class="panel niveles-rachas"><h2>Rivales de cada nivel</h2>${NIVELES.map((ids, i) => `<details><summary>Nivel ${i + 1}</summary><ul>${ids.map(equipo).filter(Boolean).map((e) => `<li>${escudo(e, 26)}${sinCorte(e.nombre)}<small>${nota3(e.nota)}</small></li>`).join('')}</ul></details>`).join('')}</section></div></div>`;
+    <section class="panel niveles-rachas"><h2>Rivales de cada nivel</h2>${NIVELES.map((ids, i) => `<details><summary>Nivel ${i + 1}</summary>${primera(i) ? `<p class="ayuda">${primera(i)}</p>` : ''}<ul>${ids.map(equipo).filter(Boolean).map((e) => `<li>${escudo(e, 26)}${sinCorte(e.nombre)}<small>${nota3(e.nota)}</small></li>`).join('')}</ul></details>`).join('')}</section></div></div>`;
 
   const $ = (s) => raiz.querySelector(s);
   const repintar = () => { rachas(raiz, contexto); window.scrollTo(0, 0); };
@@ -87,7 +101,7 @@ export function rachas(raiz, contexto) {
     pintar();
     elige.addEventListener('change', pintar);
     $('[data-empezar]').addEventListener('click', () => {
-      if (almacen.guardar({ rachas: empezarRacha(almacen.datos.rachas, { equipo: elige.value, semilla: `racha|${nuevaSemilla()}` }) })) repintar();
+      if (almacen.guardar({ rachas: empezarRacha(almacen.datos.rachas, { equipo: elige.value, semilla: `racha|${nuevaSemilla()}`, fecha: new Date().toISOString() }) })) repintar();
       else avisar('No se ha podido guardar en este dispositivo.');
     });
   }

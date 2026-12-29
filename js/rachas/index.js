@@ -5,25 +5,37 @@
 //
 //   rachasVacias()                              -> lo que se guarda en almacen.datos.rachas
 //   nivelDe(victorias)                          -> nivel (de 1 a 10) del siguiente partido
-//   empezarRacha(rachas, { equipo, semilla })   -> rachas nuevas; no hace nada si ya hay una en juego
+//   empezarRacha(rachas, { equipo, semilla, fecha }) -> rachas nuevas; no hace nada si ya hay una en juego
 //   siguientePartido(actual, equipos)           -> { a, b, nivel, semilla }: a es siempre el equipo del usuario
 //   jugarRacha(rachas, equipos, { fecha })      -> { rachas, partido, goles, a, b, nivel, semilla, gana }
 //   rachasVistas(rachas)                        -> como estaban antes del último partido (mientras se ve en directo)
+//   contarAntiguas(rachas)                      -> añade el contador a lo guardado antes de que existiera
 //   mejorRacha(rachas)                          -> { equipo, victorias } o null
 //
 // rachas: { actual: { equipo, semilla, victorias, rivales: [id] } | null,
 //           ultimo: { equipo, rival, nivel, gana, golesA, golesB, prorroga, penaltis, previas, mejorAntes, fecha } | null,
-//           mejores: { idEquipo: victorias }, jugadas: rachas terminadas }
+//           mejores: { idEquipo: victorias }, jugadas: rachas terminadas,
+//           veces: [n], primeras: [{ equipo, fecha } | null] }
+// veces[v] = rachas que han llegado a v victorias, de 0 a 10. Como cada victoria sube un nivel, veces[n - 1] son las veces
+// que se ha alcanzado el nivel n, y veces[10] las que se ha superado el último. primeras: con qué equipo y cuándo la primera vez.
 import { CONFIG } from '../config.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../motor/index.js';
 import { NIVELES } from './niveles.js';
 
 export { NIVELES };
-export const rachasVacias = () => ({ actual: null, ultimo: null, mejores: {}, jugadas: 0 });
+export const rachasVacias = () => ({ actual: null, ultimo: null, mejores: {}, jugadas: 0, veces: Array(NIVELES.length + 1).fill(0), primeras: Array(NIVELES.length + 1).fill(null) });
 export const nivelDe = (victorias) => Math.min(victorias + 1, NIVELES.length);
 
-export function empezarRacha(rachas, { equipo, semilla }) {
-  return rachas.actual ? rachas : { ...rachas, ultimo: null, actual: { equipo, semilla, victorias: 0, rivales: [] } };
+const con = (lista, i, valor) => lista.map((x, k) => (k === i ? valor : x));
+
+// Apunta que una racha ha llegado a esas victorias. Pasado el último nivel ya no hay más que contar.
+function contar({ veces, primeras }, victorias, equipo, fecha) {
+  if (victorias >= veces.length) return { veces, primeras };
+  return { veces: con(veces, victorias, veces[victorias] + 1), primeras: veces[victorias] ? primeras : con(primeras, victorias, { equipo, fecha }) };
+}
+
+export function empezarRacha(rachas, { equipo, semilla, fecha }) {
+  return rachas.actual ? rachas : { ...rachas, ...contar(rachas, 0, equipo, fecha), ultimo: null, actual: { equipo, semilla, victorias: 0, rivales: [] } };
 }
 
 // El rival sale al azar entre los del nivel, sin repetir mientras queden otros. Depende solo de la semilla de la racha:
@@ -55,6 +67,7 @@ export function jugarRacha(rachas, equipos, { fecha }) {
     ultimo,
     mejores: { ...rachas.mejores, [a.id]: Math.max(mejorAntes ?? 0, victorias) },
     jugadas: rachas.jugadas + (gana ? 0 : 1),
+    ...(gana ? contar(rachas, victorias, a.id, fecha) : { veces: rachas.veces, primeras: rachas.primeras }),
   };
   return { rachas: nuevas, partido, goles, a, b, nivel, semilla, gana };
 }
@@ -65,7 +78,20 @@ export function rachasVistas(rachas) {
   const mejores = { ...rachas.mejores };
   if (ultimo.mejorAntes === null) delete mejores[ultimo.equipo];
   else mejores[ultimo.equipo] = ultimo.mejorAntes;
-  return { ...rachas, mejores, jugadas: rachas.jugadas - (ultimo.gana ? 0 : 1) };
+  let { veces, primeras } = rachas;
+  const llego = ultimo.previas + 1;
+  if (ultimo.gana && llego < veces.length) {
+    veces = con(veces, llego, veces[llego] - 1);
+    if (!veces[llego]) primeras = con(primeras, llego, null);
+  }
+  return { ...rachas, mejores, veces, primeras, jugadas: rachas.jugadas - (ultimo.gana ? 0 : 1) };
+}
+
+// Lo guardado antes solo tenía la mejor racha de cada equipo: se cuenta lo que es seguro (una vez por equipo) y sin fecha.
+export function contarAntiguas(rachas) {
+  const { veces, primeras } = rachasVacias();
+  const mejores = Object.values(rachas.mejores);
+  return { ...rachas, primeras, veces: veces.map((_, v) => (v ? mejores.filter((n) => n >= v).length : rachas.jugadas + (rachas.actual ? 1 : 0))) };
 }
 
 export function mejorRacha({ mejores }) {

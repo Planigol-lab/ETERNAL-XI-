@@ -4,13 +4,13 @@ import { CONFIG } from '../js/config.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { crearAlmacen } from '../js/guardado/almacen.js';
 import { crearAzar, crearMotor } from '../js/motor/index.js';
-import { NIVELES, empezarRacha, jugarRacha, mejorRacha, nivelDe, rachasVacias, rachasVistas, siguientePartido } from '../js/rachas/index.js';
+import { NIVELES, contarAntiguas, empezarRacha, jugarRacha, mejorRacha, nivelDe, rachasVacias, rachasVistas, siguientePartido } from '../js/rachas/index.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
 const equipos = leerTodos().map((e) => prepararEquipo(e));
 const fecha = '2026-12-30T10:00:00.000Z';
 function jugarEntera(equipo, semilla, antes = rachasVacias()) {
-  let r = empezarRacha(antes, { equipo, semilla });
+  let r = empezarRacha(antes, { equipo, semilla, fecha });
   const pasos = [];
   while (r.actual) { const x = jugarRacha(r, equipos, { fecha }); pasos.push(x); r = x.rachas; }
   return { r, pasos };
@@ -57,8 +57,8 @@ test('después del nivel 10 se sigue en el 10 sin repetir rival mientras queden 
 });
 
 test('no se puede cambiar de equipo a mitad, la mejor racha queda y en directo no se adelanta', () => {
-  const r = empezarRacha(rachasVacias(), { equipo: 'girona-2023-24', semilla: 'x' });
-  assert.equal(empezarRacha(r, { equipo: 'espana-2010', semilla: 'y' }), r);
+  const r = empezarRacha(rachasVacias(), { equipo: 'girona-2023-24', semilla: 'x', fecha });
+  assert.equal(empezarRacha(r, { equipo: 'espana-2010', semilla: 'y', fecha }), r);
   let datos = rachasVacias();
   let mejor = 0;
   for (let n = 0; n < 60; n++) {
@@ -66,6 +66,10 @@ test('no se puede cambiar de equipo a mitad, la mejor racha queda y en directo n
     const previas = pasos.length > 1 ? pasos.at(-2).rachas : datos;
     assert.deepEqual(rachasVistas(tras).mejores, previas.mejores);
     assert.equal(rachasVistas(tras).jugadas, previas.jugadas);
+    pasos.forEach((x, i) => { // tampoco el contador adelanta que se ha subido de nivel
+      const antes = i ? pasos[i - 1].rachas : null;
+      if (antes) assert.deepEqual([rachasVistas(x.rachas).veces, rachasVistas(x.rachas).primeras], [antes.veces, antes.primeras]);
+    });
     mejor = Math.max(mejor, pasos.length - 1);
     datos = tras;
   }
@@ -77,9 +81,47 @@ test('las rachas se guardan y se vuelven a leer', () => {
   const m = new Map();
   const soporte = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
   const a = crearAlmacen(soporte);
-  const enJuego = empezarRacha(jugarEntera('girona-2023-24', 'g').r, { equipo: 'girona-2023-24', semilla: 'h' });
+  const enJuego = empezarRacha(jugarEntera('girona-2023-24', 'g').r, { equipo: 'girona-2023-24', semilla: 'h', fecha });
   assert.ok(a.guardar({ rachas: jugarRacha(enJuego, equipos, { fecha }).rachas }));
   const b = crearAlmacen(soporte);
   assert.equal(b.aviso, null);
   assert.deepEqual(b.datos.rachas, a.datos.rachas);
+});
+
+test('se cuentan las veces que se alcanza cada nivel, con el equipo y la fecha de la primera', () => {
+  let datos = rachasVacias();
+  const largas = [];
+  for (let n = 0; n < 200; n++) { const { r, pasos } = jugarEntera(n % 2 ? 'espana-2010' : 'barcelona-2010-11', `c${n}`, datos); datos = r; largas.push(pasos.length - 1); }
+  datos.veces.forEach((n, v) => {
+    assert.equal(n, largas.filter((x) => x >= v).length);
+    const i = largas.findIndex((x) => x >= v);
+    assert.deepEqual(datos.primeras[v], i < 0 ? null : { equipo: i % 2 ? 'espana-2010' : 'barcelona-2010-11', fecha });
+  });
+});
+
+test('superar el nivel 10 se cuenta una sola vez por racha aunque se siga ganando', () => {
+  const veces = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0];
+  let probadas = 0;
+  for (let n = 0; probadas < 5; n++) {
+    let r = { ...rachasVacias(), veces, actual: { equipo: 'espana-2010', semilla: `t${n}`, victorias: 9, rivales: [] } };
+    let ganadas = 0;
+    while (r.actual) { r = jugarRacha(r, equipos, { fecha }).rachas; if (r.actual) ganadas++; }
+    assert.equal(r.veces[10], ganadas ? 1 : 0);
+    assert.deepEqual(r.veces.slice(0, 10), veces.slice(0, 10));
+    if (ganadas > 1) probadas++;
+  }
+});
+
+test('lo jugado antes de existir el contador se conserva y se cuenta', () => {
+  const { veces, primeras, ...viejas } = { ...rachasVacias(), mejores: { 'espana-2010': 3, 'girona-2023-24': 1, 'milan-2006-07': 0 }, jugadas: 6, actual: { equipo: 'espana-2010', semilla: 'v', victorias: 3, rivales: ['a', 'b', 'c'] } };
+  assert.deepEqual(contarAntiguas(viejas).veces, [7, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0]);
+  const m = new Map();
+  const soporte = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const a = crearAlmacen(soporte);
+  assert.ok(a.guardar({}));
+  const [clave] = m.keys();
+  m.set(clave, JSON.stringify({ ...JSON.parse(m.get(clave)), version: 10, rachas: viejas }));
+  const b = crearAlmacen(soporte);
+  assert.equal(b.aviso, null);
+  assert.deepEqual(b.datos.rachas, contarAntiguas(viejas));
 });
