@@ -2,7 +2,7 @@
 import { CONFIG } from '../../config.js';
 import { apuntarCara, rankingVacio } from '../../ranking/index.js';
 import { apuntarReto, faltaReto, fechaReto, jugarReto, motorReto, pronosticoCompleto, resumenReto, retoDe } from '../../reto/index.js';
-import { escudo, nombreEnCampo } from '../componentes.js';
+import { escudo, listaGoles, nombreEnCampo } from '../componentes.js';
 import { cobrarCartas, htmlPremio } from '../cartas.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
@@ -68,8 +68,13 @@ export function reto(raiz, contexto) {
     const tuyo = `<p class="tu-pronostico">Tu pronóstico: <b>${q.a}-${q.b}</b>${autor ? ` y gol de <b>${esc(nombreEnCampo(autor))}</b>` : ''}</p>`;
     if (enDirecto) return tuyo + (avisoDirecto(contexto, 'reto') || '<p class="ayuda">El resultado sale al acabar el partido.</p>');
     const linea = (bien, texto, puntos) => `<li class="${bien ? 'bien' : 'mal'}"><i aria-hidden="true">${bien ? '✓' : '✕'}</i><span>${texto}</span><b>${bien ? `+${puntos}` : '0'}</b></li>`;
-    return `<p class="final-reto">${hecho.golesA}<span aria-hidden="true">-</span>${hecho.golesB}</p>${tuyo}
-      <ul class="puntos-reto">${linea(hecho.signo, 'Quién gana', P.puntos.signo)}${linea(hecho.exacto, 'Marcador exacto', P.puntos.exacto)}${autor ? linea(hecho.goleador, `Gol de ${esc(nombreEnCampo(autor))}`, P.puntos.goleador) : ''}</ul>
+    // Los goleadores no se guardan: salen de la fecha. Si una versión nueva cambiara el partido, no se enseñan.
+    const { partido, goles } = jugarReto(elReto);
+    const mismo = hecho.a === a.id && hecho.b === b.id && partido.golesA === hecho.golesA && partido.golesB === hecho.golesB;
+    return `<h2 class="titulo-reto">Resultado final</h2><p class="final-reto">${hecho.golesA}<span aria-hidden="true">-</span>${hecho.golesB}</p>
+      ${goles.length ? (mismo ? `<h3 class="titulo-goles">${goles.length === 1 ? 'Gol' : 'Goles'}</h3>${listaGoles(goles, a, b)}` : '') : '<p class="tu-pronostico">No marcó nadie.</p>'}
+      <h2 class="titulo-reto tuyo">Tu pronóstico</h2>${tuyo.replace('Tu pronóstico: ', 'Dijiste ')}
+      <ul class="puntos-reto">${linea(hecho.signo, 'Quién gana', P.puntos.signo)}${linea(hecho.exacto, 'Marcador exacto', P.puntos.exacto)}${autor ? linea(hecho.goleador, `${hecho.goleador ? 'Marcó' : 'No marcó'} ${esc(nombreEnCampo(autor))}`, P.puntos.goleador) : ''}</ul>
       <p class="total-reto"><strong>${hecho.puntos}</strong> de ${MAXIMO} puntos</p>
       ${hecho.carta ? htmlPremio(hecho.carta) : ''}
       <button class="boton principal" data-compartir>Retar a un amigo</button>

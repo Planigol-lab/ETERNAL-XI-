@@ -1,7 +1,7 @@
 {
- "version": "8c659e8d7e21",
+ "version": "91a2c64d6f4b",
  "base": {
-  "css/estilos.css": "8187fb42c97cc62db448a017d85a04a560453682c96eb9c36d34b4cac9dcfe54",
+  "css/estilos.css": "e057c05226a795df11c48aa33b1d2fbf68612c7153396899145a2cdcbc16b76d",
   "datos/escudos.json": "a80d3150444426feb30b91514234ebdbe65e12572c302d86828db757332be00c",
   "datos/fotos.json": "626016ef5b21df382263d22c8a654cfb0d0d496fd4400bc93aa55d0b130efb76",
   "datos/indice.json": "ab68a951ed5376cd4595aa103c648dc651c78ad4c7232d6da6a254e7203dfca5",
@@ -33,7 +33,7 @@
   "js/apuestas/mercados/tercero.js": "99b1a0f41822df88def2bd9a0d60effa95742599f126b3877c54b48762279fe3",
   "js/apuestas/trabajador.js": "de29f336ac384255732be22a9c5081e81d9bf66bda5e7b442d684cb0dd320a8e",
   "js/cartas/index.js": "f0c6acc67bc98462f4b843611bcf28229276d6d9355372fef4b499d9eb17f3af",
-  "js/config.js": "c0c6b1cd571d035f1b43926fe489a2ee29baf0e933ce4e970ecd1258df152c89",
+  "js/config.js": "9ef1336fc957394e5ef29eee58b0829865711c3201c4dbb80c7483f683458d84",
   "js/datos/equipos.js": "b2bbb270f800e76b2ca303558b09eab51e10199826d67663fa35c695c1e3fbed",
   "js/datos/formaciones.js": "564bf2776b8a2da0a9fb5423b17fdd073e678f3b6d77019f49c546a6bae98d26",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
@@ -85,7 +85,7 @@
   "js/interfaz/vistas/inicio.js": "079e4dd9c55e3e73f86bd2b3c6af23e76e1cf0c591dfd5ac87e453cc3fdf3d9f",
   "js/interfaz/vistas/rachas.js": "1d138d0f7817f26887cce9b7dbe005f09cad1f46c66b01537a5e77b9ef626656",
   "js/interfaz/vistas/ranking.js": "3d91e7f92a05ed45c64c26b4671dbb866c53463c4932bd5cee4769d2ea25086b",
-  "js/interfaz/vistas/reto.js": "e5496f70e612e4429a1d43d360c70e2ac4ec0ea1045eb4bc16c4fea01c5208b2",
+  "js/interfaz/vistas/reto.js": "eec98dbe21dc3b34a50a77a8a35e344c1a1108c5c6fb5f0f7e92de8cd9a0ec78",
   "js/interfaz/vistas/torneo.js": "cb1c515e37232b3a3bde9688f9fbddc7f3d7ea0277be75397b4ff7cd204e14cf",
   "js/interfaz/vistas/torneos.js": "1a149feebf614ddf4b328e814e29bffdd590f9f4945df093e5240006956f8fd5",
   "js/motor/aleatorio.js": "c4f4d651ffa3539eb7f13e83da2e04a169a5451c4864368a65b25bd26e2d1aec",
