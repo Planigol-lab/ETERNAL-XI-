@@ -71,6 +71,7 @@ export async function entregar(nuevas, { almacen }, espera = P.espera) {
   acabado = true;
   hoja.classList.add('acabada');
   hoja.querySelector('.entrega-total').textContent = lista.length === 1 ? `Has ganado ${cuantasSon(lista)}` : textoCartas([...lista].reverse());
+  if (nuevas.some((c) => c.origen === 'regalo')) hoja.querySelector('.entrega-total').insertAdjacentHTML('beforeend', '<small>Suben la nota de tus jugadores en el modo Rachas. Cada una dura 5 partidos.</small>'.replace('5', CONFIG.cartas.usos));
   hoja.querySelector('button').textContent = 'Seguir';
   return cerrada;
 }

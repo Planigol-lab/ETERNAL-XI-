@@ -84,8 +84,8 @@ export function rachas(raiz, contexto) {
       <p class="efecto-cartas">Ganas: ${puestas.size ? `<s>${porcentaje(antes)}</s> <b>${porcentaje(ahora)}</b>` : `<b>${porcentaje(ahora)}</b>`}</p>
       ${cartas.lista.length ? `<div class="mandos-cartas"><button class="boton" data-mejores>Poner las mejores</button><button class="boton" data-quitar-todas${puestas.size ? '' : ' disabled'}>Quitar todas</button></div>` : ''}
       ${htmlExistencias(cartas, puestas)}
-      ${campo(conCartas(a, cartas), 'Tu once', new Map(), new Map([...puestas].map(([j, c]) => [j, c.rareza])))}
-      <p class="ayuda">Toca a un jugador para ponerle una carta.</p>${misCartas}</section>`;
+      ${campo(conCartas(a, cartas), 'Tu once', new Map(), new Map([...puestas].map(([j, c]) => [j, c.rareza])), new Map([...puestas].map(([j, c]) => [j, c.usos])))}
+      <p class="ayuda">Toca a un jugador para ponerle una carta.${puestas.size ? ' El número de arriba son los partidos que le quedan.' : ''}</p>${misCartas}</section>`;
   }
 
   function htmlEmpezar() {
@@ -178,9 +178,10 @@ export function rachas(raiz, contexto) {
     if (!almacen.datos.rachas.actual) return;
     const directo = x.dataset.jugar === 'directo';
     const r = jugarRacha(almacen.datos.rachas, equipos, { fecha: new Date().toISOString(), directo, cartas: almacen.datos.cartas });
-    const puestas = Object.fromEntries([...puestasEn(almacen.datos.cartas, r.a)].map(([j, x]) => [j, x.rareza])); // para enseñarlas en el directo: ya se han gastado
+    const suyas = [...puestasEn(almacen.datos.cartas, r.a)];
+    const puestas = Object.fromEntries(suyas.map(([j, x]) => [j, x.rareza])); // para enseñarlas en el directo: ya se han gastado
     const cambios = { rachas: r.rachas, cartas: r.cartas };
-    if (directo) cambios.directo = { racha: true, a: r.a.id, b: r.b.id, semilla: r.semilla, partido: r.partido, goles: r.goles, repetido: true, reloj: 0, velocidad: 1, cartas: puestas };
+    if (directo) cambios.directo = { racha: true, a: r.a.id, b: r.b.id, semilla: r.semilla, partido: r.partido, goles: r.goles, repetido: true, reloj: 0, velocidad: 1, cartas: puestas, usos: Object.fromEntries(suyas.map(([j, x]) => [j, x.usos])) };
     if (!almacen.guardar(cambios)) avisar('No se ha podido guardar en este dispositivo.');
     else if (directo) location.hash = '#/directo';
     else { const nuevas = cobrarCartas(contexto); repintar(); entregar(nuevas, contexto); }

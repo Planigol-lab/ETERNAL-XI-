@@ -70,7 +70,8 @@ function leerDirecto({ almacen, equipos, equiposOriginales, configMotor }) {
     if (!guion.eventos.every((e) => typeof e.texto === 'string')) return null;
     // Solo para enseñarlas: el guion se narra con las notas de siempre.
     const cartas = new Map(Object.entries(d.cartas ?? {}).filter(([j, r]) => COLOR_CARTA[r] && a.titulares.some((y) => y.id === j)));
-    return { cartas, d, a, b, semilla, partido, goles, guion, titulo, volver, final, vivas, pronostico };
+    const usos = new Map(Object.entries(d.usos ?? {}).filter(([j, n]) => cartas.has(j) && Number.isInteger(n))); // contando este partido
+    return { usos, cartas, d, a, b, semilla, partido, goles, guion, titulo, volver, final, vivas, pronostico };
   } catch {
     return null;
   }
@@ -255,7 +256,7 @@ export function directo(raiz, contexto) {
     if (cuantos === golesVistos) return; // solo cambia cuando hay un gol
     golesVistos = cuantos;
     pintarMarcadores();
-    for (const [lado, e] of [['a', a], ['b', b]]) $(`[data-campo=${lado}]`).innerHTML = campo(conNotas[lado], `Once de ${esc(e.nombre)}`, marcados(lado), lado === 'a' ? cartas : undefined);
+    for (const [lado, e] of [['a', a], ['b', b]]) $(`[data-campo=${lado}]`).innerHTML = campo(conNotas[lado], `Once de ${esc(e.nombre)}`, marcados(lado), ...(lado === 'a' ? [cartas, x.usos] : []));
   }
   const hoja = $('dialog');
   $('.dos-onces').addEventListener('click', (ev) => {

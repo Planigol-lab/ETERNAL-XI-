@@ -107,7 +107,7 @@ test('las cartas se guardan, y los datos anteriores se conservan', () => {
 });
 
 const HOY = '2026-12-30';
-const base = (mas = {}) => ({ cartas: cartasVacias(), reto: [], rachas: rachasVacias(), ...mas });
+const base = (mas = {}) => ({ cartas: { ...cartasVacias(), regalo: true }, reto: [], rachas: rachasVacias(), ...mas });
 const cuentaDe = (r) => (r?.nuevas ?? []).map((c) => [c.origen, c.rareza]);
 
 test('actividad: 3 cara a cara dan un bronce y un torneo una plata, una vez al día', () => {
@@ -204,4 +204,22 @@ test('en el directo, las cartas que se guardan al empezar dan las mismas notas c
   assert.equal(gastar(cartas, equipo).lista.length, 0); // ya se han gastado, pero siguen a la vista
   assert.deepEqual(conRarezas(equipo, guardadas), conCartas(equipo, cartas));
   assert.equal(conRarezas(equipo, new Map()), equipo);
+});
+
+test('regalo de bienvenida: 2 cartas de cada tipo, una sola vez, también para quien ya jugaba', () => {
+  const nuevo = { cartas: cartasVacias(), reto: [], rachas: rachasVacias() };
+  const r = entregarCartas(nuevo, { dia: HOY });
+  assert.deepEqual(r.nuevas.map((c) => c.rareza), ['bronce', 'bronce', 'plata', 'plata', 'oro', 'oro', 'diamante', 'diamante']);
+  assert.ok(r.nuevas.every((c) => c.usos === 5 && c.origen === 'regalo') && new Set(r.nuevas.map((c) => c.id)).size === 8);
+  assert.equal(entregarCartas({ ...r }, { dia: HOY }), null);
+  assert.equal(entregarCartas({ ...r, cartas: { ...r.cartas, lista: [] } }, { dia: '2027-01-15' }), null); // ni al gastarlas
+  // Datos de la versión 14, con sus cartas: se conservan y se suma el regalo.
+  const guardado = { valor: null };
+  const soporte = { getItem: () => guardado.valor, setItem: (_, v) => { guardado.valor = v; } };
+  const datos = structuredClone(crearAlmacen(soporte).datos);
+  delete datos.cartas.regalo;
+  guardado.valor = JSON.stringify({ ...datos, version: 14, cartas: { ...datos.cartas, lista: [carta('mia', 'oro', 2)] } });
+  const almacen = crearAlmacen(soporte);
+  assert.equal(almacen.datos.cartas.lista[0].id, 'mia');
+  assert.equal(entregarCartas(almacen.datos, { dia: HOY }).cartas.lista.length, 9);
 });

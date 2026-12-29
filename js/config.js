@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.43.0' },
+  app: { nombre: 'Eternal XI', version: '0.44.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -119,6 +119,7 @@ export const CONFIG = {
     // Premios por usar la app: cada uno, como mucho una vez al día (el día de España, como el reto).
     cara: { partidos: 3, rareza: 'bronce' },
     torneo: { equipos: 8, rareza: 'plata' },
+    regalo: { bronce: 2, plata: 2, oro: 2, diamante: 2 }, // stock inicial, una sola vez por usuario
     // Animación al ganarlas, en milisegundos. espera: lo que se deja ver el resultado antes; pausa: tras girar cada carta;
     // tiembla: lo que se agita antes de girarse; chispas: cuántas saltan.
     entrega: { espera: 1100, primera: 650, efectos: { bronce: { pausa: 420, chispas: 6 }, plata: { pausa: 520, chispas: 14 }, oro: { pausa: 800, chispas: 28, tiembla: 350 }, diamante: { pausa: 1100, chispas: 46, tiembla: 800 } } },

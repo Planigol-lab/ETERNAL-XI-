@@ -30,7 +30,7 @@ export function cobrarCartas({ almacen }) {
 const { cara } = CONFIG.cartas;
 export function motivoCarta(origen) {
   if (origen.startsWith('nivel')) return `Has llegado al nivel ${origen.slice(5)}`;
-  return { reto: 'Reto del día', cara: `Has jugado ${cara.partidos} cara a cara hoy`, torneo: 'Has acabado un torneo', cima: '¡Has superado el nivel 10!' }[origen] ?? '';
+  return { regalo: 'Regalo de bienvenida', reto: 'Reto del día', cara: `Has jugado ${cara.partidos} cara a cara hoy`, torneo: 'Has acabado un torneo', cima: '¡Has superado el nivel 10!' }[origen] ?? '';
 }
 // ['diamante', 'diamante', 'oro'] -> [['diamante', 2], ['oro', 1]]
 const contar = (lista) => [...new Set(lista)].map((r) => [r, lista.filter((x) => x === r).length]);

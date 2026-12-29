@@ -6,7 +6,7 @@
 //   entregarRetos(datos, viendo)    -> { cartas, reto, nuevas } o null si no hay nada que dar. "viendo": fecha del reto que
 //                                      se está viendo en directo, que no se entrega hasta el final para no destriparlo
 //   apuntarActividad(cartas, que, dia) -> cuenta un partido de cara a cara ('caras') o un torneo acabado ('torneos')
-//   entregarCartas(datos, { dia, directo }) -> todo lo pendiente (retos, actividad y nivel de racha):
+//   entregarCartas(datos, { dia, directo }) -> todo lo pendiente (regalo, retos, actividad y nivel de racha):
 //                                      { cartas, reto, rachas, nuevas } o null. "directo": almacen.datos.directo
 //   premiosGrupo(grupo)             -> premios de Rachas con un equipo de ese grupo
 //   poner(cartas, jugador, carta)   -> se la pone a ese jugador (y se la quita a quien la tuviera); null la quita
@@ -18,7 +18,7 @@
 //   gastar(cartas, equipo)          -> tras un partido: un uso menos de cada carta puesta; sin usos, desaparece
 //
 // cartas: { lista: [{ id, rareza, usos, origen, fecha }], puestas: { idJugador: idCarta },
-//           hoy: { dia, caras, torneos, dados: [premios ya dados ese día] } }
+//           hoy: { dia, caras, torneos, dados: [premios ya dados ese día] }, regalo: si ya se ha dado el de bienvenida }
 import { CONFIG } from '../config.js';
 import { notaEquipo, redondear } from '../datos/notas.js';
 import { NIVELES, grupoDe } from '../rachas/niveles.js';
@@ -26,7 +26,7 @@ import { NIVELES, grupoDe } from '../rachas/niveles.js';
 const P = CONFIG.cartas;
 export const RAREZAS = Object.keys(P.rarezas); // de menos a más
 const diaNuevo = (dia) => ({ dia, caras: 0, torneos: 0, dados: [] });
-export const cartasVacias = () => ({ lista: [], puestas: {}, hoy: diaNuevo('') });
+export const cartasVacias = () => ({ lista: [], puestas: {}, hoy: diaNuevo(''), regalo: false });
 
 export function premioReto({ signo, exacto, goleador }) {
   return P.reto[exacto ? 'exacto' : signo && goleador ? 'goleador' : signo ? 'signo' : 'jugar'];
@@ -74,6 +74,12 @@ export function entregarCartas({ cartas, reto, rachas }, { dia, directo = null }
     c = { ...c, lista: [...c.lista, ...suyas], hoy: { ...c.hoy, dados: [...c.hoy.dados, clave] } };
     return rarezas;
   };
+  // El regalo de bienvenida, una sola vez: no es de ningún día.
+  if (!c.regalo) {
+    const suyas = Object.entries(P.regalo).flatMap(([rareza, n]) => Array.from({ length: n }, (_, k) => ({ id: `regalo|${rareza}|${k}`, rareza, usos: P.usos, origen: 'regalo', fecha: dia })));
+    nuevas.push(...suyas);
+    c = { ...c, lista: [...c.lista, ...suyas], regalo: true };
+  }
   // La actividad va con el día en que se hizo, aunque se entregue pasada la medianoche.
   if (c.hoy.caras >= P.cara.partidos) dar('cara', [P.cara.rareza]);
   if (c.hoy.torneos) dar('torneo', [P.torneo.rareza]);
