@@ -578,3 +578,32 @@ body.en-rachas { --logo-1: #ffd257; --logo-2: #ff5a1f; --fondo: #150907; --panel
 @media (max-width: 739px) { .breve.con-cuenta + .torre { height: 34px; margin-bottom: 8px; } .breve.con-cuenta + .torre li { height: 32px; } .breve.con-cuenta ~ .columnas .duelo-racha { padding: 12px 12px 10px; margin-bottom: 12px; } .breve.con-cuenta ~ .columnas .duelo-racha .escudo { width: 50px; height: 58px; } }
 @media (min-width: 740px) { .breve.con-cuenta + .torre { height: 40px; margin-bottom: 8px; } .breve.con-cuenta + .torre li { height: 34px; } .breve.con-cuenta ~ .tira-premios li { padding: 7px 6px; gap: 3px; } .breve.con-cuenta ~ .columnas .duelo-racha { padding: 12px 14px; margin-bottom: 12px; } .breve.con-cuenta ~ .columnas .duelo-racha .escudo { width: 58px; height: 66px; } }
 @media (max-width: 739px) { .tira-premios li > b { font-size: .72rem; letter-spacing: -.02em; } }
+
+/* Entrega de cartas (js/interfaz/entrega.js) */
+.entrega { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; color: #fff1e8; background: radial-gradient(circle at 50% 42%, #5a1c0c, #170806 70%); --ancho: 60px; }
+.entrega::backdrop { background: #000c; }
+.entrega[data-tamano=una] { --ancho: min(200px, 48vw, 34vh); } .entrega[data-tamano=pocas] { --ancho: min(132px, 32vw, 24vh); } .entrega[data-tamano=medias] { --ancho: min(120px, 25vw, 20vh); } .entrega[data-tamano=muchas] { --ancho: min(104px, 20vw, 17vh); }
+.entrega-dentro { position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 100%; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 20px) 14px calc(env(safe-area-inset-bottom) + 20px); text-align: center; }
+.entrega p { margin: 0; color: #ffc24a; font-weight: 700; } .entrega h2 { margin: 0 0 14px; font: 800 clamp(1.7rem, 7vw, 2.6rem)/1.05 var(--titulares); } .entrega .entrega-total { min-height: 1.4em; margin-top: 14px; color: #fff1e8; font-size: 1.1rem; } .entrega .boton { width: min(280px, 100%); margin: 6px 0 0; }
+.mazo { isolation: isolate; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--ancho) * .16); max-width: calc(var(--ancho) * 4.8); margin: 0; padding: 0; list-style: none; } .entrega[data-tamano=pocas] .mazo { max-width: calc(var(--ancho) * 2.4); } .entrega[data-tamano=medias] .mazo { max-width: calc(var(--ancho) * 3.5); }
+@media (min-width: 740px), (orientation: landscape) { .entrega:is([data-tamano=pocas], [data-tamano=medias]) .mazo { max-width: none; } .entrega[data-tamano=muchas] .mazo { max-width: calc(var(--ancho) * 7); } }
+.mazo li { position: relative; width: var(--ancho); height: calc(var(--ancho) * 1.36); }
+.mazo .giro { position: absolute; inset: 0; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; } .mazo .giro { transform: perspective(700px) rotateY(0deg); } .mazo .vuelta .giro { transform: perspective(700px) rotateY(180deg); }
+.mazo :is(.dorso, .carta) { position: absolute; inset: 0; box-sizing: border-box; width: auto; height: auto; border-radius: calc(var(--ancho) * .13); backface-visibility: hidden; -webkit-backface-visibility: hidden; } .mazo .carta { transform: rotateY(180deg); }
+.mazo .dorso { display: grid; place-items: center; border: 2px solid #ff9a3d; background: repeating-linear-gradient(45deg, #3a120a 0 7px, #4a190d 7px 14px); } .mazo .dorso svg { width: 50%; fill: #ff8a2b; }
+.mazo .carta b { font-size: calc(var(--ancho) * .26); } .mazo .carta small { font-size: max(10px, calc(var(--ancho) * .135)); } .mazo .carta u { width: calc(var(--ancho) * .09); height: calc(var(--ancho) * .09); }
+.mazo s { position: absolute; z-index: 2; left: 50%; top: 50%; width: var(--tam); height: var(--tam); border-radius: 2px; background: var(--c-2); box-shadow: 0 0 8px var(--c-1); pointer-events: none; }
+.mazo :is(.oro, .diamante)::before { content: ""; z-index: -1; position: absolute; inset: -55%; border-radius: 50%; opacity: 0; background: repeating-conic-gradient(var(--c-2) 0 9deg, transparent 9deg 24deg); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%); }
+.mazo .oro.vuelta::before { opacity: .38; } .mazo .diamante.vuelta::before { opacity: .55; }
+.mazo .plata.vuelta .carta { box-shadow: 0 0 16px #c3ced9aa; } .mazo .oro.vuelta .carta { box-shadow: 0 0 26px #ffb81f; } .mazo .diamante.vuelta .carta { box-shadow: 0 0 36px #7fdcff; }
+.fogonazo { position: fixed; inset: 0; opacity: 0; background: radial-gradient(circle, #fff, #7fdcff 60%, transparent); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mazo .giro { transition: transform .6s cubic-bezier(.3, 1.35, .5, 1); } .mazo :is(.oro, .diamante)::before { transition: opacity .5s; animation: rayos 14s linear infinite; }
+  .mazo li { animation: reparte .4s ease-out backwards; } .mazo .tiembla { animation: tiembla .11s linear infinite alternate; } .mazo .tiembla .dorso { box-shadow: 0 0 calc(var(--ancho) * .3) var(--c-2); border-color: var(--c-1); }
+  .mazo .bronce.vuelta, .mazo .plata.vuelta { animation: salta .5s ease-out; } .mazo .oro.vuelta { animation: salta .6s ease-out; --salto: 1.14; } .mazo .diamante.vuelta { animation: salta .8s ease-out; --salto: 1.28; }
+}
+@keyframes rayos { to { transform: rotate(1turn); } } @keyframes reparte { from { opacity: 0; transform: translateY(40px) scale(.7); } } @keyframes tiembla { from { transform: rotate(-3deg) scale(1.04); } to { transform: rotate(3deg) scale(1.08); } } @keyframes salta { 40% { transform: scale(var(--salto, 1.06)); } }
+@media (max-height: 480px) { .entrega[data-tamano=muchas] { --ancho: 14vh; } .entrega[data-tamano=una] { --ancho: 27vh; } .entrega-dentro { gap: 4px; padding-block: 10px; } .entrega h2 { margin: 0 0 6px; font-size: 1.5rem; } .entrega .entrega-total { margin-top: 6px; } }
+.premio-carta.varias { display: block; } .premio-carta.varias .fichas { margin-bottom: 10px; } .premio-carta.varias .carta { width: 44px; height: 52px; } .premio-carta.varias .carta b { font-size: 1.2rem; padding: 0 2px; }
+/* Cartas en el directo */
+.mini-carta { display: inline-block; width: 9px; height: 12px; margin-right: 4px; vertical-align: -1px; border-radius: 2.5px; border: 1px solid var(--c-1); background: linear-gradient(150deg, var(--c-1), var(--c-2) 55%); box-shadow: 0 0 5px var(--c-2); } .hoja .mini-carta { width: 14px; height: 19px; vertical-align: -4px; margin-right: 8px; }

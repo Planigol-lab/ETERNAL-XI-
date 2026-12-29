@@ -53,7 +53,7 @@ export function vestirPartido(a, b, colores) {
   return [...vestir(a, 'a', colores, liso(x)), ...vestir(b, 'b', colores, liso(y))];
 }
 
-export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, semilla = '', alPerder }) {
+export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, semilla = '', cartas = [], alPerder }) {
   const ambiente = elegirAmbiente(semilla, p.ambiente);
   const luces = LUCES[ambiente.tiempo === 'claro' ? ambiente.hora : `${ambiente.hora}Cubierto`];
   const pintor = new WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
@@ -89,6 +89,13 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
   aro.renderOrder = 1;
   balon.castShadow = true;
   escenario.add(balon, sombra, aro);
+  // Aro del color de su carta bajo cada jugador que lleva una (modo Rachas); el de diamante late.
+  const aros = cartas.map(({ i, color: tinta, brilla }) => {
+    const malla = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: anillo('#ffffff'), color: tinta, transparent: true, depthWrite: false }));
+    malla.renderOrder = 1;
+    escenario.add(malla);
+    return { i, brilla, malla };
+  });
 
   const camara = new PerspectiveCamera(20, 1.5, 1, 400);
   const tele = crearCamara(recreo, p);
@@ -156,6 +163,8 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
     const q = e.dueno ?? e.celebra ?? e.tanda?.tira;
     aro.visible = Boolean(q);
     if (q) { aro.position.set(e[q.lado][q.i].x - L2, 0.04, e[q.lado][q.i].y - A2); aro.scale.setScalar(p.escala * 1.7); }
+
+    for (const { i, brilla, malla } of aros) { malla.position.set(e.a[i].x - L2, 0.045, e.a[i].y - A2); malla.scale.setScalar(p.escala * (brilla && !calma ? 2.35 + Math.sin(s * 5) * 0.2 : 2.3)); }
 
     const c = tele(s, w);
     camara.position.set(c.desde.x - L2, c.desde.alto, c.desde.y - A2);
@@ -242,11 +251,11 @@ function crearEstela(escenario) {
   };
 }
 
-function anillo() {
+function anillo(color = '#e4ff3a') {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d');
-  g.strokeStyle = '#e4ff3a';
+  g.strokeStyle = color;
   g.lineWidth = 11;
   g.beginPath(); g.arc(64, 64, 55, 0, 7); g.stroke();
   const t = new CanvasTexture(c);

@@ -9,7 +9,9 @@ import { avisarCierre } from '../boleto.js';
 import { PROPORCION, crearDibujo } from '../campo2d.js';
 import { celebrarCampeon } from '../ceremonia.js';
 import { activarSonido, murmurar, sonarGrada, sonarSilbato, sonarUy, temblar, vibrar } from '../efectos.js';
-import { cobrarCartas, htmlPremios } from '../cartas.js';
+import { COLOR_CARTA, cobrarCartas, htmlMini, htmlPremios, mejoraCarta, nombreCarta } from '../cartas.js';
+import { conRarezas, notaCon } from '../../cartas/index.js';
+import { entregar } from '../entrega.js';
 import { avatar, campo, escudo, listaGoles, nombreEnCampo } from '../componentes.js';
 import { avisar, entero, esc, nota3 } from '../util.js';
 import { htmlNovedades } from './ranking.js';
@@ -66,7 +68,9 @@ function leerDirecto({ almacen, equipos, equiposOriginales, configMotor }) {
     }
     const guion = crearGuion(partido, goles, a, b, { semilla, parametros: P, pesos: motor.goleadores.pesoPosicion, penaltis: motor.penaltis, ida });
     if (!guion.eventos.every((e) => typeof e.texto === 'string')) return null;
-    return { d, a, b, semilla, partido, goles, guion, titulo, volver, final, vivas, pronostico };
+    // Solo para enseñarlas: el guion se narra con las notas de siempre.
+    const cartas = new Map(Object.entries(d.cartas ?? {}).filter(([j, r]) => COLOR_CARTA[r] && a.titulares.some((y) => y.id === j)));
+    return { cartas, d, a, b, semilla, partido, goles, guion, titulo, volver, final, vivas, pronostico };
   } catch {
     return null;
   }
@@ -87,7 +91,9 @@ export function directo(raiz, contexto) {
     raiz.innerHTML = '<h1>Partido en directo</h1><div class="vacio"><p>No hay ningún partido en juego.</p><a class="boton" href="#/cara-a-cara">Ir a Cara a cara</a></div>';
     return;
   }
-  const { a, b, partido, goles, guion } = x;
+  const { a, b, partido, goles, guion, cartas } = x;
+  const conNotas = { a: conRarezas(a, cartas), b }; // las cartas son siempre del equipo del usuario, que es el a
+  const cartaDe = (lado, id) => (lado === 'a' ? cartas.get(id) : undefined);
   let reloj = Math.min(Number(x.d.reloj) || 0, guion.duracion);
   let velocidad = P.velocidades.includes(x.d.velocidad) ? x.d.velocidad : 1;
   let enMarcha = reloj < guion.duracion;
@@ -124,8 +130,8 @@ export function directo(raiz, contexto) {
       </div>
       <section class="onces-directo" data-once="a">
         <div class="segmentos" role="group" aria-label="Equipo">${[['a', a], ['b', b]].map(([l, e]) => `<button data-lado="${l}">${escudo(e, 22)}${corto(e)}</button>`).join('')}</div>
-        <div class="dos-onces">${[['a', a], ['b', b]].map(([l, e]) => `<div class="once-${l}"><h2>${corto(e)} <small>${esc(e.formacion)} · nota ${nota3(e.nota)}</small></h2><div data-campo="${l}"></div></div>`).join('')}</div>
-        <p class="ayuda">El balón señala a quien ha marcado. Toca a un jugador para ver su ficha.</p>
+        <div class="dos-onces">${[['a', a], ['b', b]].map(([l, e]) => `<div class="once-${l}"><h2>${corto(e)} <small>${esc(e.formacion)} · nota ${nota3(conNotas[l].nota)}</small></h2><div data-campo="${l}"></div></div>`).join('')}</div>
+        <p class="ayuda">El balón señala a quien ha marcado${cartas.size ? '; el fondo de color, a quien lleva una carta' : ''}. Toca a un jugador para ver su ficha.</p>
       </section>
       <dialog class="hoja" aria-labelledby="nombre-jugador"></dialog>
     </div>`;
@@ -158,7 +164,7 @@ export function directo(raiz, contexto) {
   const visor = $('.visor');
   const lienzo = $('canvas');
   const recreo = crearCampo(guion, a, b, { semilla: x.semilla, parametros: P.campo });
-  const dibujo = crearDibujo(lienzo, a, b, partido.penaltis ? P.campo.zoomPenaltis : 1);
+  const dibujo = crearDibujo(lienzo, a, b, partido.penaltis ? P.campo.zoomPenaltis : 1, cartas);
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
   raiz.querySelectorAll('[data-color]').forEach((y) => { y.style.background = dibujo.colores[y.dataset.color]; });
   // Entre un paso del reloj y el siguiente, el campo sigue moviéndose.
@@ -210,7 +216,7 @@ export function directo(raiz, contexto) {
       visor.prepend(nuevo);
       resumen ??= crearResumen(guion, recreo, a, b, { semilla: x.semilla, parametros: P.resumen });
       pelicula = resumen.desde(reloj);
-      tresD = crearVisor3d(nuevo, resumen, a, b, { colores: dibujo.colores, parametros: P.campo3d, semilla: x.semilla, alPerder: () => { quitar3d(); if (caja.isConnected) poner3d(); } });
+      tresD = crearVisor3d(nuevo, resumen, a, b, { colores: dibujo.colores, parametros: P.campo3d, semilla: x.semilla, cartas: a.titulares.flatMap((j, i) => (cartas.has(j.id) ? [{ i, color: COLOR_CARTA[cartas.get(j.id)][1], brilla: cartas.get(j.id) === 'diamante' }] : [])), alPerder: () => { quitar3d(); if (caja.isConnected) poner3d(); } });
     } catch {
       quitar3d();
       if (caja.isConnected) { avisar('Este dispositivo no puede mostrar el 3D. Sigue el 2D.'); elegirVisor('2d'); }
@@ -240,7 +246,7 @@ export function directo(raiz, contexto) {
       const ids = [...new Set(suyos.map((g) => g.id))];
       $(`[data-marcan=${lado}]`).innerHTML = ids.map((id) => {
         const j = e.titulares.find((y) => y.id === id);
-        return `<span>${esc(j ? nombreEnCampo(j) : '')} <b>${suyos.filter((g) => g.id === id).map((g) => `${g.minuto}'`).join(', ')}</b></span>`;
+        return `<span>${cartaDe(lado, id) ? htmlMini(cartaDe(lado, id)) : ''}${esc(j ? nombreEnCampo(j) : '')} <b>${suyos.filter((g) => g.id === id).map((g) => `${g.minuto}'`).join(', ')}</b></span>`;
       }).join('');
     }
     $('.tablero').classList.toggle('con-goles', golesVistos > 0);
@@ -249,7 +255,7 @@ export function directo(raiz, contexto) {
     if (cuantos === golesVistos) return; // solo cambia cuando hay un gol
     golesVistos = cuantos;
     pintarMarcadores();
-    for (const [lado, e] of [['a', a], ['b', b]]) $(`[data-campo=${lado}]`).innerHTML = campo(e, `Once de ${esc(e.nombre)}`, marcados(lado));
+    for (const [lado, e] of [['a', a], ['b', b]]) $(`[data-campo=${lado}]`).innerHTML = campo(conNotas[lado], `Once de ${esc(e.nombre)}`, marcados(lado), lado === 'a' ? cartas : undefined);
   }
   const hoja = $('dialog');
   $('.dos-onces').addEventListener('click', (ev) => {
@@ -259,7 +265,9 @@ export function directo(raiz, contexto) {
     const e = lado === 'a' ? a : b;
     const j = e.titulares.find((y) => y.id === boton.dataset.jugador);
     const suyos = goles.slice(0, golesVistos).filter((g) => g.lado === lado && g.id === j.id);
-    hoja.innerHTML = `<div class="hoja-cabecera">${avatar(j, e)}<div><h2 id="nombre-jugador">${esc(j.nombre)}</h2><p>${POSICIONES[j.posicion]} · ${esc(e.nombre)}</p></div><strong>${nota3(j.nota)}</strong></div>
+    const carta = cartaDe(lado, j.id);
+    hoja.innerHTML = `<div class="hoja-cabecera">${avatar(j, e)}<div><h2 id="nombre-jugador">${esc(j.nombre)}</h2><p>${POSICIONES[j.posicion]} · ${esc(e.nombre)}</p></div><strong>${nota3(carta ? notaCon(j.nota, carta) : j.nota)}</strong></div>
+      ${carta ? `<p>${htmlMini(carta)}Lleva una carta ${nombreCarta(carta).toLowerCase()} (${mejoraCarta(carta)}): su nota pasa de ${nota3(j.nota)} a ${nota3(notaCon(j.nota, carta))}.</p>` : ''}
       <p>${suyos.length ? `Goles en este partido: ${suyos.map((g) => `${g.minuto}'`).join(', ')}.` : 'Sin goles en este partido.'}</p>
       <form method="dialog"><button class="boton principal">Cerrar</button></form>`;
     hoja.showModal();
@@ -383,12 +391,15 @@ export function directo(raiz, contexto) {
       const guardado = almacen.datos.ranking ?? rankingVacio();
       if (!x.d.racha) $('#fin').insertAdjacentHTML('beforeend', htmlNovedades(contexto, calcularRanking(guardado, claveDirecto(x.d)), calcularRanking(guardado), [a.id, b.id]));
       almacen.guardar({ directo: null });
-      $('#fin').insertAdjacentHTML('afterbegin', htmlPremios(cobrarCartas(contexto)));
+      const nuevas = cobrarCartas(contexto);
+      $('#fin').insertAdjacentHTML('afterbegin', htmlPremios(nuevas));
       // El récord puede quedar más abajo de lo que se ve; si hay copa o cobro, esos avisos mandan.
       const nuevo = $('.nuevo-record small');
-      if (nuevo && !x.final && !cerradas.length) avisar(`¡Nuevo récord! ${nuevo.textContent}`);
-      if (x.final) coronar().then(() => avisarCierre(cerradas, contexto));
-      else avisarCierre(cerradas, contexto);
+      // Primero la copa, luego las cartas y al final el cobro.
+      (x.final ? coronar() : Promise.resolve()).then(() => entregar(nuevas, contexto)).then(() => {
+        if (nuevo && !x.final && !cerradas.length && caja.isConnected) avisar(`¡Nuevo récord! ${nuevo.textContent}`);
+        avisarCierre(cerradas, contexto);
+      });
     }
   }
   // Si este partido decidió el título, el campeón levanta la copa. Después del final, para no alargar el partido.

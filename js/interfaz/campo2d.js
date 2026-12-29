@@ -1,6 +1,7 @@
 // Dibuja en un <canvas> la escena que calcula js/directo/campo.js.
 import { ANCHO, LARGO } from '../directo/index.js';
 import { nombreEnCampo } from './componentes.js';
+import { COLOR_CARTA, mejoraCarta } from './cartas.js';
 
 const MARGEN_X = 4.5; // metros alrededor del campo, con sitio para las porterías
 const MARGEN_Y = 3;
@@ -27,7 +28,10 @@ export function coloresPartido(a, b) {
 }
 
 // zoom: cuánto se acerca la cámara a la portería derecha en los penaltis (1 = nada).
-export function crearDibujo(lienzo, a, b, zoom = 1) {
+export function crearDibujo(lienzo, a, b, zoom = 1, cartas = new Map()) {
+  // cartas: Map de id a rareza de los jugadores del equipo a que llevan una (modo Rachas).
+  const cartaDe = (lado, i) => (lado === 'a' ? cartas.get(equipos.a.titulares[i].id) : undefined);
+  const nombreCon = (lado, i) => { const r = cartaDe(lado, i); return `${nombreEnCampo(equipos[lado].titulares[i])}${r ? ` ${mejoraCarta(r)}` : ''}`; };
   const equipos = { a, b };
   const colores = coloresPartido(a, b);
   const fuente = getComputedStyle(document.body).fontFamily;
@@ -139,6 +143,8 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
       g.translate(X(q.x), Y(q.y));
       g.beginPath(); g.ellipse(x, y + radio * 0.85, radio * 0.9, radio * 0.35, 0, 0, 7); g.fillStyle = 'rgba(0,0,0,.25)'; g.fill();
       g.translate(0, -salto);
+      const carta = cartaDe(lado, i);
+      if (carta) pintarCarta(carta, radio, calma);
       if (gesto?.tipo === 'vuela') g.scale(0.82, 1.4); // el portero se estira
       if (gesto?.tipo === 'suelo') { g.rotate(-0.5); g.scale(1.25, 0.72); } // en el suelo
       g.beginPath(); g.arc(x, y, radio, 0, 7); g.fillStyle = color; g.fill();
@@ -156,12 +162,13 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     for (const lado of ['a', 'b']) e[lado].forEach((q, i) => {
       const conBalon = senalado(lado, i);
       if (!todos && !conBalon) return;
-      const nombre = nombreEnCampo(equipos[lado].titulares[i]);
+      const carta = cartaDe(lado, i);
+      const nombre = conBalon ? nombreCon(lado, i) : nombreEnCampo(equipos[lado].titulares[i]);
       const tamano = conBalon ? Math.max(12, Math.min(18, escala * 2.1)) : Math.max(9.5, escala * 1.5);
       g.font = `700 ${tamano}px ${fuente}`;
       const medio = g.measureText(nombre).width / 2 + 3;
       const y = Y(q.y) + (Y(q.y) > alto - radio * 3.4 ? -1 : 1) * (radio + tamano * 0.75);
-      rotulo(nombre, Math.max(medio, Math.min(ancho - medio, X(q.x))), y, tamano, '#fff');
+      rotulo(nombre, Math.max(medio, Math.min(ancho - medio, X(q.x))), y, tamano, carta ? COLOR_CARTA[carta][0] : '#fff');
     });
 
     const [bx, by] = [X(e.balon.x), Y(e.balon.y)];
@@ -200,10 +207,11 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     g.textBaseline = 'middle';
     if (nombre && !(e.carta?.alfa > 0.5)) {
       const tamano = Math.max(12, Math.min(18, ancho * 0.026));
-      const t = nombreEnCampo(equipos[nombre.lado].titulares[nombre.i]);
+      const t = nombreCon(nombre.lado, nombre.i);
+      const carta = cartaDe(nombre.lado, nombre.i);
       g.font = `700 ${tamano}px ${fuente}`;
       const medio = g.measureText(t).width / 2 + 3;
-      rotulo(t, Math.max(medio, Math.min(ancho - medio, nombre.x)), Math.max(tamano, nombre.y - tamano * 0.6), tamano, '#fff');
+      rotulo(t, Math.max(medio, Math.min(ancho - medio, nombre.x)), Math.max(tamano, nombre.y - tamano * 0.6), tamano, carta ? COLOR_CARTA[carta][0] : '#fff');
     }
     pintarCarteles(e, alto, calma);
     if (e.saliendo) pintarSalida(e.saliendo, alto);
@@ -244,6 +252,23 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     g.beginPath(); g.moveTo(10 + t * 0.7, 10 + t * 0.5); g.lineTo(10 + t * 1.5, 10 + t * 0.95); g.lineTo(10 + t * 0.7, 10 + t * 1.4); g.fill();
     g.fillStyle = '#fff';
     g.fillText('REPETICIÓN', 10 + t * 0.95 + w / 2, 10 + t * 1);
+  }
+
+  // Aro del color de la carta alrededor de la ficha; en las de diamante, además, destellos.
+  function pintarCarta(carta, radio, calma) {
+    const [claro, fuerte] = COLOR_CARTA[carta];
+    const r = radio + Math.max(2.4, radio * 0.26);
+    g.beginPath(); g.arc(0, 0, r + 1.4, 0, 7); g.fillStyle = 'rgba(8,20,14,.7)'; g.fill();
+    g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = fuerte; g.fill();
+    if (carta !== 'diamante') return;
+    const t = calma ? 0.8 : performance.now() / 700;
+    g.fillStyle = claro;
+    for (let n = 0; n < 3; n++) {
+      const brillo = Math.abs(Math.sin(t + n * 1.1)) * radio * 0.55;
+      const giro = -0.9 + n * 2.1;
+      const [x, y] = [Math.cos(giro) * r, Math.sin(giro) * r];
+      g.beginPath(); g.moveTo(x, y - brillo); g.lineTo(x + brillo * 0.22, y - brillo * 0.22); g.lineTo(x + brillo, y); g.lineTo(x + brillo * 0.22, y + brillo * 0.22); g.lineTo(x, y + brillo); g.lineTo(x - brillo * 0.22, y + brillo * 0.22); g.lineTo(x - brillo, y); g.lineTo(x - brillo * 0.22, y - brillo * 0.22); g.fill();
+    }
   }
 
   // El árbitro: más pequeño que los jugadores, sin dorsal, con un silbato, y unas ondas cuando pita.

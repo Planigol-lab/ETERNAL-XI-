@@ -5,6 +5,7 @@ import { esc, nota3, decimal, porcentaje, entero, avisar } from '../util.js';
 import { apuntarActividad } from '../../cartas/index.js';
 import { fechaReto } from '../../reto/index.js';
 import { cobrarCartas, htmlAvanceCara, htmlPremios } from '../cartas.js';
+import { entregar } from '../entrega.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisoDirecto } from './directo.js';
 import { htmlNovedades } from './ranking.js';
@@ -127,7 +128,9 @@ export function caraACara(raiz, contexto) {
       avisar('No se ha podido guardar el partido en este dispositivo.');
     } else {
       const oculto = claveDirecto(almacen.datos.directo);
-      partido.insertAdjacentHTML('beforeend', htmlPremios(cobrarCartas(contexto)));
+      const nuevas = cobrarCartas(contexto);
+      partido.insertAdjacentHTML('beforeend', htmlPremios(nuevas));
+      entregar(nuevas, contexto);
       $('#avance-carta').innerHTML = htmlAvanceCara(contexto);
       partido.insertAdjacentHTML('beforeend', htmlNovedades(contexto, calcularRanking(previo, oculto), calcularRanking(cambios.ranking, oculto), [a.id, b.id]));
     }

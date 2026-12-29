@@ -14,6 +14,7 @@
 //   quitarTodas(cartas)
 //   puestasEn(cartas, equipo)       -> Map de id de titular a su carta
 //   conCartas(equipo, cartas)       -> el equipo con las notas ya subidas; pueden pasar de 10 (lo decidió el usuario)
+//   conRarezas(equipo, rarezas)     -> lo mismo con un Map de id de jugador a rareza (para el partido en directo)
 //   gastar(cartas, equipo)          -> tras un partido: un uso menos de cada carta puesta; sin usos, desaparece
 //
 // cartas: { lista: [{ id, rareza, usos, origen, fecha }], puestas: { idJugador: idCarta },
@@ -109,12 +110,13 @@ export function puestasEn({ lista, puestas }, equipo) {
 
 export const notaCon = (nota, rareza) => redondear(nota * (1 + P.rarezas[rareza].mejora));
 
-export function conCartas(equipo, cartas) {
-  const puestas = puestasEn(cartas, equipo);
-  if (!puestas.size) return equipo;
-  const titulares = equipo.titulares.map((j) => (puestas.has(j.id) ? { ...j, nota: notaCon(j.nota, puestas.get(j.id).rareza) } : j));
+// rarezas: Map de id de titular a su rareza.
+export function conRarezas(equipo, rarezas) {
+  if (!rarezas.size) return equipo;
+  const titulares = equipo.titulares.map((j) => (rarezas.has(j.id) ? { ...j, nota: notaCon(j.nota, rarezas.get(j.id)) } : j));
   return { ...equipo, titulares, nota: notaEquipo(titulares) };
 }
+export const conCartas = (equipo, cartas) => conRarezas(equipo, new Map([...puestasEn(cartas, equipo)].map(([j, c]) => [j, c.rareza])));
 
 export function gastar(cartas, equipo) {
   const usadas = new Set([...puestasEn(cartas, equipo).values()].map((c) => c.id));

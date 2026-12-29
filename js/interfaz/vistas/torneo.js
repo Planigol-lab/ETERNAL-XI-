@@ -6,6 +6,7 @@ import { abrirBoleto, avisarCierre, botonCuota } from '../boleto.js';
 import { apuntarActividad } from '../../cartas/index.js';
 import { fechaReto } from '../../reto/index.js';
 import { cobrarCartas, htmlPremios } from '../cartas.js';
+import { entregar } from '../entrega.js';
 import { celebrarCampeon } from '../ceremonia.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisar, decimal, esc, nota3, porcentaje } from '../util.js';
@@ -247,10 +248,11 @@ export function torneo(raiz, contexto, id) {
     }
     const oculto = claveDirecto(almacen.datos.directo);
     const jugado = unPartido && buscar(unPartido).partido;
-    visto.novedades = htmlPremios(cobrarCartas(contexto)) + htmlNovedades(contexto, calcularRanking(previo, oculto), calcularRanking(cambios.ranking, oculto), jugado ? [jugado.a, jugado.b] : []);
+    const nuevas = cobrarCartas(contexto);
+    visto.novedades = htmlPremios(nuevas) + htmlNovedades(contexto, calcularRanking(previo, oculto), calcularRanking(cambios.ranking, oculto), jugado ? [jugado.a, jugado.b] : []);
     pintar();
-    if (corona) celebrar().then(() => avisarCierre(cerradas, contexto));
-    else avisarCierre(cerradas, contexto);
+    // Primero la copa, luego las cartas y al final el cobro.
+    (corona ? celebrar() : Promise.resolve()).then(() => entregar(nuevas, contexto)).then(() => avisarCierre(cerradas, contexto));
     return true;
   }
   function celebrar() {

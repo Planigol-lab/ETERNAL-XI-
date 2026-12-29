@@ -4,6 +4,7 @@ import { apuntarCara, rankingVacio } from '../../ranking/index.js';
 import { apuntarReto, faltaReto, fechaReto, jugarReto, motorReto, pronosticoCompleto, resumenReto, retoDe } from '../../reto/index.js';
 import { escudo, listaGoles, nombreEnCampo } from '../componentes.js';
 import { cobrarCartas, htmlPremio } from '../cartas.js';
+import { entregar } from '../entrega.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -136,6 +137,6 @@ export function reto(raiz, contexto) {
     if (directo) cambios.directo = { reto: hoy, a: a.id, b: b.id, semilla: elReto.semilla, partido, goles, repetido: cambios.ranking === previo, reloj: 0, velocidad: 1 };
     if (!almacen.guardar(cambios)) { avisar('No se ha podido guardar el reto en este dispositivo.'); return; }
     if (directo) location.hash = '#/directo';
-    else { cobrarCartas(contexto); reto(raiz, contexto); window.scrollTo(0, 0); }
+    else { const nuevas = cobrarCartas(contexto); reto(raiz, contexto); window.scrollTo(0, 0); entregar(nuevas, contexto); }
   }));
 }

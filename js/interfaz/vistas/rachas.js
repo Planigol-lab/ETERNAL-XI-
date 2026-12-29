@@ -5,6 +5,7 @@ import { NIVELES, empezarRacha, grupoDe, jugarRacha, mejorRacha, motorRachas, ni
 import { conCartas, notaCon, ordenadas, premiosGrupo, poner, ponerMejores, puestasEn, quitarTodas } from '../../cartas/index.js';
 import { avatar, campo, escudo, listaGoles, marcador, nombreEnCampo } from '../componentes.js';
 import { avanceHoy, cobrarCartas, htmlCarta, htmlExistencias, htmlPremio, htmlPremiosGrupo, htmlTiraPremios, mejoraCarta, nombreCarta, quedan, textoCartas } from '../cartas.js';
+import { entregar } from '../entrega.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -177,10 +178,11 @@ export function rachas(raiz, contexto) {
     if (!almacen.datos.rachas.actual) return;
     const directo = x.dataset.jugar === 'directo';
     const r = jugarRacha(almacen.datos.rachas, equipos, { fecha: new Date().toISOString(), directo, cartas: almacen.datos.cartas });
+    const puestas = Object.fromEntries([...puestasEn(almacen.datos.cartas, r.a)].map(([j, x]) => [j, x.rareza])); // para enseñarlas en el directo: ya se han gastado
     const cambios = { rachas: r.rachas, cartas: r.cartas };
-    if (directo) cambios.directo = { racha: true, a: r.a.id, b: r.b.id, semilla: r.semilla, partido: r.partido, goles: r.goles, repetido: true, reloj: 0, velocidad: 1 };
+    if (directo) cambios.directo = { racha: true, a: r.a.id, b: r.b.id, semilla: r.semilla, partido: r.partido, goles: r.goles, repetido: true, reloj: 0, velocidad: 1, cartas: puestas };
     if (!almacen.guardar(cambios)) avisar('No se ha podido guardar en este dispositivo.');
     else if (directo) location.hash = '#/directo';
-    else { cobrarCartas(contexto); repintar(); }
+    else { const nuevas = cobrarCartas(contexto); repintar(); entregar(nuevas, contexto); }
   }));
 }

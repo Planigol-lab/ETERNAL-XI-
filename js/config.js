@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.42.0' },
+  app: { nombre: 'Eternal XI', version: '0.43.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -119,6 +119,9 @@ export const CONFIG = {
     // Premios por usar la app: cada uno, como mucho una vez al día (el día de España, como el reto).
     cara: { partidos: 3, rareza: 'bronce' },
     torneo: { equipos: 8, rareza: 'plata' },
+    // Animación al ganarlas, en milisegundos. espera: lo que se deja ver el resultado antes; pausa: tras girar cada carta;
+    // tiembla: lo que se agita antes de girarse; chispas: cuántas saltan.
+    entrega: { espera: 1100, primera: 650, efectos: { bronce: { pausa: 420, chispas: 6 }, plata: { pausa: 520, chispas: 14 }, oro: { pausa: 800, chispas: 28, tiembla: 350 }, diamante: { pausa: 1100, chispas: 46, tiembla: 800 } } },
     // Premios de Rachas según el grupo del equipo elegido, del 1 (los mejores) al 10 (los más flojos): cuanto peor es el
     // equipo, mejor es el premio (lo pidió el usuario). Cada letra es una carta: B bronce, P plata, O oro, D diamante.
     // Se reparten las cuatro rarezas (también lo pidió): el diamante es escaso a propósito.

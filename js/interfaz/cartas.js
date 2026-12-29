@@ -36,21 +36,25 @@ export function motivoCarta(origen) {
 const contar = (lista) => [...new Set(lista)].map((r) => [r, lista.filter((x) => x === r).length]);
 // "2 diamantes y 1 oro"; si son todas iguales, "una carta oro" o "3 cartas diamante".
 export const textoCartas = (lista) => contar(lista).map(([r, n]) => `${n} ${nombreCarta(r).toLowerCase()}${n > 1 ? 's' : ''}`).join(', ').replace(/, ([^,]*)$/, ' y $1');
-const cuantasSon = (lista) => (new Set(lista).size > 1 ? `${lista.length} cartas: ${textoCartas(lista)}` : `${lista.length === 1 ? 'una carta' : `${lista.length} cartas`} ${nombreCarta(lista[0]).toLowerCase()}`);
+export const cuantasSon = (lista) => (new Set(lista).size > 1 ? `${lista.length} cartas: ${textoCartas(lista)}` : `${lista.length === 1 ? 'una carta' : `${lista.length} cartas`} ${nombreCarta(lista[0]).toLowerCase()}`);
 // Cartas pequeñas con su cantidad, para las tablas de premios.
 export const htmlFichas = (lista) => `<span class="fichas">${contar(lista).map(([r, n]) => `<span class="carta ${r}" role="img" aria-label="${n} ${nombreCarta(r).toLowerCase()}"><b>×${n}</b></span>`).join('')}</span>`;
 
 export function htmlPremio(lista, origen = 'reto') {
   const distintas = contar(lista);
-  return `<section class="premio-carta" role="status"><div class="abanico">${distintas.map(([r, n]) => `<span>${htmlCarta(r)}${n > 1 ? `<em>×${n}</em>` : ''}</span>`).join('')}</div><div><small>${motivoCarta(origen)}</small><strong>Has ganado ${cuantasSon(lista)}</strong><p>${distintas.length === 1 ? `Sube un ${mejoraCarta(lista[0]).slice(1)}` : 'Suben'} la nota de un jugador en Rachas, durante ${usos} partidos.</p><a href="#/cartas">Ver mis cartas</a></div></section>`;
+  const varias = distintas.length > 1;
+  const [[primera, n]] = distintas;
+  return `<section class="premio-carta${varias ? ' varias' : ''}" role="status">${varias ? htmlFichas([...lista].sort((x, y) => RAREZAS.indexOf(y) - RAREZAS.indexOf(x))) : `<div class="abanico"><span>${htmlCarta(primera)}${n > 1 ? `<em>×${n}</em>` : ''}</span></div>`}<div><small>${motivoCarta(origen)}</small><strong>Has ganado ${cuantasSon(lista)}</strong><p>${distintas.length === 1 ? `Sube un ${mejoraCarta(lista[0]).slice(1)}` : 'Suben'} la nota de un jugador en Rachas, durante ${usos} partidos.</p><a href="#/cartas">Ver mis cartas</a></div></section>`;
 }
 // Las recién ganadas, una tarjeta por motivo.
 const porMotivo = (nuevas) => [...new Set(nuevas.map((c) => c.origen))].map((o) => [o, nuevas.filter((c) => c.origen === o).map((c) => c.rareza)]);
 export const htmlPremios = (nuevas) => porMotivo(nuevas).map(([o, lista]) => htmlPremio(lista, o)).join('');
-export function textoPremios(nuevas) {
-  const [[origen, lista], otro] = porMotivo(nuevas);
-  return otro ? `Has ganado ${nuevas.length} cartas para Rachas.` : `${motivoCarta(origen)}: ${cuantasSon(lista)} para Rachas.`;
-}
+export const motivosCartas = (nuevas) => { const m = porMotivo(nuevas); return m.length === 1 ? motivoCarta(m[0][0]) : 'Cartas para Rachas'; };
+
+// Partido en directo de Rachas. Colores para dibujar en el campo: [claro, fuerte].
+export const COLOR_CARTA = { bronce: ['#f0b27e', '#c9793a'], plata: ['#ffffff', '#c3ced9'], oro: ['#ffe27a', '#ffb81f'], diamante: ['#c9f3ff', '#4fcbff'] };
+// Carta en miniatura, junto a un nombre.
+export const htmlMini = (rareza) => `<i class="mini-carta ${rareza}" role="img" aria-label="Carta ${nombreCarta(rareza).toLowerCase()}"></i>`;
 
 // Durante la racha, debajo de los niveles: qué se gana en cada uno. "nivel": el que se está jugando; se resalta el próximo premio.
 export function htmlTiraPremios(grupo, nivel, dados = []) {

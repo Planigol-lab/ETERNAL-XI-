@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
-import { apuntarActividad, cartasVacias, conCartas, entregarCartas, entregarRetos, premiosGrupo, gastar, poner, ponerMejores, premioReto, puestasEn } from '../js/cartas/index.js';
+import { apuntarActividad, cartasVacias, conCartas, entregarCartas, entregarRetos, premiosGrupo, conRarezas, gastar, poner, ponerMejores, premioReto, puestasEn } from '../js/cartas/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { crearAlmacen } from '../js/guardado/almacen.js';
 import { NIVELES, empezarRacha, equiposDelGrupo, grupoDe, jugarRacha, motorRachas, rachasVacias, siguientePartido } from '../js/rachas/index.js';
@@ -194,4 +194,14 @@ test('cuanto más flojo es el equipo elegido, mejor es el premio de cada nivel',
   assert.ok(['bronce', 'plata', 'oro'].every((x) => parte(x) >= 0.2), 'alguna rareza sale poco');
   assert.ok(parte('diamante') < Math.min(parte('bronce'), parte('plata'), parte('oro')));
   for (const g of grupos) assert.equal(new Set(g.flatMap((p) => p.cartas)).size, 4);
+});
+
+test('en el directo, las cartas que se guardan al empezar dan las mismas notas con las que se ha jugado', () => {
+  const equipo = barsa;
+  const lista = ['diamante', 'oro', 'bronce'].map((rareza, i) => ({ id: `c${i}`, rareza, usos: 1, origen: 'reto', fecha }));
+  const cartas = ponerMejores({ ...cartasVacias(), lista }, equipo);
+  const guardadas = new Map([...puestasEn(cartas, equipo)].map(([j, c]) => [j, c.rareza]));
+  assert.equal(gastar(cartas, equipo).lista.length, 0); // ya se han gastado, pero siguen a la vista
+  assert.deepEqual(conRarezas(equipo, guardadas), conCartas(equipo, cartas));
+  assert.equal(conRarezas(equipo, new Map()), equipo);
 });

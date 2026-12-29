@@ -164,6 +164,22 @@ export function montarMonedas(ctx, cuantas, espera, cada, cuando = ctx.currentTi
     }
   }
 }
+// Una carta que se gira: un acorde más largo y con más notas cuanto más rara (0 a 3).
+export function montarCarta(ctx, rareza, cuando = ctx.currentTime) {
+  [523, 659, 784, 1047, 1319, 1568, 2093].slice(0, [2, 3, 5, 7][rareza]).forEach((hz, n) => {
+    const t = cuando + n * 0.07;
+    const dura = 0.35 + rareza * 0.25;
+    const o = ctx.createOscillator();
+    o.type = 'triangle';
+    o.frequency.value = hz;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.09, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + dura + 0.02);
+  });
+}
 // Un cohete que estalla a lo lejos.
 export function montarPetardo(ctx, cuando = ctx.currentTime) {
   const f = ctx.createBiquadFilter();
@@ -180,6 +196,7 @@ export function montarPetardo(ctx, cuando = ctx.currentTime) {
 }
 const sonar = (montar, ...mas) => { if (!pedido || audio?.state !== 'running') return; try { montar(audio, ...mas); } catch { /* sin sonido, el partido sigue */ } };
 export const sonarMonedas = (...mas) => sonar(montarMonedas, ...mas);
+export const sonarCarta = (rareza) => sonar(montarCarta, rareza);
 export const sonarPetardo = () => sonar(montarPetardo);
 export const sonarUy = () => sonar(montarUy);
 export const sonarSilbato = (veces) => sonar(montarSilbato, veces);

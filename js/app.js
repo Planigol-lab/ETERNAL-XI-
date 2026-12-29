@@ -19,7 +19,8 @@ import { ranking } from './interfaz/vistas/ranking.js';
 import { reto } from './interfaz/vistas/reto.js';
 import { rachas } from './interfaz/vistas/rachas.js';
 import { cartas } from './interfaz/vistas/cartas.js';
-import { cobrarCartas, textoPremios } from './interfaz/cartas.js';
+import { cobrarCartas } from './interfaz/cartas.js';
+import { entregar } from './interfaz/entrega.js';
 import { creditos } from './interfaz/vistas/creditos.js';
 import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';
@@ -80,7 +81,7 @@ function mostrar() {
   });
   const nuevas = clave === 'directo' ? [] : cobrarCartas(contexto); // en el directo, al acabar
   VISTAS[clave](raiz, contexto, parametro);
-  if (nuevas.length) avisar(textoPremios(nuevas));
+  entregar(nuevas, contexto);
   document.title = `${raiz.querySelector('h1')?.textContent ?? ''} · ${CONFIG.app.nombre}`;
 }
 
