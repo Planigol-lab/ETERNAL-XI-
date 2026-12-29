@@ -57,18 +57,18 @@ export const COLOR_CARTA = { bronce: ['#f0b27e', '#c9793a'], plata: ['#ffffff', 
 export const htmlMini = (rareza) => `<i class="mini-carta ${rareza}" role="img" aria-label="Carta ${nombreCarta(rareza).toLowerCase()}"></i>`;
 
 // Durante la racha, debajo de los niveles: qué se gana en cada uno. "nivel": el que se está jugando; se resalta el próximo premio.
-export function htmlTiraPremios(grupo, nivel, dados = []) {
+export function htmlTiraPremios(grupo, nivel) {
   const premios = premiosGrupo(grupo);
-  const proximo = premios.find((p) => (p.clave === 'cima' || p.nivel > nivel) && !dados.includes(p.clave));
+  const proximo = premios.find((p) => p.clave === 'cima' || p.nivel > nivel);
   return `<ul class="tira-premios" aria-label="Premios de esta racha">${premios.map((p) => {
-    const hoy = dados.includes(p.clave);
-    return `<li class="${hoy ? 'dado' : p === proximo ? 'proximo' : ''}"><b>${p.clave === 'cima' ? `Superar ${p.nivel}` : `Nivel ${p.nivel}`}</b>${htmlFichas(p.cartas)}<small>${hoy ? '✓ Hoy ya' : textoCartas(p.cartas)}</small></li>`;
+    const ganado = p.clave !== 'cima' && p.nivel <= nivel; // ya en esta racha
+    return `<li class="${ganado ? 'dado' : p === proximo ? 'proximo' : ''}"><b>${p.clave === 'cima' ? `Superar ${p.nivel}` : `Nivel ${p.nivel}`}</b>${htmlFichas(p.cartas)}<small>${ganado ? '✓ Ganado' : textoCartas(p.cartas)}</small></li>`;
   }).join('')}</ul>`;
 }
 
-// Premios de Rachas con un equipo de ese grupo, señalando los que ya se han ganado hoy.
-export function htmlPremiosGrupo(grupo, dados = []) {
-  return `<ul class="tabla-premios">${premiosGrupo(grupo).map((p) => `<li${dados.includes(p.clave) ? ' class="dado"' : ''}><span>${p.clave === 'cima' ? `Superar el ${p.nivel}` : `Nivel ${p.nivel}`}${dados.includes(p.clave) ? '<small>✓ Hoy ya</small>' : ''}</span>${htmlFichas(p.cartas)}</li>`).join('')}</ul>`;
+// Premios de Rachas con un equipo de ese grupo.
+export function htmlPremiosGrupo(grupo) {
+  return `<ul class="tabla-premios">${premiosGrupo(grupo).map((p) => `<li><span>${p.clave === 'cima' ? `Superar el ${p.nivel}` : `Nivel ${p.nivel}`}</span>${htmlFichas(p.cartas)}</li>`).join('')}</ul>`;
 }
 
 // Lo que se lleva hecho hoy.

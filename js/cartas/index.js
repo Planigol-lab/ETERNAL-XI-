@@ -67,27 +67,35 @@ function premioRacha({ equipo, gana, previas }) {
 export function entregarCartas({ cartas, reto, rachas }, { dia, directo = null }) {
   const nuevas = [];
   let c = cartas;
-  const dar = (clave, rarezas) => {
-    if (c.hoy.dados.includes(clave)) return [];
-    const suyas = rarezas.map((rareza, k) => ({ id: `${clave}|${c.hoy.dia}|${k}`, rareza, usos: P.usos, origen: clave, fecha: c.hoy.dia }));
+  // Nunca dos cartas con el mismo id: el mismo nivel se puede premiar varias veces el mismo día.
+  const sumar = (clave, rarezas, fecha) => {
+    const usados = new Set(c.lista.map((x) => x.id));
+    let k = 0;
+    const suyas = rarezas.map((rareza) => {
+      while (usados.has(`${clave}|${fecha}|${k}`)) k++;
+      return { id: `${clave}|${fecha}|${k++}`, rareza, usos: P.usos, origen: clave, fecha };
+    });
     nuevas.push(...suyas);
-    c = { ...c, lista: [...c.lista, ...suyas], hoy: { ...c.hoy, dados: [...c.hoy.dados, clave] } };
-    return rarezas;
+    c = { ...c, lista: [...c.lista, ...suyas] };
+  };
+  const unaAlDia = (clave, rareza) => {
+    if (c.hoy.dados.includes(clave)) return;
+    sumar(clave, [rareza], c.hoy.dia);
+    c = { ...c, hoy: { ...c.hoy, dados: [...c.hoy.dados, clave] } };
   };
   // El regalo de bienvenida, una sola vez: no es de ningún día.
   if (!c.regalo) {
-    const suyas = Object.entries(P.regalo).flatMap(([rareza, n]) => Array.from({ length: n }, (_, k) => ({ id: `regalo|${rareza}|${k}`, rareza, usos: P.usos, origen: 'regalo', fecha: dia })));
-    nuevas.push(...suyas);
-    c = { ...c, lista: [...c.lista, ...suyas], regalo: true };
+    sumar('regalo', Object.entries(P.regalo).flatMap(([rareza, n]) => Array(n).fill(rareza)), dia);
+    c = { ...c, regalo: true };
   }
   // La actividad va con el día en que se hizo, aunque se entregue pasada la medianoche.
-  if (c.hoy.caras >= P.cara.partidos) dar('cara', [P.cara.rareza]);
-  if (c.hoy.torneos) dar('torneo', [P.torneo.rareza]);
+  if (c.hoy.caras >= P.cara.partidos) unaAlDia('cara', P.cara.rareza);
+  if (c.hoy.torneos) unaAlDia('torneo', P.torneo.rareza);
   let r = rachas;
   if (r.ultimo?.premio === null && !directo?.racha) {
     const p = premioRacha(r.ultimo);
-    if (p) c = { ...c, hoy: deHoy(c, dia) };
-    r = { ...r, ultimo: { ...r.ultimo, premio: p ? dar(p.clave, p.cartas) : [] } };
+    if (p) sumar(p.clave, p.cartas, dia); // cada vez que se llega, sin límite
+    r = { ...r, ultimo: { ...r.ultimo, premio: p?.cartas ?? [] } };
   }
   const deRetos = entregarRetos({ cartas: c, reto }, directo?.reto);
   if (deRetos) nuevas.push(...deRetos.nuevas);

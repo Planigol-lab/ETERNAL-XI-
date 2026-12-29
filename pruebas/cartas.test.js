@@ -141,14 +141,15 @@ test('niveles de racha: 3, 5, 7 y 9 dan carta al llegar, y superar el 10 da una 
   for (const v of [2, 4, 10]) assert.deepEqual(entregarCartas(base({ rachas: trasGanar(v, false) }), { dia: HOY }).nuevas, []);
 });
 
-test('cada nivel premia una vez al día y nunca mientras se ve el partido', () => {
+test('cada nivel premia cada vez que se llega y nunca mientras se ve el partido', () => {
   const uno = base({ rachas: trasGanar(2) });
   assert.equal(entregarCartas(uno, { dia: HOY, directo: { racha: true } }), null);
   const r = entregarCartas(uno, { dia: HOY });
   assert.deepEqual(cuentaDe(r), [['nivel3', 'bronce']]);
   assert.equal(entregarCartas(r, { dia: HOY }), null);
   const otra = entregarCartas({ ...r, rachas: trasGanar(2) }, { dia: HOY });
-  assert.deepEqual([cuentaDe(otra), otra.rachas.ultimo.premio], [[], []]);
+  assert.deepEqual([cuentaDe(otra), otra.rachas.ultimo.premio], [[['nivel3', 'bronce']], ['bronce']]);
+  assert.equal(new Set(otra.cartas.lista.map((c) => c.id)).size, 2); // el mismo día, pero son dos cartas distintas
   assert.deepEqual(cuentaDe(entregarCartas({ ...r, rachas: trasGanar(4) }, { dia: HOY })), [['nivel5', 'plata']]);
   assert.deepEqual(cuentaDe(entregarCartas({ ...r, rachas: trasGanar(2) }, { dia: '2026-12-31' })), [['nivel3', 'bronce']]);
 });
