@@ -4,7 +4,7 @@ import { CONFIG } from '../js/config.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { crearAlmacen } from '../js/guardado/almacen.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
-import { apuntarCara, apuntarTorneo, calcularRanking, claveDirecto, construirRanking, goleadoresRanking, mediasRanking, ordenarEquipos, porterosRanking, rankingVacio } from '../js/ranking/index.js';
+import { apuntarCara, apuntarTorneo, calcularRanking, claveDirecto, construirRanking, goleadoresRanking, mediasRanking, novedades, ordenarEquipos, porterosRanking, rankingVacio, rivalidad, rivalidades } from '../js/ranking/index.js';
 import { calcular, configInicial, crearTorneo, estadisticasTorneo, jugarJornada, jugarPartido, jugarTodo } from '../js/torneos/index.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
@@ -140,4 +140,62 @@ test('miles de partidos ocupan poco, se calculan rápido y sobreviven a la copia
     a.guardar({ ranking: malo });
     assert.throws(() => a.leerCopia(a.exportar()));
   }
+});
+
+test('los récords son los de verdad y solo cambian al superarlos', () => {
+  const t = jugarTodo(torneo('rec', { formato: 'liga', vueltasLiga: 2 }));
+  const estado = calcular(t);
+  const r = apuntarTorneo(rankingVacio(), t, estado);
+  const c = calcularRanking(r);
+  const partidos = estado.jornadas.flatMap((j) => j.partidos);
+  const nota = (id) => t.equipos.find((e) => e.id === id).nota;
+  assert.equal(c.records.goles.valor, Math.max(...partidos.map((p) => p.resultado.golesA + p.resultado.golesB)));
+  assert.equal(Math.floor(c.records.goleada.valor), Math.max(...partidos.map((p) => Math.abs(p.resultado.golesA - p.resultado.golesB))));
+  assert.equal(c.records.sorpresa.valor, Math.max(...partidos.map(({ a, b, resultado: { golesA, golesB } }) => (golesA === golesB ? 0 : golesA > golesB ? nota(b) - nota(a) : nota(a) - nota(b)))));
+  let racha = 0;
+  for (const { id } of t.equipos) {
+    let van = 0;
+    for (const p of partidos) if (p.a === id || p.b === id) {
+      const [mios, suyos] = p.a === id ? [p.resultado.golesA, p.resultado.golesB] : [p.resultado.golesB, p.resultado.golesA];
+      van = mios < suyos ? 0 : van + 1;
+      racha = Math.max(racha, van);
+    }
+  }
+  assert.equal(c.records.racha.valor, racha);
+  assert.ok(c.records.jugador.valor >= 2 && c.jugadores.some((j) => j.clave === c.records.jugador.jugador));
+  assert.deepEqual(novedades(c, c, []).records, []);
+});
+
+test('las novedades dicen el récord superado y el puesto; al principio no todo es récord', () => {
+  let r = rankingVacio();
+  let antes = calcularRanking(r);
+  let avisos = 0;
+  for (let i = 0; i < 120; i++) {
+    const [a, b] = [equipos[i % 7], equipos[7 + (i % 5)]];
+    r = apuntarCara(r, ...cara(a, b, `n${i}`));
+    const ahora = calcularRanking(r);
+    const n = novedades(antes, ahora, [a.id, b.id]);
+    if (i < CONFIG.ranking.minimoRecords) assert.deepEqual(n.records, []);
+    for (const k of n.records) { avisos++; assert.ok(ahora.records[k].valor > (antes.records[k]?.valor ?? 0)); }
+    const lista = ordenarEquipos(ahora.equipos, 'porcentaje');
+    for (const p of n.puestos) { assert.equal(lista[p.ahora - 1].id, p.id); assert.equal(p.antes === null, !antes.equipos.some((e) => e.id === p.id)); }
+    antes = ahora;
+  }
+  assert.ok(avisos > 0 && avisos < 40);
+});
+
+test('la rivalidad suma lo mismo se mire desde el equipo que se mire', () => {
+  const [a, b, otro] = equipos;
+  let r = rankingVacio();
+  for (let i = 0; i < 60; i++) r = apuntarCara(r, ...cara(i % 2 ? a : b, i % 2 ? b : a, `r${i}`, undefined, true));
+  r = apuntarCara(r, ...cara(a, otro, 'x'));
+  const [x, y] = [rivalidad(r, a.id, b.id), rivalidad(r, b.id, a.id)];
+  assert.equal(x.partidos.length, 60);
+  assert.equal(x.victoriasA + x.empates + x.victoriasB, 60);
+  assert.deepEqual([x.victoriasA, x.empates, x.victoriasB, x.golesA, x.golesB], [y.victoriasB, y.empates, y.victoriasA, y.golesB, y.golesA]);
+  assert.deepEqual(x.goleadores, y.goleadores);
+  assert.equal(x.goleadores.reduce((s, j) => s + j.goles, 0), x.golesA + x.golesB);
+  const conPenaltis = x.partidos.findIndex((p) => p.penaltis);
+  assert.equal(x.partidos[conPenaltis].penaltis, y.partidos[conPenaltis].penaltis.split('-').reverse().join('-'));
+  assert.deepEqual(rivalidades(r).map((p) => p.veces), [60, 1]);
 });

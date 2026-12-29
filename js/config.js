@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.28.2' },
+  app: { nombre: 'Eternal XI', version: '0.29.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -47,7 +47,8 @@ export const CONFIG = {
   caraACara: { simulaciones: [100, 1000, 10000], simulacionesPorDefecto: 1000, historialMaximo: 20, maximosGoleadores: 6 },
 
   // Salón de la fama. Puntos Eternal: con qué empieza cada equipo según su nota y cuánto se juega en cada partido.
-  ranking: { puntosBase: 1000, notaBase: 8.5, puntosPorNota: 133, reparto: 40, minimoPartidos: 5, primeros: 20 },
+  // minimoRecords: partidos que tiene que haber para avisar de un récord (si no, al principio lo sería todo).
+  ranking: { puntosBase: 1000, notaBase: 8.5, puntosPorNota: 133, reparto: 40, minimoPartidos: 5, primeros: 20, minimoRecords: 10, rivalidades: 5, enfrentamientos: 10 },
 
   // Partido en directo: 90 minutos y el descanso duran 3 minutos en total (lo pidió el usuario). La narración no influye en el resultado.
   directo: {

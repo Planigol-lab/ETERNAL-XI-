@@ -5,7 +5,10 @@
 //   apuntarCara(ranking, registro, a, b, goles)   -> ranking nuevo; el mismo partido (misma semilla) no cuenta dos veces
 //   apuntarTorneo(ranking, torneo, estado, { fecha, antes }) -> ranking nuevo con los partidos que falten y el título
 //   claveDirecto(directo) -> { partido, torneo } para no contar en pantalla uno que aún se está viendo
-//   calcularRanking(ranking, ocultar) -> { partidos, goles, equipos, jugadores }
+//   calcularRanking(ranking, ocultar) -> { partidos, goles, equipos, jugadores, records }
+//   novedades(antes, despues, ids)    -> qué cambia entre dos calcularRanking(): { records: [clave], puestos: [{ id, antes, ahora }] }
+//   rivalidades(ranking, ocultar)     -> parejas que más se han enfrentado: [{ a, b, veces }]
+//   rivalidad(ranking, a, b, ocultar) -> todo lo que ha pasado entre dos equipos
 //
 // Se guarda muy apretado, porque el navegador deja poco sitio:
 //   equipos:   [{ id, nombre, ..., nota }]   como eran la primera vez que jugaron
@@ -77,7 +80,17 @@ export function construirRanking({ torneos, historial }, equipos, configMotor) {
   return pasos.reduce((r, p) => { try { return p.hacer(r); } catch { return r; } }, rankingVacio());
 }
 
-export const claveDirecto = (d) => (!d ? {} : d.torneo ? { partido: claveTorneo(d.torneo, d.partido), torneo: d.corona ? d.torneo : null } : { partido: claveCara(d.a, d.b, d.semilla) });
+export const claveDirecto = (d) => (!d ? {} : d.torneo ? { partido: claveTorneo(d.torneo, d.partido), torneo: d.corona ? d.torneo : null } : d.repetido ? {} : { partido: claveCara(d.a, d.b, d.semilla) });
+
+function* leerPartidos(ranking, ocultar) {
+  for (const texto of ranking.partidos.split(';')) {
+    if (!texto) continue;
+    const [oa, ob, ga, gb, penaltis, dia, clave] = texto.split(',');
+    if (clave === ocultar.partido) continue;
+    const [a, b] = [ranking.onces[de36(oa)], ranking.onces[de36(ob)]];
+    yield { a, b, ga, gb, ficha: { a: ranking.equipos[a[0]].id, b: ranking.equipos[b[0]].id, golesA: ga.length, golesB: gb.length, penaltis, fecha: de36(dia) * DIA } };
+  }
+}
 
 // Las tandas de penaltis cuentan como empate, como en las estadísticas oficiales. La prórroga sí cuenta.
 export function calcularRanking(ranking, ocultar = {}) {
@@ -85,15 +98,23 @@ export function calcularRanking(ranking, ocultar = {}) {
   const equipos = ranking.equipos.map((e) => ({ ...e, pj: 0, victorias: 0, empates: 0, derrotas: 0, goles: 0, encajados: 0, titulos: 0, puntos: P.puntosBase + (e.nota - P.notaBase) * P.puntosPorNota, goleadores: new Map() }));
   const jugadores = ranking.jugadores.map(([clave, nombre]) => ({ clave, nombre, pj: 0, goles: 0, porteria: 0, encajados: 0, aCero: 0, equipos: new Map() }));
   let [partidos, total] = [0, 0];
-  for (const texto of ranking.partidos.split(';')) {
-    if (!texto) continue;
-    const [oa, ob, ga, gb, , , clave] = texto.split(',');
-    if (clave === ocultar.partido) continue;
+  // Cada récord lo tiene el primero que llegó: igualarlo no lo quita.
+  const records = {};
+  const record = (clave, valor, datos) => { if (valor > (records[clave]?.valor ?? 0)) records[clave] = { valor, ...datos }; };
+  const rachas = new Map();
+  for (const { a, b, ga, gb, ficha } of leerPartidos(ranking, ocultar)) {
     partidos++;
     total += ga.length + gb.length;
-    const lados = [[ranking.onces[de36(oa)], ga, gb], [ranking.onces[de36(ob)], gb, ga]];
+    const lados = [[a, ga, gb], [b, gb, ga]];
     const [x, y] = lados.map(([once]) => equipos[once[0]]);
     const real = ga.length > gb.length ? 1 : ga.length < gb.length ? 0 : 0.5;
+    const diferencia = ga.length - gb.length;
+    if (diferencia) {
+      record('goleada', Math.abs(diferencia) + (ga.length + gb.length) / 1000, { partido: ficha }); // a igual diferencia, la de más goles
+      const [gana, pierde] = diferencia > 0 ? [x, y] : [y, x];
+      record('sorpresa', pierde.nota - gana.nota, { partido: ficha });
+    }
+    record('goles', ga.length + gb.length, { partido: ficha });
     // Puntos Eternal: se gana más cuanto menos se esperaba, y lo que gana uno lo pierde el otro.
     const cambio = P.reparto * (real - 1 / (1 + 10 ** ((y.puntos - x.puntos) / 400)));
     x.puntos += cambio;
@@ -104,6 +125,8 @@ export function calcularRanking(ranking, ocultar = {}) {
       e.goles += favor.length;
       e.encajados += contra.length;
       e[favor.length > contra.length ? 'victorias' : favor.length < contra.length ? 'derrotas' : 'empates']++;
+      rachas.set(e.id, favor.length < contra.length ? 0 : (rachas.get(e.id) ?? 0) + 1);
+      record('racha', rachas.get(e.id), { equipo: e.id });
       for (let i = 1; i < once.length; i++) {
         const j = jugadores[once[i]];
         j.pj++;
@@ -113,6 +136,7 @@ export function calcularRanking(ranking, ocultar = {}) {
       portero.porteria++;
       portero.encajados += contra.length;
       if (!contra.length) portero.aCero++;
+      for (const g of new Set(favor)) record('jugador', favor.split(g).length - 1, { partido: ficha, equipo: e.id, jugador: jugadores[once[de36(g) + 1]].clave });
       for (const g of favor) {
         const j = jugadores[once[de36(g) + 1]];
         j.goles++;
@@ -121,7 +145,51 @@ export function calcularRanking(ranking, ocultar = {}) {
     }
   }
   for (const [torneo, equipo] of ranking.titulos) if (torneo !== ocultar.torneo) equipos[equipo].titulos++;
-  return { partidos, goles: total, equipos: equipos.filter((e) => e.pj), jugadores: jugadores.filter((j) => j.pj) };
+  return { partidos, goles: total, equipos: equipos.filter((e) => e.pj), jugadores: jugadores.filter((j) => j.pj), records };
+}
+
+export function novedades(antes, despues, ids = []) {
+  const [lista0, lista1] = [antes, despues].map((r) => ordenarEquipos(r.equipos, 'porcentaje').map((e) => e.id));
+  return {
+    records: antes.partidos < CONFIG.ranking.minimoRecords ? [] : Object.keys(despues.records).filter((k) => despues.records[k].valor > (antes.records[k]?.valor ?? 0)),
+    puestos: ids.map((id) => ({ id, antes: lista0.indexOf(id) + 1 || null, ahora: lista1.indexOf(id) + 1, de: lista1.length })),
+  };
+}
+
+export function rivalidades(ranking, ocultar = {}) {
+  const parejas = new Map();
+  for (const { ficha } of leerPartidos(ranking, ocultar)) {
+    const [a, b] = [ficha.a, ficha.b].sort();
+    const p = parejas.get(`${a}|${b}`) ?? { a, b, veces: 0 };
+    p.veces++;
+    parejas.set(`${a}|${b}`, p);
+  }
+  return [...parejas.values()].sort((x, y) => y.veces - x.veces || x.a.localeCompare(y.a) || x.b.localeCompare(y.b));
+}
+
+// Los marcadores salen siempre desde el lado de "a", jugara donde jugara. Los últimos partidos, primero.
+export function rivalidad(ranking, a, b, ocultar = {}) {
+  const r = { victoriasA: 0, empates: 0, victoriasB: 0, golesA: 0, golesB: 0, partidos: [], goleadores: [] };
+  const goles = new Map();
+  for (const p of leerPartidos(ranking, ocultar)) {
+    const { ficha: f } = p;
+    if (!((f.a === a && f.b === b) || (f.a === b && f.b === a))) continue;
+    const vuelta = f.a !== a;
+    const pen = f.penaltis.split('-');
+    const x = vuelta ? { ...f, a, b, golesA: f.golesB, golesB: f.golesA, penaltis: f.penaltis && pen.reverse().join('-') } : f;
+    r[x.golesA > x.golesB ? 'victoriasA' : x.golesA < x.golesB ? 'victoriasB' : 'empates']++;
+    r.golesA += x.golesA;
+    r.golesB += x.golesB;
+    r.partidos.unshift(x);
+    for (const [once, autores, equipo] of [[p.a, p.ga, f.a], [p.b, p.gb, f.b]]) for (const g of autores) {
+      const [clave, nombre] = ranking.jugadores[once[de36(g) + 1]];
+      const j = goles.get(`${equipo}|${clave}`) ?? { clave, nombre, equipo, goles: 0 };
+      j.goles++;
+      goles.set(`${equipo}|${clave}`, j);
+    }
+  }
+  r.goleadores = [...goles.values()].sort((x, y) => y.goles - x.goles || x.nombre.localeCompare(y.nombre, 'es'));
+  return r;
 }
 
 const parte = (e) => e.victorias / e.pj;

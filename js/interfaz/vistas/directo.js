@@ -2,6 +2,7 @@ import { CONFIG } from '../../config.js';
 import { crearCampo, crearGuion, crearResumen, estadoEn } from '../../directo/index.js';
 import { apuestasEnVivo, premio } from '../../apuestas/index.js';
 import { calcular, coronado, golesPartido, semillaPartido } from '../../torneos/index.js';
+import { calcularRanking, claveDirecto, rankingVacio } from '../../ranking/index.js';
 import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
 import { PROPORCION, crearDibujo } from '../campo2d.js';
@@ -9,6 +10,7 @@ import { celebrarCampeon } from '../ceremonia.js';
 import { activarSonido, murmurar, sonarGrada, sonarSilbato, sonarUy, temblar, vibrar } from '../efectos.js';
 import { avatar, campo, escudo, listaGoles, nombreEnCampo } from '../componentes.js';
 import { avisar, entero, esc, nota3 } from '../util.js';
+import { htmlNovedades } from './ranking.js';
 import { equipoTorneo } from './torneos.js';
 
 const P = CONFIG.directo;
@@ -347,7 +349,13 @@ export function directo(raiz, contexto) {
     // Las apuestas se cobraron al empezar; se cuentan ahora para no estropear el partido.
     const cerradas = almacen.datos.apuestas.lista.filter((y) => x.d.cobros?.includes(y.id));
     if (almacen.datos.directo) {
+      // Hasta ahora este partido no contaba en el ranking: se ve qué cambia al contarlo.
+      const guardado = almacen.datos.ranking ?? rankingVacio();
+      $('#fin').insertAdjacentHTML('beforeend', htmlNovedades(contexto, calcularRanking(guardado, claveDirecto(x.d)), calcularRanking(guardado), [a.id, b.id]));
       almacen.guardar({ directo: null });
+      // El récord puede quedar más abajo de lo que se ve; si hay copa o cobro, esos avisos mandan.
+      const nuevo = $('.nuevo-record small');
+      if (nuevo && !x.final && !cerradas.length) avisar(`¡Nuevo récord! ${nuevo.textContent}`);
       if (x.final) coronar().then(() => avisarCierre(cerradas, contexto));
       else avisarCierre(cerradas, contexto);
     }

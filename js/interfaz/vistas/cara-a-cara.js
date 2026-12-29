@@ -1,9 +1,10 @@
 import { CONFIG } from '../../config.js';
 import { crearAzar, goleadoresPartido, goleadoresSimulacion, nuevaSemilla, simularMuchos } from '../../motor/index.js';
-import { apuntarCara, construirRanking } from '../../ranking/index.js';
+import { apuntarCara, calcularRanking, claveDirecto, construirRanking } from '../../ranking/index.js';
 import { esc, nota3, decimal, porcentaje, entero, avisar } from '../util.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisoDirecto } from './directo.js';
+import { htmlNovedades } from './ranking.js';
 
 export function caraACara(raiz, contexto) {
   const { equipos, almacen, motor } = contexto;
@@ -108,8 +109,9 @@ export function caraACara(raiz, contexto) {
     if (!enDirecto) partido.innerHTML = `${marcador(p, a, b)}${listaGoles(goles, a, b)}<p class="ayuda">Semilla: ${esc(semilla)}</p>`;
     const registro = { fecha: new Date().toISOString(), a: a.id, b: b.id, golesA: p.golesA, golesB: p.golesB, prorroga: p.prorroga, penaltis: p.penaltis, campo: estado.campo, semilla };
     const cambios = { historial: [registro, ...almacen.datos.historial].slice(0, CONFIG.caraACara.historialMaximo) };
-    cambios.ranking = apuntarCara(almacen.datos.ranking ?? construirRanking(almacen.datos, equipos, contexto.configMotor()), registro, a, b, goles);
-    if (enDirecto) cambios.directo = { a: a.id, b: b.id, semilla, partido: p, goles, reloj: 0, velocidad: 1 };
+    const previo = almacen.datos.ranking ?? construirRanking(almacen.datos, equipos, contexto.configMotor());
+    cambios.ranking = apuntarCara(previo, registro, a, b, goles);
+    if (enDirecto) cambios.directo = { a: a.id, b: b.id, semilla, partido: p, goles, repetido: cambios.ranking === previo, reloj: 0, velocidad: 1 };
     const guardado = almacen.guardar(cambios);
     if (enDirecto && guardado) {
       location.hash = '#/directo';
@@ -117,6 +119,9 @@ export function caraACara(raiz, contexto) {
     }
     if (!guardado) {
       avisar('No se ha podido guardar el partido en este dispositivo.');
+    } else {
+      const oculto = claveDirecto(almacen.datos.directo);
+      partido.insertAdjacentHTML('beforeend', htmlNovedades(contexto, calcularRanking(previo, oculto), calcularRanking(cambios.ranking, oculto), [a.id, b.id]));
     }
     partido.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };

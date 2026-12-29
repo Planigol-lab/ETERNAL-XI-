@@ -56,6 +56,7 @@ const contexto = {
 
 function mostrar() {
   raiz.onclick = null;
+  raiz.onchange = null;
   const [, nombre = 'inicio', parametro] = location.hash.split('/');
   const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
   const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos' : ['torneo', 'crear-torneo'].includes(clave) ? 'torneos'

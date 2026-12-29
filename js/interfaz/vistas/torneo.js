@@ -1,12 +1,13 @@
 import { CONFIG } from '../../config.js';
 import { anular, crearContexto, liquidar, mercadoPorId, ofrecer } from '../../apuestas/index.js';
 import { DESEMPATES, FORMATOS, SORTEOS, calcular, coronado, estadisticasTorneo, explicar, golesPartido, jugarJornada, jugarPartido, jugarTodo, ordinal } from '../../torneos/index.js';
-import { apuntarTorneo, construirRanking } from '../../ranking/index.js';
+import { apuntarTorneo, calcularRanking, claveDirecto, construirRanking } from '../../ranking/index.js';
 import { abrirBoleto, avisarCierre, botonCuota } from '../boleto.js';
 import { celebrarCampeon } from '../ceremonia.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisar, decimal, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
+import { htmlNovedades } from './ranking.js';
 import { equipoTorneo } from './torneos.js';
 
 // Pestaña y jornada que se estaban viendo en cada torneo.
@@ -235,10 +236,14 @@ export function torneo(raiz, contexto, id) {
     e = estado;
     visto.jornada = e.terminado && !unPartido ? e.jornadas.length - 1 : jornada;
     visto.ultimo = unPartido;
+    visto.novedades = '';
     if (directo) {
       location.hash = '#/directo';
       return true;
     }
+    const oculto = claveDirecto(almacen.datos.directo);
+    const jugado = unPartido && buscar(unPartido).partido;
+    visto.novedades = htmlNovedades(contexto, calcularRanking(previo, oculto), calcularRanking(cambios.ranking, oculto), jugado ? [jugado.a, jugado.b] : []);
     pintar();
     if (corona) celebrar().then(() => avisarCierre(cerradas, contexto));
     else avisarCierre(cerradas, contexto);
@@ -256,7 +261,7 @@ export function torneo(raiz, contexto, id) {
   }
   function pintar() {
     pintarCabecera();
-    $('#ultimo').innerHTML = visto.ultimo ? acta(buscar(visto.ultimo).partido) : '';
+    $('#ultimo').innerHTML = (visto.ultimo ? acta(buscar(visto.ultimo).partido) : '') + (visto.novedades ?? '');
     pintarContenido();
   }
 
