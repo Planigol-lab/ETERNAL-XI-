@@ -48,7 +48,8 @@ svg { flex: none; }
 main { max-width: 1060px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 96px) max(16px, env(safe-area-inset-left)); }
 section { margin-bottom: 28px; }
 .navegacion { position: fixed; inset: auto 0 0; z-index: 5; display: flex; justify-content: center; background: var(--panel); border-top: 1px solid var(--linea); padding: 6px env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-.navegacion a { flex: 1; max-width: 130px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0 7px; font-size: .72rem; font-weight: 600; color: var(--suave); text-decoration: none; }
+/* Seis botones: cada uno ocupa según su texto, para que quepan en el iPhone más estrecho. */
+.navegacion a { flex: 1 1 auto; min-width: 44px; max-width: 130px; white-space: nowrap; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0 7px; font-size: .72rem; font-weight: 600; color: var(--suave); text-decoration: none; }
 .navegacion a[aria-current] { color: var(--acento); }
 
 .boton { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 50px; padding: 10px 18px; margin-top: 10px; border: 1.5px solid var(--linea); border-radius: 12px; background: var(--panel); color: var(--texto); font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; }
@@ -64,7 +65,7 @@ section { margin-bottom: 28px; }
 
 /* Portada: siempre oscura, a pantalla completa, con un jugador cada vez. */
 .en-portada { --logo-1: #e4ff3a; --logo-2: #14d977; }
-.en-portada .cabecera { position: absolute; inset: 0 0 auto; align-items: flex-start; background: none; border: 0; pointer-events: none; }
+.en-portada .cabecera { position: absolute; inset: 0 0 auto; align-items: flex-start; overflow-x: clip; background: none; border: 0; pointer-events: none; }
 .en-portada .cabecera a { pointer-events: auto; color: #fff; }
 .en-portada .marca { height: auto; padding-top: 4px; } .en-portada .marca svg { width: clamp(200px, 54vw, 300px); height: auto; aspect-ratio: 1190 / 575; --filo: #fff; filter: drop-shadow(0 0 10px rgb(120 255 70 / .6)); }
 .en-portada main { padding-top: 0; }
@@ -459,6 +460,5 @@ details.panel { margin-top: 0; } .hoja .premio { margin: 14px 0 0; } .boton.apos
 @media (orientation: landscape) and (max-height: 500px) { .quieta { grid-auto-flow: column; align-items: center; } .ceremonia.en-3d .titular { inset-inline: 20px auto; text-align: left; } .ceremonia.en-3d > .boton { left: auto; right: 20px; translate: none; width: 170px; } }
 
 /* Salón de la fama */
-.acceso-ranking { border: 1px solid var(--acento); } .acceso-ranking svg { flex: none; width: 34px; height: 34px; fill: none; stroke: var(--acento); stroke-width: 2; stroke-linejoin: round; } .acceso-ranking > i { font-style: normal; font-size: 1.6rem; line-height: 1; color: var(--acento); }
 .ranking { padding: 0; list-style: none; } .ranking .puesto { flex: none; width: 1.7rem; text-align: center; font: 800 1.15rem/1 var(--titulares); color: var(--suave); font-variant-numeric: tabular-nums; } .ranking li:nth-child(-n+3) .puesto { color: var(--acento); }
 .ranking .fila-texto { min-width: 0; } .ranking .fila-texto b small { display: inline; font-weight: 500; }

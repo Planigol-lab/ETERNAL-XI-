@@ -21,14 +21,6 @@ const leer = ({ almacen }) => calcularRanking(almacen.datos.ranking ?? rankingVa
 // Como es ahora; si se borró, como era al jugar.
 const equipoActual = (contexto, e) => contexto.equipos.find((x) => x.id === e.id) ?? e;
 
-// Botón de la portada.
-export function accesoRanking(contexto) {
-  const { equipos, partidos } = leer(contexto);
-  const [primero] = ordenarEquipos(equipos, 'porcentaje');
-  return `<a class="fila acceso-ranking" href="#/ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7h6v7M9 20V6h6v14M15 20v-10h6v10zM3 20h12"/></svg>
-    <span class="fila-texto"><b>Salón de la fama</b><small>${primero ? `1.º ${esc(primero.nombre)}, ${porcentaje(primero.victorias / primero.pj)} de victorias · ${cuantos(partidos, 'partido', 'partidos')}` : 'Juega y empieza tu ranking'}</small></span><i aria-hidden="true">›</i></a>`;
-}
-
 // Historial de un equipo, para su ficha.
 export function historialEquipo(contexto, id) {
   const r = leer(contexto);
@@ -51,7 +43,7 @@ export function ranking(raiz, contexto) {
   const { directo } = contexto.almacen.datos;
   visto.todos = false;
   if (!r.partidos) {
-    raiz.innerHTML = '<a class="volver" href="#/inicio">‹ Inicio</a><h1>Salón de la fama</h1><div class="vacio"><p>Cada partido que juegues quedará aquí para siempre: victorias, títulos y goleadores.</p><a class="boton principal" href="#/cara-a-cara">Jugar un partido</a></div>';
+    raiz.innerHTML = '<h1>Salón de la fama</h1><div class="vacio"><p>Cada partido que juegues quedará aquí para siempre: victorias, títulos y goleadores.</p><a class="boton principal" href="#/cara-a-cara">Jugar un partido</a></div>';
     return;
   }
   const grupo = (clave, etiqueta, opciones) => `<div class="segmentos pestanas" role="group" aria-label="${etiqueta}">${opciones.map(([v, t]) => `<button data-${clave}="${v}" aria-pressed="${visto[clave] === v}">${t}</button>`).join('')}</div>`;
@@ -90,7 +82,7 @@ export function ranking(raiz, contexto) {
   }
 
   function pintar() {
-    raiz.innerHTML = `<a class="volver" href="#/inicio">‹ Inicio</a><h1>Salón de la fama</h1>
+    raiz.innerHTML = `<h1>Salón de la fama</h1>
       <p class="cuenta">${cuantos(r.partidos, 'partido', 'partidos')} · ${cuantos(r.goles, 'gol', 'goles')} · ${cuantos(r.equipos.length, 'equipo', 'equipos')}</p>
       ${directo ? '<p class="ayuda">El partido que tienes en directo contará cuando acabe.</p>' : ''}
       ${grupo('parte', 'Partes del Salón de la fama', [['equipos', 'Equipos'], ['jugadores', 'Jugadores']])}

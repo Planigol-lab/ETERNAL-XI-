@@ -59,7 +59,7 @@ function mostrar() {
   const [, nombre = 'inicio', parametro] = location.hash.split('/');
   const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
   const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos' : ['torneo', 'crear-torneo'].includes(clave) ? 'torneos'
-    : clave === 'directo' ? (almacen.datos.directo?.torneo ? 'torneos' : 'cara-a-cara') : clave === 'ranking' ? 'inicio' : clave;
+    : clave === 'directo' ? (almacen.datos.directo?.torneo ? 'torneos' : 'cara-a-cara') : clave;
   document.querySelectorAll('.navegacion a').forEach((a) => {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
