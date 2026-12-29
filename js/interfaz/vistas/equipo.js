@@ -2,10 +2,12 @@ import { CONFIG } from '../../config.js';
 import { POSICIONES } from '../../datos/formaciones.js';
 import { esc, nota3, decimal } from '../util.js';
 import { avatar, campo, escudo, filaJugador } from '../componentes.js';
+import { historialEquipo } from './ranking.js';
 
 export const CRITERIOS = { rendimiento: 'Rendimiento individual', importancia: 'Importancia en el equipo', comparacion: 'Nivel frente a los mejores', titulos: 'Títulos y premios' };
 
-export function equipo(raiz, { equipos, almacen }, id) {
+export function equipo(raiz, contexto, id) {
+  const { equipos, almacen } = contexto;
   const e = equipos.find((x) => x.id === id);
   if (!e) {
     raiz.innerHTML = '<div class="vacio"><p>Ese equipo no existe.</p><a class="boton" href="#/equipos">Ver todos los equipos</a></div>';
@@ -27,6 +29,7 @@ export function equipo(raiz, { equipos, almacen }, id) {
       <section><h2>Once ideal <small>${esc(e.formacion)}</small></h2>${campo(e)}<p class="ayuda">Toca a un jugador para ver su nota explicada. <a href="#/creditos">Créditos de las imágenes</a></p></section>
       <div>
         <section><h2>${e.tipo === 'seleccion' ? 'Títulos del año' : 'Títulos de la temporada'}</h2>${e.titulos.length ? `<ul class="titulos">${e.titulos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="vacio">Sin títulos ese año.</p>'}</section>
+        ${historialEquipo(contexto, e.id)}
         <section><h2>Suplentes</h2><ul class="lista">${e.suplentes.map((j) => filaJugador(j, e)).join('')}</ul></section>
       </div>
     </div>

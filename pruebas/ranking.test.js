@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { CONFIG } from '../js/config.js';
+import { prepararEquipo } from '../js/datos/equipos.js';
+import { crearAlmacen } from '../js/guardado/almacen.js';
+import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
+import { apuntarCara, apuntarTorneo, calcularRanking, claveDirecto, construirRanking, goleadoresRanking, ordenarEquipos, porterosRanking, rankingVacio } from '../js/ranking/index.js';
+import { calcular, configInicial, crearTorneo, estadisticasTorneo, jugarJornada, jugarPartido, jugarTodo } from '../js/torneos/index.js';
+import { leerTodos } from '../herramientas/leer-datos.js';
+
+const equipos = leerTodos().map((e) => prepararEquipo(e));
+const porId = (id) => equipos.find((e) => e.id === id);
+const motor = crearMotor(CONFIG.motor);
+const torneo = (id, cambios, lista = equipos.slice(0, 8)) => crearTorneo({ id, nombre: id, creado: '2026-01-05T10:00:00.000Z', semilla: id, config: { ...configInicial(), ...cambios }, equipos: lista, configMotor: CONFIG.motor });
+const cara = (a, b, semilla, fecha = '2026-01-02T10:00:00.000Z', eliminatoria = false) => {
+  const p = motor.jugar(a, b, { azar: crearAzar(semilla), campo: 'neutral', eliminatoria });
+  return [{ fecha, a: a.id, b: b.id, golesA: p.golesA, golesB: p.golesB, prorroga: p.prorroga, penaltis: p.penaltis, campo: 'neutral', semilla }, a, b, goleadoresPartido(p, a, b, { semilla, parametros: CONFIG.motor.goleadores })];
+};
+
+test('el ranking de un torneo cuadra con su tabla y sus goleadores, jugado de golpe o partido a partido', () => {
+  const t = torneo('liga', { formato: 'liga' });
+  const fin = jugarTodo(t);
+  const estado = calcular(fin);
+  const deGolpe = apuntarTorneo(rankingVacio(), fin, estado);
+  let [paso, r] = [t, rankingVacio()];
+  while (!calcular(paso).terminado) {
+    const e = calcular(paso);
+    const nuevo = jugarPartido(paso, e.jornadas[e.actual].partidos.find((p) => !p.resultado).id);
+    r = apuntarTorneo(r, nuevo, calcular(nuevo), { antes: paso.resultados });
+    paso = nuevo;
+  }
+  assert.deepEqual(r, deGolpe);
+  assert.equal(apuntarTorneo(r, fin, estado), r); // repetirlo no suma nada
+  const c = calcularRanking(r);
+  for (const f of estado.grupos[0].tabla) {
+    const e = c.equipos.find((x) => x.id === f.id);
+    assert.deepEqual([e.pj, e.victorias, e.empates, e.derrotas, e.goles, e.encajados], [f.pj, f.victorias, f.empates, f.derrotas, f.goles, f.encajados]);
+    assert.equal(e.titulos, f.id === estado.podio.campeon ? 1 : 0);
+  }
+  const s = estadisticasTorneo(fin, estado);
+  assert.equal(c.goles, s.goles);
+  const suma = new Map();
+  for (const g of s.goleadores) suma.set(g.id, (suma.get(g.id) ?? 0) + g.goles);
+  assert.deepEqual(new Map(goleadoresRanking(c.jugadores).map((j) => [j.clave, j.goles])), new Map([...suma].sort((x, y) => y[1] - x[1])));
+  assert.ok(Math.abs(c.equipos.reduce((x, e) => x + e.puntos - (CONFIG.ranking.puntosBase + (e.nota - CONFIG.ranking.notaBase) * CONFIG.ranking.puntosPorNota), 0)) < 1e-6);
+});
+
+test('repetir un cara a cara con la misma semilla no cuenta, ni cambiando el orden de los equipos', () => {
+  const [a, b] = equipos;
+  const r = apuntarCara(rankingVacio(), ...cara(a, b, 'x'));
+  assert.equal(apuntarCara(r, ...cara(a, b, 'x')), r);
+  assert.equal(apuntarCara(r, ...cara(b, a, 'x')), r);
+  assert.equal(calcularRanking(apuntarCara(r, ...cara(a, b, 'y'))).partidos, 2);
+  assert.equal(calcularRanking(apuntarCara(r, ...cara(a, equipos[2], 'x'))).partidos, 2);
+});
+
+test('la prórroga cuenta y los penaltis son empate', () => {
+  const [a, b] = equipos;
+  let vistos = 0;
+  for (let i = 0; i < 300; i++) {
+    const partido = cara(a, b, `e${i}`, undefined, true);
+    const [p] = partido;
+    if (!p.prorroga) continue;
+    vistos++;
+    const e = calcularRanking(apuntarCara(rankingVacio(), ...partido)).equipos.find((x) => x.id === a.id);
+    assert.equal(e.goles, p.golesA + p.prorroga.a);
+    assert.equal(e.empates, p.penaltis ? 1 : 0);
+  }
+  assert.ok(vistos > 20);
+});
+
+test('un jugador suma los goles de todos sus equipos; los creados en el editor no se mezclan', () => {
+  const messi = equipos.filter((e) => e.titulares.some((j) => j.id === 'lionel-messi' || j.nombre === 'Lionel Messi'));
+  assert.ok(messi.length > 1);
+  let r = rankingVacio();
+  let goles = 0;
+  for (const e of messi) for (let i = 0; i < 20; i++) {
+    const partido = cara(e, porId('grecia-2004') ?? equipos.at(-1), `m${e.id}${i}`);
+    const id = e.titulares.find((j) => j.nombre === 'Lionel Messi').id;
+    goles += partido[3].filter((g) => g.id === id).length;
+    r = apuntarCara(r, ...partido);
+  }
+  const suyos = calcularRanking(r).jugadores.filter((j) => j.nombre === 'Lionel Messi');
+  assert.equal(suyos.length, 1);
+  assert.deepEqual([suyos[0].goles, suyos[0].pj, suyos[0].equipos.size], [goles, messi.length * 20, messi.length]);
+  const propio = (id) => ({ ...equipos[0], id, titulares: equipos[0].titulares.map((j, i) => ({ ...j, id: `propio-jugador-${i + 1}` })) });
+  assert.equal(calcularRanking(apuntarCara(rankingVacio(), ...cara(propio('uno'), propio('dos'), 's'))).jugadores.length, 22);
+});
+
+test('se llena con lo que ya había guardado, por fecha y sin fallar por un torneo dañado', () => {
+  const t = jugarJornada(torneo('copa', { formato: 'copa' }));
+  const [h1] = cara(equipos[0], equipos[1], 'viejo');
+  const [h2] = cara(equipos[2], equipos[3], 'nuevo', '2026-02-01T10:00:00.000Z');
+  const r = construirRanking({ torneos: [{ id: 'roto', creado: 'x' }, t], historial: [h2, h1, { ...h1, a: 'borrado', semilla: 'z' }] }, equipos, CONFIG.motor);
+  const dias = r.partidos.split(';').filter(Boolean).map((p) => parseInt(p.split(',')[5], 36));
+  assert.equal(dias.length, 6);
+  assert.deepEqual(dias, [...dias].sort((x, y) => x - y));
+  assert.equal(r.titulos.length, 0);
+});
+
+test('un partido en directo no se cuenta, ni su título, hasta que se acaba de ver', () => {
+  const t = torneo('final', { formato: 'copa' }, equipos.slice(0, 2));
+  const [p] = calcular(t).jornadas[0].partidos;
+  const fin = jugarPartido(t, p.id);
+  const r = apuntarTorneo(rankingVacio(), fin, calcular(fin));
+  assert.equal(calcularRanking(r, claveDirecto({ torneo: 'final', partido: p.id, corona: true })).partidos, 0);
+  assert.equal(calcularRanking(r).equipos.reduce((s, e) => s + e.titulos, 0), 1);
+  const suelto = apuntarCara(r, ...cara(equipos[4], equipos[5], 'd'));
+  assert.equal(calcularRanking(suelto, claveDirecto({ a: equipos[4].id, b: equipos[5].id, semilla: 'd' })).partidos, 1);
+  assert.equal(calcularRanking(suelto, claveDirecto(null)).partidos, 2);
+});
+
+test('pide un mínimo de partidos en porcentaje y porteros', () => {
+  let r = apuntarTorneo(rankingVacio(), jugarTodo(torneo('l', { formato: 'liga' })), calcular(jugarTodo(torneo('l', { formato: 'liga' }))));
+  let i = 0; // uno que gana su único partido
+  let partido;
+  do partido = cara(equipos[20], equipos[21], `u${i++}`); while (partido[0].golesA <= partido[0].golesB);
+  r = apuntarCara(r, ...partido);
+  const c = calcularRanking(r);
+  assert.ok(ordenarEquipos(c.equipos, 'porcentaje').findIndex((e) => e.id === equipos[20].id) >= 8);
+  assert.ok(porterosRanking(c.jugadores).every((j) => j.porteria >= CONFIG.ranking.minimoPartidos));
+});
+
+test('miles de partidos ocupan poco, se calculan rápido y sobreviven a la copia de seguridad', () => {
+  const t = jugarTodo(torneo('grande', { formato: 'liga', vueltasLiga: 2 }, equipos.slice(0, 64)));
+  const r = apuntarTorneo(rankingVacio(), t, calcular(t));
+  const c = calcularRanking(r);
+  assert.equal(c.partidos, 64 * 63);
+  assert.ok(r.partidos.length / c.partidos < 30, `${r.partidos.length / c.partidos} letras por partido`);
+  assert.ok(JSON.stringify({ ...r, partidos: '' }).length < 60000);
+  const m = new Map();
+  const a = crearAlmacen({ getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) });
+  a.guardar({ ranking: r });
+  assert.deepEqual(a.leerCopia(a.exportar()).datos.ranking, r);
+  for (const malo of [{}, { ...r, partidos: 'zzz,0,,,,0,1;' }, { ...r, partidos: 'hola;' }, { ...r, onces: [[0]] }, { ...r, titulos: [['x', 9999, '']] }]) {
+    a.guardar({ ranking: malo });
+    assert.throws(() => a.leerCopia(a.exportar()));
+  }
+});

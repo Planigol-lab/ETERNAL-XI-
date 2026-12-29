@@ -2,15 +2,18 @@ import { instalada } from '../instalar.js';
 import { esc } from '../util.js';
 import { filaEquipo } from '../componentes.js';
 import { htmlPortada, moverPortada } from '../portada.js';
+import { accesoRanking } from './ranking.js';
 import { estaTerminado, filaTorneo } from './torneos.js';
 
-export function inicio(raiz, { equipos, almacen }) {
+export function inicio(raiz, contexto) {
+  const { equipos, almacen } = contexto;
   const mejores = [...equipos].sort((x, y) => y.nota - x.nota);
   const recientes = almacen.datos.historial.slice(0, 5);
   const porId = new Map(equipos.map((e) => [e.id, e]));
   const enJuego = almacen.datos.torneos.filter((t) => !estaTerminado(t)).slice(0, 3);
   raiz.innerHTML = `
     ${htmlPortada()}
+    <section>${accesoRanking(contexto)}</section>
     ${enJuego.length ? `<section><h2>Torneos en juego</h2><ul class="lista">${enJuego.map((t) => filaTorneo(t, equipos)).join('')}</ul></section>` : ''}
     <section><h2>Últimos partidos</h2>
       ${recientes.length ? `<ul class="lista">${recientes.map((p) => {

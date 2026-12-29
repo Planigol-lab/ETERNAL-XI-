@@ -1,6 +1,7 @@
 import { CONFIG } from '../../config.js';
 import { anular, crearContexto, liquidar, mercadoPorId, ofrecer } from '../../apuestas/index.js';
 import { DESEMPATES, FORMATOS, SORTEOS, calcular, coronado, estadisticasTorneo, explicar, golesPartido, jugarJornada, jugarPartido, jugarTodo, ordinal } from '../../torneos/index.js';
+import { apuntarTorneo, construirRanking } from '../../ranking/index.js';
 import { abrirBoleto, avisarCierre, botonCuota } from '../boleto.js';
 import { celebrarCampeon } from '../ceremonia.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
@@ -223,6 +224,8 @@ export function torneo(raiz, contexto, id) {
     // El resultado y el cobro se guardan juntos.
     const { apuestas, cerradas } = liquidar(almacen.datos.apuestas, crearContexto(nuevo, null, estado));
     const cambios = { torneos: almacen.datos.torneos.map((x) => (x.id === id ? nuevo : x)), apuestas };
+    const previo = almacen.datos.ranking ?? construirRanking(almacen.datos, equipos, contexto.configMotor());
+    cambios.ranking = apuntarTorneo(previo, nuevo, estado, { fecha: new Date().toISOString(), antes: t.resultados });
     if (directo) cambios.directo = { torneo: id, partido: unPartido, cobros: cerradas.map((x) => x.id), reloj: 0, velocidad: 1, corona };
     if (!almacen.guardar(cambios)) {
       avisar('No hay espacio para guardar el resultado en este dispositivo.');

@@ -2,6 +2,7 @@ import { CONFIG } from './config.js';
 import { cargarOriginales, montarEquipos } from './datos/equipos.js';
 import { crearAlmacen } from './guardado/almacen.js';
 import { abrirImagenes } from './guardado/imagenes.js';
+import { construirRanking } from './ranking/index.js';
 import { crearMotor, validarMotor } from './motor/index.js';
 import { activarSinConexion } from './interfaz/instalar.js';
 import { avisar, esc } from './interfaz/util.js';
@@ -14,12 +15,13 @@ import { torneos } from './interfaz/vistas/torneos.js';
 import { torneo } from './interfaz/vistas/torneo.js';
 import { crearTorneoVista } from './interfaz/vistas/crear-torneo.js';
 import { apuestas } from './interfaz/vistas/apuestas.js';
+import { ranking } from './interfaz/vistas/ranking.js';
 import { creditos } from './interfaz/vistas/creditos.js';
 import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';
 import { ajustes } from './interfaz/vistas/ajustes.js';
 
-const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ajustes, creditos, crear, editar, escudos };
+const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ranking, ajustes, creditos, crear, editar, escudos };
 const raiz = document.getElementById('vista');
 
 // Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
@@ -47,14 +49,17 @@ const contexto = {
   aplicarTema: () => { document.documentElement.dataset.tema = almacen.datos.ajustes.tema; },
   // Tras guardar equipos o imágenes, rehace la lista que ven todas las pantallas.
   actualizarEquipos: () => { contexto.equipos = montarEquipos(contexto.originales, almacen.datos.misEquipos, contexto.imagenes.mapa); },
-  recargar: () => { contexto.actualizarEquipos(); contexto.aplicarTema(); mostrar(); },
+  // La primera vez (o con una copia antigua) el Salón de la fama se llena con los partidos que ya había.
+  prepararRanking: () => { if (!almacen.datos.ranking) almacen.guardar({ ranking: construirRanking(almacen.datos, contexto.equipos, configMotor()) }); },
+  recargar: () => { contexto.actualizarEquipos(); contexto.prepararRanking(); contexto.aplicarTema(); mostrar(); },
 };
 
 function mostrar() {
+  raiz.onclick = null;
   const [, nombre = 'inicio', parametro] = location.hash.split('/');
   const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
   const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos' : ['torneo', 'crear-torneo'].includes(clave) ? 'torneos'
-    : clave === 'directo' ? (almacen.datos.directo?.torneo ? 'torneos' : 'cara-a-cara') : clave;
+    : clave === 'directo' ? (almacen.datos.directo?.torneo ? 'torneos' : 'cara-a-cara') : clave === 'ranking' ? 'inicio' : clave;
   document.querySelectorAll('.navegacion a').forEach((a) => {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -83,6 +88,7 @@ async function arrancar() {
   try {
     [contexto.originales, contexto.imagenes] = await Promise.all([cargarOriginales(leerJson), abrirImagenes()]);
     contexto.actualizarEquipos();
+    contexto.prepararRanking();
   } catch (e) {
     raiz.innerHTML = `<div class="vacio"><h1>No se han podido cargar los equipos</h1><p>Comprueba la conexión y vuelve a intentarlo.</p><p class="ayuda">${esc(e.message)}</p><button class="boton principal">Reintentar</button></div>`;
     raiz.querySelector('button').addEventListener('click', arrancar);

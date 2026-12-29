@@ -457,3 +457,8 @@ details.panel { margin-top: 0; } .hoja .premio { margin: 14px 0 0; } .boton.apos
 .ceremonia.en-3d .titular { opacity: 0; transform: scale(.7); transition: opacity .35s, transform .5s cubic-bezier(.2, 1.6, .4, 1); } .ceremonia.en-3d.alzada .titular { opacity: 1; transform: none; }
 .ceremonia > .boton { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); translate: -50% 0; width: min(280px, calc(100vw - 32px)); margin: 0; }
 @media (orientation: landscape) and (max-height: 500px) { .quieta { grid-auto-flow: column; align-items: center; } .ceremonia.en-3d .titular { inset-inline: 20px auto; text-align: left; } .ceremonia.en-3d > .boton { left: auto; right: 20px; translate: none; width: 170px; } }
+
+/* Salón de la fama */
+.acceso-ranking { border: 1px solid var(--acento); } .acceso-ranking svg { flex: none; width: 34px; height: 34px; fill: none; stroke: var(--acento); stroke-width: 2; stroke-linejoin: round; } .acceso-ranking > i { font-style: normal; font-size: 1.6rem; line-height: 1; color: var(--acento); }
+.ranking { padding: 0; list-style: none; } .ranking .puesto { flex: none; width: 1.7rem; text-align: center; font: 800 1.15rem/1 var(--titulares); color: var(--suave); font-variant-numeric: tabular-nums; } .ranking li:nth-child(-n+3) .puesto { color: var(--acento); }
+.ranking .fila-texto { min-width: 0; } .ranking .fila-texto b small { display: inline; font-weight: 500; }

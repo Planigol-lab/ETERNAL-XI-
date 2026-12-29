@@ -3,10 +3,10 @@
 import { CONFIG } from '../config.js';
 
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 7;
+export const VERSION_DATOS = 8;
 
 export const apuestasIniciales = () => ({ saldoInicial: CONFIG.apuestas.saldoInicial, margen: CONFIG.apuestas.margen, lista: [] });
-const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null });
+const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null, ranking: null });
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -21,6 +21,8 @@ function migrar(d) {
   // El partido en directo pasa de 5 a 3 minutos: el que esté a medias sigue por el mismo sitio.
   if (r.version === 5) r = { ...r, version: 6, ajustes: esObjeto(r.ajustes) ? { ...r.ajustes, sonido: false } : r.ajustes, directo: esObjeto(r.directo) ? { ...r.directo, reloj: r.directo.reloj * 0.608 } : r.directo };
   if (r.version === 6) r = { ...r, version: 7, ajustes: esObjeto(r.ajustes) ? { ...r.ajustes, visor: '2d' } : r.ajustes };
+  // Salón de la fama: null hasta que la app lo rellena con los partidos que ya había (necesita los equipos).
+  if (r.version === 7) r = { ...r, version: 8, ranking: null };
   return r;
 }
 
@@ -28,13 +30,22 @@ function esValido(d) {
   return esObjeto(d) && d.version === VERSION_DATOS && esObjeto(d.ajustes) && esObjeto(d.ajustes.motor)
     && ['auto', 'claro', 'oscuro'].includes(d.ajustes.tema) && typeof (d.ajustes.sonido ?? false) === 'boolean' && ['2d', '3d'].includes(d.ajustes.visor ?? '2d')
     && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido)
-    && (d.directo === null || esObjeto(d.directo))
+    && (d.directo === null || esObjeto(d.directo)) && (d.ranking === null || esRanking(d.ranking))
     && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto)
     && Array.isArray(d.torneos) && d.torneos.every((t) => esObjeto(t) && typeof t.id === 'string' && typeof t.nombre === 'string')
     && esObjeto(d.apuestas) && Number.isInteger(d.apuestas.saldoInicial) && d.apuestas.margen >= 0 && d.apuestas.margen <= CONFIG.apuestas.margenMaximo
     && Array.isArray(d.apuestas.lista) && d.apuestas.lista.every(esApuesta);
 }
 
+const esRanking = (r) => {
+  const cabe = (n, lista) => Number.isInteger(n) && n >= 0 && n < lista.length;
+  return esObjeto(r) && [r.equipos, r.jugadores, r.onces, r.titulos].every(Array.isArray) && typeof r.partidos === 'string'
+    && r.equipos.every((e) => esObjeto(e) && [e.id, e.nombre, e.nombreCorto, e.temporada, e.siglas].every((v) => typeof v === 'string') && Array.isArray(e.colores) && Number.isFinite(e.nota))
+    && r.jugadores.every((j) => Array.isArray(j) && j.length === 2 && j.every((v) => typeof v === 'string'))
+    && r.onces.every((o) => Array.isArray(o) && o.length === 12 && cabe(o[0], r.equipos) && o.slice(1).every((n) => cabe(n, r.jugadores)))
+    && r.titulos.every((t) => Array.isArray(t) && typeof t[0] === 'string' && cabe(t[1], r.equipos))
+    && r.partidos.split(';').every((p, i, todos) => (i === todos.length - 1 ? p === '' : /^[0-9a-z]+,[0-9a-z]+,[0-9a]*,[0-9a]*,(\d+-\d+)?,[0-9a-z]+,[0-9a-z]+$/.test(p) && p.split(',', 2).every((n) => cabe(parseInt(n, 36), r.onces))));
+};
 const esApuesta = (a) => esObjeto(a) && [a.id, a.torneo, a.mercado, a.seleccion, a.texto].every((v) => typeof v === 'string')
   && Number.isInteger(a.importe) && a.importe > 0 && a.cuota >= 1 && Number.isInteger(a.pago) && a.pago >= 0
   && ['abierta', 'ganada', 'perdida', 'anulada'].includes(a.estado);
