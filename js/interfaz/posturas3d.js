@@ -3,7 +3,7 @@
 // gesto: { tipo, t (segundos desde que empieza), y según el tipo: fuerza, zurdo, h, llega, palo }
 // w: 0 = como si corriera sin más, 1 = manda el gesto. Ángulos en radianes: positivo en X echa el tronco hacia delante y las
 // piernas y los brazos hacia atrás. Pierna: [x, z, rodilla]; brazo: [x, z, codo]. z positivo = hacia fuera.
-export const GOLPEO = 0.35; // en 'chuta' y 'cabecea', segundo en el que se toca el balón
+export const GOLPEO = 0.35; // en 'chuta', 'volea', 'cabecea' y 'chilena', segundo en el que se toca el balón
 
 const limitar = (v, min, max) => Math.max(min, Math.min(max, v));
 const suave = (v) => { const q = limitar(v, 0, 1); return q * q * (3 - 2 * q); };
@@ -49,6 +49,37 @@ const GESTOS = {
       sube: claves(t, [0.3, 0], [0.5, 0.06 * fuerza], [0.7, 0]),
       piernas: zurdo ? [golpea, apoya] : [apoya, golpea], brazos: zurdo ? [mismo, contrario] : [contrario, mismo],
     });
+  },
+  // La pierna sube de lado y el cuerpo se tumba al contrario.
+  volea({ t, zurdo = false }) {
+    const g = GESTOS.chuta({ t, fuerza: 1, zurdo });
+    const abre = claves(t, [0.05, 0], [0.3, 1], [0.5, 1], [0.8, 0]);
+    const k = zurdo ? 0 : 1;
+    const piernas = g.piernas.map((x, i) => (i === k ? [x[0] * 0.8, 0.1 + 0.95 * abre, x[2]] : x));
+    return { ...g, piernas, giraZ: (zurdo ? -1 : 1) * 0.42 * abre };
+  },
+  // De espaldas a la portería: salta, se tumba en el aire, tijera, cae sobre la espalda y se levanta.
+  chilena({ t, zurdo = false }) {
+    const gira = claves(t, [0.05, 0], [GOLPEO, -1.45], [0.6, -1.62], [0.95, -1.5], [1.4, 0]);
+    const cuerpo = ALTO_CADERA * Math.cos(gira) - ALTO_CADERA - 0.17 * Math.sin(gira); // tumbado, la espalda toca el suelo
+    const golpea = [claves(t, [0, 0], [0.2, 0.3], [GOLPEO, -1.75], [0.5, -1.9], [0.8, -0.5], [1.4, 0]), 0.08, claves(t, [0, 0.3], [0.2, 1.3], [GOLPEO, 0.1], [0.6, 0.3], [0.95, 0.9], [1.4, 0.1])];
+    const otra = [claves(t, [0, 0], [0.2, -1.3], [GOLPEO, -0.5], [0.8, -0.4], [1.4, 0]), 0.12, claves(t, [0, 0.3], [0.2, 1.2], [0.6, 0.7], [0.95, 1], [1.4, 0.1])];
+    const brazo = [claves(t, [0, 0], [0.3, 0.7], [0.65, 0.9], [1.4, 0]), claves(t, [0, 0.2], [0.3, 1.3], [0.95, 1.1], [1.4, 0.2]), -0.3];
+    return nueva(claves(t, [0, 0], [0.1, 1], [1.25, 1], [1.45, 0]), {
+      giraX: gira, sube: cuerpo + claves(t, [0, 0], [GOLPEO, 0.72], [0.68, 0]), cabezaX: claves(t, [0.1, 0], [GOLPEO, 0.35], [1.2, 0]),
+      piernas: zurdo ? [golpea, otra] : [otra, golpea], brazos: [brazo, brazo],
+    });
+  },
+  // El portero, superado por una vaselina: salta con los brazos arriba y no llega.
+  alza({ t }) {
+    const alto = claves(t, [0, 0], [0.12, -0.12], [0.36, 0.42], [0.62, 0]);
+    const brazo = [claves(t, [0, -0.4], [0.3, -0.35], [1, 0]), claves(t, [0, 0.4], [0.3, 2.75], [0.6, 2.6], [1.1, 0.3]), -0.15];
+    return nueva(claves(t, [0, 0], [0.12, 1], [0.8, 1], [1.3, 0]), { sube: alto, cabezaX: claves(t, [0, 0], [0.3, -0.5], [1, 0]), piernas: [[0.1, 0.1, 0.2 + Math.max(0, alto)], [0, 0.1, 0.2 + Math.max(0, alto) * 0.6]], brazos: [brazo, brazo] });
+  },
+  // La barrera: salto corto con los brazos pegados al cuerpo.
+  brinca({ t }) {
+    const alto = claves(t, [0, 0], [0.1, -0.08], [0.34, 0.34], [0.6, 0]);
+    return nueva(claves(t, [0, 0], [0.1, 1], [0.6, 1], [0.8, 0]), { sube: alto, cabezaX: -0.1, piernas: [[0.05, 0.05, 0.15 + Math.max(0, alto) * 0.8], [0, 0.05, 0.15 + Math.max(0, alto) * 0.6]], brazos: [[-0.45, 0.02, -0.55], [-0.45, 0.02, -0.55]] });
   },
   cabecea({ t }) {
     const pierna = [claves(t, [0, 0], [0.25, 0.45], [0.5, -0.25], [0.8, 0]), 0.12, claves(t, [0, 0.7], [0.25, 1], [0.6, 0.3], [0.8, 0.1])];

@@ -180,12 +180,14 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     if (e.gol) {
       const j = equipos[e.gol.lado].titulares.find((y) => y.id === e.gol.id);
       const grande = Math.min(48, ancho * 0.085);
-      const y0 = e.cartelAbajo ? alto - grande * 1.9 : 0; // al lado contrario de la celebración
+      const caja = grande * (e.estilo ? 2.45 : 1.9);
+      const y0 = e.cartelAbajo ? alto - caja : 0; // al lado contrario de la celebración
       if (!calma) confeti(e, alto);
       g.fillStyle = 'rgba(8,20,14,.78)';
-      g.fillRect(0, y0, ancho, grande * 1.9);
+      g.fillRect(0, y0, ancho, caja);
       rotulo('¡GOL!', ancho / 2, y0 + grande * 0.62, grande, '#e4ff3a');
       rotulo(`${j?.nombre ?? ''} · ${e.gol.a}-${e.gol.b}`, ancho / 2, y0 + grande * 1.45, grande * 0.55, '#fff');
+      if (e.estilo) rotulo(e.estilo, ancho / 2, y0 + grande * 2.05, grande * 0.42, '#e4ff3a'); // solo en el 3D
     } else if (e.aviso) cartelito(e.aviso, alto);
     if (e.tanda) pintarTanda(e.tanda, alto);
   }

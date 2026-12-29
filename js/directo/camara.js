@@ -61,6 +61,12 @@ export function crearCamara(recreo, p) {
       const u = (s - m.t0) / (m.t1 - m.t0);
       return montar({ x: m.remate.x - ux * (12 - 3 * u) - uy * 3, y: m.remate.y - uy * (12 - 3 * u) + ux * 3, alto: 4.6 }, { x: mezclar(m.remate.x, m.meta.x, 0.6), y: mezclar(m.remate.y, m.meta.y, 0.6), alto: 1.4 }, 52);
     },
+    // A ras de césped, de lado y cerca, desde la banda más próxima: para chilenas, voleas y vaselinas.
+    lateral(s, m) {
+      const c = sigue(s, m, 0.2);
+      const u = limitar((s - m.golpe) / 0.5, 0, 1); // primero, quien remata; luego, el balón
+      return montar({ x: m.remate.x - m.corre * 1.5, y: m.remate.y + (m.remate.y < ANCHO / 2 ? -1 : 1) * m.lejos, alto: 2.4 }, { x: mezclar(m.remate.x + m.corre * 1.2, c.x, u), y: mezclar(m.remate.y, c.y, u), alto: 2.1 }, 46);
+    },
     contraria(s, m) {
       const c = sigue(s, m, 0.25);
       return montar({ x: mezclar(m.remate.x, m.meta.x, 0.35), y: -3.2, alto: 5 }, { ...c, alto: 1.4 }, 38);

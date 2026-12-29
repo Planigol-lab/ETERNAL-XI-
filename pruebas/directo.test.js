@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
-import { ANCHO, LARGO, crearCamara, crearCampo, crearGuion, crearResumen, elegirAmbiente, estadoEn } from '../js/directo/index.js';
+import { ANCHO, ESTILOS, LARGO, crearCamara, crearCampo, crearGuion, crearResumen, elegirAmbiente, estadoEn, figuraPartido } from '../js/directo/index.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { PEINADOS, aspecto, dibujoCamiseta } from '../js/interfaz/aspecto3d.js';
@@ -332,7 +332,7 @@ test('los gestos del 3D: todos existen, son suaves y encajan con la jugada', () 
       for (let s = j.t0; s < j.t1; s += 0.1) for (const g of r.escena(s).gestos) { assert.ok(TIPOS.includes(g.tipo), g.tipo); vistos.add(g.tipo); }
       const { lado, i: tira } = j.toques.at(-1);
       const golpe = r.escena(j.remate).gestos.find((g) => g.lado === lado && g.i === tira);
-      assert.ok(['chuta', 'cabecea'].includes(golpe?.tipo) && Math.abs(golpe.t - GOLPEO) < 0.05, `${i} ${j.evento.tipo}`);
+      assert.ok(['chuta', 'cabecea', 'volea', 'chilena'].includes(golpe?.tipo) && Math.abs(golpe.t - GOLPEO) < 0.05, `${i} ${j.evento.tipo}`);
       if (j.evento.tipo === 'parada') assert.ok(r.escena(j.contacto).gestos.some((g) => g.tipo === 'vuela' && g.lado !== lado && g.i === 0));
     }
   }
@@ -413,4 +413,57 @@ test('el dibujo de la camiseta usa los colores del club y va de liso si juega co
   assert.equal(dibujoCamiseta({ ...e, patron: 'liso' }, '#a50044').dibujo, 'liso');
   assert.equal(dibujoCamiseta({ ...e, id: 'river-plate-2018', patron: 'liso' }, '#a50044').dibujo, 'banda');
   assert.equal(dibujoCamiseta({ ...e, colores: ['#a50044'] }, '#a50044').dibujo, 'liso');
+});
+
+test('los remates son variados, encajan con la narración y se ven como toca', () => {
+  const vistos = {};
+  for (let i = 0; i < 40; i++) {
+    const x = jugar(i);
+    const r = resumir(x);
+    for (const j of r.jugadas) {
+      const { evento: { tipo, texto, lado }, estilo } = j;
+      const rival = lado === 'a' ? 'b' : 'a';
+      if (tipo === 'gol') vistos[estilo] = (vistos[estilo] ?? 0) + 1;
+      if (/abezazo/.test(texto)) assert.equal(estilo, 'cabeza');
+      if (/hilena/.test(texto)) assert.equal(estilo, 'chilena');
+      if (/vaselina|pica el balón/.test(texto)) assert.equal(estilo, 'vaselina');
+      if (/caza el rechace/.test(texto)) assert.equal(estilo, 'rebote');
+      if (tipo === 'bloqueo') assert.notEqual(estilo, 'falta');
+      const golpe = r.escena(j.remate);
+      const meta = golpe[lado][0].x < LARGO / 2 ? LARGO : 0;
+      const distancia = Math.abs(meta - golpe.balon.x);
+      if (estilo === 'falta') {
+        assert.ok(distancia > 20 && distancia < 29, `falta a ${distancia}`);
+        const quietos = r.escena(j.remate - 0.3);
+        assert.ok(quietos[rival].every((q) => Math.hypot(q.x - quietos.balon.x, q.y - quietos.balon.y) > 8), 'los rivales, a distancia');
+        assert.equal(golpe.gestos.filter((g) => g.tipo === 'brinca').length + 0, golpe.gestos.filter((g) => g.lado === rival && g.tipo === 'brinca').length);
+        assert.equal(r.escena(j.remate + 0.1).gestos.filter((g) => g.tipo === 'brinca').length, 4);
+      }
+      if (estilo === 'lejos') assert.ok(distancia > 20, `lejos a ${distancia}`);
+      if (estilo === 'vaselina') { // pasa por encima del portero, que está adelantado
+        const alta = Math.max(...[0.3, 0.4, 0.5, 0.6].map((u) => r.escena(j.remate + (j.contacto - j.remate) * u).balon.alto * 5));
+        assert.ok(alta > 4.5 && Math.abs(meta - golpe[rival][0].x) > 5, `${alta}`);
+      }
+      if (estilo === 'chilena') assert.ok(golpe.balon.alto * 5 > 2.5);
+      if (estilo === 'rebote') { // antes del gol, el portero para el primer tiro
+        const antes = Array.from({ length: 30 }, (_, k) => r.escena(j.remate - k * 0.05));
+        assert.ok(antes.some((e) => Math.abs(e.balon.x - meta) < 2.2 && e.gestos.some((g) => g.tipo === 'vuela' && g.lado === rival)));
+      }
+    }
+  }
+  for (const e of ESTILOS) assert.ok(vistos[e] >= 2, `${e}: ${vistos[e]}`);
+});
+
+test('el jugador del partido se lo merece', () => {
+  let [ganan, conDecision] = [0, 0];
+  for (let i = 0; i < 300; i++) {
+    const { a, b, partido, goles, guion } = jugar(i);
+    const f = figuraPartido(guion, partido, a, b, CONFIG.directo.figura);
+    assert.equal(f.goles, goles.filter((g) => g.lado === f.lado && g.id === f.jugador.id).length);
+    assert.ok((f.lado === 'a' ? a : b).titulares.includes(f.jugador));
+    if (partido.ganador) { conDecision++; if (partido.ganador === f.lado) ganan++; }
+    const triples = goles.filter((g) => goles.filter((h) => h.id === g.id && h.lado === g.lado).length >= 3);
+    if (triples.length) assert.ok(f.goles >= 2 || f.paradas > 4);
+  }
+  assert.ok(ganan / conDecision > 0.85, `${ganan} de ${conDecision}`);
 });

@@ -5,6 +5,8 @@
 //   crearCamara(campo, parametros)            -> hacia dónde mira la cámara de televisión del 3D (camara.js)
 //   crearResumen(guion, campo, a, b, opciones) -> solo las jugadas de remate, a velocidad real, para el 3D (resumen.js)
 //   elegirAmbiente(semilla, pesos)            -> hora y tiempo del 3D, solo decorado (ambiente.js)
+//   estiloRemate(evento, azar)                 -> cómo se remata en el 3D: falta, chilena, vaselina... (estilos.js)
+//   figuraPartido(guion, partido, a, b, p)     -> el jugador del partido (figura.js)
 //   estadoEn(guion, segundos)                  -> marcador, minuto, estadísticas y eventos vistos hasta ese momento
 import { crearAzar } from '../motor/index.js';
 import { FRASES } from './frases.js';
@@ -13,6 +15,8 @@ export { crearCampo, LARGO, ANCHO } from './campo.js';
 export { crearCamara } from './camara.js';
 export { crearResumen } from './resumen.js';
 export { elegirAmbiente } from './ambiente.js';
+export { ESTILOS, ROTULOS, estiloRemate } from './estilos.js';
+export { figuraPartido } from './figura.js';
 
 const otro = { a: 'b', b: 'a' };
 const DEFENSAS = ['DFC', 'LD', 'LI', 'MCD'];

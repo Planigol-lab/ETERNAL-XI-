@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.30.0' },
+  app: { nombre: 'Eternal XI', version: '0.31.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -66,11 +66,13 @@ export const CONFIG = {
     // Visor 3D: solo dibujo. escala: tamaño de los muñecos; altura y lejos: dónde está la cámara; ancho: metros de campo a la vista.
     campo3d: { escala: 1.5, altura: 20, lejos: 32, suavidad: 1.5, abre: 8, pixelesPorMetro: 14, anchoMinimo: 27, anchoMaximo: 58, baja: 0.3, anchoPenaltis: 27,
       ambiente: { hora: { dia: 30, atardecer: 25, noche: 45 }, tiempo: { claro: 68, lluvia: 20, nieve: 12 } } }, // cada cuánto sale cada uno, en peso
-    // Resumen que enseña el 3D, en segundos. jugada*: lo que dura hasta el remate; porToque: cada control y pase; vuelo: lo que tarda el tiro en llegar; ritmo: cuánto se acelera la jugada (1 = velocidad real).
+    // Resumen que enseña el 3D, en segundos. jugada*: lo que dura hasta el remate; porToque: cada control y pase; vuelo: lo que tarda el tiro en llegar (vuelos: los que tardan otra cosa); faltaMaxima: lo que dura como mucho una falta directa hasta el tiro; ritmo: cuánto se acelera la jugada (1 = velocidad real).
     esperaCeremonia: 1600, // milisegundos entre el final del partido y la ceremonia de la copa
-    resumen: { carta: 1.8, cartaLarga: 2.2, corte: 0.7, fundido: 0.25, ritmo: 1.3, jugadaNormal: 4.8, jugadaMinima: 3.6, jugadaMaxima: 7, porToque: 1.65, vuelo: 0.48, festejo: 2.8, velocidadMaxima: 7.8,
+    resumen: { carta: 1.8, cartaLarga: 2.2, corte: 0.7, fundido: 0.25, ritmo: 1.3, jugadaNormal: 4.8, jugadaMinima: 3.6, jugadaMaxima: 7, porToque: 1.65, vuelo: 0.48, vuelos: { vaselina: 0.78, lejos: 0.6, falta: 0.62 }, faltaMaxima: 4.2, festejo: 2.8, velocidadMaxima: 7.8,
       // Repetición del gol: segundos antes y después del remate y a qué velocidad; cercaTras: cuándo entra el plano de la celebración.
       repite: { antes: 0.7, despues: 0.55, ritmo: 0.85, lento: 0.45 }, cercaTras: 1.3, velo: 0.5 },
+    // Puntos para elegir al jugador del partido.
+    figura: { gol: 3, asistencia: 1.5, parada: 0.6, ganar: 1.5, nota: 0.3, aCeroPortero: 1.5, aCeroDefensa: 0.8 },
     vibracion: { gol: [220, 90, 220, 90, 420], penalti: [160] }, // milisegundos; solo Android
   },
 

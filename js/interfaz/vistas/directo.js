@@ -1,5 +1,5 @@
 import { CONFIG } from '../../config.js';
-import { crearCampo, crearGuion, crearResumen, estadoEn } from '../../directo/index.js';
+import { crearCampo, crearGuion, crearResumen, estadoEn, figuraPartido } from '../../directo/index.js';
 import { apuestasEnVivo, premio } from '../../apuestas/index.js';
 import { calcular, coronado, golesPartido, semillaPartido } from '../../torneos/index.js';
 import { calcularRanking, claveDirecto, rankingVacio } from '../../ranking/index.js';
@@ -339,13 +339,22 @@ export function directo(raiz, contexto) {
     return nuevos.length > 0;
   }
 
+  function htmlFigura() {
+    const f = figuraPartido(guion, partido, a, b, P.figura);
+    const e = { a, b }[f.lado];
+    const cuantos = (n, uno, varios) => n && `${n} ${n === 1 ? uno : varios}`;
+    const meritos = [cuantos(f.goles, 'gol', 'goles'), cuantos(f.asistencias, 'pase de gol', 'pases de gol'), cuantos(f.paradas, 'parada', 'paradas'), f.aCero && 'portería a cero'].filter(Boolean);
+    const [c1, c2] = e.colores;
+    return `<section class="panel figura-partido" style="--c1:${esc(c1)};--c2:${esc(c2 ?? c1)}">${avatar(f.jugador, e)}<div><small>Jugador del partido</small><strong>${esc(f.jugador.nombre)}</strong><span>${esc(e.nombre)}</span>${meritos.length ? `<b>${meritos.join(' · ')}</b>` : ''}</div></section>`;
+  }
+
   function terminar() {
     acabado = true;
     enMarcha = false;
     soltar();
     pintarCampo();
     pintarMandos();
-    $('#fin').innerHTML = `${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : 'Volver a Cara a cara'}</a>`;
+    $('#fin').innerHTML = `${htmlFigura()}${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : 'Volver a Cara a cara'}</a>`;
     // Las apuestas se cobraron al empezar; se cuentan ahora para no estropear el partido.
     const cerradas = almacen.datos.apuestas.lista.filter((y) => x.d.cobros?.includes(y.id));
     if (almacen.datos.directo) {

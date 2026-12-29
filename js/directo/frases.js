@@ -10,6 +10,7 @@ export const FRASES = {
     'Pase de {c} y {j} no perdona.', 'Centro de {c} y {j} se adelanta a todos.', '{j} aparece en el segundo palo y empuja el balón.', '{j} se va de {d} y bate a {p}.',
     'Cabezazo de {j} a la escuadra.', 'Gran jugada con {c} que termina {j}.', '{j} caza el rechace y marca.', '{j} pica el balón por encima de {p}. ¡Qué clase!',
     '{j} la clava arriba, lejos de {p}.', '{j} gana la espalda a {d} y marca.', 'Contra de libro de {e} y {j} la acaba.', '{p} llega a tocarla, pero el tiro de {j} acaba dentro.',
+    '¡De chilena! {j} firma un golazo.', '{j} engancha una volea y la manda a la red.', 'Zapatazo de {j} desde fuera del área. ¡Qué gol!', '{j} ve adelantado a {p} y marca de vaselina.',
   ],
   parada: [
     'Tira {j} y responde {p} con una gran parada.', '¡Paradón de {p} al disparo de {j}!', '{j} busca el palo largo y {p} llega con la punta de los dedos.', 'Cabezazo de {j}, seguro {p}.',
