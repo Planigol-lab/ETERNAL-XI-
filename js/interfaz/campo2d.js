@@ -7,6 +7,7 @@ const MARGEN_Y = 3;
 export const PROPORCION = (LARGO + 2 * MARGEN_X) / (ANCHO + 2 * MARGEN_Y);
 const CESPED = '#1f7a45';
 const RESERVA = ['#ffffff', '#10181f', '#f4d13d', '#2f6fe0', '#e5484d'];
+const ARBITROS = ['#10181f', '#f4d13d', '#ff5fa8', '#35c9d6', '#ff8a3d']; // nunca blanco: parecería el balón
 const PORTEROS = ['#f4d13d', '#ff8a3d', '#b06cf0', '#35c9d6', '#10181f'];
 
 const rgb = (c) => { const h = c.replace('#', ''); const t = h.length === 3 ? [...h].map((x) => x + x).join('') : h; return [0, 2, 4].map((i) => parseInt(t.slice(i, i + 2), 16) || 0); };
@@ -21,7 +22,8 @@ export function coloresPartido(a, b) {
   const rival = elegir([...b.colores, ...RESERVA], [propio, CESPED]);
   const guardaA = elegir(PORTEROS, [propio, rival, CESPED]);
   const guardaB = elegir(PORTEROS, [propio, rival, CESPED, guardaA]);
-  return { a: propio, b: rival, porteros: { a: guardaA, b: guardaB } };
+  const arbitro = elegir(ARBITROS, [propio, rival, CESPED, guardaA, guardaB]);
+  return { a: propio, b: rival, arbitro, porteros: { a: guardaA, b: guardaB } };
 }
 
 // zoom: cuánto se acerca la cámara a la portería derecha en los penaltis (1 = nada).
@@ -125,7 +127,7 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     // La portería se enciende con el gol.
-    if (e.gol && !calma) porteria(g, e.balon.x > LARGO / 2 || e.gol.lado === 'a' ? LARGO : 0, colores[e.gol.lado], '#e4ff3a');
+    if (e.gol && !calma) porteria(g, (e.gol.lado === 'a') !== e.cambiados ? LARGO : 0, colores[e.gol.lado], '#e4ff3a');
 
     for (const lado of ['a', 'b']) e[lado].forEach((q, i) => {
       const color = i ? colores[lado] : colores.porteros[lado];
@@ -148,6 +150,7 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
       g.fillText(String(equipos[lado].titulares[i].dorsal ?? ''), x, y + radio * 0.07);
       g.restore();
     });
+    pintarArbitro(e.arbitro, radio);
     // En el iPhone de pie solo cabe el nombre de quien lleva el balón; con más ancho, el de todos.
     const todos = ancho >= 600 && e.camara < 0.5;
     for (const lado of ['a', 'b']) e[lado].forEach((q, i) => {
@@ -181,6 +184,25 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     } else if (e.aviso) cartelito(e.aviso, alto);
     if (e.tanda) pintarTanda(e.tanda, alto);
   }
+  // El árbitro: más pequeño que los jugadores, sin dorsal, con un silbato, y unas ondas cuando pita.
+  function pintarArbitro({ x, y, pita }, radio) {
+    const r = radio * 0.78;
+    const tinta = texto(colores.arbitro);
+    g.save();
+    g.translate(X(x), Y(y));
+    g.beginPath(); g.ellipse(0, r * 0.85, r * 0.9, r * 0.35, 0, 0, 7); g.fillStyle = 'rgba(0,0,0,.25)'; g.fill();
+    g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = colores.arbitro; g.fill();
+    g.lineWidth = 1.6; g.strokeStyle = tinta; g.stroke();
+    g.fillStyle = tinta;
+    g.beginPath(); g.arc(-r * 0.12, r * 0.12, r * 0.38, 0, 7); g.fill();
+    g.fillRect(-r * 0.12, -r * 0.26, r * 0.72, r * 0.3);
+    if (pita) {
+      g.strokeStyle = '#e4ff3a'; g.lineWidth = 2;
+      for (const k of [1.5, 2]) { g.beginPath(); g.arc(0, 0, r * k, -1, 0.35); g.stroke(); }
+    }
+    g.restore();
+  }
+
   // Papelitos con los colores del equipo; dependen solo del tiempo desde el gol.
   function confeti(e, alto) {
     const tonos = [...equipos[e.gol.lado].colores, '#e4ff3a', '#ffffff'];
@@ -204,14 +226,17 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     const tamano = Math.max(13, Math.min(20, ancho * 0.036));
     g.font = `800 ${tamano}px ${fuente}`;
     const dentro = g.measureText(aviso.texto).width;
-    const [w, h] = [dentro + tamano * 2.6, tamano * 1.9];
+    const punto = aviso.lado ? tamano * 0.9 : 0; // el color del equipo, si el aviso es de uno
+    const [w, h] = [dentro + tamano * 1.7 + punto, tamano * 1.9];
     const [x, y] = [(ancho - w) / 2, aviso.abajo ? alto - h - 8 : 8];
     g.fillStyle = 'rgba(8,20,14,.85)';
     g.beginPath(); g.moveTo(x + h / 2, y); g.arcTo(x + w, y, x + w, y + h, h / 2); g.arcTo(x + w, y + h, x, y + h, h / 2); g.arcTo(x, y + h, x, y, h / 2); g.arcTo(x, y, x + w, y, h / 2); g.fill();
-    g.beginPath(); g.arc(x + tamano * 1.1, y + h / 2, tamano * 0.36, 0, 7); g.fillStyle = colores[aviso.lado]; g.fill();
-    g.lineWidth = 1.2; g.strokeStyle = '#fff'; g.stroke();
+    if (punto) {
+      g.beginPath(); g.arc(x + tamano * 1.1, y + h / 2, tamano * 0.36, 0, 7); g.fillStyle = colores[aviso.lado]; g.fill();
+      g.lineWidth = 1.2; g.strokeStyle = '#fff'; g.stroke();
+    }
     g.fillStyle = '#fff';
-    g.fillText(aviso.texto, x + tamano * 1.8 + dentro / 2, y + h / 2 + 1);
+    g.fillText(aviso.texto, x + tamano * 0.9 + punto + dentro / 2, y + h / 2 + 1);
   }
 
   // Tanda: un punto por gol y un aspa por fallo, cada equipo a su lado.

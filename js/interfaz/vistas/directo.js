@@ -93,8 +93,8 @@ export function directo(raiz, contexto) {
       <div id="fin"></div>
       <div class="segmentos pestanas" role="group" aria-label="Partes del directo"><button data-ver="campo">Campo</button><button data-ver="narracion">Narración</button><button data-ver="datos">Estadísticas</button><button data-ver="onces">Onces</button></div>
       <section class="campo-directo">
-        <canvas role="img" aria-label="Campo visto desde arriba. ${corto(a)} ataca hacia la derecha y ${corto(b)}, hacia la izquierda." style="aspect-ratio:${PROPORCION}"></canvas>
-        <div class="leyenda"><span><i data-color="a"></i>${corto(a)} →</span><span>← ${corto(b)}<i data-color="b"></i></span></div>
+        <canvas role="img" aria-label="Campo visto desde arriba" style="aspect-ratio:${PROPORCION}"></canvas>
+        <div class="leyenda"><span data-hacia="derecha"></span><span class="juez"><i data-color="arbitro"></i>Árbitro</span><span data-hacia="izquierda"></span></div>
         <p class="frase" data-frase></p>
       </section>
       <div class="columnas">
@@ -141,7 +141,18 @@ export function directo(raiz, contexto) {
   raiz.querySelectorAll('[data-color]').forEach((y) => { y.style.background = dibujo.colores[y.dataset.color]; });
   // Entre un paso del reloj y el siguiente, el campo sigue moviéndose.
   const pendiente = () => (enMarcha ? Math.min(1, Math.max(0, performance.now() - antes) / 1000) * velocidad : 0);
-  const pintarCampo = () => dibujo.pintar(recreo.escena(reloj + pendiente()), { calma: calma.matches });
+  let cambiados = null;
+  function pintarCampo() {
+    const e = recreo.escena(reloj + pendiente());
+    dibujo.pintar(e, { calma: calma.matches });
+    if (e.cambiados === cambiados) return;
+    cambiados = e.cambiados; // tras el descanso, cada equipo ataca hacia el otro lado
+    const [der, izq] = cambiados ? ['b', 'a'] : ['a', 'b'];
+    const punto = (l) => `<i style="background:${dibujo.colores[l]}"></i>`;
+    $('[data-hacia=derecha]').innerHTML = `${punto(der)}${corto(der === 'a' ? a : b)} →`;
+    $('[data-hacia=izquierda]').innerHTML = `← ${corto(izq === 'a' ? a : b)}${punto(izq)}`;
+    lienzo.setAttribute('aria-label', `Campo visto desde arriba. ${(der === 'a' ? a : b).nombre} ataca hacia la derecha y ${(der === 'a' ? b : a).nombre}, hacia la izquierda.`);
+  }
   function animar() {
     if (!caja.isConnected) return;
     if (caja.dataset.vista === 'campo' && enMarcha) pintarCampo();

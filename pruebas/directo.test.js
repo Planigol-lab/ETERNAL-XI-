@@ -66,6 +66,8 @@ test('en la vuelta de una eliminatoria dice quién pasa, aunque pierda el partid
   assert.ok(!/Gana /.test(g.eventos.at(-1).texto));
 });
 
+// En la segunda parte los equipos han cambiado de campo.
+const aDerecha = (e) => e.penaltis || (e.lado === 'a') !== (e.minuto > 45 && e.minuto <= 90);
 const crear = ({ guion, a, b, semilla }) => crearCampo(guion, a, b, { semilla, parametros: CONFIG.directo.campo });
 
 test('el campo 2D enseña lo mismo que cuenta la narración', () => {
@@ -75,7 +77,7 @@ test('el campo 2D enseña lo mismo que cuenta la narración', () => {
     const campo = crear(x);
     for (const e of x.guion.eventos.filter((y) => y.lado)) {
       const { balon, gol } = campo.escena(e.s + 0.01);
-      const porteria = e.penaltis || e.lado === 'a' ? LARGO : 0;
+      const porteria = aDerecha(e) ? LARGO : 0;
       const cerca = Math.abs(balon.x - porteria);
       if (e.tipo === 'gol' || e.tipo === 'penaltiGol') {
         assert.ok(cerca > 0 && (porteria ? balon.x > LARGO : balon.x < 0) && Math.abs(balon.y - ANCHO / 2) < 3.66, `${e.tipo} dentro`);
@@ -96,8 +98,8 @@ test('en el campo 2D nadie se sale ni da saltos, y siempre se ve igual', () => {
     let antes = null;
     for (let s = 0; s <= x.guion.duracion; s += 0.1) {
       const e = campo.escena(s);
-      const gente = [...e.a, ...e.b];
-      assert.equal(gente.length, 22);
+      const gente = [...e.a, ...e.b, e.arbitro];
+      assert.equal(gente.length, 23);
       gente.forEach((q, k) => {
         assert.ok(q.x > -3 && q.x < LARGO + 3 && q.y > -3 && q.y < ANCHO + 3, `jugador ${k} en ${s}`);
         if (antes) assert.ok(Math.hypot(q.x - antes[k].x, q.y - antes[k].y) < 10, `salto de ${k} en ${s}`);
@@ -120,10 +122,10 @@ test('córners, faltas, celebraciones y penaltis del campo 2D', () => {
       const pasos = Array.from({ length: 45 }, (_, k) => campo.escena(e.s + k / 10));
       if (e.tipo === 'corner' && hueco > 6) {
         visto.corner++;
-        const meta = e.lado === 'a' ? LARGO : 0;
+        const meta = aDerecha(e) ? LARGO : 0;
         assert.ok(pasos.some((p) => Math.min(lejos(p.balon, meta, 0), lejos(p.balon, meta, ANCHO)) < 1), 'se saca desde la esquina');
         assert.ok(pasos.some((p) => p.aviso?.texto === 'Córner' && p.aviso.lado === e.lado));
-        assert.ok(pasos.every((p) => (e.lado === 'a' ? p.balon.x <= LARGO + 2 : p.balon.x >= -2) && !p.gol), 'no es gol');
+        assert.ok(pasos.every((p) => p.balon.x <= LARGO + 2 && p.balon.x >= -2 && !p.gol), 'no es gol');
       }
       if (e.tipo === 'falta' && hueco > 4.5) {
         visto.falta++;
@@ -146,4 +148,59 @@ test('córners, faltas, celebraciones y penaltis del campo 2D', () => {
     });
   }
   for (const [k, n] of Object.entries(visto)) assert.ok(n > 5, `${k}: ${n}`);
+});
+
+test('en el descanso los equipos cambian de campo', () => {
+  for (let i = 0; i < 30; i++) {
+    const x = jugar(i);
+    const campo = crear(x);
+    const porteros = (s) => { const e = campo.escena(s); return [e.a[0].x < LARGO / 2, e.b[0].x > LARGO / 2, e.cambiados]; };
+    for (const t of x.guion.tramos.filter((y) => y.hasta > y.desde)) for (const s of [t.s + 0.1, (t.s + t.fin) / 2, t.fin]) {
+      const segunda = t.nombre === 'Segunda parte';
+      assert.deepEqual(porteros(s), [!segunda, !segunda, segunda], `${t.nombre} en ${s}`);
+    }
+  }
+});
+
+test('el árbitro está siempre en el campo, sigue el juego y pita las faltas de cerca', () => {
+  let [faltas, cerca] = [0, 0];
+  for (let i = 0; i < 30; i++) {
+    const x = jugar(i);
+    const campo = crear(x);
+    let [suma, n] = [0, 0];
+    for (let s = 0; s < x.guion.duracion; s += 0.5) {
+      const { arbitro, balon } = campo.escena(s);
+      assert.ok(arbitro.x >= 0 && arbitro.x <= LARGO && arbitro.y >= 0 && arbitro.y <= ANCHO);
+      suma += Math.hypot(arbitro.x - balon.x, arbitro.y - balon.y); n++;
+    }
+    assert.ok(suma / n < 25, `lejos del juego: ${suma / n}`);
+    for (const e of x.guion.eventos.filter((y) => y.tipo === 'falta')) {
+      const { arbitro, balon } = campo.escena(e.s + 0.3);
+      assert.ok(arbitro.pita);
+      if (Math.hypot(arbitro.x - balon.x, arbitro.y - balon.y) < 12) cerca++;
+      faltas++;
+    }
+  }
+  assert.ok(faltas > 40 && cerca / faltas > 0.9, `${cerca} de ${faltas}`);
+});
+
+test('nadie pasa el balón a un rival: cambia de equipo con un remate, un despeje o un robo de cerca', () => {
+  let robos = 0;
+  for (let i = 0; i < 60; i++) {
+    const x = jugar(i);
+    const campo = crear(x);
+    const remates = x.guion.eventos.filter((e) => ['gol', 'parada', 'fuera', 'poste', 'bloqueo', 'corner'].includes(e.tipo) || e.penaltis);
+    let previo = null;
+    for (let s = 0; s < x.guion.duracion; s += 0.02) {
+      const { dueno, balon } = campo.escena(s);
+      if (!dueno) continue;
+      if (previo && previo.lado !== dueno.lado && !remates.some((e) => e.s > previo.s - 5 && e.s < s + 0.1) && !x.guion.tramos.some((t) => t.s >= previo.s - 0.1 && t.s <= s)) {
+        assert.ok(previo.i, `el portero la regala en ${s} (partido ${i})`);
+        assert.ok(Math.hypot(balon.x - previo.x, balon.y - previo.y) < 8, `pase a un rival en ${s} (partido ${i})`);
+        robos++;
+      }
+      previo = { ...dueno, s, x: balon.x, y: balon.y };
+    }
+  }
+  assert.ok(robos > 200, String(robos));
 });
