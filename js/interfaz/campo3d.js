@@ -7,6 +7,7 @@ import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasT
 import { aspecto, dibujoCamiseta } from './aspecto3d.js';
 import { distancia, texto } from './campo2d.js';
 import { nombreEnCampo } from './componentes.js';
+import { TONOS, crearColor, retocar } from './color3d.js';
 import { LUCES, crearCielo, crearEstadio, crearLuces, crearTiempo } from './estadio3d.js';
 import { crearHaces } from './haces3d.js';
 import { crearMunecos, manchon } from './muneco3d.js';
@@ -58,7 +59,8 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
   const pintor = new WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
   pintor.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   const escenario = new Scene();
-  escenario.background = crearCielo(luces);
+  const tono = TONOS[ambiente.tiempo === 'claro' ? ambiente.hora : 'cubierto'];
+  escenario.background = crearCielo({ cielo: luces.cielo.map((c) => `rgb(${retocar([1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16) / 255), tono, p.color.juego).map((n) => Math.round(n * 255))})`) });
   escenario.fog = new Fog(luces.niebla, 120, 260);
   const foco = crearLuces(escenario, luces);
   pintor.shadowMap.enabled = true;
@@ -103,11 +105,12 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
   const linier = (e, n) => e.liniers?.[n] ?? { x: ultimos(e, !n), y: n ? ANCHO + 1.2 : -1.2 };
   let antes = null;
   let plano = null;
+  const color = crearColor(escenario, tono); // con todo ya en el escenario
   let tamano = '';
   let cuadro = null;
   let gana = null; // quién ha marcado el último gol visto
-  // Si el dispositivo no llega a unos 30 dibujos por segundo, se baja la calidad: primero los haces de luz, luego la nitidez y las sombras.
-  const rebajas = [() => haces.apagar(), () => pintor.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), () => { foco.castShadow = false; }, () => pintor.setPixelRatio(1)];
+  // Si el dispositivo no llega a unos 30 dibujos por segundo, se baja la calidad: primero los haces de luz y el tono de color, luego la nitidez y las sombras.
+  const rebajas = [() => haces.apagar(), () => color.apagar(), () => pintor.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), () => { foco.castShadow = false; }, () => pintor.setPixelRatio(1)];
   let [anterior, lentos, total] = [0, 0, 0];
   function vigilar() {
     const ahora = performance.now();
@@ -164,6 +167,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
     const toma = recreo.toma?.(s).tipo;
     const fiesta = e.gol ?? null;
     const luz = p.haces[{ tele: 'juego', salida: 'cine', panoramica: 'cine' }[toma] ?? 'cerca'];
+    color.ajustar(toma && toma !== 'tele' ? p.color.cine : p.color.juego, toma && toma !== 'tele' ? p.color.bordes : 0);
     haces.animar(s, { fuerza: luz, tunel: toma === 'salida' ? 1 : 0, quieto: calma });
     estadio.animar(s, { penumbra: haces.penumbra(luz) * p.haces.penumbra,
       salta: fiesta?.lado ?? (e.enRed ? gana : e.saliendo ? 'todos' : null), fuerza: fiesta ? Math.min(1, e.desdeGol * 3) : e.saliendo ? 0.45 : 0.8,

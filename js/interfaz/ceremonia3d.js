@@ -6,6 +6,7 @@ import { CONFIG } from '../config.js';
 import { crearAzar } from '../motor/index.js';
 import { coloresPartido } from './campo2d.js';
 import { vestir } from './campo3d.js';
+import { TONOS, crearColor } from './color3d.js';
 import { tubo } from './cuerpo3d.js';
 import { LUCES, crearEstadio, crearLuces, lienzo as pintarLienzo, resplandor } from './estadio3d.js';
 import { crearHaces } from './haces3d.js';
@@ -98,6 +99,7 @@ export function crearCeremonia3d(lienzo, campeon, segundo) {
   for (const m of [confeti, chispas]) { m.frustumCulled = false; escenario.add(m); }
   chispas.renderOrder = 5;
 
+  const color = crearColor(escenario, TONOS.ceremonia); // con todo ya en el escenario
   const camara = new PerspectiveCamera(45, 1, 0.5, 400);
   const [matriz, giro] = [new Matrix4(), new Matrix4()];
   const v = new Vector3();
@@ -159,6 +161,7 @@ export function crearCeremonia3d(lienzo, campeon, segundo) {
     });
     chispas.instanceMatrix.needsUpdate = true;
     estadio.animar(t, { penumbra: haces.penumbra(alzada) * 0.35, salta: fiesta > 0 ? 'a' : null, fuerza: suave(fiesta / 0.5), brillan: true, dentro: true, camara });
+    color.ajustar(1, CONFIG.directo.campo3d.color.bordes * 0.7);
     haces.animar(t, { fuerza: mezclar(0.35, 1, alzada) }); // se encienden al subir la copa
     pintor.render(escenario, camara);
 
@@ -166,7 +169,7 @@ export function crearCeremonia3d(lienzo, campeon, segundo) {
     const ahora = performance.now();
     if (ahora - reloj < 400) { cuadros++; if (ahora - reloj > 36) lentos++; }
     reloj = ahora;
-    if (cuadros === 50 && lentos > 28) { haces.apagar(); pintor.setPixelRatio(1); foco.castShadow = false; tamano = ''; }
+    if (cuadros === 50 && lentos > 28) { haces.apagar(); color.apagar(); pintor.setPixelRatio(1); foco.castShadow = false; tamano = ''; }
     return Math.max(0, Math.floor((fiesta - 0.5) / CADA) + 1);
   }
   function cerrar() {

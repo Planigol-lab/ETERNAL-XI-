@@ -1,5 +1,5 @@
 {
- "version": "fbd7570f6bc2",
+ "version": "89a61d26b2c1",
  "base": {
   "css/estilos.css": "e0888951507a76acf6cafb582e9cebd884831aefe3422ff309e7db8eaed7568a",
   "datos/escudos.json": "a80d3150444426feb30b91514234ebdbe65e12572c302d86828db757332be00c",
@@ -32,7 +32,7 @@
   "js/apuestas/mercados/resultado.js": "fb40dbe92b3c20a880dd8a06a34186652b99ad061e8aacafeb32b9f5ad4b11c9",
   "js/apuestas/mercados/tercero.js": "99b1a0f41822df88def2bd9a0d60effa95742599f126b3877c54b48762279fe3",
   "js/apuestas/trabajador.js": "de29f336ac384255732be22a9c5081e81d9bf66bda5e7b442d684cb0dd320a8e",
-  "js/config.js": "1cca89a75b6367430d53fd58496f814ec716f5a2a8a2e1fb491680834bc759c6",
+  "js/config.js": "4bfb22d3268ba2cf9d5851d89c0a281d7a5078256670a4d35ff7bbf5a29bc7ae",
   "js/datos/equipos.js": "b2bbb270f800e76b2ca303558b09eab51e10199826d67663fa35c695c1e3fbed",
   "js/datos/formaciones.js": "564bf2776b8a2da0a9fb5423b17fdd073e678f3b6d77019f49c546a6bae98d26",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
@@ -53,9 +53,10 @@
   "js/interfaz/aspecto3d.js": "70921e9ca95eabe430c1d66d93bb4fe21a9deedb58d05a611b6489b700ff35f3",
   "js/interfaz/boleto.js": "30bc985e4bb003b96af9dc225d454ebe2bb1976613437d155442549a65b2ad53",
   "js/interfaz/campo2d.js": "651751508e3a1fc283edb29a319dd819f61be5631051d9400e4e4ee89e6a4bb0",
-  "js/interfaz/campo3d.js": "07e3ccd505b7893474e7bb882212566daa8e871025981cb6574a9ca53724148e",
+  "js/interfaz/campo3d.js": "456e305104bd37b5c0e77152493c1b26576241f3116fb6db610eb15c9a5bbb55",
   "js/interfaz/ceremonia.js": "b9be455dc6fe810217e5e4b8082e0a50cf03b6a79590a28396e3ab2f3b6cab0b",
-  "js/interfaz/ceremonia3d.js": "8d8195762ec2f7187d29d2e3a85de9c720566e62e0ed19a95d23bd9d2be6d551",
+  "js/interfaz/ceremonia3d.js": "b1e69e99e3b0443ad6a255afca4043f3e0f9f9ab33d6629bf774aa4d089eccc0",
+  "js/interfaz/color3d.js": "05f74c16623e956dcbfef5ac6b130f0dd42c38a1891d6f283abde79376ef4c46",
   "js/interfaz/componentes.js": "cf994a38c528f350da3a48dc6f5d1ca6922c69ee42af24cb22c73bb6e2d66461",
   "js/interfaz/cuerpo3d.js": "3945733b08e1ec15943f149cecd03b114716c489a976fe31d221612910908ab9",
   "js/interfaz/efectos.js": "fd55a8985d53f1fdbc6631568271105475461a6a0a6157b67108a0f43133b4ee",
