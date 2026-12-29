@@ -2,6 +2,7 @@ import { CONFIG } from '../../config.js';
 import { crearCampo, crearGuion, crearResumen, estadoEn, figuraPartido } from '../../directo/index.js';
 import { apuestasEnVivo, premio } from '../../apuestas/index.js';
 import { calcular, coronado, golesPartido, semillaPartido } from '../../torneos/index.js';
+import { situacionReto } from '../../reto/index.js';
 import { calcularRanking, claveDirecto, rankingVacio } from '../../ranking/index.js';
 import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
@@ -18,7 +19,7 @@ const ICONOS = { pausa: 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z', seguir: 'M8 5
 const ROTULO = { gol: '¡Gol!', parada: 'Parada', fuera: 'Ocasión', poste: '¡Al palo!', bloqueo: 'Bloqueo', corner: 'Córner', falta: 'Falta', fuerajuego: 'Fuera de juego', penaltiGol: 'Gol', penaltiFallo: 'Fallo' };
 
 // Reconstruye el partido guardado. null si no hay o si ya no se puede (torneo borrado, equipo eliminado...).
-function leerDirecto({ almacen, equipos, configMotor }) {
+function leerDirecto({ almacen, equipos, equiposOriginales, configMotor }) {
   const d = almacen.datos.directo;
   if (!d) return null;
   try {
@@ -33,6 +34,7 @@ function leerDirecto({ almacen, equipos, configMotor }) {
     let titulo = 'Cara a cara';
     let final = null;
     let vivas = [];
+    let pronostico = null; // el del reto del día
     if (d.torneo) {
       const t = almacen.datos.torneos.find((x) => x.id === d.torneo);
       const estado = calcular(t);
@@ -51,22 +53,27 @@ function leerDirecto({ almacen, equipos, configMotor }) {
       vivas = apuestasEnVivo({ lista: almacen.datos.apuestas.lista, torneo: t, estado, partido: p, cobros: d.cobros });
     } else {
       ({ partido, goles, semilla } = d);
-      [a, b] = [d.a, d.b].map((id) => equipos.find((e) => e.id === id));
-      motor = configMotor();
-      volver = '#/cara-a-cara';
+      const lista = d.reto ? equiposOriginales() : equipos;
+      [a, b] = [d.a, d.b].map((id) => lista.find((e) => e.id === id));
+      motor = d.reto ? CONFIG.motor : configMotor();
+      volver = d.reto ? '#/reto' : '#/cara-a-cara';
+      if (d.reto) {
+        titulo = 'Reto del día';
+        pronostico = almacen.datos.reto.find((y) => y.fecha === d.reto)?.pronostico ?? null;
+      }
     }
     const guion = crearGuion(partido, goles, a, b, { semilla, parametros: P, pesos: motor.goleadores.pesoPosicion, penaltis: motor.penaltis, ida });
     if (!guion.eventos.every((e) => typeof e.texto === 'string')) return null;
-    return { d, a, b, semilla, partido, goles, guion, titulo, volver, final, vivas };
+    return { d, a, b, semilla, partido, goles, guion, titulo, volver, final, vivas, pronostico };
   } catch {
     return null;
   }
 }
 
-// Aviso para seguir viendo un partido que se dejó a medias.
+// Aviso para seguir viendo un partido que se dejó a medias. torneo: su id, 'reto' o nada si es un cara a cara.
 export function avisoDirecto(contexto, torneo) {
   const d = contexto.almacen.datos.directo;
-  if (!d || d.torneo !== torneo) return '';
+  if (!d || (d.reto ? 'reto' : d.torneo) !== torneo) return '';
   const x = leerDirecto(contexto);
   return x && d.reloj < x.guion.duracion ? '<a class="boton seguir-directo" href="#/directo"><i aria-hidden="true"></i>Seguir el partido en directo</a>' : '';
 }
@@ -280,7 +287,18 @@ export function directo(raiz, contexto) {
 
   // Las apuestas de este partido, una a una si hay varias, según el marcador que se está viendo.
   let situacion = '';
+  function pintarPronostico(e) {
+    const { va, texto } = situacionReto(x.pronostico, { a: e.datos.a.goles, b: e.datos.b.goles }, e.terminado);
+    if (situacion === `${va}|${texto}`) return;
+    situacion = `${va}|${texto}`;
+    for (const c of raiz.querySelectorAll('[data-boleto]')) {
+      c.hidden = false;
+      c.dataset.va = va;
+      c.innerHTML = `<i aria-hidden="true">${{ gana: '▲', pierde: '▼', aire: '=' }[va]}</i><span>Tu pronóstico: ${x.pronostico.a}-${x.pronostico.b}</span><b>${texto}</b>`;
+    }
+  }
   function pintarBoleto(e) {
+    if (x.pronostico) pintarPronostico(e);
     if (!x.vivas.length) return;
     const n = Math.floor(reloj / 5) % x.vivas.length;
     const { apuesta, situacion: mirar } = x.vivas[n];
@@ -354,7 +372,7 @@ export function directo(raiz, contexto) {
     soltar();
     pintarCampo();
     pintarMandos();
-    $('#fin').innerHTML = `${htmlFigura()}${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : 'Volver a Cara a cara'}</a>`;
+    $('#fin').innerHTML = `${htmlFigura()}${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : x.d.reto ? 'Ver mis puntos' : 'Volver a Cara a cara'}</a>`;
     // Las apuestas se cobraron al empezar; se cuentan ahora para no estropear el partido.
     const cerradas = almacen.datos.apuestas.lista.filter((y) => x.d.cobros?.includes(y.id));
     if (almacen.datos.directo) {

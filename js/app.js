@@ -16,12 +16,13 @@ import { torneo } from './interfaz/vistas/torneo.js';
 import { crearTorneoVista } from './interfaz/vistas/crear-torneo.js';
 import { apuestas } from './interfaz/vistas/apuestas.js';
 import { ranking } from './interfaz/vistas/ranking.js';
+import { reto } from './interfaz/vistas/reto.js';
 import { creditos } from './interfaz/vistas/creditos.js';
 import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';
 import { ajustes } from './interfaz/vistas/ajustes.js';
 
-const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ranking, ajustes, creditos, crear, editar, escudos };
+const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ranking, reto, ajustes, creditos, crear, editar, escudos };
 const raiz = document.getElementById('vista');
 
 // Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
@@ -47,6 +48,8 @@ const contexto = {
   motor: () => crearMotor(configMotor()),
   crearMotorCon: (cambios) => crearMotor(mezclar(cambios)),
   aplicarTema: () => { document.documentElement.dataset.tema = almacen.datos.ajustes.tema; },
+  // Sin nada de lo editado por el usuario: el reto del día debe ser igual para todos.
+  equiposOriginales: () => montarEquipos(contexto.originales, {}, contexto.imagenes.mapa),
   // Tras guardar equipos o imágenes, rehace la lista que ven todas las pantallas.
   actualizarEquipos: () => { contexto.equipos = montarEquipos(contexto.originales, almacen.datos.misEquipos, contexto.imagenes.mapa); },
   // La primera vez (o con una copia antigua) el Salón de la fama se llena con los partidos que ya había.
@@ -60,7 +63,7 @@ function mostrar() {
   const [, nombre = 'inicio', parametro] = location.hash.split('/');
   const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
   const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos' : ['torneo', 'crear-torneo'].includes(clave) ? 'torneos'
-    : clave === 'directo' ? (almacen.datos.directo?.torneo ? 'torneos' : 'cara-a-cara') : clave;
+    : clave === 'directo' ? (almacen.datos.directo?.torneo ? 'torneos' : almacen.datos.directo?.reto ? 'inicio' : 'cara-a-cara') : clave === 'reto' ? 'inicio' : clave;
   document.querySelectorAll('.navegacion a').forEach((a) => {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

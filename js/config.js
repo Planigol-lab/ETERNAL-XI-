@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.34.0' },
+  app: { nombre: 'Eternal XI', version: '0.35.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -89,6 +89,17 @@ export const CONFIG = {
     simulacionesMinimas: 1000,
     maximoPartidos: 5e6, // en torneos enormes se simulan menos torneos para no pasar de estos partidos
     importesRapidos: [10, 50, 100],
+  },
+
+  // Reto del día. Si se cambia algo de aquí, del motor o de las notas, cambian los partidos de los días siguientes para todos.
+  reto: {
+    zona: 'Europe/Madrid', // el reto cambia a medianoche en España, a la vez en todo el mundo
+    diferencia: 0.45,      // nota que se llevan como mucho los dos equipos
+    descanso: 6,           // días que un equipo tarda como mínimo en poder repetir
+    bloque: 28,            // los días se reparten en bloques, para no repetir equipo dentro de cada uno
+    golesMaximos: 9,
+    puntos: { signo: 3, exacto: 4, goleador: 3 },
+    ultimos: 10,           // retos que se enseñan en la lista
   },
 
   torneos: {
