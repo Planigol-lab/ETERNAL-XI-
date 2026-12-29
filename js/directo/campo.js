@@ -4,7 +4,7 @@
 //   escena(s) -> { a: [{ x, y } x11], b: [...], balon: { x, y, alto }, dueno: { lado, i } | null,
 //     gol: evento | null, desdeGol: segundos, cartelAbajo, celebra: { lado, i } | null,
 //     aviso: { texto, lado, abajo } | null  (córner, falta o cambio de campo),
-//     gestos: [{ lado, i, tipo: 'vuela' | 'suelo' | 'salta', t }],
+//     gestos: [{ lado, i, tipo: 'vuela' | 'suelo' | 'salta' | 'chuta', t }],
 //     arbitro: { x, y, pita }, cambiados: true si los equipos han cambiado de campo,
 //     camara: 0..1 (1 = de cerca, en los penaltis), tanda: { a: [marcó], b: [...], tira, texto, lado } | null }
 // Medidas en metros: campo de 105 x 68, el equipo A ataca hacia la derecha en la primera parte. En la segunda cambian
@@ -403,13 +403,14 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
       e = { ...e, fallo: e.tipo === 'penaltiFallo' && (/fuera|arriba/.test(e.texto) ? 'fuera' : /larguero/.test(e.texto) ? 'palo' : 'para') };
       const y = MEDIO + palo * (e.fallo === 'fuera' ? 5.5 : e.fallo === 'palo' ? 3.8 : 2.4);
       lanzamientos[n] = { ...e, y, x: e.fallo === 'para' ? LARGO - 2 : e.fallo === 'palo' ? LARGO : LARGO + 1.5 };
-      mandar(j, desde, e.s - 1.1, e.s - 0.95, e.s - 0.45, 88, MEDIO + 2.5); // carrerilla
-      mandar(j, e.s - 1.1, e.s - 0.5, e.s + 0.6, e.s + 2.4, 92.2, MEDIO - 0.9);
+      mandar(j, desde, e.s - 1.4, e.s - 1.3, e.s - 0.7, 88, MEDIO + 2.5); // carrerilla
+      mandar(j, e.s - 1.35, e.s - 0.62, e.s + 0.6, e.s + 2.4, 93, MEDIO - 0.3);
       const g = portero(otro[e.lado]);
       mandar(g, desde - 0.2, desde + 1.1, e.s + 0.7, e.s + 1.8, LARGO - 1, MEDIO);
       // Si el texto dice que adivina el lado, el portero va hacia el balón y no llega.
       const adivina = e.fallo === 'para' || /adivina/.test(e.texto);
       mandar(g, e.s - 0.45, e.s, e.s + 0.5, e.s + 1.1, LARGO - 1.6, !adivina ? MEDIO - palo * 2.4 : e.fallo ? y : MEDIO + palo * 1.2);
+      gesto(j, 'chuta', e.s - 0.8, e.s + 0.05); // golpea a los 0,35 s
       gesto(g, 'vuela', e.s - 0.3, e.s + 0.6);
       gesto(e.fallo ? (e.fallo === 'para' ? g : j) : j, e.fallo && e.fallo !== 'para' ? 'suelo' : 'salta', e.s + 0.6, e.s + 1.5);
       lanzamientos[n].j = j;

@@ -2,11 +2,14 @@
 // Cada pieza del cuerpo se dibuja de una vez para todos, así que mover a los 23 cuesta muy poco.
 // Nadie se parece a nadie a propósito: misma cara, piel y pelo para todos; solo cambian los colores y el dorsal.
 import { BufferAttribute, BufferGeometry, CapsuleGeometry, Color, CylinderGeometry, CanvasTexture, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace, SphereGeometry, Vector3 } from '../terceros/three.js';
+import { postura } from './posturas3d.js';
 
 const PIEL = '#c98f68';
 const PELO = '#2b211c';
 const N = 23;
 const limitar = (v, min, max) => Math.max(min, Math.min(max, v));
+const mezclar = (x, y, p) => x + (y - x) * p;
+const NADA = [0, 0, 0];
 const suave = (v) => { const q = limitar(v, 0, 1); return q * q * (3 - 2 * q); };
 
 // Piezas: geometría ya colocada para que su articulación quede en el origen. Medidas para una persona de 1,80 m.
@@ -82,7 +85,8 @@ export function crearMunecos(escenario, vestidos, escala) {
   const punto = new Vector3();
   const poner = (nombre, i, matriz) => mallas[nombre].setMatrixAt(i, matriz);
 
-  // gente: 23 x { x, z, vx, vz, haciaX, haciaZ, gesto, alzaBrazos }. dt: segundos de partido desde el dibujo anterior.
+  // gente: 23 x { x, z, vx, vz, haciaX, haciaZ, gesto }. dt: segundos desde el dibujo anterior.
+  // gesto.miraX/miraZ: hacia dónde se gira mientras lo hace. Las posturas están en posturas3d.js.
   function mover(gente, dt) {
     gente.forEach((q, i) => {
       const e = estado[i];
@@ -94,45 +98,45 @@ export function crearMunecos(escenario, vestidos, escala) {
       let quiere = Math.atan2((q.vx / (v || 1)) * w + (q.haciaX / lejos) * (1 - w), (q.vz / (v || 1)) * w + (q.haciaZ / lejos) * (1 - w));
       const estira = q.gesto?.tipo === 'vuela'; // el portero vuela hacia un palo, de cara al campo
       if (estira) quiere = q.x > 0 ? -Math.PI / 2 : Math.PI / 2;
+      else if (q.gesto?.miraX !== undefined) quiere = Math.atan2(q.gesto.miraX, q.gesto.miraZ);
       const falta = Math.atan2(Math.sin(quiere - e.giro), Math.cos(quiere - e.giro));
-      e.giro += dt < 0 || dt > 0.5 || estira ? falta : falta * (1 - Math.exp(-dt * 9));
+      e.giro += dt < 0 || dt > 0.5 || estira ? falta : falta * (1 - Math.exp(-dt * (q.gesto ? 14 : 9)));
       if (dt > 0 && dt < 0.5) e.zancada += Math.min((v * dt) / (1.1 * escala), dt * 2.7) * Math.PI * 2 * 0.5;
 
-      const t = q.gesto?.t ?? 0;
-      const tipo = q.gesto?.tipo;
-      const salto = tipo === 'salta' ? Math.abs(Math.sin(t * 7 + i)) * 0.5 : tipo === 'vuela' ? Math.sin(limitar(t / 0.8, 0, 1) * Math.PI) * 0.55 : 0;
       // Elige palo al despegar y no cambia en el aire.
       if (!estira) e.palo = null;
       else if (q.gesto.hacia) e.palo = q.gesto.hacia;
       else if (!e.palo) e.palo = Math.abs(q.vz) > 0.3 ? q.vz : Math.abs(q.haciaZ) > 0.2 ? q.haciaZ : 1;
-      const ladoBalon = Math.sign(-(e.palo ?? 1) * Math.sin(e.giro)) || 1;
-      const vuelca = tipo === 'vuela' ? -ladoBalon * suave(t / 0.22) * 1.35 : 0;
-      const cae = tipo === 'suelo' ? suave(t / 0.2) * 1.45 : 0;
+      const g = postura(estira ? { ...q.gesto, palo: Math.sign(-e.palo * Math.sin(e.giro)) || 1 } : q.gesto);
+      const peso = g ? g.w : 0;
+      const piernasDe = g?.soloArriba ? 0 : peso;
       const paso = Math.sin(e.zancada);
-      const bote = corre * Math.abs(Math.cos(e.zancada)) * 0.07;
-      const abre = tipo === 'salta' || tipo === 'vuela' ? suave(t / 0.15) : 0;
-      const respira = Math.sin(t + i) * 0.02;
+      const sube = mezclar(corre * (Math.abs(Math.cos(e.zancada)) * 0.07 - 0.03), g?.sube ?? 0, piernasDe);
 
       raiz.makeTranslation(q.x, 0, q.z).multiply(giro.makeRotationY(e.giro)).scale(punto.set(escala, escala, escala));
-      if (cae || vuelca) raiz.multiply(m.makeTranslation(0, 0.16 * Math.max(cae, Math.abs(vuelca)), 0)).multiply(giro.makeRotationZ(vuelca)).multiply(giro.makeRotationX(cae));
-      raiz.multiply(m.makeTranslation(0, 0.93 + bote + salto - corre * 0.03, 0));
+      raiz.multiply(m.makeTranslation((g?.lado ?? 0) * peso, 0.93 + sube, 0));
+      if (g) raiz.multiply(giro.makeRotationZ(g.giraZ * peso)).multiply(giro.makeRotationX(g.giraX * peso));
       poner('cadera', i, raiz);
-      tronco.copy(raiz).multiply(giro.makeRotationX(corre * 0.2 + respira));
-      for (const pieza of ['pecho', 'cabeza', 'pelo', 'cuello']) poner(pieza, i, tronco);
+      tronco.copy(raiz).multiply(giro.makeRotationX(mezclar(corre * 0.2, g?.troncoX ?? 0, peso)));
+      poner('pecho', i, tronco); poner('cuello', i, tronco);
+      n.copy(tronco).multiply(m.makeTranslation(0, 0.7, 0)).multiply(giro.makeRotationX((g?.cabezaX ?? 0) * peso)).multiply(m.makeTranslation(0, -0.7, 0));
+      poner('cabeza', i, n); poner('pelo', i, n);
 
       for (const lado of [0, 1]) {
         const s = lado ? 1 : -1;
         const k = i * 2 + lado;
         const fase = paso * s;
+        const [px, pz, rodilla] = g?.piernas[lado] ?? NADA;
+        const [bx, bz, codo] = g?.brazos[lado] ?? NADA;
         // Pierna: muslo desde la cadera y media desde la rodilla.
-        n.copy(raiz).multiply(m.makeTranslation(0.105 * s, -0.03, 0)).multiply(giro.makeRotationX(-fase * 0.78 * corre - 0.12 * corre)).multiply(giro.makeRotationZ(abre * 0.12 * s));
+        n.copy(raiz).multiply(m.makeTranslation(0.105 * s, -0.03, 0)).multiply(giro.makeRotationZ(pz * piernasDe * s)).multiply(giro.makeRotationX(mezclar(-fase * 0.78 * corre - 0.12 * corre, px, piernasDe)));
         poner('pernera', k, n); poner('muslo', k, n);
-        n.multiply(m.makeTranslation(0, -0.45, 0)).multiply(giro.makeRotationX(corre * (0.35 + 0.85 * Math.max(0, Math.cos(e.zancada) * s)) + (salto && 0.25)));
+        n.multiply(m.makeTranslation(0, -0.45, 0)).multiply(giro.makeRotationX(mezclar(corre * (0.35 + 0.85 * Math.max(0, Math.cos(e.zancada) * s)), rodilla, piernasDe)));
         poner('media', k, n); poner('bota', k, n);
-        // Brazo: contrario a la pierna; en alto al celebrar o al volar.
-        n.copy(tronco).multiply(m.makeTranslation(0.255 * s, 0.53, 0)).multiply(giro.makeRotationZ(s * (0.16 + abre * 2.5))).multiply(giro.makeRotationX(fase * 0.85 * corre));
+        // Brazo: al correr, contrario a la pierna.
+        n.copy(tronco).multiply(m.makeTranslation(0.255 * s, 0.53, 0)).multiply(giro.makeRotationZ(s * mezclar(0.16, bz, peso))).multiply(giro.makeRotationX(mezclar(fase * 0.85 * corre, bx, peso)));
         poner('manga', k, n);
-        n.multiply(m.makeTranslation(0, -0.24, 0)).multiply(giro.makeRotationX(-corre * 1.25 - 0.15));
+        n.multiply(m.makeTranslation(0, -0.24, 0)).multiply(giro.makeRotationX(mezclar(-corre * 1.25 - 0.15, codo, peso)));
         poner('brazo', k, n);
       }
       // Dorsal en la espalda y, más pequeño, en el pecho.
@@ -143,8 +147,9 @@ export function crearMunecos(escenario, vestidos, escala) {
         });
       }
       // Sombras
-      const alza = 1 + salto * 0.6;
-      sombra.setMatrixAt(i * 5, m.makeTranslation(q.x, 0.03, q.z).scale(punto.set(1.25 * escala * alza * (1 + cae), 1, 0.8 * escala * alza)));
+      const alza = 1 + Math.max(0, sube) * 0.6;
+      const tumbado = g ? Math.max(Math.abs(g.giraZ), Math.abs(g.giraX)) * peso * 0.8 : 0;
+      sombra.setMatrixAt(i * 5, m.makeTranslation(q.x, 0.03, q.z).scale(punto.set(1.25 * escala * alza * (1 + tumbado), 1, 0.8 * escala * alza)));
       for (let f = 0; f < 4; f++) {
         const [fx, fz] = [f % 2 ? 1 : -1, f < 2 ? 1 : -1];
         const angulo = Math.atan2(q.x * 0.6 + fx * 60, q.z * 0.6 + fz * 50);

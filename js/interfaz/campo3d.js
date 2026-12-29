@@ -77,7 +77,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
     const gestos = new Map(e.gestos.map((q) => [q.lado + q.i, q]));
     const gente = [];
     const anadir = (q, q0, q1, gesto) => gente.push({ x: q.x - L2, z: q.y - A2, vx: (q1.x - q0.x) / (2 * PASO), vz: (q1.y - q0.y) / (2 * PASO), haciaX: e.balon.x - q.x, haciaZ: e.balon.y - q.y, gesto });
-    for (const lado of ['a', 'b']) e[lado].forEach((q, i) => anadir(q, atras[lado][i], delante[lado][i], gestos.get(lado + i)));
+    for (const lado of ['a', 'b']) e[lado].forEach((q, i) => anadir(q, atras[lado][i], delante[lado][i], gestos.get(lado + i) ?? (i || Math.abs(e.balon.x - q.x) > 45 ? null : { tipo: 'alerta', t: s }))); // el portero, atento si el balón anda cerca
     anadir(e.arbitro, atras.arbitro, delante.arbitro, null);
     munecos.mover(gente, antes === null ? -1 : s - antes);
     antes = s;

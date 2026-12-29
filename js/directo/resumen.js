@@ -99,7 +99,8 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
     const tira = quien(at, e.quien.j);
     const pasa = quien(at, e.quien.c);
     const tapa = Math.max(1, quien(de, e.quien.d));
-    const T = dura; // segundo del remate, contando desde el principio de la jugada
+    const vuelo = p.vuelo * p.ritmo;
+    const T = dura * p.ritmo; // segundo del remate, contando desde el principio de la jugada
     const cabeza = /abezazo|entro de|entro,/.test(e.texto);
     const deLejos = /lejos|frontal|fuera del área/.test(e.texto);
     const calle = (i) => (gente.at[i][1] / 100) * ANCHO;
@@ -111,7 +112,7 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
     const larguero = /arguero/.test(e.texto);
     const meta = {
       gol: { x: LARGO, y: MEDIO + palo * entre(2.2, 3.1), h: /arriba|escuadra|encima/.test(e.texto) ? 2.5 : entre(0.4, 2) },
-      parada: { x: LARGO - 1.6, y: MEDIO + palo * entre(1.6, 2.7), h: entre(0.9, 1.4) },
+      parada: { x: LARGO - 1.6, y: MEDIO + palo * entre(2, 3), h: entre(0.7, 1.7) },
       fuera: arriba ? { x: LARGO, y: MEDIO + palo * entre(0, 3), h: entre(4.6, 6) } : { x: LARGO, y: MEDIO + palo * entre(4.7, 6), h: entre(0.4, 1.6) },
       poste: larguero ? { x: LARGO, y: MEDIO + palo * entre(0.5, 2.5), h: 3.3 } : { x: LARGO, y: MEDIO + palo * 3.66, h: entre(0.5, 1.5) },
     }[e.tipo] ?? { x: LARGO, y: MEDIO + palo * 2, h: 0.8 };
@@ -121,7 +122,7 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
     }
 
     // Quién toca el balón: de atrás hacia delante, luego el pase bueno y el remate. Nunca dos veces el mismo.
-    const toques = limitar(Math.round(T / p.porToque), 2, 6);
+    const toques = limitar(Math.round(T / p.porToque), 2, 7);
     const resto = gente.at.map((_, i) => i).filter((i) => i && i !== tira && i !== pasa).sort(() => azar() - 0.5).slice(0, toques - 2);
     resto.sort((i, k) => gente.at[k][2] - gente.at[i][2]);
     const cadena = [...resto, pasa, tira];
@@ -148,7 +149,7 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
     const pases = sitios.slice(0, -1).map((q, k) => {
       const d = lejos(q, sitios[k + 1]);
       const centro = k === n - 2 && cabeza;
-      return { d, alto: centro ? 5 : d > 22 ? 3 : 0, llega: centro ? 2.5 : 0, dura: d / (d > 22 || centro ? 17 : 14) };
+      return { d, alto: centro ? 5 : d > 22 ? 3 : 0, llega: centro ? 3.1 : 0, dura: d / (d > 22 || centro ? 18 : 15.5) };
     });
     const control = cabeza ? 0 : 0.7; // lo que tarda en armar el tiro quien remata
     const sobra = Math.max(0.35 * (n - 1), T - control - pases.reduce((s, q) => s + q.dura, 0));
@@ -181,7 +182,7 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
       return { x: mezclar(q.hasta.x, w.en.x, u), y: mezclar(q.hasta.y, w.en.y, u) };
     };
 
-    const contacto = T + p.vuelo;
+    const contacto = T + vuelo;
     const largo = contacto + cola[e.tipo];
     const pasosTiempo = Math.ceil(largo / DT) + 2;
     const datos = new Float32Array(pasosTiempo * 46);
@@ -202,7 +203,7 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
       return { x: linea(q) - d * 27 - (d > 0.75 ? 8 : 0), y: limitar(MEDIO - ((px / 100) * ANCHO - MEDIO) * 0.7 + (q.y - MEDIO) * 0.34 + Math.sin(s * 0.7 + i * 1.3) * 0.9, 4, 64) };
     };
     // El portero, entre el balón y la portería, y en su sitio cuando llega el tiro.
-    const guardaY = { gol: MEDIO + (azar() < 0.4 ? palo * 0.9 : -palo * 0.7), parada: meta.y - palo * 2.1, fuera: MEDIO + palo * 0.8, poste: MEDIO + palo * 0.4 }[e.tipo] ?? MEDIO;
+    const guardaY = { gol: MEDIO + (azar() < 0.4 ? palo * 0.9 : -palo * 0.7), parada: meta.y - palo * 2.6, fuera: MEDIO + palo * 0.8, poste: MEDIO + palo * 0.4 }[e.tipo] ?? MEDIO;
 
     const todos = []; // 0-10 atacan, 11-21 defienden, 22 árbitro
     const inicio = balonPlan(0);
@@ -219,6 +220,10 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
     todos.push({ x: inicio.x - 9, y: inicio.y + (inicio.y < MEDIO ? 7 : -7), vx: 0, vy: 0 });
     const marca = e.tipo === 'bloqueo' ? 11 + tapa : 11 + gente.de.map((_, i) => i).slice(1).reduce((m, i) => (lejos(casaDe(i, remate, 0), remate) < lejos(casaDe(m, remate, 0), remate) ? i : m), 1);
     const fiesta = { x: LARGO - 9, y: remate.y < MEDIO ? 7 : ANCHO - 7 };
+    // Cómo lo celebra, si alguien se tira al suelo y si quien remata acaba cayendo.
+    const celebra = ['rodillas', 'avion', 'puno'][Math.floor(azar() * 3)];
+    const barre = e.tipo === 'bloqueo' ? azar() < 0.6 : ['gol', 'fuera'].includes(e.tipo) && !cabeza && azar() < 0.45;
+    const cae = e.tipo === 'bloqueo' && azar() < 0.45;
     let presiona = null;
     let festejan = null;
 
@@ -241,7 +246,12 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
         if (i < 11) {
           const w = papel.get(i);
           if (acabado && e.tipo === 'gol') {
-            if (i === tira) return { ...(s > contacto + 2.3 ? o : fiesta), v: 6.6 };
+            if (i === tira) {
+              if (celebra !== 'rodillas') return { ...(s > contacto + 2.1 ? o : fiesta), v: 7 };
+              const u = limitar((s - contacto - 1.7) / 1.2, 0, 1); // de rodillas sigue resbalando
+              const d = lejos(fiesta, o) || 1;
+              return { x: o.x + ((fiesta.x - o.x) / d) * 8, y: o.y + ((fiesta.y - o.y) / d) * 8, v: 7 * (1 - u) ** 1.5 };
+            }
             const lugar = festejan.indexOf(i);
             if (lugar >= 0) { const g = lugar * 1.25 - 2.5; return { x: todos[tira].x - 1.9 * Math.cos(g), y: todos[tira].y - (fiesta.y < MEDIO ? -1 : 1) * 1.9 * Math.sin(g + 1.6), v: 7.4 }; }
           }
@@ -256,9 +266,10 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
         }
         // Defensas
         const d = i - 11;
+        if (acabado && e.tipo === 'gol' && lejos(o, todos[tira]) < 9) return { x: o.x - 6, y: o.y + (fiesta.y < MEDIO ? 6 : -6), v: 3.2 }; // dejan sitio a quien celebra
         if (acabado) return { ...o, v: 1 };
         if (i === marca) {
-          if (e.tipo === 'bloqueo' && s > T - 1.3) return { x: meta.x, y: meta.y, falta: contacto - s };
+          if (e.tipo === 'bloqueo' && s > T - 1.7) return { x: meta.x, y: meta.y, falta: contacto - s };
           const m = todos[tira];
           return { x: Math.min(m.x + 2.2, 99), y: m.y + (MEDIO - m.y) * 0.12 + (e.tipo === 'bloqueo' ? 0 : -palo * 1.8), v: 6 };
         }
@@ -337,7 +348,9 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
     };
 
     // --- El balón, ya con todos en su sitio ---
+    if (e.tipo === 'bloqueo') Object.assign(meta, sitioEn(marca, contacto)); // da justo en el defensa
     const guarda = 11;
+    const sujeta = !/lado|dedos|reflejos|Paradón/.test(e.texto);
     function balon(s) {
       const k = pasos.findLastIndex((w) => w.recibe <= s);
       const w = pasos[Math.max(0, k)];
@@ -348,21 +361,23 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
         return { x: mezclar(q.x, f.x, u), y: mezclar(q.y, f.y, u), h: 4 * u * (1 - u) * pases[k].alto + pases[k].llega * u, dueno: null };
       }
       const q = pie(tira, T);
-      const h0 = cabeza ? 2.5 : 0;
+      const h0 = cabeza ? 3.1 : 0;
       if (s <= contacto) {
-        const u = (s - T) / p.vuelo;
+        const u = (s - T) / vuelo;
         return { x: mezclar(q.x, meta.x, u), y: mezclar(q.y, meta.y, u), h: mezclar(h0, meta.h, u) + u * (1 - u) * 1.2, dueno: null };
       }
       const pasado = s - contacto;
-      const [ux, uy] = [(meta.x - q.x) / p.vuelo, (meta.y - q.y) / p.vuelo];
+      const [ux, uy] = [(meta.x - q.x) / vuelo, (meta.y - q.y) / vuelo];
       if (e.tipo === 'gol') { // a la red y al suelo
         const u = frena(pasado / 0.3);
         const cae = Math.max(0, pasado - 0.12);
         return { x: LARGO + 1.25 * u, y: meta.y + limitar(uy * 0.05, -0.35, 0.35) * u, h: Math.max(0, meta.h - 5 * cae * cae), dueno: null };
       }
       if (e.tipo === 'parada') {
-        const sujeta = !/lado|dedos|reflejos|Paradón/.test(e.texto);
-        if (sujeta) return { x: meta.x - 0.1, y: meta.y, h: mezclar(meta.h, 0.25, frena(pasado / 0.55)), dueno: guarda };
+        if (sujeta) { // lo baja y se lo lleva al pecho
+          const u = limitar((pasado - 0.15) / 0.4, 0, 1);
+          return { x: meta.x - 0.45 * u, y: meta.y - palo * 0.55 * u, h: mezclar(meta.h, 0.15, frena(pasado / 0.35)), dueno: guarda };
+        }
         const u = frena(pasado / 1.6);
         return { x: meta.x + 7 * u, y: meta.y + palo * 11 * u, h: Math.max(0, meta.h + 3 * pasado - 5 * pasado * pasado), dueno: null };
       }
@@ -375,21 +390,51 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
       return { x: mezclar(meta.x, rebote.x, u), y: mezclar(meta.y, rebote.y, u), h: Math.max(0, meta.h + 2.5 * pasado - 5 * pasado * pasado), dueno: null };
     }
 
+    // La jugada va algo más rápida que en la realidad; el final, a su velocidad.
+    const aJugada = (f) => limitar(f <= dura + p.vuelo ? f * p.ritmo : contacto + (f - dura - p.vuelo), 0, largo);
     // Se gira a la vista: quien ataca hacia la izquierda, y todos tras el descanso.
     const gira = (at === 'b') !== jug.cambiados;
     const ver = (q) => (gira ? { ...q, x: LARGO - q.x, y: ANCHO - q.y } : q);
     function escena(s0) {
-      const s = limitar(s0, 0, largo);
+      const s = aJugada(s0);
       const { h, dueno, ...q } = balon(s);
       const pos = (base) => gente.at.map((_, i) => ver(sitioEn(base + i, s)));
       const deQuien = (i) => (i < 11 ? { lado: at, i } : { lado: de, i: i - 11 });
       const pasado = s - contacto;
       const gestos = [];
-      if (['gol', 'parada', 'fuera', 'poste'].includes(e.tipo) && !(e.tipo === 'fuera' && arriba) && pasado > -0.22) {
-        const va = e.tipo === 'gol' && guardaY < MEDIO !== palo < 0 ? -palo : palo;
-        gestos.push({ lado: de, i: 0, tipo: 'vuela', t: pasado + 0.22, hacia: gira ? -va : va });
+      // Un gesto por persona: si ya está con otro, manda el último.
+      const poner = (i, tipo, t2, mas = {}) => {
+        const { mira, ...otros } = mas;
+        const g = { ...deQuien(i), tipo, t: t2, ...otros };
+        if (mira) { const q2 = ver(sitioEn(i, s)); const m = ver(mira); g.miraX = m.x - q2.x; g.miraZ = m.y - q2.y; }
+        const ya = gestos.findIndex((x) => x.lado === g.lado && x.i === g.i);
+        if (ya >= 0) gestos[ya] = g; else gestos.push(g);
+      };
+      // Pases y remate: el golpeo cae justo cuando sale el balón.
+      for (const w of pasos) {
+        const t2 = s - w.suelta + 0.35;
+        const ultimo = w.k === n - 1;
+        if (t2 < 0 || t2 > 0.85) continue;
+        const f = ultimo ? meta : pasos[w.k + 1].en;
+        poner(w.i, ultimo && cabeza ? 'cabecea' : 'chuta', t2, { fuerza: ultimo ? 1 : pases[w.k].alto ? 0.6 : 0.3, zurdo: w.i % 4 === 0, mira: f });
       }
-      if (e.tipo === 'gol' && pasado > 2.3) for (const i of [tira, ...festejan]) gestos.push({ lado: at, i, tipo: 'salta', t: pasado - 2.3 });
+      if (['gol', 'parada', 'fuera', 'poste'].includes(e.tipo) && !(e.tipo === 'fuera' && arriba) && pasado > -0.42) {
+        const va = e.tipo === 'gol' && guardaY < MEDIO !== palo < 0 ? -palo : palo;
+        poner(11, 'vuela', pasado + 0.42, { llega: 0.42, h: e.tipo === 'parada' ? meta.h : limitar(meta.h, 0.7, 1.6), hacia: gira ? -va : va, sujeta: e.tipo === 'parada' && sujeta });
+      }
+      if (barre && s > T - 0.15) poner(marca, 'barre', s - T + 0.15, { mira: e.tipo === 'bloqueo' ? remate : { x: remate.x, y: remate.y + 0.01 } });
+      if (cae && pasado > 0.1) poner(tira, 'suelo', pasado - 0.1);
+      if (['parada', 'fuera', 'poste'].includes(e.tipo) && pasado > 0.55) poner(tira, 'lamento', pasado - 0.55);
+      if (e.tipo === 'gol' && pasado > 0.45) {
+        const para = celebra === 'rodillas' ? 1.7 : 2.2;
+        poner(tira, pasado < para ? (celebra === 'avion' ? 'avion' : 'brazos') : celebra === 'avion' ? 'salta' : celebra, pasado < para ? pasado - 0.45 : pasado - para);
+        festejan.forEach((i, lugar) => {
+          if (pasado < 0.6 + lugar * 0.12) return;
+          if (pasado < 2.4) { if (lugar % 2 === 0) poner(i, 'brazos', pasado - 0.6 - lugar * 0.12); return; }
+          poner(i, celebra !== 'rodillas' && lugar < 3 ? 'abraza' : lugar % 2 ? 'puno' : 'salta', pasado - 2.4 + lugar * 0.17, { mira: sitioEn(tira, s) });
+        });
+        if (pasado > 0.9) poner(marca, 'lamento', pasado - 0.9);
+      }
       return {
         [at]: pos(0), [de]: pos(11),
         balon: { ...ver(q), alto: h / 5 },
@@ -405,13 +450,13 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
       };
     }
     function rastro(s0) {
-      const s = limitar(s0, 0, largo);
+      const s = aJugada(s0);
       const q = balon(s);
       const w = e.tipo === 'gol' ? limitar((s - contacto - 0.5) / 0.9, 0, 1) : 0; // tras el gol, la cámara se va con quien lo celebra
       const c = w && sitioEn(tira, s);
       return ver(w ? { x: mezclar(q.x, c.x, w), y: mezclar(q.y, c.y, w) } : { x: q.x, y: q.y });
     }
-    return { escena, rastro, toques: pasos.map((w) => ({ lado: at, i: w.i, recibe: jug.t0 + w.recibe, suelta: jug.t0 + w.suelta })), remate: jug.t0 + T };
+    return { escena, rastro, toques: pasos.map((w) => ({ lado: at, i: w.i, recibe: jug.t0 + w.recibe / p.ritmo, suelta: jug.t0 + w.suelta / p.ritmo })), remate: jug.t0 + dura };
   }
   const hechas = new Map(); // solo se calculan cuando hacen falta
   const vista = (j) => { if (!hechas.has(j)) hechas.set(j, montar(j)); return hechas.get(j); };

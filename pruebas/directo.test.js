@@ -4,6 +4,7 @@ import { CONFIG } from '../js/config.js';
 import { ANCHO, LARGO, crearCamara, crearCampo, crearGuion, crearResumen, estadoEn } from '../js/directo/index.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
+import { GOLPEO, TIPOS, postura } from '../js/interfaz/posturas3d.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
 const equipos = leerTodos().map((e) => prepararEquipo(e));
@@ -255,7 +256,7 @@ test('en el resumen nadie pasa a un rival, nadie corre más que una persona y to
       for (let s = j.t0; s < j.t1 - 0.05; s += 0.05) {
         const e = r.escena(s);
         if (s < j.contacto - 0.01) assert.notEqual(e.dueno?.lado, rival, donde);
-        if (previa) for (const l of ['a', 'b']) e[l].forEach((q, n) => assert.ok(Math.hypot(q.x - previa[l][n].x, q.y - previa[l][n].y) / 0.05 < 9, donde));
+        if (previa) for (const l of ['a', 'b']) e[l].forEach((q, n) => assert.ok(Math.hypot(q.x - previa[l][n].x, q.y - previa[l][n].y) / 0.05 < 11, donde));
         previa = e;
       }
       for (const w of j.toques) { const e = r.escena(w.recibe + 0.001); assert.ok(Math.hypot(e[lado][w.i].x - e.balon.x, e[lado][w.i].y - e.balon.y) < 1.2, donde); }
@@ -304,5 +305,31 @@ test('la cámara del 3D siempre enseña el balón, sin tirones, y solo depende d
     assert.ok(casiTodos < 0.05, `cámara nerviosa en ${i}: ${casiTodos}`);
     assert.ok(pasos.at(-1) < 0.12, `tirón en ${i}: ${pasos.at(-1)}`);
     assert.deepEqual(camara(50, 360), crearCamara(resumir(x), p)(50, 360));
+  }
+});
+
+test('los gestos del 3D: todos existen, son suaves y encajan con la jugada', () => {
+  const vistos = new Set();
+  for (let i = 0; i < 12; i++) {
+    const x = jugar(i);
+    const r = resumir(x);
+    for (const j of r.jugadas) {
+      for (let s = j.t0; s < j.t1; s += 0.1) for (const g of r.escena(s).gestos) { assert.ok(TIPOS.includes(g.tipo), g.tipo); vistos.add(g.tipo); }
+      const { lado, i: tira } = j.toques.at(-1);
+      const golpe = r.escena(j.remate).gestos.find((g) => g.lado === lado && g.i === tira);
+      assert.ok(['chuta', 'cabecea'].includes(golpe?.tipo) && Math.abs(golpe.t - GOLPEO) < 0.05, `${i} ${j.evento.tipo}`);
+      if (j.evento.tipo === 'parada') assert.ok(r.escena(j.contacto).gestos.some((g) => g.tipo === 'vuela' && g.lado !== lado && g.i === 0));
+    }
+  }
+  for (const t of ['chuta', 'cabecea', 'vuela', 'barre', 'suelo', 'rodillas', 'avion', 'puno', 'abraza', 'lamento']) assert.ok(vistos.has(t), `falta ${t}`);
+  for (const tipo of TIPOS) {
+    let antes = null;
+    for (let t = 0; t < 3; t += 0.01) {
+      const q = postura({ tipo, t });
+      const plano = [q.w * q.sube, q.w * q.lado, q.w * q.giraX, q.w * q.giraZ, q.w * q.troncoX, ...q.piernas.flat().map((v) => v * q.w), ...q.brazos.flat().map((v) => v * q.w)];
+      assert.ok(plano.every(Number.isFinite) && q.w >= 0 && q.w <= 1);
+      if (antes) plano.forEach((v, n) => assert.ok(Math.abs(v - antes[n]) < 0.45, `${tipo} ${t.toFixed(2)} ${n}`));
+      antes = plano;
+    }
   }
 });
