@@ -19,7 +19,7 @@ import { ranking } from './interfaz/vistas/ranking.js';
 import { reto } from './interfaz/vistas/reto.js';
 import { rachas } from './interfaz/vistas/rachas.js';
 import { cartas } from './interfaz/vistas/cartas.js';
-import { cobrarCartas, nombreCarta } from './interfaz/cartas.js';
+import { cobrarCartas, textoPremios } from './interfaz/cartas.js';
 import { creditos } from './interfaz/vistas/creditos.js';
 import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';
@@ -78,9 +78,9 @@ function mostrar() {
     m.dataset.color ??= m.content;
     m.content = clave === 'inicio' ? '#060a08' : enRachas ? '#150907' : m.dataset.color;
   });
-  const nuevas = cobrarCartas(contexto);
+  const nuevas = clave === 'directo' ? [] : cobrarCartas(contexto); // en el directo, al acabar
   VISTAS[clave](raiz, contexto, parametro);
-  if (nuevas.length) avisar(nuevas.length === 1 ? `Has ganado una carta ${nombreCarta(nuevas[0].rareza).toLowerCase()} para Rachas.` : `Has ganado ${nuevas.length} cartas para Rachas.`);
+  if (nuevas.length) avisar(textoPremios(nuevas));
   document.title = `${raiz.querySelector('h1')?.textContent ?? ''} · ${CONFIG.app.nombre}`;
 }
 

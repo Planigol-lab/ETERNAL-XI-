@@ -142,7 +142,7 @@ test('el resultado espera con sus goleadores hasta que se avanza, sin tocar la r
 
 test('los datos de antes de la pantalla del resultado se siguen leyendo', () => {
   const r = jugarRacha(empezarRacha(rachasVacias(), { equipo: 'espana-2010', semilla: 'q', fecha }), equipos, { fecha }).rachas;
-  const { goles, visto, ...ultimo } = r.ultimo;
+  const { goles, visto, premio, ...ultimo } = r.ultimo;
   const m = new Map();
   const soporte = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
   assert.ok(crearAlmacen(soporte).guardar({}));
@@ -150,5 +150,5 @@ test('los datos de antes de la pantalla del resultado se siguen leyendo', () => 
   m.set(clave, JSON.stringify({ ...JSON.parse(m.get(clave)), version: 11, rachas: { ...r, ultimo } }));
   const b = crearAlmacen(soporte);
   assert.equal(b.aviso, null);
-  assert.deepEqual(b.datos.rachas, { ...r, ultimo: { ...ultimo, goles: null, visto: true } });
+  assert.deepEqual(b.datos.rachas, { ...r, ultimo: { ...ultimo, goles: null, visto: true, premio: [] } });
 });

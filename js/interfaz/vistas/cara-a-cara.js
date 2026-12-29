@@ -2,6 +2,9 @@ import { CONFIG } from '../../config.js';
 import { crearAzar, goleadoresPartido, goleadoresSimulacion, nuevaSemilla, simularMuchos } from '../../motor/index.js';
 import { apuntarCara, calcularRanking, claveDirecto, construirRanking } from '../../ranking/index.js';
 import { esc, nota3, decimal, porcentaje, entero, avisar } from '../util.js';
+import { apuntarActividad } from '../../cartas/index.js';
+import { fechaReto } from '../../reto/index.js';
+import { cobrarCartas, htmlAvanceCara, htmlPremios } from '../cartas.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisoDirecto } from './directo.js';
 import { htmlNovedades } from './ranking.js';
@@ -40,6 +43,7 @@ export function caraACara(raiz, contexto) {
         <label class="interruptor"><span>Si empatan, prórroga y penaltis</span><input type="checkbox" name="eliminatoria" role="switch"></label>
         <button class="boton principal" data-jugar="directo">Jugar en directo</button>
         <button class="boton" data-jugar="rapido">Ver solo el resultado</button>
+        <div id="avance-carta">${htmlAvanceCara(contexto)}</div>
         <details><summary>Semilla</summary>
           <p class="ayuda">La semilla fija el azar: con los mismos equipos y la misma semilla sale siempre lo mismo. Déjala vacía para un partido nuevo cada vez.</p>
           <input name="semilla" aria-label="Semilla" placeholder="Al azar" autocomplete="off" maxlength="40">
@@ -111,6 +115,8 @@ export function caraACara(raiz, contexto) {
     const cambios = { historial: [registro, ...almacen.datos.historial].slice(0, CONFIG.caraACara.historialMaximo) };
     const previo = almacen.datos.ranking ?? construirRanking(almacen.datos, equipos, contexto.configMotor());
     cambios.ranking = apuntarCara(previo, registro, a, b, goles);
+    // Repetir una semilla ya jugada no cuenta para las cartas, igual que en el ranking.
+    if (cambios.ranking !== previo) cambios.cartas = apuntarActividad(almacen.datos.cartas, 'caras', fechaReto());
     if (enDirecto) cambios.directo = { a: a.id, b: b.id, semilla, partido: p, goles, repetido: cambios.ranking === previo, reloj: 0, velocidad: 1 };
     const guardado = almacen.guardar(cambios);
     if (enDirecto && guardado) {
@@ -121,6 +127,8 @@ export function caraACara(raiz, contexto) {
       avisar('No se ha podido guardar el partido en este dispositivo.');
     } else {
       const oculto = claveDirecto(almacen.datos.directo);
+      partido.insertAdjacentHTML('beforeend', htmlPremios(cobrarCartas(contexto)));
+      $('#avance-carta').innerHTML = htmlAvanceCara(contexto);
       partido.insertAdjacentHTML('beforeend', htmlNovedades(contexto, calcularRanking(previo, oculto), calcularRanking(cambios.ranking, oculto), [a.id, b.id]));
     }
     partido.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

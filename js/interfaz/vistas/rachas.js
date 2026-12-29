@@ -4,7 +4,7 @@ import { nuevaSemilla } from '../../motor/index.js';
 import { NIVELES, empezarRacha, jugarRacha, mejorRacha, motorRachas, nivelDe, rachasVistas, siguientePartido, verResultado } from '../../rachas/index.js';
 import { conCartas, notaCon, ordenadas, poner, ponerMejores, puestasEn, quitarTodas } from '../../cartas/index.js';
 import { avatar, campo, escudo, listaGoles, marcador, nombreEnCampo } from '../componentes.js';
-import { htmlCarta, htmlExistencias, mejoraCarta, nombreCarta, quedan } from '../cartas.js';
+import { avanceHoy, cobrarCartas, htmlCarta, htmlExistencias, htmlPremio, mejoraCarta, nombreCarta, quedan } from '../cartas.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -39,7 +39,10 @@ export function rachas(raiz, contexto) {
   const ganas = (cs) => motorRachas().probabilidades(conCartas(enPartido.a, cs), enPartido.b, { campo: 'neutral' }).a;
 
   const misCartas = `<a class="boton mis-cartas" href="#/cartas">Ver mis cartas una a una</a>`;
-  const torre = `<ol class="torre" aria-label="Niveles">${NIVELES.map((_, i) => `<li class="${i + 1 < nivel ? 'hecho' : i + 1 === nivel ? 'ahora' : ''}"${i + 1 === nivel ? ' aria-current="step"' : ''}>${i + 1}</li>`).join('')}</ol>`;
+  // Los niveles que dan carta llevan su color debajo; apagado si hoy ya se ha ganado.
+  const { dados } = avanceHoy(contexto);
+  const conPremio = (n) => { const x = CONFIG.cartas.niveles[n] ?? (n === NIVELES.length ? CONFIG.cartas.cima.rareza : ''); return x && ` premio ${x}${dados.includes(n === NIVELES.length ? 'cima' : `nivel${n}`) ? ' dado' : ''}`; };
+  const torre = `<ol class="torre" aria-label="Niveles">${NIVELES.map((_, i) => `<li class="${i + 1 < nivel ? 'hecho' : i + 1 === nivel ? 'ahora' : ''}${conPremio(i + 1)}"${i + 1 === nivel ? ' aria-current="step"' : ''}>${i + 1}</li>`).join('')}</ol>`;
   const lado = (e) => `<div>${escudo(e, 72)}<strong>${sinCorte(e.nombreCorto)}</strong><small>${sinCorte(e.temporada)} · nota ${nota3(e.nota)}</small></div>`;
   const cartel = (a, b) => `<div class="duelo-racha" style="--a:${esc(a.colores[0])};--b:${esc(b.colores[0])}">${lado(a)}<span aria-hidden="true">vs</span>${lado(b)}</div>`;
 
@@ -49,8 +52,9 @@ export function rachas(raiz, contexto) {
     const [a, b] = [equipo(u.equipo), equipo(u.rival)];
     const record = (u.gana ? u.previas + 1 : u.previas) > (u.mejorAntes ?? 0);
     return `<div class="ultimo-racha ${u.gana ? 'gana' : 'pierde'}" role="status"><strong>${u.gana ? `¡Nivel ${u.nivel} superado!` : 'Fin de la racha'}</strong>
-      ${u.gana ? '' : `<p class="total">${LLAMA}${u.previas ? victoriasSeguidas(u.previas) : 'Sin victorias esta vez'}</p>`}${record ? '<em>Tu mejor racha con este equipo</em>' : ''}</div>
+      ${u.gana ? '' : `<p class="total">${LLAMA}${u.previas ? victoriasSeguidas(u.previas) : 'Sin victorias esta vez'}</p>`}${record ? '<em>Tu mejor racha con este equipo</em>' : ''}${u.premio?.length ? `<em>+${u.premio.length} ${u.premio.length === 1 ? 'carta' : 'cartas'} ${nombreCarta(u.premio[0]).toLowerCase()}</em>` : ''}</div>
       ${marcador(u, a, b)}${u.goles ? listaGoles(u.goles, a, b) : ''}
+      ${u.premio?.length ? htmlPremio(u.premio[0], u.premio.length, u.nivel === NIVELES.length ? 'cima' : `nivel${u.nivel + 1}`) : ''}
       <button class="boton principal" data-visto="true">${u.gana ? `Avanzar al nivel ${nivelDe(u.previas + 1)}` : 'Empezar otra racha'}</button>`;
   }
 
@@ -175,6 +179,6 @@ export function rachas(raiz, contexto) {
     if (directo) cambios.directo = { racha: true, a: r.a.id, b: r.b.id, semilla: r.semilla, partido: r.partido, goles: r.goles, repetido: true, reloj: 0, velocidad: 1 };
     if (!almacen.guardar(cambios)) avisar('No se ha podido guardar en este dispositivo.');
     else if (directo) location.hash = '#/directo';
-    else repintar();
+    else { cobrarCartas(contexto); repintar(); }
   }));
 }

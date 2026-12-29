@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
-import { cartasVacias, conCartas, entregarRetos, gastar, poner, ponerMejores, premioReto, puestasEn } from '../js/cartas/index.js';
+import { apuntarActividad, cartasVacias, conCartas, entregarCartas, entregarRetos, gastar, poner, ponerMejores, premioReto, puestasEn } from '../js/cartas/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { crearAlmacen } from '../js/guardado/almacen.js';
 import { empezarRacha, jugarRacha, motorRachas, rachasVacias, siguientePartido } from '../js/rachas/index.js';
@@ -104,4 +104,72 @@ test('las cartas se guardan, y los datos anteriores se conservan', () => {
   assert.equal(b.aviso, null);
   assert.deepEqual(b.datos.reto, reto);
   assert.equal(entregarRetos(b.datos).nuevas[0].rareza, 'diamante'); // el reto ya jugado también da su carta
+});
+
+const HOY = '2026-12-30';
+const base = (mas = {}) => ({ cartas: cartasVacias(), reto: [], rachas: rachasVacias(), ...mas });
+const cuentaDe = (r) => (r?.nuevas ?? []).map((c) => [c.origen, c.rareza]);
+
+test('actividad: 3 cara a cara dan un bronce y un torneo una plata, una vez al día', () => {
+  let d = base();
+  const cobrar = (dia = HOY) => { const r = entregarCartas(d, { dia }); if (r) d = { cartas: r.cartas, reto: r.reto, rachas: r.rachas }; return cuentaDe(r); };
+  const jugar = (que, dia = HOY) => { d = { ...d, cartas: apuntarActividad(d.cartas, que, dia) }; };
+  jugar('caras'); jugar('caras');
+  assert.deepEqual(cobrar(), []);
+  jugar('caras');
+  assert.deepEqual(cobrar(), [['cara', 'bronce']]);
+  for (let i = 0; i < 9; i++) jugar('caras');
+  jugar('torneos');
+  assert.deepEqual(cobrar(), [['torneo', 'plata']]);
+  jugar('torneos');
+  assert.deepEqual(cobrar(), []);
+  jugar('caras', '2026-12-31'); // al día siguiente se empieza de cero
+  assert.deepEqual(cobrar('2026-12-31'), []);
+  jugar('caras', '2026-12-31'); jugar('caras', '2026-12-31'); jugar('torneos', '2026-12-31');
+  assert.deepEqual(cobrar('2027-01-01'), [['cara', 'bronce'], ['torneo', 'plata']]); // pasada la medianoche no se pierde
+  assert.equal(new Set(d.cartas.lista.map((c) => c.id)).size, 4);
+});
+
+const trasGanar = (victorias, gana = true) => ({ ...rachasVacias(), ultimo: { gana, previas: victorias - (gana ? 1 : 0), premio: null } });
+
+test('niveles de racha: 3, 5, 7 y 9 dan carta al llegar, y superar el 10 da tres diamantes', () => {
+  const premios = {};
+  for (let v = 1; v <= 14; v++) premios[v] = entregarCartas(base({ rachas: trasGanar(v) }), { dia: HOY });
+  const dados = Object.fromEntries(Object.entries(premios).filter(([, r]) => r.nuevas.length).map(([v, r]) => [v, r.rachas.ultimo.premio]));
+  assert.deepEqual(dados, { 2: ['bronce'], 4: ['plata'], 6: ['oro'], 8: ['diamante'], 10: ['diamante', 'diamante', 'diamante'] });
+  assert.equal(new Set(premios[10].cartas.lista.map((c) => c.id)).size, 3);
+  for (const v of [2, 4, 10]) assert.deepEqual(entregarCartas(base({ rachas: trasGanar(v, false) }), { dia: HOY }).nuevas, []);
+});
+
+test('cada nivel premia una vez al día y nunca mientras se ve el partido', () => {
+  const uno = base({ rachas: trasGanar(2) });
+  assert.equal(entregarCartas(uno, { dia: HOY, directo: { racha: true } }), null);
+  const r = entregarCartas(uno, { dia: HOY });
+  assert.deepEqual(cuentaDe(r), [['nivel3', 'bronce']]);
+  assert.equal(entregarCartas(r, { dia: HOY }), null);
+  const otra = entregarCartas({ ...r, rachas: trasGanar(2) }, { dia: HOY });
+  assert.deepEqual([cuentaDe(otra), otra.rachas.ultimo.premio], [[], []]);
+  assert.deepEqual(cuentaDe(entregarCartas({ ...r, rachas: trasGanar(4) }, { dia: HOY })), [['nivel5', 'plata']]);
+  assert.deepEqual(cuentaDe(entregarCartas({ ...r, rachas: trasGanar(2) }, { dia: '2026-12-31' })), [['nivel3', 'bronce']]);
+});
+
+test('gastar, poner y quitar cartas no borran la cuenta del día', () => {
+  const c = { ...once('oro'), hoy: { dia: HOY, caras: 2, torneos: 1, dados: ['torneo'] } };
+  for (const x of [gastar(c, barsa), poner(c, barsa.titulares[0].id, null), ponerMejores(c, barsa)]) assert.deepEqual(x.hoy, c.hoy);
+});
+
+test('los datos de la fase 1 se conservan y su último partido no da carta', () => {
+  const m = new Map();
+  const soporte = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const a = crearAlmacen(soporte);
+  const r = jugarRacha(empezarRacha(rachasVacias(), { equipo: barsa.id, semilla: 'v', fecha }), equipos, { fecha });
+  assert.ok(a.guardar({ cartas: once('plata'), rachas: r.rachas }));
+  const [clave] = m.keys();
+  const d = JSON.parse(m.get(clave));
+  delete d.cartas.hoy; delete d.rachas.ultimo.premio;
+  m.set(clave, JSON.stringify({ ...d, version: 13 }));
+  const b = crearAlmacen(soporte);
+  assert.equal(b.aviso, null);
+  assert.deepEqual(b.datos.cartas, once('plata'));
+  assert.deepEqual(b.datos.rachas.ultimo, { ...r.rachas.ultimo, premio: [] });
 });

@@ -14,8 +14,9 @@
 //   mejorRacha(rachas)                          -> { equipo, victorias } o null
 //
 // rachas: { actual: { equipo, semilla, victorias, rivales: [id] } | null,
-//           ultimo: { equipo, rival, nivel, gana, golesA, golesB, prorroga, penaltis, previas, mejorAntes, fecha, goles, visto } | null,
-//             (goles: como los da goleadoresPartido, o null si es de antes de guardarlos; visto: ya se ha pasado de su resultado)
+//           ultimo: { equipo, rival, nivel, gana, golesA, golesB, prorroga, penaltis, previas, mejorAntes, fecha, goles, visto, premio } | null,
+//             (goles: como los da goleadoresPartido, o null si es de antes de guardarlos; visto: ya se ha pasado de su resultado; premio: cartas
+//              que dio, [] si ninguna o null si está por entregar, ver js/cartas/)
 //           mejores: { idEquipo: victorias }, jugadas: rachas terminadas,
 //           veces: [n], primeras: [{ equipo, fecha } | null] }
 // veces[v] = rachas que han llegado a v victorias, de 0 a 10. Como cada victoria sube un nivel, veces[n - 1] son las veces
@@ -66,7 +67,7 @@ export function jugarRacha(rachas, equipos, { fecha, directo = false, cartas = c
   const victorias = actual.victorias + (gana ? 1 : 0);
   const mejorAntes = rachas.mejores[a.id] ?? null;
   // Quien gana en directo ya ha visto marcador y goleadores al acabar: pasa derecho al siguiente nivel.
-  const ultimo = { equipo: a.id, rival: b.id, nivel, gana, golesA: partido.golesA, golesB: partido.golesB, prorroga: partido.prorroga, penaltis: partido.penaltis, previas: actual.victorias, mejorAntes, fecha, goles, visto: directo && gana };
+  const ultimo = { equipo: a.id, rival: b.id, nivel, gana, golesA: partido.golesA, golesB: partido.golesB, prorroga: partido.prorroga, penaltis: partido.penaltis, previas: actual.victorias, mejorAntes, fecha, goles, visto: directo && gana, premio: null };
   const nuevas = {
     actual: gana ? { ...actual, victorias, rivales: [...actual.rivales, b.id] } : null,
     ultimo,

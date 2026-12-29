@@ -3,6 +3,9 @@ import { anular, crearContexto, liquidar, mercadoPorId, ofrecer } from '../../ap
 import { DESEMPATES, FORMATOS, SORTEOS, calcular, coronado, estadisticasTorneo, explicar, golesPartido, jugarJornada, jugarPartido, jugarTodo, ordinal } from '../../torneos/index.js';
 import { apuntarTorneo, calcularRanking, claveDirecto, construirRanking } from '../../ranking/index.js';
 import { abrirBoleto, avisarCierre, botonCuota } from '../boleto.js';
+import { apuntarActividad } from '../../cartas/index.js';
+import { fechaReto } from '../../reto/index.js';
+import { cobrarCartas, htmlPremios } from '../cartas.js';
 import { celebrarCampeon } from '../ceremonia.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisar, decimal, esc, nota3, porcentaje } from '../util.js';
@@ -227,6 +230,7 @@ export function torneo(raiz, contexto, id) {
     const cambios = { torneos: almacen.datos.torneos.map((x) => (x.id === id ? nuevo : x)), apuestas };
     const previo = almacen.datos.ranking ?? construirRanking(almacen.datos, equipos, contexto.configMotor());
     cambios.ranking = apuntarTorneo(previo, nuevo, estado, { fecha: new Date().toISOString(), antes: t.resultados });
+    if (!e.terminado && estado.terminado && t.equipos.length >= CONFIG.cartas.torneo.equipos) cambios.cartas = apuntarActividad(almacen.datos.cartas, 'torneos', fechaReto());
     if (directo) cambios.directo = { torneo: id, partido: unPartido, cobros: cerradas.map((x) => x.id), reloj: 0, velocidad: 1, corona };
     if (!almacen.guardar(cambios)) {
       avisar('No hay espacio para guardar el resultado en este dispositivo.');
@@ -243,7 +247,7 @@ export function torneo(raiz, contexto, id) {
     }
     const oculto = claveDirecto(almacen.datos.directo);
     const jugado = unPartido && buscar(unPartido).partido;
-    visto.novedades = htmlNovedades(contexto, calcularRanking(previo, oculto), calcularRanking(cambios.ranking, oculto), jugado ? [jugado.a, jugado.b] : []);
+    visto.novedades = htmlPremios(cobrarCartas(contexto)) + htmlNovedades(contexto, calcularRanking(previo, oculto), calcularRanking(cambios.ranking, oculto), jugado ? [jugado.a, jugado.b] : []);
     pintar();
     if (corona) celebrar().then(() => avisarCierre(cerradas, contexto));
     else avisarCierre(cerradas, contexto);

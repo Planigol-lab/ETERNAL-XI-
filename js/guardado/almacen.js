@@ -5,7 +5,7 @@ import { RAREZAS, cartasVacias } from '../cartas/index.js';
 import { contarAntiguas, rachasVacias } from '../rachas/index.js';
 
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 13;
+export const VERSION_DATOS = 14;
 
 export const apuestasIniciales = () => ({ saldoInicial: CONFIG.apuestas.saldoInicial, margen: CONFIG.apuestas.margen, lista: [] });
 const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null, ranking: null, reto: [], rachas: rachasVacias(), cartas: cartasVacias() });
@@ -30,6 +30,8 @@ function migrar(d) {
   if (r.version === 10) r = { ...r, version: 11, rachas: contarAntiguas(r.rachas) }; // veces que se alcanza cada nivel
   if (r.version === 11) r = { ...r, version: 12, rachas: { ...r.rachas, ultimo: r.rachas.ultimo && { ...r.rachas.ultimo, goles: null, visto: true } } }; // pantalla del resultado
   if (r.version === 12) r = { ...r, version: 13, cartas: cartasVacias() }; // los retos ya jugados también dan su carta
+  // Premios por actividad: el último partido de Rachas de antes ya no da carta.
+  if (r.version === 13) r = { ...r, version: 14, cartas: { ...cartasVacias(), ...r.cartas }, rachas: { ...r.rachas, ultimo: r.rachas.ultimo && { ...r.rachas.ultimo, premio: [] } } };
   return r;
 }
 
@@ -60,8 +62,8 @@ const esRachas = (r) => esObjeto(r) && esObjeto(r.mejores) && Object.values(r.me
   && r.primeras.every((x) => x === null || (esObjeto(x) && [x.equipo, x.fecha].every((v) => typeof v === 'string')))
   && (r.actual === null || (esObjeto(r.actual) && [r.actual.equipo, r.actual.semilla].every((v) => typeof v === 'string') && cuenta(r.actual.victorias) && Array.isArray(r.actual.rivales)))
   && (r.ultimo === null || (esObjeto(r.ultimo) && [r.ultimo.equipo, r.ultimo.rival].every((v) => typeof v === 'string') && [r.ultimo.nivel, r.ultimo.golesA, r.ultimo.golesB, r.ultimo.previas].every(cuenta)
-    && typeof r.ultimo.visto === 'boolean' && (r.ultimo.goles === null || (Array.isArray(r.ultimo.goles) && r.ultimo.goles.every((g) => esObjeto(g) && ['a', 'b'].includes(g.lado) && typeof g.id === 'string' && cuenta(g.minuto))))));
-const esCartas = (c) => esObjeto(c) && Array.isArray(c.lista) && esObjeto(c.puestas) && Object.values(c.puestas).every((v) => typeof v === 'string')
+    && typeof r.ultimo.visto === 'boolean' && (r.ultimo.premio === null || (Array.isArray(r.ultimo.premio) && r.ultimo.premio.every((x) => RAREZAS.includes(x)))) && (r.ultimo.goles === null || (Array.isArray(r.ultimo.goles) && r.ultimo.goles.every((g) => esObjeto(g) && ['a', 'b'].includes(g.lado) && typeof g.id === 'string' && cuenta(g.minuto))))));
+const esCartas = (c) => esObjeto(c) && esObjeto(c.hoy) && typeof c.hoy.dia === 'string' && cuenta(c.hoy.caras) && cuenta(c.hoy.torneos) && Array.isArray(c.hoy.dados) && Array.isArray(c.lista) && esObjeto(c.puestas) && Object.values(c.puestas).every((v) => typeof v === 'string')
   && c.lista.every((x) => esObjeto(x) && [x.id, x.origen, x.fecha].every((v) => typeof v === 'string') && RAREZAS.includes(x.rareza) && cuenta(x.usos) && x.usos > 0);
 const esReto = (x) => esObjeto(x) && /^\d{4}-\d\d-\d\d$/.test(x.fecha) && [x.a, x.b].every((v) => typeof v === 'string') && esObjeto(x.pronostico)
   && [x.pronostico.a, x.pronostico.b, x.golesA, x.golesB, x.puntos].every((n) => Number.isInteger(n) && n >= 0)
