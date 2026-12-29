@@ -22,6 +22,7 @@ const otro = { a: 'b', b: 'a' };
 const DEFENSAS = ['DFC', 'LD', 'LI', 'MCD'];
 // Qué suma cada tipo de jugada en las estadísticas.
 const SUMA = {
+  fuerajuego: ['fueras'],
   gol: ['tiros', 'puerta'], parada: ['tiros', 'puerta'], fuera: ['tiros'], poste: ['tiros'], bloqueo: ['tiros'], corner: ['corners'],
 };
 
@@ -170,6 +171,24 @@ export function crearGuion(partido, goles, a, b, { semilla, parametros: p, pesos
   const pasa = partido.ganador && (ida || partido.prorroga) ? `Pasa ${nombres[partido.ganador]}.` : partido.ganador ? `Gana ${nombres[partido.ganador]}.` : 'Termina en empate.';
   anotar(s + 0.5, partido.prorroga ? 120 : 90, 'final', `¡Se acabó! ${cuenta()}${partido.penaltis ? ` (${partido.penaltis.a}-${partido.penaltis.b} en los penaltis)` : ''}. ${pasa}`);
 
+  // Amarillas y fueras de juego: solo ambiente, con su propio azar. Nadie ve dos amarillas: no hay expulsados.
+  const aparte = crearAzar(`${semilla}|tarjetas`);
+  const conTarjeta = new Set();
+  const nombre = (lado, id) => equipos[lado].titulares.find((j) => j.id === id)?.nombre;
+  for (const e of eventos) {
+    if (!['falta', 'dominio'].includes(e.tipo)) continue;
+    const toca = aparte() < p.ambiente[e.tipo === 'falta' ? 'amarilla' : 'fuerajuego'];
+    const rival = otro[e.lado];
+    if (!toca || (e.tipo === 'falta' && conTarjeta.has(rival + e.quien.d))) continue;
+    const datos = { j: nombre(e.lado, e.quien.j), c: nombre(e.lado, e.quien.c), d: nombre(rival, e.quien.d), e: nombres[e.lado], r: nombres[rival] };
+    const lista = FRASES[e.tipo === 'falta' ? 'amarilla' : 'fuerajuego'];
+    const texto = lista[Math.floor(aparte() * lista.length)].replace(/\{(\w)\}/g, (_, k) => datos[k]);
+    if (e.tipo === 'falta') {
+      conTarjeta.add(rival + e.quien.d);
+      Object.assign(e, { amarilla: { lado: rival, id: e.quien.d }, texto: `${e.texto} ${texto}` });
+    } else Object.assign(e, { tipo: 'fuerajuego', texto });
+  }
+
   const base = 50 + (mejor - 0.5) * p.posesionMaxima + (azar() - 0.5) * 12;
   return { eventos, tramos, duracion: s + 0.5, posesion: { final: base, inicio: (azar() - 0.5) * 16 } };
 }
@@ -180,12 +199,13 @@ export function estadoEn(guion, segundos) {
   const tramo = guion.tramos.findLast?.((t) => t.s <= s) ?? [...guion.tramos].reverse().find((t) => t.s <= s);
   const parte = tramo.fin > tramo.s ? Math.min(1, (s - tramo.s) / (tramo.fin - tramo.s)) : 1;
   const minuto = Math.min(tramo.hasta, Math.floor(tramo.desde + parte * (tramo.hasta - tramo.desde)) + 1);
-  const nuevo = () => ({ goles: 0, tiros: 0, puerta: 0, corners: 0, faltas: 0 });
+  const nuevo = () => ({ goles: 0, tiros: 0, puerta: 0, corners: 0, faltas: 0, amarillas: 0, fueras: 0 });
   const datos = { a: nuevo(), b: nuevo() };
   let penaltis = null;
   for (const e of eventos) {
     if (e.tipo === 'gol') datos[e.lado].goles++;
     if (e.tipo === 'falta') datos[otro[e.lado]].faltas++; // la falta la hace el rival de quien la recibe
+    if (e.amarilla) datos[e.amarilla.lado].amarillas++;
     for (const k of SUMA[e.tipo] ?? []) datos[e.lado][k]++;
     if (e.penaltis) penaltis = e.penaltis;
   }

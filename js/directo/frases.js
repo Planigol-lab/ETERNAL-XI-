@@ -35,6 +35,11 @@ export const FRASES = {
     'Falta de {d} a {j}.', '{d} frena a {j} en el medio.', 'Falta para {e}. El balón es de {c}.', 'Choque entre {d} y {j}: el árbitro pita falta.', '{j} se iba y {d} lo para con falta.',
     'Falta lejana a favor de {e}.', '{j} protege bien el balón y saca la falta.', 'Corta el juego {d} con una falta.',
   ],
+  fuerajuego: [
+    'Fuera de juego de {j}.', '{j} se escapa, pero estaba adelantado. Fuera de juego.', 'Pase de {c} y levanta la bandera el asistente: fuera de juego de {j}.', 'La defensa de {r} da un paso adelante y deja a {j} en fuera de juego.',
+    'Buscaba la espalda {j}. Fuera de juego claro.',
+  ],
+  amarilla: ['Amarilla para {d}.', '{d} ve la tarjeta amarilla.', 'El árbitro le saca la amarilla a {d}.', 'Le cuesta la amarilla a {d}.'],
   robo: [
     '{j} roba y calma el partido.', 'Buen corte de {j}.', '{j} lee el pase y se queda el balón.', 'Presión alta de {e}, que recupera.', '{j} gana el duelo en el medio.', 'Error en la salida de {r} que {e} no aprovecha.',
     '{j} se anticipa y corta la jugada.', 'Balón dividido que se lleva {j}.',

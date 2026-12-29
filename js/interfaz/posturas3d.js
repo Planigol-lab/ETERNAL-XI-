@@ -151,6 +151,30 @@ const GESTOS = {
   lamento({ t }) { // manos a la cabeza
     return nueva(claves(t, [0, 0], [0.35, 1]), { troncoX: claves(t, [0.3, -0.12], [1.2, 0.3]), cabezaX: claves(t, [0.3, -0.25], [1.2, 0.4]), brazos: [[-2.35, 0.55, -2], [-2.35, 0.55, -2]] });
   },
+  // Árbitro con la tarjeta en alto, juez de línea con la bandera y defensa que reclama: un brazo arriba.
+  tarjeta({ t }) {
+    const sube = claves(t, [0.1, 0], [0.5, 1]);
+    return nueva(suave(t / 0.2), { brazos: [[0, 0.16, -0.15], [claves(t, [0, 0], [0.2, -0.5], [0.55, -2.95]), 0.1, claves(t, [0, -0.2], [0.2, -1.6], [0.55, -0.1])]], cabezaX: -0.05 * sube });
+  },
+  bandera({ t }) {
+    return nueva(suave(t / 0.2), { brazos: [[0, 0.16, -0.15], [claves(t, [0, 0], [0.35, -3.05]), 0.06, -0.05]] });
+  },
+  reclama({ t }) {
+    return nueva(claves(t, [0, 0], [0.3, 1], [2, 1], [2.6, 0]), { soloArriba: true, brazos: [[0, 0.16, -0.15], [-2.9, 0.12, -0.15]] });
+  },
+  // Brazos abiertos: «¡pero si no le he tocado!».
+  protesta({ t }) {
+    const m = Math.sin(t * 5) * 0.16;
+    return nueva(suave(t / 0.3), { troncoX: 0.08, cabezaX: -0.12, brazos: [[-0.55 + m, 0.7, -0.75], [-0.55 - m, 0.7, -0.75]] });
+  },
+  // Salida al campo: el árbitro lleva el balón delante y alguno saluda a la grada.
+  lleva({ t }) {
+    return nueva(suave(t / 0.2), { soloArriba: true, brazos: [[-0.35, 0.02, -0.75], [-0.35, 0.02, -0.75]] });
+  },
+  saluda({ t }) {
+    const w = claves(t, [0, 0], [0.35, 1], [1.4, 1], [1.8, 0]);
+    return nueva(w, { soloArriba: true, cabezaX: -0.2, brazos: [[0, 2.55 + Math.sin(t * 9) * 0.22, -0.25], [0, 2.55 - Math.sin(t * 9) * 0.22, -0.25]] });
+  },
   // Portero preparado: piernas flexionadas y brazos abiertos.
   alerta({ t }) {
     return nueva(0.85, { sube: -0.09 + Math.sin(t * 6) * 0.012, troncoX: 0.3, cabezaX: -0.2, piernas: [[-0.45, 0.2, 0.8], [-0.45, 0.2, 0.8]], brazos: [[-0.45, 0.6, -0.7], [-0.45, 0.6, -0.7]] });

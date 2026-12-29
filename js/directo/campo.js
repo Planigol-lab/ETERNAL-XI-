@@ -244,8 +244,8 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
   // --- Guion de jugadas ---
   const quien = (lado, id, reserva = 5) => ({ lado, i: indice[lado].get(id) ?? reserva });
   const portero = (lado) => ({ lado, i: 0 });
-  const ANTES = { robo: 0.7, dominio: 1, falta: 1.2 };
-  const DESPUES = { gol: 6.2, parada: 0.9, fuera: 1.3, poste: 0.6, bloqueo: 0.6, corner: 4.6, falta: 2.6, robo: 0.3, dominio: 0.2, saque: 0.6 };
+  const ANTES = { robo: 0.7, dominio: 1, falta: 1.2, fuerajuego: 1.5 };
+  const DESPUES = { gol: 6.2, parada: 0.9, fuera: 1.3, poste: 0.6, bloqueo: 0.6, corner: 4.6, falta: 2.6, fuerajuego: 2.4, robo: 0.3, dominio: 0.2, saque: 0.6 };
   const LARGAS = ['gol', 'corner', 'falta'];
   const trasJugada = (tipo, hueco) => Math.min(DESPUES[tipo] * (LARGAS.includes(tipo) ? p.prisa : 1), Math.max(hueco * 0.55, hueco - 2.4));
   const jugadas = [];
@@ -256,7 +256,7 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
     suyos.forEach((e, k) => {
       if (e.tipo === 'aviso') return;
       const previo = suyos[k - 1];
-      jugadas.push({ tipo: e.tipo, T: e.s, lado: e.lado, texto: e.texto, j: quien(e.lado, e.quien.j, 9), c: quien(e.lado, e.quien.c, 7), d: quien(otro[e.lado], e.quien.d, 2), inicia: previo?.tipo === 'aviso' ? quien(e.lado, previo.quien.c, 6) : null });
+      jugadas.push({ tipo: e.tipo, T: e.s, lado: e.lado, texto: e.texto, amarilla: Boolean(e.amarilla), j: quien(e.lado, e.quien.j, 9), c: quien(e.lado, e.quien.c, 7), d: quien(otro[e.lado], e.quien.d, 2), inicia: previo?.tipo === 'aviso' ? quien(e.lado, previo.quien.c, 6) : null });
     });
     jugadas.push({ tipo: 'fin', T: t.fin, lado: saca });
   });
@@ -282,7 +282,7 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
       apuntar(fin - (hasta - desde) / trozos / 2, lado, entre(42, 68), entre(14, 54));
     }
     if (k.tipo === 'fin') return;
-    k.x = REMATES.includes(k.tipo) ? 90 : k.tipo === 'robo' ? 46 : entre(50, 66);
+    k.x = REMATES.includes(k.tipo) ? 90 : k.tipo === 'fuerajuego' ? 72 : k.tipo === 'robo' ? 46 : entre(50, 66);
     k.y = entre(20, 48);
     apuntar(k.T - k.antes * 0.4, k.lado, k.x, k.y);
     apuntar(k.T + 0.05, k.lado, k.x, k.y);
@@ -339,6 +339,14 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
       celebrar(k, f);
       saques.push({ s0: k.T + 3.1 * f, s1: k.T + 5 * f, s2: k.T + k.despues, s3: k.T + k.despues + 1.6, saca: otro[k.lado] });
     }
+    if (k.tipo === 'fuerajuego') { // espera el pase por delante del último defensa
+      const linea = Math.max(...jugadores(k.T)[otro[k.lado]].slice(1).map((q) => situar(k.lado, q.x, q.y).x));
+      const q = jugadores(k.T)[k.lado][k.j.i];
+      const meta = situar(k.lado, limitar(linea + 5, LARGO / 2 + 3, 98), limitar(situar(k.lado, q.x, q.y).y, 12, 56));
+      mandar(k.j, k.T - k.antes, k.T - 0.2, k.T + 1.1 * f, k.T + k.despues + 1, meta.x, meta.y);
+      avisos.push({ s0: k.T + 0.1, s1: k.T + 2.1 * f, texto: 'Fuera de juego', lado: k.lado, abajo: meta.y < MEDIO });
+      continue;
+    }
     if (!REMATES.includes(k.tipo)) {
       if (k.tipo !== 'falta') continue;
       const q = jugadores(k.T)[k.lado][k.j.i];
@@ -353,7 +361,7 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
       if (saca !== k.j) mandar(saca, k.T + 0.2 * f, k.T + 1.5 * f, k.T + 2.1 * f, k.T + k.despues + 1, q.x - 1.9 * adelante, q.y - 0.8);
       apartarse.push({ s0: k.T + 0.7 * f, s1: k.T + 1.5 * f, s2: k.T + 2.1 * f, s3: k.T + 3 * f, x: q.x, y: q.y, lado: otro[k.lado] });
       gesto(k.j, 'suelo', k.T, k.T + 1.1 * f);
-      avisos.push({ s0: k.T, s1: k.T + 2.1 * f, texto: 'Falta', lado: k.lado, abajo: q.y < MEDIO });
+      avisos.push({ s0: k.T, s1: k.T + 2.1 * f, texto: k.amarilla ? 'Falta y amarilla' : 'Falta', tarjeta: k.amarilla, lado: k.lado, abajo: q.y < MEDIO });
       continue;
     }
     const suSitio = situar(k.lado, ...Object.values(jugadores(k.T)[k.lado][k.j.i])); // situar dos veces vuelve al origen
@@ -506,6 +514,12 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
     const directo = igual(k.c, k.j) || T - ahora < 1.2;
     primero(T - L, directo ? T : T - 0.5, directo ? k.j : k.c, k.turnos);
     if (!directo) { tener(T - 0.5); enviar(k.j, T); }
+    if (k.tipo === 'fuerajuego') { // saca el rival, que viene a por el balón parado
+      tener(T + 1.3 * f);
+      quitar(masCerca(rival, donde(k.j, ahora), ahora), Math.max(ahora, T + 1.6 * f));
+      tener(T + k.despues);
+      return;
+    }
     if (k.tipo === 'falta') {
       enviar(k.punto, T + 0.25 * f);
       tener(T + 2 * f);
@@ -574,7 +588,7 @@ export function crearCampo(guion, a, b, { semilla, parametros: p }) {
   }
 
   // --- El árbitro: sigue la jugada de cerca, sin estorbar, y va al sitio de cada falta ---
-  const pitidos = [...jugadas.filter((k) => ['saque', 'fin', 'falta'].includes(k.tipo)).map((k) => k.T), ...goles.map((e) => e.s + 0.3), ...lanzamientos.map((e) => e.s - 1.5)];
+  const pitidos = [...jugadas.filter((k) => ['saque', 'fin', 'falta', 'fuerajuego'].includes(k.tipo)).map((k) => k.T), ...goles.map((e) => e.s + 0.3), ...lanzamientos.map((e) => e.s - 1.5)];
   const juez = (() => {
     const pasos = tabla.length / 44;
     const balones = Array.from({ length: pasos }, (_, k) => balonEn(Math.min(k * PASO, guion.duracion)));

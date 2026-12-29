@@ -1,5 +1,5 @@
-// Los muñecos del visor 3D: 23 figuras sencillas (22 jugadores y el árbitro) que corren, saltan y se tumban.
-// Cada pieza del cuerpo se dibuja de una vez para todos, así que mover a los 23 cuesta muy poco.
+// Los muñecos del visor 3D: figuras sencillas (22 jugadores, el árbitro y los jueces de línea) que corren, saltan y se tumban.
+// Cada pieza del cuerpo se dibuja de una vez para todos, así que mover a todos cuesta muy poco.
 // A propósito, misma cara y piel para todos: no representan a personas reales. Cambian la ropa, el nombre, el dorsal y,
 // al azar, el peinado, la barba y la estatura (aspecto3d.js).
 import { BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, Vector3 } from '../terceros/three.js';
@@ -9,7 +9,6 @@ import { postura } from './posturas3d.js';
 
 const PIEL = '#c98f68';
 const PELO = '#2b211c';
-const N = 23;
 const COLUMNAS = 6; // el dorsal se curva con la espalda
 const limitar = (v, min, max) => Math.max(min, Math.min(max, v));
 const mezclar = (x, y, p) => x + (y - x) * p;
@@ -24,7 +23,7 @@ function hojaDorsales(vestidos) {
   const fuente = getComputedStyle(document.body).fontFamily;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  vestidos.forEach((v, i) => {
+  vestidos.slice(0, 24).forEach((v, i) => {
     const [x, y] = [(i % 8) * 256 + 128, Math.floor(i / 8) * 256];
     g.fillStyle = v.tinta;
     g.strokeStyle = v.borde ?? v.tinta; // con rayas, un borde para que se lea
@@ -43,6 +42,7 @@ function hojaDorsales(vestidos) {
 
 // El dibujo de la camiseta se pinta en la tarjeta gráfica: "u" da la vuelta al cuerpo (0 = centro del pecho) y "v" sube.
 function estampar(malla, vestidos, veces, pares) {
+  const N = vestidos.length;
   const Atributo = malla.instanceColor.constructor;
   const [cual, segundo] = [new Float32Array(N * veces), new Float32Array(N * veces * 3)];
   vestidos.forEach((v, i) => {
@@ -71,9 +71,10 @@ function estampar(malla, vestidos, veces, pares) {
   };
 }
 
-// vestidos: 23 x { camiseta, detalle, pantalon, medias, dorsal, nombre, tinta, guantes, botas } y, si se quiere,
+// vestidos: por persona { camiseta, detalle, pantalon, medias, dorsal, nombre, tinta, guantes, botas } y, si se quiere,
 // { dibujo, segundo, borde } (camiseta) y { peinado, pelo, barba, alto, ancho } (aspecto)
 export function crearMunecos(escenario, vestidos, escala) {
+  const N = vestidos.length;
   const mallas = {};
   const mapas = telas();
   const RUDEZA = { piel: 0.62, cara: 0.62, pelo: 0.8, camiseta: 0.78, pantalon: 0.8, media: 0.9, lisa: 0.6 };
@@ -125,7 +126,8 @@ export function crearMunecos(escenario, vestidos, escala) {
   const uv = new Float32Array(N * parche.length * 2);
   const indices = [];
   for (let i = 0; i < N; i++) {
-    parche.forEach((q, k) => { uv[(i * parche.length + k) * 2] = ((i % 8) + q.u) / 8; uv[(i * parche.length + k) * 2 + 1] = 1 - (Math.floor(i / 8) + 1 - q.v) / 3; });
+    const casilla = Math.min(i, 23); // los jueces no llevan dorsal: comparten la última, vacía
+    parche.forEach((q, k) => { uv[(i * parche.length + k) * 2] = ((casilla % 8) + q.u) / 8; uv[(i * parche.length + k) * 2 + 1] = 1 - (Math.floor(casilla / 8) + 1 - q.v) / 3; });
     for (const f of [0, 1, 3, 4]) for (let k = 0; k < COLUMNAS; k++) { const n = i * parche.length + f * fila + k; indices.push(n, n + fila, n + 1, n + 1, n + fila, n + fila + 1); }
   }
   dorsales.setAttribute('position', new BufferAttribute(puntos, 3));
@@ -141,7 +143,7 @@ export function crearMunecos(escenario, vestidos, escala) {
   const punto = new Vector3();
   const poner = (nombre, i, matriz) => mallas[nombre].setMatrixAt(i, matriz);
 
-  // gente: 23 x { x, z, vx, vz, haciaX, haciaZ, gesto }. dt: segundos desde el dibujo anterior.
+  // gente: por persona { x, z, vx, vz, haciaX, haciaZ, gesto }. dt: segundos desde el dibujo anterior.
   // gesto.miraX/miraZ: hacia dónde se gira mientras lo hace. Las posturas están en posturas3d.js.
   function mover(gente, dt) {
     gente.forEach((q, i) => {
@@ -212,7 +214,9 @@ export function crearMunecos(escenario, vestidos, escala) {
     sombra.instanceMatrix.needsUpdate = true;
     dorsales.attributes.position.needsUpdate = true;
   }
-  return { mover };
+  // Dónde está la mano derecha de alguien, para ponerle algo en ella.
+  const mano = (i, destino) => mallas.mano.getMatrixAt(i * 2 + 1, destino);
+  return { mover, mano };
 }
 
 // Mancha redonda de bordes difusos, para las sombras.

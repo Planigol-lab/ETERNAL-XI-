@@ -3,7 +3,7 @@
 // Enseña el resumen (js/directo/resumen.js): solo jugadas que acaban en remate, y cada gol repetido a cámara lenta.
 //   crearVisor3d(lienzo, recreo, a, b, { colores, parametros, semilla, alPerder }) -> { pintar(segundo), enPantalla, cerrar }
 import { ANCHO, LARGO, crearCamara, elegirAmbiente } from '../directo/index.js';
-import { CanvasTexture, Fog, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
+import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, Fog, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
 import { aspecto, dibujoCamiseta } from './aspecto3d.js';
 import { distancia, texto } from './campo2d.js';
 import { nombreEnCampo } from './componentes.js';
@@ -64,10 +64,20 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
   const estadio = crearEstadio(escenario, { a, b, luces, tiempo: ambiente.tiempo });
   const tiempo = crearTiempo(escenario, ambiente.tiempo);
 
-  const munecos = crearMunecos(escenario, [...vestirPartido(a, b, colores), { camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' }], p.escala);
+  const munecos = crearMunecos(escenario, [...vestirPartido(a, b, colores), ...Array.from({ length: 3 }, () => ({ camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' }))], p.escala);
+  // Lo que llevan en la mano: la tarjeta del árbitro y las banderas de los jueces de línea.
+  const enMano = (forma, color) => { const m = new Mesh(forma, new MeshBasicMaterial({ color, side: DoubleSide })); m.matrixAutoUpdate = false; m.frustumCulled = false; escenario.add(m); return m; };
+  const tarjeta = enMano(new BoxGeometry(0.17, 0.24, 0.012).translate(0, -0.44, 0), '#ffd400');
+  const banderas = [0, 1].map(() => [enMano(new BoxGeometry(0.022, 0.62, 0.022).translate(0, -0.55, 0), '#f2f4f5'), enMano(new PlaneGeometry(0.42, 0.32).translate(0.21, -0.7, 0), '#ff5a1f')]);
+  const estela = crearEstela(escenario);
+  // La línea del fuera de juego, como en la televisión.
+  const raya = new Mesh(new PlaneGeometry(0.22, ANCHO).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#e4ff3a', transparent: true, opacity: 0.85, depthWrite: false }));
+  raya.position.y = 0.03;
+  raya.renderOrder = 1;
+  escenario.add(raya);
 
   const RADIO = 0.2 * p.escala;
-  const balon = new Mesh(new SphereGeometry(RADIO, 18, 14), new MeshStandardMaterial({ map: texturaBalon(ambiente.tiempo === 'nieve' ? '#ff8a2b' : '#ffffff'), roughness: 0.45, emissive: '#2c2f31' }));
+  const balon = new Mesh(new SphereGeometry(RADIO, 18, 14), new MeshStandardMaterial({ map: texturaBalon(ambiente.tiempo === 'nieve' ? '#ff8a2b' : '#ffffff'), roughness: ambiente.tiempo === 'lluvia' ? 0.18 : 0.45, emissive: '#2c2f31' }));
   const sombra = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: manchon(), color: '#04120a', transparent: true, depthWrite: false }));
   sombra.renderOrder = 1;
   // Aro bajo quien lleva el balón, como en el 2D.
@@ -80,6 +90,15 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
   const tele = crearCamara(recreo, p);
   const eje = new Vector3();
   const v = new Vector3();
+  const manos = new Matrix4();
+  // Cada juez de línea, a la altura del penúltimo rival en su medio campo: el de enfrente, el derecho; el de aquí, el izquierdo.
+  const ultimos = (e, derecha) => {
+    const suyo = (e.a[0].x > e.b[0].x) === derecha ? e.a : e.b;
+    const x = suyo.map((q) => (derecha ? q.x : LARGO - q.x)).sort((q, w) => w - q)[1];
+    const y = Math.max(L2 + 0.5, Math.min(LARGO - 1, x));
+    return derecha ? y : LARGO - y;
+  };
+  const linier = (e, n) => e.liniers?.[n] ?? { x: ultimos(e, !n), y: n ? ANCHO + 1.2 : -1.2 };
   let antes = null;
   let plano = null;
   let tamano = '';
@@ -112,9 +131,15 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
     const gente = [];
     const anadir = (q, q0, q1, gesto) => gente.push({ x: q.x - L2, z: q.y - A2, vx: (q1.x - q0.x) / (2 * PASO), vz: (q1.y - q0.y) / (2 * PASO), haciaX: e.balon.x - q.x, haciaZ: e.balon.y - q.y, gesto });
     for (const lado of ['a', 'b']) e[lado].forEach((q, i) => anadir(q, atras[lado][i], delante[lado][i], gestos.get(lado + i) ?? (i || Math.abs(e.balon.x - q.x) > 45 ? null : { tipo: 'alerta', t: s }))); // el portero, atento si el balón anda cerca
-    anadir(e.arbitro, atras.arbitro, delante.arbitro, null);
+    anadir(e.arbitro, atras.arbitro, delante.arbitro, e.arbitro.gesto ?? null);
+    for (const n of [0, 1]) { const q = linier(e, n); anadir(q, linier(atras, n), linier(delante, n), q.gesto ?? null); }
     munecos.mover(gente, antes === null ? -1 : s - antes);
     antes = s;
+    tarjeta.visible = e.arbitro.gesto?.tipo === 'tarjeta' && e.arbitro.gesto.t > 0.2;
+    if (tarjeta.visible) { munecos.mano(22, tarjeta.matrix); tarjeta.matrixWorldNeedsUpdate = true; }
+    banderas.forEach((piezas, n) => { munecos.mano(23 + n, manos); for (const m of piezas) { m.matrix.copy(manos); m.matrixWorldNeedsUpdate = true; } });
+    raya.visible = Number.isFinite(e.lineaFuera);
+    if (raya.visible) raya.position.x = e.lineaFuera - L2;
 
     const alto = RADIO + e.balon.alto * 5;
     balon.position.set(e.balon.x - L2, alto, e.balon.y - A2);
@@ -133,11 +158,12 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
     camara.fov = (2 * Math.atan(c.ancho / 2 / camara.aspect / lejos) * 180) / Math.PI;
     camara.updateProjectionMatrix();
     camara.lookAt(c.mira.x - L2, c.mira.alto ?? 1, c.mira.y - A2);
+    estela.pintar(calma ? [] : recreo.estela?.(s) ?? [], RADIO, camara);
     const toma = recreo.toma?.(s).tipo;
     const fiesta = e.gol ?? null;
     estadio.animar(s, {
-      salta: fiesta?.lado ?? (e.enRed ? gana : null), fuerza: fiesta ? Math.min(1, e.desdeGol * 3) : 0.8,
-      brillan: Boolean(e.enRed || fiesta || toma === 'panoramica'), balon: e.enRed ? balon.position : null,
+      salta: fiesta?.lado ?? (e.enRed ? gana : e.saliendo ? 'todos' : null), fuerza: fiesta ? Math.min(1, e.desdeGol * 3) : e.saliendo ? 0.45 : 0.8,
+      brillan: Boolean(e.enRed || fiesta || ['panoramica', 'salida'].includes(toma)), balon: e.enRed ? balon.position : null,
       quieto: calma, dentro: c.desde.y - A2 < estadio.dentroDe, camara,
     });
     if (fiesta) gana = fiesta.lado;
@@ -166,6 +192,46 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
     pintor.forceContextLoss(); // el iPhone solo deja unos pocos visores abiertos a la vez
   }
   return { pintar, enPantalla, cerrar };
+}
+
+// Cinta de luz detrás del balón en los tiros fuertes: ancha y clara junto al balón, y se apaga hacia atrás.
+function crearEstela(escenario) {
+  const MAX = 11;
+  const g = new BufferGeometry();
+  const [pos, col] = [new Float32Array(MAX * 6), new Float32Array(MAX * 6)];
+  g.setAttribute('position', new BufferAttribute(pos, 3));
+  g.setAttribute('color', new BufferAttribute(col, 3));
+  const idx = [];
+  for (let k = 0; k < MAX - 1; k++) idx.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 2, k * 2 + 1, k * 2 + 3);
+  g.setIndex(idx);
+  const malla = new Mesh(g, new MeshBasicMaterial({ vertexColors: true, blending: AdditiveBlending, transparent: true, depthWrite: false, side: DoubleSide, fog: false }));
+  malla.frustumCulled = false;
+  malla.renderOrder = 5;
+  escenario.add(malla);
+  const [sigue, mira, ancho] = [new Vector3(), new Vector3(), new Vector3()];
+  const tono = new Color('#dfefff');
+  return {
+    pintar(puntos, radio, camara) {
+      malla.visible = puntos.length > 1;
+      if (!malla.visible) return;
+      const q = puntos.map((w) => [w.x - L2, radio + w.alto * 5, w.y - A2]);
+      for (let k = 0; k < MAX; k++) {
+        const n = Math.min(k, q.length - 1);
+        const [p0, p1] = [q[Math.max(0, n - 1)], q[Math.min(q.length - 1, n + 1)]];
+        sigue.set(p0[0] - p1[0], p0[1] - p1[1], p0[2] - p1[2]);
+        mira.set(camara.position.x - q[n][0], camara.position.y - q[n][1], camara.position.z - q[n][2]);
+        const queda = 1 - n / (q.length - 1);
+        ancho.crossVectors(sigue, mira).normalize().multiplyScalar(radio * (0.25 + 0.65 * queda));
+        const luz = 0.5 * queda ** 1.4;
+        for (const [m, signo] of [[k * 6, 1], [k * 6 + 3, -1]]) {
+          pos[m] = q[n][0] + ancho.x * signo; pos[m + 1] = q[n][1] + ancho.y * signo; pos[m + 2] = q[n][2] + ancho.z * signo;
+          col[m] = tono.r * luz; col[m + 1] = tono.g * luz; col[m + 2] = tono.b * luz;
+        }
+      }
+      g.attributes.position.needsUpdate = true;
+      g.attributes.color.needsUpdate = true;
+    },
+  };
 }
 
 function anillo() {

@@ -15,7 +15,7 @@ import { equipoTorneo } from './torneos.js';
 
 const P = CONFIG.directo;
 const ICONOS = { pausa: 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z', seguir: 'M8 5l11 7-11 7z' };
-const ROTULO = { gol: '¡Gol!', parada: 'Parada', fuera: 'Ocasión', poste: '¡Al palo!', bloqueo: 'Bloqueo', corner: 'Córner', falta: 'Falta', penaltiGol: 'Gol', penaltiFallo: 'Fallo' };
+const ROTULO = { gol: '¡Gol!', parada: 'Parada', fuera: 'Ocasión', poste: '¡Al palo!', bloqueo: 'Bloqueo', corner: 'Córner', falta: 'Falta', fuerajuego: 'Fuera de juego', penaltiGol: 'Gol', penaltiFallo: 'Fallo' };
 
 // Reconstruye el partido guardado. null si no hay o si ya no se puede (torneo borrado, equipo eliminado...).
 function leerDirecto({ almacen, equipos, configMotor }) {
@@ -132,7 +132,7 @@ export function directo(raiz, contexto) {
     li.className = `${e.tipo} ${e.lado ?? ''}`;
     if (equipo) li.style.setProperty('--club', equipo.colores[0]);
     const tanteo = e.tipo === 'gol' ? `${e.a}-${e.b}` : e.penaltis ? `${e.penaltis.a}-${e.penaltis.b}` : '';
-    li.innerHTML = `<time>${e.penaltis ? 'Pen.' : `${e.minuto}'`}</time>${goleador ? avatar(goleador, equipo) : ''}<div>${ROTULO[e.tipo] ? `<b>${ROTULO[e.tipo]}${goleador ? ` ${esc(goleador.nombre)}` : ''}</b><small>${corto(equipo)}</small>` : ''}<p>${esc(e.texto)}</p></div>${tanteo ? `<strong>${tanteo}</strong>` : ''}`;
+    li.innerHTML = `<time>${e.penaltis ? 'Pen.' : `${e.minuto}'`}</time>${goleador ? avatar(goleador, equipo) : ''}<div>${ROTULO[e.tipo] ? `<b>${e.amarilla ? 'Falta y amarilla <i class="tarjeta" aria-hidden="true"></i>' : ROTULO[e.tipo]}${goleador ? ` ${esc(goleador.nombre)}` : ''}</b><small>${corto(equipo)}</small>` : ''}<p>${esc(e.texto)}</p></div>${tanteo ? `<strong>${tanteo}</strong>` : ''}`;
     return li;
   }
 
@@ -141,7 +141,7 @@ export function directo(raiz, contexto) {
       const [m, n] = [e.datos.a[k], e.datos.b[k]];
       return `<div><dt>${nombre}</dt><dd>${m}${sufijo}</dd><dd>${n}${sufijo}</dd><span aria-hidden="true"><i class="a" style="flex:${m || (n ? 0 : 1)}"></i><i class="b" style="flex:${n || (m ? 0 : 1)}"></i></span></div>`;
     };
-    $('#datos-directo').innerHTML = `<dl class="comparar">${barra('Posesión', 'posesion', ' %')}${barra('Tiros', 'tiros')}${barra('Tiros a puerta', 'puerta')}${barra('Córners', 'corners')}${barra('Faltas', 'faltas')}</dl>
+    $('#datos-directo').innerHTML = `<dl class="comparar">${barra('Posesión', 'posesion', ' %')}${barra('Tiros', 'tiros')}${barra('Tiros a puerta', 'puerta')}${barra('Córners', 'corners')}${barra('Faltas', 'faltas')}${barra('Amarillas', 'amarillas')}${barra('Fueras de juego', 'fueras')}</dl>
       ${listaGoles(goles.slice(0, e.datos.a.goles + e.datos.b.goles), a, b)}`;
   }
 
@@ -323,7 +323,7 @@ export function directo(raiz, contexto) {
         vibrar(tipo === 'gol' ? P.vibracion.gol : P.vibracion.penalti);
         if (!calma.matches) temblar(visor, fuerza);
       } else if (nuevos.some((y) => ['fuera', 'poste', 'parada', 'penaltiFallo'].includes(y.tipo))) sonarUy();
-      const pita = nuevos.findLast((y) => y.tipo === 'silbato' || y.tipo === 'falta');
+      const pita = nuevos.findLast((y) => ['silbato', 'falta', 'fuerajuego'].includes(y.tipo));
       if (pita) sonarSilbato(/^Final/.test(pita.texto) ? 3 : 1);
     }
     for (const lado of ['a', 'b']) $(`[data-goles=${lado}]`).textContent = e.datos[lado].goles;
@@ -401,7 +401,11 @@ export function directo(raiz, contexto) {
     if (tresD) {
       pelicula = Math.min(resumen.duracion, pelicula + paso * velocidad);
       reloj = Math.max(reloj, resumen.reloj(pelicula));
-    } else reloj = Math.min(guion.duracion, reloj + paso * velocidad);
+      $('[data-frase]').classList.toggle('espera', resumen.toma(pelicula).tipo === 'salida'); // aún no rueda el balón
+    } else {
+      reloj = Math.min(guion.duracion, reloj + paso * velocidad);
+      $('[data-frase]').classList.remove('espera');
+    }
     const hayNuevos = pintar();
     if (reloj >= guion.duracion) terminar();
     else if (hayNuevos) guardar();

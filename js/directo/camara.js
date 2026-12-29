@@ -44,6 +44,17 @@ export function crearCamara(recreo, p) {
       const u = (s - m.t0) / (m.t1 - m.t0) - 0.5;
       return montar({ x: LARGO / 2 + u * 14, y: ANCHO + 44, alto: 40 }, { x: LARGO / 2 + u * 5, y: 14, alto: 2 }, 62);
     },
+    // Los equipos salen del túnel hacia la cámara, que retrocede con ellos.
+    salida(s, m) {
+      const u = (s - m.t0) / (m.t1 - m.t0);
+      return montar({ x: LARGO / 2 + 9 - 5 * u, y: 14 + 7 * u, alto: 5.2 + 0.6 * u }, { x: LARGO / 2, y: -3 + 6.5 * u, alto: 1.5 }, 46);
+    },
+    // El árbitro con la tarjeta o el juez de línea con la bandera. No se gira a buscar el balón.
+    oficial(s, m) {
+      const u = (s - m.t0) / (m.t1 - m.t0);
+      const dentro = m.linier && m.foco.y > ANCHO / 2 ? -1 : 1; // desde dentro del campo
+      return montar({ x: m.foco.x + 2.2, y: m.foco.y + dentro * (11 - u), alto: 2.6 }, { x: m.foco.x, y: m.foco.y, alto: m.linier ? 2.3 : 1.9 }, m.linier ? 40 : 44);
+    },
     festejo(s, m) {
       const c = sigue(s, m, 0.4);
       const u = (s - m.t0) / (m.t1 - m.t0);
@@ -80,7 +91,7 @@ export function crearCamara(recreo, p) {
     const m = recreo.toma?.(s);
     if (!otras[m?.tipo]) return tele(s, pantalla);
     const c = otras[m.tipo](s, m);
-    if (m.tipo === 'panoramica') return c;
+    if (['panoramica', 'salida', 'oficial'].includes(m.tipo)) return c;
     // Si el balón se escapa por un lado, la cámara gira lo justo para no perderlo.
     const b = recreo.rastro(s);
     const [dx, dy] = [c.mira.x - c.desde.x, c.mira.y - c.desde.y];

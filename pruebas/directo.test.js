@@ -295,8 +295,8 @@ test('la cámara del 3D siempre enseña el balón, sin tirones, y solo depende d
     const pasos = [];
     for (let s = 0; s < campo.duracion; s += 0.1) {
       const c = camara(s, 360);
-      const b = campo.rastro(s);
       const t = campo.toma(s);
+      const b = t.tipo === 'oficial' ? t.foco : campo.rastro(s); // ahí se enseña al árbitro o al juez de línea
       if (t.tipo !== toma?.tipo || t.t0 !== toma.t0) { toma = t; antes = null; } // en los cortes sí salta
       if (t.tipo === 'panoramica') continue;
       assert.ok(c.desde.alto > 2 && c.ancho > 2);
@@ -466,4 +466,85 @@ test('el jugador del partido se lo merece', () => {
     if (triples.length) assert.ok(f.goles >= 2 || f.paradas > 4);
   }
   assert.ok(ganan / conDecision > 0.85, `${ganan} de ${conDecision}`);
+});
+
+test('amarillas y fueras de juego son solo ambiente: nadie ve dos amarillas y el resto no cambia', () => {
+  let [amarillas, fueras] = [0, 0];
+  const sin = { ...CONFIG.directo, ambiente: { amarilla: 0, fuerajuego: 0 } };
+  for (let i = 0; i < 300; i++) {
+    const { guion, a, b } = jugar(i);
+    const limpio = jugar(i, { parametros: sin }).guion;
+    assert.deepEqual(guion.eventos.map((e) => [e.s, e.lado, e.quien]), limpio.eventos.map((e) => [e.s, e.lado, e.quien]));
+    assert.deepEqual(guion.posesion, limpio.posesion);
+    const vistas = new Set();
+    guion.eventos.forEach((e, k) => {
+      const antes = limpio.eventos[k];
+      if (e.amarilla) {
+        amarillas++;
+        const clave = e.amarilla.lado + e.amarilla.id;
+        assert.ok(e.tipo === 'falta' && !vistas.has(clave) && e.amarilla.lado !== e.lado);
+        vistas.add(clave);
+        assert.ok(e.texto.includes({ a, b }[e.amarilla.lado].titulares.find((j) => j.id === e.amarilla.id).nombre));
+      } else if (e.tipo === 'fuerajuego') { fueras++; assert.equal(antes.tipo, 'dominio'); assert.ok(!/[{}]|undefined/.test(e.texto)); } else assert.deepEqual(e, antes);
+    });
+    const { datos } = estadoEn(guion, guion.duracion);
+    assert.equal(datos.a.amarillas + datos.b.amarillas, vistas.size);
+  }
+  assert.ok(amarillas > 200 && amarillas < 900 && fueras > 150 && fueras < 700, `${amarillas} ${fueras}`);
+});
+
+test('la salida al campo, la amarilla y el fuera de juego del 3D se ven enteros y como toca', () => {
+  const visto = { salida: 0, amarilla: 0, fuerajuego: 0 };
+  for (let i = 0; i < 30; i++) {
+    const x = jugar(i);
+    const r = resumir(x);
+    assert.ok(r.duracion <= x.guion.duracion + 1);
+    if (r.toma(0).tipo === 'salida') {
+      visto.salida++;
+      assert.equal(r.reloj(CONFIG.directo.resumen.salida - 0.01), 0, 'el partido aún no ha empezado');
+      assert.equal(r.desde(0.3), 0, 'al elegir el 3D nada más empezar también se ve');
+      assert.ok(r.escena(2).a.length === 11 && r.escena(2).saliendo.texto);
+    }
+    for (const j of r.incidencias) {
+      visto[j.tipo]++;
+      const e = j.evento;
+      const rival = e.lado === 'a' ? 'b' : 'a';
+      const donde = `${i} ${j.tipo}`;
+      assert.ok(x.guion.eventos.includes(e));
+      let previa = null;
+      for (let s = j.t0; s < j.t1 - 0.05; s += 0.05) {
+        const q = r.escena(s);
+        assert.notEqual(q.dueno?.lado, rival, donde);
+        for (const g of [...q.gestos, q.arbitro.gesto, ...(q.liniers ?? []).map((w) => w?.gesto)].filter(Boolean)) assert.ok(TIPOS.includes(g.tipo), g.tipo);
+        const gente = [...q.a, ...q.b, q.arbitro];
+        if (previa) gente.forEach((w, n) => assert.ok(Math.hypot(w.x - previa[n].x, w.y - previa[n].y) / 0.05 < 11, `${donde} ${n}`));
+        previa = gente;
+      }
+      const fin = r.escena(j.t1 - 0.5);
+      if (j.tipo === 'amarilla') {
+        assert.equal(fin.arbitro.gesto.tipo, 'tarjeta');
+        const n = x[rival].titulares.findIndex((w) => w.id === e.amarilla.id);
+        assert.ok(Math.hypot(fin[rival][n].x - fin.arbitro.x, fin[rival][n].y - fin.arbitro.y) < 5, 'se la saca a él');
+        assert.ok(fin.aviso.texto.includes(x[rival].titulares[n].nombre));
+      } else {
+        // Cuando sale el pase, está por delante de todos los rivales menos el portero; ningún compañero más lo está.
+        const q = r.escena(j.t0 + 1.12);
+        const derecha = (e.lado === 'a') !== q.cambiados;
+        const X = (w) => (derecha ? w.x : LARGO - w.x);
+        const ultimo = Math.max(...q[rival].slice(1).map(X));
+        const suyo = x[e.lado].titulares.findIndex((w) => w.id === e.quien.j);
+        q[e.lado].forEach((w, n) => assert.equal(X(w) > ultimo, n === suyo, `${donde} ${n}`));
+        assert.ok(fin.liniers.some((w) => w?.gesto?.tipo === 'bandera'));
+      }
+    }
+  }
+  for (const [k, n] of Object.entries(visto)) assert.ok(n > 8, `${k}: ${n}`);
+});
+
+test('solo deja estela el tiro, desde el golpeo', () => {
+  const r = resumir(jugar(3));
+  for (const j of r.jugadas) {
+    assert.equal(r.estela(j.remate - 0.1).length, 0);
+    if (!['vaselina', 'cabeza'].includes(j.estilo)) assert.ok(r.estela(j.contacto - 0.05).length > 3, j.estilo);
+  }
 });

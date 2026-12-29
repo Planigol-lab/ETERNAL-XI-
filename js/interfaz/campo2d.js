@@ -206,6 +206,7 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
       rotulo(t, Math.max(medio, Math.min(ancho - medio, nombre.x)), Math.max(tamano, nombre.y - tamano * 0.6), tamano, '#fff');
     }
     pintarCarteles(e, alto, calma);
+    if (e.saliendo) pintarSalida(e.saliendo, alto);
     if (e.repeticion) pintarRepeticion();
     if (!e.carta) return;
     // Corte entre jugadas del resumen.
@@ -217,6 +218,19 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     const grande = Math.min(54, ancho * 0.09);
     rotulo(e.carta.titulo, ancho / 2, alto * 0.45, grande, '#e4ff3a');
     rotulo(e.carta.texto, ancho / 2, alto * 0.45 + grande * 1.15, grande * 0.5, '#fff');
+    g.globalAlpha = 1;
+  }
+
+  // Rótulo de la salida al campo, abajo como en la tele.
+  function pintarSalida({ alfa, texto: t }, alto) {
+    const grande = Math.min(40, ancho * 0.068);
+    g.globalAlpha = alfa;
+    g.fillStyle = 'rgba(8,20,14,.8)';
+    g.fillRect(0, alto - grande * 2.35, ancho, grande * 2.35);
+    g.font = `700 ${grande}px ${fuente}`;
+    const cabe = Math.min(1, (ancho * 0.94) / g.measureText(t).width);
+    rotulo('Saltan al campo', ancho / 2, alto - grande * 1.85, grande * 0.48, '#e4ff3a');
+    rotulo(t, ancho / 2, alto - grande * 0.9, grande * cabe, '#fff');
     g.globalAlpha = 1;
   }
 
@@ -274,12 +288,16 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     const tamano = Math.max(13, Math.min(20, ancho * 0.036));
     g.font = `800 ${tamano}px ${fuente}`;
     const dentro = g.measureText(aviso.texto).width;
-    const punto = aviso.lado ? tamano * 0.9 : 0; // el color del equipo, si el aviso es de uno
+    const punto = aviso.lado || aviso.tarjeta ? tamano * 0.9 : 0; // el color del equipo, si el aviso es de uno
     const [w, h] = [dentro + tamano * 1.7 + punto, tamano * 1.9];
     const [x, y] = [(ancho - w) / 2, aviso.abajo ? alto - h - 8 : 8];
     g.fillStyle = 'rgba(8,20,14,.85)';
     g.beginPath(); g.moveTo(x + h / 2, y); g.arcTo(x + w, y, x + w, y + h, h / 2); g.arcTo(x + w, y + h, x, y + h, h / 2); g.arcTo(x, y + h, x, y, h / 2); g.arcTo(x, y, x + w, y, h / 2); g.fill();
-    if (punto) {
+    if (aviso.tarjeta) {
+      g.save(); g.translate(x + tamano * 1.1, y + h / 2); g.rotate(0.14);
+      g.fillStyle = '#ffd400'; g.fillRect(-tamano * 0.33, -tamano * 0.48, tamano * 0.66, tamano * 0.96);
+      g.restore();
+    } else if (punto) {
       g.beginPath(); g.arc(x + tamano * 1.1, y + h / 2, tamano * 0.36, 0, 7); g.fillStyle = colores[aviso.lado]; g.fill();
       g.lineWidth = 1.2; g.strokeStyle = '#fff'; g.stroke();
     }

@@ -8,12 +8,15 @@
 //     rastro(t)          lo que debe seguir la cámara
 //     tramo(t)           { t0, t1 } del plano sin cortes en el que está
 //     toma(t)            qué cámara lo enseña: { tipo, t0, t1, ... } (ver camara.js)
+//     estela(t)          por dónde acaba de pasar un tiro fuerte: [{ x, y, alto }], lo más nuevo primero
+//     incidencias        [{ evento, tipo, t0, t1 }]: como mucho una amarilla y un fuera de juego, si hay sitio
 //     jugadas            [{ evento, t0, t1, remate, contacto, toques }] (tiempos de película) }
 // Tras cada gol va su repetición a cámara lenta: el reloj del partido no avanza mientras se ve.
 // Cada jugada se piensa con el equipo que ataca hacia la derecha y se gira al enseñarla. Los penaltis son los de campo.js.
 import { crearAzar } from '../motor/index.js';
 import { FORMACIONES } from '../datos/formaciones.js';
 import { ANCHO, LARGO } from './campo.js';
+import { DURA, MOMENTO, crearSalida, montarIncidencia } from './incidencias.js';
 import { ROTULOS, estiloRemate } from './estilos.js';
 
 const MEDIO = ANCHO / 2;
@@ -36,7 +39,7 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
   const estilos = new Map(remates.map((e) => [e, estiloRemate(e, crearAzar(`${semilla}|estilo|${e.s.toFixed(2)}`))]));
   const vueloDe = (e) => p.vuelos[estilos.get(e)] ?? p.vuelo;
   const cola = { gol: 4.3, parada: 2, fuera: 1.8, poste: 2.2, bloqueo: 1.9 };
-  const fijo = p.carta * 2 + (tiempos.length - 1) * p.cartaLarga;
+  let fijo = p.carta * 2 + (tiempos.length - 1) * p.cartaLarga;
   // La repetición: se acerca casi a su velocidad y el remate va lento. De segundo de repetición a segundo de jugada.
   const carrera = p.repite.antes / p.repite.ritmo;
   const lento = (u) => (u < carrera ? u * p.repite.ritmo : p.repite.antes + (u - carrera) * p.repite.lento) - p.repite.antes - 0.2;
@@ -47,6 +50,19 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
   const repetidos = new Set(caben > 0 ? remates.filter((e) => e.tipo === 'gol').slice(-caben) : []);
   const gasto = (e) => gasto0(e) + (repetidos.has(e) ? duraRepite(e) : 0);
   let elegidas = remates.filter((e) => e.tipo === 'gol');
+  // La salida al campo, una amarilla y un fuera de juego: solo si caben sin quitar sitio a los goles.
+  const cabe = (mas) => fijo + mas + elegidas.reduce((s, e) => s + gasto(e) + p.jugadaNormal, 0) <= fin;
+  const conSalida = cabe(p.salida - p.carta);
+  if (conSalida) fijo += p.salida - p.carta;
+  const azarExtra = crearAzar(`${semilla}|incidencias`);
+  const extras = [];
+  for (const [tipo, vale] of [['amarilla', (e) => e.amarilla], ['fuerajuego', (e) => e.tipo === 'fuerajuego']]) {
+    const lista = guion.eventos.filter(vale);
+    const e = lista[Math.floor(azarExtra() * lista.length)];
+    if (!e || !cabe(DURA[tipo] + p.corte)) continue;
+    fijo += DURA[tipo] + p.corte;
+    extras.push({ e, tipo });
+  }
   for (const tipo of ACABAN.slice(1)) {
     const resto = remates.filter((e) => e.tipo === tipo);
     while (resto.length) {
@@ -71,12 +87,23 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
   const van = { a: 0, b: 0 };
   const cuenta = () => `${cortos[0]} ${van.a}-${van.b} ${cortos[1]}`;
   const poner = (duracion, r1, mas) => { planos.push({ t0: t, t1: t + duracion, r0: r, r1: Math.max(r, r1), ...mas }); t += duracion; r = Math.max(r, r1); };
-  poner(p.carta, 0, { carta: { titulo: 'Lo mejor del partido', texto: `${cortos[0]} - ${cortos[1]}` } });
+  const incidencias = [];
+  const salida = conSalida && crearSalida(p.salida);
+  if (conSalida) poner(p.salida, 0, { salida: true });
+  else poner(p.carta, 0, { carta: { titulo: 'Lo mejor del partido', texto: `${cortos[0]} - ${cortos[1]}` } });
+  const lista = [...elegidas.map((e) => ({ e })), ...extras].sort((x, y) => x.e.s - y.e.s);
   tiempos.forEach((tiempo, n) => {
     if (n) poner(p.cartaLarga, tiempo.s, { carta: { titulo: tiempo.nombre === 'Prórroga' ? 'Prórroga' : 'Descanso', texto: cuenta() } });
-    for (const e of elegidas.filter((x) => x.s > tiempo.s && x.s <= tiempo.fin)) {
-      const siguiente = elegidas[elegidas.indexOf(e) + 1]?.s ?? Infinity;
+    for (const { e, tipo } of lista.filter((x) => x.e.s > tiempo.s && x.e.s <= tiempo.fin)) {
+      const siguiente = lista[lista.findIndex((x) => x.e === e) + 1]?.e.s ?? Infinity;
       poner(p.corte, Math.min(e.s - 0.05, e.s - 1.5), { carta: { titulo: `Minuto ${e.minuto}`, texto: cuenta() } });
+      if (tipo) {
+        const i = { evento: e, tipo, t0: t, t1: t + DURA[tipo], cambiados: tiempo.nombre === 'Segunda parte' };
+        incidencias.push(i);
+        poner(MOMENTO[tipo], e.s, { incidencia: i });
+        poner(DURA[tipo] - MOMENTO[tipo], Math.min(e.s + 0.4, siguiente - 0.02, tiempo.fin - 0.02), { incidencia: i });
+        continue;
+      }
       const hasta = duraDe(e) + vueloDe(e);
       const j = { evento: e, estilo: estilos.get(e), t0: t, contacto: t + hasta, t1: t + hasta + cola[e.tipo], cambiados: tiempo.nombre === 'Segunda parte' };
       jugadas.push(j);
@@ -95,12 +122,12 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
   const planoEn = (s) => { let i = 0; let j = planos.length - 1; while (i < j) { const m = (i + j + 1) >> 1; if (planos[m].t0 <= s) i = m; else j = m - 1; } return planos[i]; };
   const relojEn = (s) => { const q = planoEn(limitar(s, 0, duracion)); return s >= duracion ? guion.duracion : mezclar(q.r0, q.r1, limitar((s - q.t0) / (q.t1 - q.t0 || 1), 0, 1)); };
   function desde(reloj) {
-    if (reloj <= 0) return 0;
+    if (reloj <= 0 || (conSalida && reloj < Math.min(4, lista[0]?.e.s ?? 4))) return 0; // recién empezado: aún se ve la salida
     if (reloj >= guion.duracion) return duracion;
     if (tanda && reloj > tanda.s + 3.1) return duracion - (guion.duracion - reloj);
     // La primera jugada que aún no ha acabado, desde el principio (con su carta delante).
-    const q = planos.find((x) => x.jugada && x.jugada.evento.s > reloj);
-    const n = q ? planos.indexOf(q) - 1 : planos.findIndex((x) => x.r1 >= reloj && !x.jugada && !x.repite && x.t0 >= (jugadas.at(-1)?.t1 ?? 0));
+    const q = planos.find((x) => (x.jugada ?? x.incidencia)?.evento.s > reloj);
+    const n = q ? planos.indexOf(q) - 1 : planos.findIndex((x) => x.r1 >= reloj && !x.jugada && !x.incidencia && !x.repite && x.t0 >= Math.max(jugadas.at(-1)?.t1 ?? 0, incidencias.at(-1)?.t1 ?? 0));
     return planos[Math.max(0, n)].t0;
   }
 
@@ -536,6 +563,14 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
         gestos, camara: 0, tanda: null,
       };
     }
+    // El tiro va dejando estela: dónde estaba el balón hace un momento, desde el golpeo hasta la red.
+    function estela(s0) {
+      const s = aJugada(s0);
+      if (s <= T || s > contacto + 0.12 || ['vaselina', 'cabeza'].includes(estilo)) return [];
+      const r2 = [];
+      for (let k = 0; k < 11; k++) { const s2 = s - k * 0.022; if (s2 < T) break; if (s2 > contacto) continue; const { x, y, h } = balon(s2); r2.push({ ...ver({ x, y }), alto: h / 5 }); }
+      return r2;
+    }
     function rastro(s0) {
       const s = aJugada(s0);
       const q = balon(s);
@@ -543,10 +578,10 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
       const c = w && sitioEn(tira, s);
       return ver(w ? { x: mezclar(q.x, c.x, w), y: mezclar(q.y, c.y, w) } : { x: q.x, y: q.y });
     }
-    return { escena, rastro, fiesta: ver(sitioEn(tira, contacto + 2.6)), desde: ver(remate), meta: ver(meta), corre: gira ? -1 : 1, toques: pasos.map((w) => ({ lado: at, i: w.i, recibe: jug.t0 + w.recibe / p.ritmo, suelta: jug.t0 + w.suelta / p.ritmo })), remate: jug.t0 + dura };
+    return { escena, rastro, estela, fiesta: ver(sitioEn(tira, contacto + 2.6)), desde: ver(remate), meta: ver(meta), corre: gira ? -1 : 1, toques: pasos.map((w) => ({ lado: at, i: w.i, recibe: jug.t0 + w.recibe / p.ritmo, suelta: jug.t0 + w.suelta / p.ritmo })), remate: jug.t0 + dura };
   }
   const hechas = new Map(); // solo se calculan cuando hacen falta
-  const vista = (j) => { if (!hechas.has(j)) hechas.set(j, montar(j)); return hechas.get(j); };
+  const vista = (j) => { if (!hechas.has(j)) hechas.set(j, j.tipo ? montarIncidencia(j, { equipos, semilla }) : montar(j)); return hechas.get(j); };
   for (const j of jugadas) {
     Object.defineProperty(j, 'toques', { get: () => vista(j).toques });
     Object.defineProperty(j, 'remate', { get: () => vista(j).remate });
@@ -555,7 +590,8 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
   // Qué se ve en cada momento. Detrás de una carta, la jugada que viene (o la última, al final).
   function lugar(s) {
     const q = planoEn(limitar(s, 0, duracion));
-    if (q.jugada) return { q, j: q.jugada, s };
+    if (q.salida) return { q, s: s - q.t0 };
+    if (q.jugada ?? q.incidencia) return { q, j: q.jugada ?? q.incidencia, s };
     if (q.repite) return { q, j: q.repite, s: q.repite.remate + lento(s - q.t0) };
     if (q.tanda) return { q, s: guion.duracion - (duracion - s) };
     const j = jugadas.find((x) => x.t0 >= q.t1 - 1e-6) ?? jugadas.at(-1);
@@ -564,6 +600,7 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
   function escena(t1) {
     const s = limitar(t1, 0, duracion);
     const { q, j, s: s1 } = lugar(s);
+    if (q.salida) { const y = salida.escena(s1); return { ...y, saliendo: { alfa: y.saliendo, texto: `${cortos[0]} - ${cortos[1]}` }, carta: s > q.t1 - p.fundido ? { alfa: 1 - (q.t1 - s) / p.fundido, titulo: '', texto: '' } : null }; }
     const e = q.tanda || !j ? campo.escena(q.tanda ? s1 : q.r1) : vista(j).escena(s1 - j.t0);
     let carta = null;
     if (q.carta) {
@@ -583,6 +620,12 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
   function toma(t1) {
     const s = limitar(t1, 0, duracion);
     const q = planoEn(s);
+    if (q.salida) return { tipo: 'salida', t0: q.t0, t1: q.t1 };
+    if (q.incidencia) {
+      const { corte, foco } = vista(q.incidencia);
+      const { t0, t1, tipo } = q.incidencia;
+      return s < t0 + corte ? { tipo: 'tele', t0, t1: t0 + corte } : { tipo: 'oficial', t0: t0 + corte, t1, foco, linier: tipo === 'fuerajuego' };
+    }
     if (aerea(q)) return { tipo: 'panoramica', t0: q.t0, t1: q.t1 };
     if (q.repite) {
       const { desde: remate, meta, corre } = vista(q.repite);
@@ -600,11 +643,17 @@ export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
   }
   function rastro(s) {
     const { q, j, s: s1 } = lugar(limitar(s, 0, duracion));
+    if (q.salida) return salida.rastro(s1);
     return q.tanda || !j ? campo.rastro(q.tanda ? s1 : q.r1) : vista(j).rastro(s1 - j.t0);
   }
   function tramo(s) {
     const q = planoEn(limitar(s, 0, duracion));
-    return q.jugada ? { t0: q.jugada.t0, t1: q.jugada.t1 } : { t0: q.t0, t1: q.t1 };
+    const j = q.jugada ?? q.incidencia;
+    return j ? { t0: j.t0, t1: j.t1 } : { t0: q.t0, t1: q.t1 };
   }
-  return { duracion, reloj: relojEn, desde, escena, rastro, tramo, toma, jugadas };
+  function estela(t1) {
+    const { q, j, s } = lugar(limitar(t1, 0, duracion));
+    return (q.jugada || q.repite) ? vista(j).estela(s - j.t0) : [];
+  }
+  return { duracion, reloj: relojEn, desde, escena, rastro, estela, tramo, toma, jugadas, incidencias };
 }

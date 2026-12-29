@@ -2,7 +2,7 @@
 // Centro del campo en (0, 0): X a lo largo, Z a lo ancho (la cámara está en Z positiva), Y hacia arriba.
 import { ANCHO, LARGO } from '../directo/index.js';
 import { crearAzar } from '../motor/index.js';
-import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Vector3 } from '../terceros/three.js';
+import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Vector3 } from '../terceros/three.js';
 
 const [L2, A2] = [LARGO / 2, ANCHO / 2];
 export const ALTO_PORTERIA = 3.3; // algo más alta que la real, como los muñecos
@@ -71,6 +71,20 @@ const pintarCesped = (tiempo) => (g, w, h) => {
     for (const y of [0, ANCHO]) { const a = Math.atan2(y ? -1 : 1, s) - Math.PI / 4; arco(x, y, 1, a, a + Math.PI / 2); }
   }
 };
+
+// Dónde está más mojado: cuanto más oscuro, más brilla.
+function pintarCharcos(g, w, h) {
+  const azar = crearAzar('charcos');
+  g.fillStyle = '#d0d0d0';
+  g.fillRect(0, 0, w, h);
+  for (let n = 0; n < 420; n++) {
+    const [x, y, r] = [azar() * w, azar() * h, 6 + azar() * 34];
+    const m = g.createRadialGradient(x, y, 0, x, y, r);
+    const t = azar() < 0.6 ? '45,45,45' : '235,235,235';
+    m.addColorStop(0, `rgba(${t},.4)`); m.addColorStop(1, `rgba(${t},0)`);
+    g.fillStyle = m; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+}
 
 // Filas de asientos, vistas desde el campo.
 const pintarAsientos = (color) => (g, w, h) => {
@@ -227,7 +241,9 @@ export function crearTiempo(escenario, tiempo) {
 }
 
 export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'claro' }) {
-  const cesped = new Mesh(new PlaneGeometry(LARGO + 2 * FUERA, ANCHO + 2 * FUERA).rotateX(-Math.PI / 2), new MeshLambertMaterial({ map: lienzo(3072, Math.round((3072 * (ANCHO + 2 * FUERA)) / (LARGO + 2 * FUERA)), pintarCesped(tiempo)), color: luces.cesped }));
+  // Con lluvia el césped brilla a contraluz y a manchas, como mojado; en seco, mate.
+  const telaCesped = tiempo === 'lluvia' ? (mas) => new MeshStandardMaterial({ ...mas, color: '#c4dcc4', roughness: 1, metalness: 0, roughnessMap: lienzo(512, 512, pintarCharcos) }) : (mas) => new MeshLambertMaterial(mas);
+  const cesped = new Mesh(new PlaneGeometry(LARGO + 2 * FUERA, ANCHO + 2 * FUERA).rotateX(-Math.PI / 2), telaCesped({ map: lienzo(3072, Math.round((3072 * (ANCHO + 2 * FUERA)) / (LARGO + 2 * FUERA)), pintarCesped(tiempo)), color: luces.cesped }));
   cesped.receiveShadow = true;
   escenario.add(cesped);
   const suelo = new Mesh(new PlaneGeometry(320, 260).rotateX(-Math.PI / 2), new MeshLambertMaterial({ color: tiempo === 'nieve' ? '#8b9a9f' : '#1c2a26' }));
@@ -316,7 +332,9 @@ export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'c
     escenario.add(m);
   };
   const [VX, VZ] = [L2 + 6.5, A2 + 5];
-  poner(2 * VX, 0, -VZ, 0);
+  const PASILLO = 4.2; // la mitad de su ancho
+  // Enfrente, con un hueco en el centro: por ahí salen los equipos del túnel.
+  for (const s of [-1, 1]) poner(VX - PASILLO, (s * (VX + PASILLO)) / 2, -VZ, 0);
   poner(2 * VZ, -VX, 0, Math.PI / 2);
   poner(2 * VZ, VX, 0, -Math.PI / 2);
 
@@ -329,6 +347,17 @@ export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'c
     const banco = new Mesh(new BoxGeometry(10.4, 0.5, 0.8), new MeshLambertMaterial({ color: '#12181c' }));
     banco.position.set(x, 0.55, -A2 - 3.9);
     for (const m of [techo, fondo, banco]) { m.castShadow = true; escenario.add(m); }
+  }
+
+  // El túnel de vestuarios: una boca oscura bajo la grada, con su marco.
+  const boca = new Mesh(new PlaneGeometry(2 * PASILLO, 4.4), new MeshBasicMaterial({ color: '#05080a' }));
+  boca.position.set(0, 2.2, -VZ - 2.42);
+  escenario.add(boca);
+  const marco = new MeshLambertMaterial({ color: '#dfe5e8', emissive: '#30383d' });
+  for (const [ancho, alto, x, y] of [[0.4, 4.8, -PASILLO, 2.4], [0.4, 4.8, PASILLO, 2.4], [2 * PASILLO + 0.4, 0.5, 0, 4.6]]) {
+    const m = new Mesh(new BoxGeometry(ancho, alto, 1.6), marco);
+    m.position.set(x, y, -VZ - 1.9);
+    escenario.add(m);
   }
 
   // Gradas: el fondo de enfrente, los dos goles y las esquinas, en dos pisos. La del lado de la cámara no se dibuja.
@@ -468,10 +497,11 @@ export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'c
   const sitios = Array.from({ length: 40 }, () => { const n = Math.floor(azar() * (gente.p.length / 12)) * 12; return [gente.p[n], gente.p[n + 1] - 0.3, gente.p[n + 2], azar()]; });
   const matriz = new Matrix4();
 
-  // s: segundo de película. salta: 'a', 'b' o null. balon: dónde está si ha entrado en la red. quieto: sin movimiento ni flashes.
+  // s: segundo de película. salta: 'a', 'b', 'todos' o null. balon: dónde está si ha entrado en la red. quieto: sin movimiento ni flashes.
   function animar(s, { salta = null, fuerza = 1, brillan = false, balon = null, quieto = false, dentro = false, camara }) {
     animo.uTiempo.value = quieto ? 0 : s;
-    animo.uSalto.value.set(salta === 'a' && !quieto ? fuerza : 0, salta === 'b' && !quieto ? fuerza : 0, 0);
+    const saltan = (l) => (!quieto && (salta === l || salta === 'todos') ? fuerza : 0);
+    animo.uSalto.value.set(saltan('a'), saltan('b'), 0);
     for (const m of cerca) m.visible = dentro;
     sitios.forEach(([x, y, z, r], n) => {
       const ciclo = (s * (0.5 + r) + r * 9) % 1;
