@@ -18,7 +18,8 @@
 //   gastar(cartas, equipo)          -> tras un partido: un uso menos de cada carta puesta; sin usos, desaparece
 //
 // cartas: { lista: [{ id, rareza, usos, origen, fecha }], puestas: { idJugador: idCarta },
-//           hoy: { dia, caras, torneos, dados: [premios ya dados ese día] }, regalo: si ya se ha dado el de bienvenida }
+//           hoy: { dia, caras, torneos, dados: [premios ya dados ese día] }, regalo: si ya se ha dado el de bienvenida,
+//           retoHasta: día del último reto que ha dado carta; los de ese día o antes ya no dan }
 import { CONFIG } from '../config.js';
 import { notaEquipo, redondear } from '../datos/notas.js';
 import { NIVELES, grupoDe } from '../rachas/niveles.js';
@@ -26,7 +27,7 @@ import { NIVELES, grupoDe } from '../rachas/niveles.js';
 const P = CONFIG.cartas;
 export const RAREZAS = Object.keys(P.rarezas); // de menos a más
 const diaNuevo = (dia) => ({ dia, caras: 0, torneos: 0, dados: [] });
-export const cartasVacias = () => ({ lista: [], puestas: {}, hoy: diaNuevo(''), regalo: false });
+export const cartasVacias = () => ({ lista: [], puestas: {}, hoy: diaNuevo(''), regalo: false, retoHasta: '' });
 
 export function premioReto({ signo, exacto, goleador }) {
   return P.reto[exacto ? 'exacto' : signo && goleador ? 'goleador' : signo ? 'signo' : 'jugar'];
@@ -35,17 +36,21 @@ export function premioReto({ signo, exacto, goleador }) {
 export function entregarRetos({ cartas, reto }, viendo = null) {
   const nuevas = [];
   const lista = reto.map((x) => {
-    if (x.carta || x.fecha === viendo) return x;
+    if (x.carta !== undefined || x.fecha === viendo) return x;
+    // Borrar los datos o atrasar la fecha no vuelve a dar la carta de un día.
+    if (x.fecha <= cartas.retoHasta) return { ...x, carta: null };
     const rareza = premioReto(x);
     nuevas.push({ id: `reto|${x.fecha}`, rareza, usos: P.usos, origen: 'reto', fecha: x.fecha });
     return { ...x, carta: rareza };
   });
-  return nuevas.length ? { cartas: { ...cartas, lista: [...cartas.lista, ...nuevas] }, reto: lista, nuevas } : null;
+  const retoHasta = nuevas.reduce((max, c) => (c.fecha > max ? c.fecha : max), cartas.retoHasta);
+  return lista.some((x, i) => x !== reto[i]) ? { cartas: { ...cartas, lista: [...cartas.lista, ...nuevas], retoHasta }, reto: lista, nuevas } : null;
 }
 
 const deHoy = (cartas, dia) => (cartas.hoy.dia === dia ? cartas.hoy : diaNuevo(dia));
 
 export function apuntarActividad(cartas, que, dia) {
+  if (dia < cartas.hoy.dia) return cartas; // con la fecha atrasada no cuenta
   const hoy = deHoy(cartas, dia);
   return { ...cartas, hoy: { ...hoy, [que]: hoy[que] + 1 } };
 }

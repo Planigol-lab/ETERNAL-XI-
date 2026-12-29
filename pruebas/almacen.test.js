@@ -16,7 +16,8 @@ test('exportar e importar conserva todo', () => {
   a.guardar({ historial: [partido], ajustes: { tema: 'oscuro', motor: {} } });
   const b = crearAlmacen(memoria());
   const copia = b.leerCopia(a.exportar({ x: 'data:image/png;base64,AA==' }));
-  assert.deepEqual(copia.datos, a.datos);
+  const sin = ({ paso, ...d }) => d;
+  assert.deepEqual(sin(copia.datos), sin(a.datos));
   assert.deepEqual(copia.imagenes, { x: 'data:image/png;base64,AA==' });
 });
 
@@ -45,7 +46,7 @@ test('los datos de la versión 1 se conservan al actualizar la app', () => {
   m.setItem('eternal-xi', JSON.stringify(v1));
   const a = crearAlmacen(m);
   assert.equal(a.aviso, null);
-  assert.deepEqual(a.datos, { ...v1, version: 15, cartas: { lista: [], puestas: {}, hoy: { dia: '', caras: 0, torneos: 0, dados: [] }, regalo: false }, reto: [], rachas: { actual: null, ultimo: null, mejores: {}, jugadas: 0, veces: Array(11).fill(0), primeras: Array(11).fill(null) }, ajustes: { ...v1.ajustes, sonido: false, visor: '2d' }, directo: null, ranking: null, misEquipos: {}, torneos: [], apuestas: { saldoInicial: 1000, margen: 0.05, lista: [] } });
+  assert.deepEqual(a.datos, { ...v1, version: 16, partida: a.datos.partida, paso: 0, memoria: [], cartas: { lista: [], puestas: {}, hoy: { dia: '', caras: 0, torneos: 0, dados: [] }, regalo: false, retoHasta: '' }, reto: [], rachas: { actual: null, ultimo: null, mejores: {}, jugadas: 0, veces: Array(11).fill(0), primeras: Array(11).fill(null) }, ajustes: { ...v1.ajustes, sonido: false, visor: '2d' }, directo: null, ranking: null, misEquipos: {}, torneos: [], apuestas: { saldoInicial: 1000, margen: 0.05, lista: [] } });
   assert.deepEqual(a.leerCopia(JSON.stringify({ app: 'eternal-xi', datos: v1 })).datos.historial, [partido]);
 });
 

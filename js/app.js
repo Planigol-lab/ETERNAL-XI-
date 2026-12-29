@@ -3,6 +3,7 @@ import { cargarOriginales, montarEquipos } from './datos/equipos.js';
 import { crearAlmacen } from './guardado/almacen.js';
 import { abrirImagenes } from './guardado/imagenes.js';
 import { construirRanking } from './ranking/index.js';
+import { ponerEnHora } from './reloj.js';
 import { crearMotor, validarMotor } from './motor/index.js';
 import { activarSinConexion } from './interfaz/instalar.js';
 import { avisar, esc } from './interfaz/util.js';
@@ -19,6 +20,7 @@ import { ranking } from './interfaz/vistas/ranking.js';
 import { reto } from './interfaz/vistas/reto.js';
 import { libre } from './interfaz/vistas/libre.js';
 import { rachas } from './interfaz/vistas/rachas.js';
+import { fechaReto } from './reto/index.js';
 import { cartas } from './interfaz/vistas/cartas.js';
 import { cobrarCartas } from './interfaz/cartas.js';
 import { entregar } from './interfaz/entrega.js';
@@ -98,6 +100,13 @@ async function leerJson(ruta) {
   return r.json();
 }
 
+// La fecha buena es la de la web, no la del dispositivo. HEAD no pasa por el modo sin conexión.
+async function enHora() {
+  const antes = fechaReto();
+  await ponerEnHora(async () => (await fetch('archivos.json', { method: 'HEAD', cache: 'no-store' })).headers.get('date'));
+  if (fechaReto() !== antes && !location.hash.startsWith('#/directo')) mostrar();
+}
+
 // Si una foto no carga, se quita y quedan las iniciales.
 document.addEventListener('error', (ev) => { if (ev.target.matches?.('.avatar img')) ev.target.remove(); }, true);
 
@@ -113,6 +122,8 @@ async function arrancar() {
     return;
   }
   mostrar();
+  enHora();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) enHora(); });
   window.addEventListener('hashchange', () => { mostrar(); window.scrollTo(0, 0); raiz.focus({ preventScroll: true }); });
   if (almacen.aviso) avisar(almacen.aviso);
   activarSinConexion();

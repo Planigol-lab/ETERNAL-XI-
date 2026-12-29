@@ -13,14 +13,15 @@
 //
 // pronostico: { a, b, goleador }   goles de cada equipo (obligatorios) e id de un jugador, o null.
 import { CONFIG } from '../config.js';
+import { ahora as horaApp } from '../reloj.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../motor/index.js';
 
 const DIA = 86400000;
 const P = CONFIG.reto;
 const reloj = (ahora) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: P.zona, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(ahora).map((x) => [x.type, x.value]));
 
-export const fechaReto = (ahora = new Date()) => { const r = reloj(ahora); return `${r.year}-${r.month}-${r.day}`; };
-export const faltaReto = (ahora = new Date()) => { const r = reloj(ahora); return 86400 - (Number(r.hour) * 3600 + Number(r.minute) * 60 + Number(r.second)); };
+export const fechaReto = (ahora = horaApp()) => { const r = reloj(ahora); return `${r.year}-${r.month}-${r.day}`; };
+export const faltaReto = (ahora = horaApp()) => { const r = reloj(ahora); return 86400 - (Number(r.hour) * 3600 + Number(r.minute) * 60 + Number(r.second)); };
 const sumarDias = (fecha, n) => new Date(Date.parse(`${fecha}T00:00:00Z`) + n * DIA).toISOString().slice(0, 10);
 
 // Cada equipo saca un número para esa fecha y gana el menor. Así, añadir equipos en el futuro casi no cambia los retos.

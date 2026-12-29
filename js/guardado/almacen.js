@@ -2,13 +2,15 @@
 // Las imágenes van aparte, en imagenes.js, porque ocupan más.
 import { CONFIG } from '../config.js';
 import { RAREZAS, cartasVacias } from '../cartas/index.js';
+import { nuevaSemilla } from '../motor/index.js';
+import { comprobarFirma, firmar, juntar, trasBorrar } from './copias.js';
 import { contarAntiguas, rachasVacias } from '../rachas/index.js';
 
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 15;
+export const VERSION_DATOS = 16;
 
 export const apuestasIniciales = () => ({ saldoInicial: CONFIG.apuestas.saldoInicial, margen: CONFIG.apuestas.margen, lista: [] });
-const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null, ranking: null, reto: [], rachas: rachasVacias(), cartas: cartasVacias() });
+const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null, ranking: null, reto: [], rachas: rachasVacias(), cartas: cartasVacias(), partida: nuevaSemilla(), paso: 0, memoria: [] });
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -33,6 +35,11 @@ function migrar(d) {
   // Premios por actividad: el último partido de Rachas de antes ya no da carta.
   if (r.version === 13) r = { ...r, version: 14, cartas: { ...cartasVacias(), ...r.cartas }, rachas: { ...r.rachas, ultimo: r.rachas.ultimo && { ...r.rachas.ultimo, premio: [] } } };
   if (r.version === 14) r = { ...r, version: 15, cartas: { ...r.cartas, regalo: false } }; // el regalo de bienvenida es también para quien ya jugaba
+  if (r.version === 15) {
+    // Contra las trampas en Rachas: ver copias.js.
+    const cobrados = Array.isArray(r.reto) ? r.reto.filter((x) => x?.carta).map((x) => x.fecha).sort() : [];
+    r = { ...r, version: 16, cartas: { ...r.cartas, retoHasta: cobrados.at(-1) ?? '' }, partida: nuevaSemilla(), paso: 0, memoria: [] };
+  }
   return r;
 }
 
@@ -41,7 +48,8 @@ function esValido(d) {
     && ['auto', 'claro', 'oscuro'].includes(d.ajustes.tema) && typeof (d.ajustes.sonido ?? false) === 'boolean' && ['2d', '3d'].includes(d.ajustes.visor ?? '2d')
     && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido)
     && (d.directo === null || esObjeto(d.directo)) && (d.ranking === null || esRanking(d.ranking))
-    && Array.isArray(d.reto) && d.reto.every(esReto) && esRachas(d.rachas) && esCartas(d.cartas)
+    && Array.isArray(d.reto) && d.reto.every(esReto) && esProgreso(d)
+    && Array.isArray(d.memoria) && d.memoria.every((p) => esObjeto(p) && Array.isArray(p.reto) && p.reto.every(esReto) && esProgreso(p))
     && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto)
     && Array.isArray(d.torneos) && d.torneos.every((t) => esObjeto(t) && typeof t.id === 'string' && typeof t.nombre === 'string')
     && esObjeto(d.apuestas) && Number.isInteger(d.apuestas.saldoInicial) && d.apuestas.margen >= 0 && d.apuestas.margen <= CONFIG.apuestas.margenMaximo
@@ -64,11 +72,12 @@ const esRachas = (r) => esObjeto(r) && esObjeto(r.mejores) && Object.values(r.me
   && (r.actual === null || (esObjeto(r.actual) && [r.actual.equipo, r.actual.semilla].every((v) => typeof v === 'string') && cuenta(r.actual.victorias) && Array.isArray(r.actual.rivales)))
   && (r.ultimo === null || (esObjeto(r.ultimo) && [r.ultimo.equipo, r.ultimo.rival].every((v) => typeof v === 'string') && [r.ultimo.nivel, r.ultimo.golesA, r.ultimo.golesB, r.ultimo.previas].every(cuenta)
     && typeof r.ultimo.visto === 'boolean' && (r.ultimo.premio === null || (Array.isArray(r.ultimo.premio) && r.ultimo.premio.every((x) => RAREZAS.includes(x)))) && (r.ultimo.goles === null || (Array.isArray(r.ultimo.goles) && r.ultimo.goles.every((g) => esObjeto(g) && ['a', 'b'].includes(g.lado) && typeof g.id === 'string' && cuenta(g.minuto))))));
-const esCartas = (c) => esObjeto(c) && typeof c.regalo === 'boolean' && esObjeto(c.hoy) && typeof c.hoy.dia === 'string' && cuenta(c.hoy.caras) && cuenta(c.hoy.torneos) && Array.isArray(c.hoy.dados) && Array.isArray(c.lista) && esObjeto(c.puestas) && Object.values(c.puestas).every((v) => typeof v === 'string')
+const esProgreso = (d) => esRachas(d.rachas) && esCartas(d.cartas) && typeof d.partida === 'string' && cuenta(d.paso);
+const esCartas = (c) => esObjeto(c) && typeof c.retoHasta === 'string' && typeof c.regalo === 'boolean' && esObjeto(c.hoy) && typeof c.hoy.dia === 'string' && cuenta(c.hoy.caras) && cuenta(c.hoy.torneos) && Array.isArray(c.hoy.dados) && Array.isArray(c.lista) && esObjeto(c.puestas) && Object.values(c.puestas).every((v) => typeof v === 'string')
   && c.lista.every((x) => esObjeto(x) && [x.id, x.origen, x.fecha].every((v) => typeof v === 'string') && RAREZAS.includes(x.rareza) && cuenta(x.usos) && x.usos > 0);
 const esReto = (x) => esObjeto(x) && /^\d{4}-\d\d-\d\d$/.test(x.fecha) && [x.a, x.b].every((v) => typeof v === 'string') && esObjeto(x.pronostico)
   && [x.pronostico.a, x.pronostico.b, x.golesA, x.golesB, x.puntos].every((n) => Number.isInteger(n) && n >= 0)
-  && (x.pronostico.goleador === null || typeof x.pronostico.goleador === 'string') && [x.signo, x.exacto, x.goleador].every((v) => typeof v === 'boolean') && (x.carta === undefined || RAREZAS.includes(x.carta));
+  && (x.pronostico.goleador === null || typeof x.pronostico.goleador === 'string') && [x.signo, x.exacto, x.goleador].every((v) => typeof v === 'boolean') && (x.carta === undefined || x.carta === null || RAREZAS.includes(x.carta));
 const esApuesta = (a) => esObjeto(a) && [a.id, a.torneo, a.mercado, a.seleccion, a.texto].every((v) => typeof v === 'string')
   && Number.isInteger(a.importe) && a.importe > 0 && a.cuota >= 1 && Number.isInteger(a.pago) && a.pago >= 0
   && ['abierta', 'ganada', 'perdida', 'anulada'].includes(a.estado);
@@ -82,8 +91,13 @@ export function crearAlmacen(soporte) {
   try {
     const texto = soporte.getItem(CLAVE);
     if (texto) {
-      const leido = migrar(JSON.parse(texto));
-      if (esValido(leido)) datos = leido;
+      const guardado = JSON.parse(texto);
+      const leido = migrar(guardado);
+      if (esValido(leido)) {
+        datos = leido;
+        // Se guarda ya, para que el nombre del progreso (partida) sea siempre el mismo.
+        if (leido !== guardado) try { soporte.setItem(CLAVE, JSON.stringify(datos)); } catch { /* se intentará al guardar */ }
+      }
       else {
         // Se aparta lo ilegible en vez de machacarlo.
         soporte.setItem(`${CLAVE}-dañado`, texto);
@@ -97,6 +111,7 @@ export function crearAlmacen(soporte) {
   // Devuelve false, sin cambiar nada, si el dispositivo no deja guardar.
   function guardar(cambios) {
     const nuevos = { ...datos, ...cambios };
+    if (!('paso' in cambios) && ['rachas', 'cartas', 'reto'].some((k) => k in cambios)) nuevos.paso = datos.paso + 1;
     try {
       soporte.setItem(CLAVE, JSON.stringify(nuevos));
       datos = nuevos;
@@ -110,15 +125,19 @@ export function crearAlmacen(soporte) {
     get datos() { return datos; },
     aviso,
     guardar,
-    exportar: (imagenes = {}) => JSON.stringify({ app: 'eternal-xi', exportado: new Date().toISOString(), datos, imagenes }),
-    // Comprueba una copia sin tocar nada todavía.
+    exportar(imagenes = {}) {
+      const { memoria, ...suyos } = datos; // la memoria es de este dispositivo
+      return JSON.stringify({ app: 'eternal-xi', exportado: new Date().toISOString(), firma: firmar(suyos), datos: suyos, imagenes });
+    },
+    // Comprueba una copia sin tocar nada todavía. Rachas, cartas y retos no vuelven atrás: "progreso" dice de dónde salen.
     leerCopia(texto) {
       let copia;
       try { copia = JSON.parse(texto); } catch { throw new Error('El archivo no es una copia válida.'); }
-      const nuevos = migrar(copia?.datos);
+      const migrados = migrar(copia?.datos);
+      const nuevos = esObjeto(migrados) ? { ...migrados, memoria: [] } : migrados;
       if (copia?.app !== 'eternal-xi' || !esValido(nuevos)) throw new Error('El archivo no es una copia de Eternal XI o está dañado.');
-      return { datos: nuevos, imagenes: esObjeto(copia.imagenes) ? copia.imagenes : {} };
+      return { ...juntar(datos, nuevos, comprobarFirma(copia.datos, copia.firma)), imagenes: esObjeto(copia.imagenes) ? copia.imagenes : {} };
     },
-    borrar: () => guardar(inicial()),
+    borrar: () => guardar(trasBorrar(datos, inicial())),
   };
 }

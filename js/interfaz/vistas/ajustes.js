@@ -28,7 +28,8 @@ export function ajustes(raiz, contexto) {
         <li>Abre la app desde su icono y, si guardaste una copia, ve a Ajustes y toca <b>Importar copia</b>.</li></ol>
       <p class="ayuda">La app instalada empieza vacía: el iPhone guarda sus datos aparte de los de Safari.</p></section>`}
     <section class="panel"><h2>Copia de seguridad</h2>
-      <p>Tus equipos, imágenes, torneos, apuestas, partidos, Salón de la fama y ajustes se guardan solo en este dispositivo${instalada() ? '' : ', y Safari puede borrarlos si pasas muchos días sin entrar'}. Guarda una copia después de editar.</p>
+      <p>Tus equipos, imágenes, torneos, apuestas, partidos, rachas, cartas, Salón de la fama y ajustes se guardan solo en este dispositivo${instalada() ? '' : ', y Safari puede borrarlos si pasas muchos días sin entrar'}. Guarda una copia después de editar.</p>
+      <p class="ayuda">Para que no se pueda hacer trampa en Rachas, una copia no recupera la racha que esté en juego ni las cartas ya gastadas.</p>
       <button class="boton" data-exportar>Exportar copia</button>
       <label class="boton">Importar copia<input type="file" accept="application/json,.json" data-importar class="oculto"></label>
       <button class="boton peligro" data-borrar>Borrar mis datos</button>
@@ -110,7 +111,7 @@ export function ajustes(raiz, contexto) {
   raiz.querySelector('[data-importar]').addEventListener('change', async (ev) => {
     const [archivo] = ev.target.files;
     ev.target.value = '';
-    if (!archivo || !confirm('La copia sustituirá los datos actuales de este dispositivo. ¿Continuar?')) return;
+    if (!archivo || !confirm(`La copia sustituirá los datos actuales de este dispositivo.${almacen.datos.rachas.actual ? ' Tu racha en juego se conserva solo si la copia es de este mismo dispositivo.' : ''} ¿Continuar?`)) return;
     try {
       const copia = almacen.leerCopia(await archivo.text());
       const antes = almacen.datos;
@@ -122,13 +123,15 @@ export function ajustes(raiz, contexto) {
         throw e;
       }
       recargar();
-      avisar('Copia importada.');
+      avisar(copia.progreso === 'modificada' ? 'El archivo se ha modificado: se ha cargado todo menos rachas, cartas y retos.'
+        : copia.progreso === 'aqui' ? 'Copia importada. Tus rachas, cartas y retos siguen como estaban aquí.'
+          : copia.rachaPerdida ? 'Copia importada, sin la racha que estaba en juego.' : 'Copia importada.');
     } catch (e) {
       avisar(e.message);
     }
   });
   raiz.querySelector('[data-borrar]').addEventListener('click', async () => {
-    if (!confirm('Se borrarán tus equipos, imágenes, torneos, apuestas, partidos, Salón de la fama y ajustes de este dispositivo. No se puede deshacer. ¿Borrar?')) return;
+    if (!confirm('Se borrarán tus equipos, imágenes, torneos, apuestas, partidos, rachas, cartas, Salón de la fama y ajustes de este dispositivo. No se puede deshacer. El regalo de cartas de bienvenida no se da otra vez. Para evitar trampas, la app recordará por dónde ibas en Rachas. ¿Borrar?')) return;
     try {
       await imagenes.sustituir({});
       avisar(almacen.borrar() ? 'Datos borrados.' : 'No se han podido borrar los datos.');

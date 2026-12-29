@@ -71,14 +71,17 @@ export function htmlPremiosGrupo(grupo) {
   return `<ul class="tabla-premios">${premiosGrupo(grupo).map((p) => `<li><span>${p.clave === 'cima' ? `Superar el ${p.nivel}` : `Nivel ${p.nivel}`}</span>${htmlFichas(p.cartas)}</li>`).join('')}</ul>`;
 }
 
-// Lo que se lleva hecho hoy.
+// Lo que se lleva hecho hoy. atrasada: la fecha del dispositivo es anterior a la del último premio y no cuenta.
+export const FECHA_ATRASADA = 'Las cartas de este día ya se han repartido. Revisa la fecha del dispositivo.';
 export function avanceHoy({ almacen }) {
   const { hoy } = almacen.datos.cartas;
-  const mismo = hoy.dia === fechaReto();
-  return { caras: mismo ? Math.min(hoy.caras, cara.partidos) : 0, dados: mismo ? hoy.dados : [] };
+  const dia = fechaReto();
+  const mismo = hoy.dia === dia;
+  return { caras: mismo ? Math.min(hoy.caras, cara.partidos) : 0, dados: mismo ? hoy.dados : [], atrasada: dia < hoy.dia };
 }
 export function htmlAvanceCara(contexto) {
-  const { caras, dados } = avanceHoy(contexto);
+  const { caras, dados, atrasada } = avanceHoy(contexto);
+  if (atrasada) return `<p class="avance-carta">${FECHA_ATRASADA}</p>`;
   const hecho = dados.includes('cara');
   return `<p class="avance-carta${hecho ? ' hecho' : ''}"><span class="puntos" aria-hidden="true">${Array.from({ length: cara.partidos }, (_, k) => `<i${k < caras ? ' class="si"' : ''}></i>`).join('')}</span>${hecho ? 'Carta de hoy conseguida' : `${caras} de ${cara.partidos} partidos para una carta ${nombreCarta(cara.rareza).toLowerCase()}`}</p>`;
 }
