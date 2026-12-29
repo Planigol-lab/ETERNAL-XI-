@@ -1,6 +1,6 @@
 // Dibujo de las cartas y su entrega, para las pantallas de Rachas, Mis cartas, reto del día y directo.
 import { CONFIG } from '../config.js';
-import { entregarRetos } from '../cartas/index.js';
+import { RAREZAS, entregarRetos } from '../cartas/index.js';
 
 const { rarezas, usos } = CONFIG.cartas;
 export const nombreCarta = (rareza) => rarezas[rareza].nombre;
@@ -9,6 +9,15 @@ export const quedan = (n) => (n === 1 ? 'Queda 1 partido' : `Quedan ${n} partido
 
 export function htmlCarta(rareza, quedanUsos = usos) {
   return `<span class="carta ${rareza}"><b>${mejoraCarta(rareza)}</b><small>${nombreCarta(rareza)}</small><i aria-hidden="true">${Array.from({ length: usos }, (_, k) => `<u${k < quedanUsos ? ' class="si"' : ''}></u>`).join('')}</i></span>`;
+}
+
+// Cuántas hay de cada tipo, siempre las cuatro. "puestas": Map de jugador a carta, para decir cuántas están ya en el once.
+export function htmlExistencias({ lista }, puestas = new Map()) {
+  return `<ul class="existencias" aria-label="Tus cartas">${RAREZAS.map((rareza) => {
+    const n = lista.filter((c) => c.rareza === rareza).length;
+    const en = [...puestas.values()].filter((c) => c.rareza === rareza).length;
+    return `<li class="${n ? '' : 'nada'}"><span class="carta ${rareza}"><b>${mejoraCarta(rareza)}</b></span><strong>×${n}</strong><span>${nombreCarta(rareza)}</span><small>${en ? `${en} ${en === 1 ? 'puesta' : 'puestas'}` : ''}</small></li>`;
+  }).join('')}</ul>`;
 }
 
 // Da las cartas pendientes. El reto que se está viendo en directo espera a que acabe.

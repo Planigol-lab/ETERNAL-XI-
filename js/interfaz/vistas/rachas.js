@@ -4,7 +4,7 @@ import { nuevaSemilla } from '../../motor/index.js';
 import { NIVELES, empezarRacha, jugarRacha, mejorRacha, motorRachas, nivelDe, rachasVistas, siguientePartido, verResultado } from '../../rachas/index.js';
 import { conCartas, notaCon, ordenadas, poner, ponerMejores, puestasEn, quitarTodas } from '../../cartas/index.js';
 import { avatar, campo, escudo, listaGoles, marcador, nombreEnCampo } from '../componentes.js';
-import { htmlCarta, mejoraCarta, nombreCarta, quedan } from '../cartas.js';
+import { htmlCarta, htmlExistencias, mejoraCarta, nombreCarta, quedan } from '../cartas.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -38,7 +38,7 @@ export function rachas(raiz, contexto) {
   const enPartido = !enDirecto && !resultado && actual ? siguientePartido(actual, equipos) : null;
   const ganas = (cs) => motorRachas().probabilidades(conCartas(enPartido.a, cs), enPartido.b, { campo: 'neutral' }).a;
 
-  const misCartas = `<a class="boton mis-cartas" href="#/cartas">Mis cartas <b>${entero(cartas.lista.length)}</b></a>`;
+  const misCartas = `<a class="boton mis-cartas" href="#/cartas">Ver mis cartas una a una</a>`;
   const torre = `<ol class="torre" aria-label="Niveles">${NIVELES.map((_, i) => `<li class="${i + 1 < nivel ? 'hecho' : i + 1 === nivel ? 'ahora' : ''}"${i + 1 === nivel ? ' aria-current="step"' : ''}>${i + 1}</li>`).join('')}</ol>`;
   const lado = (e) => `<div>${escudo(e, 72)}<strong>${sinCorte(e.nombreCorto)}</strong><small>${sinCorte(e.temporada)} · nota ${nota3(e.nota)}</small></div>`;
   const cartel = (a, b) => `<div class="duelo-racha" style="--a:${esc(a.colores[0])};--b:${esc(b.colores[0])}">${lado(a)}<span aria-hidden="true">vs</span>${lado(b)}</div>`;
@@ -63,7 +63,8 @@ export function rachas(raiz, contexto) {
     return `${cartel(a, b)}
       <div class="barra-1x2" aria-hidden="true"><i class="a" style="flex:${p.a}"></i><i class="x" style="flex:${p.empate}"></i><i class="b" style="flex:${p.b}"></i></div>
       <dl class="valores-1x2"><div class="a"><dt>Ganas</dt><dd>${porcentaje(p.a)}</dd></div><div class="x"><dt>Prórroga</dt><dd>${porcentaje(p.empate)}</dd></div><div class="b"><dt>Pierdes</dt><dd>${porcentaje(p.b)}</dd></div></dl>
-      <button class="tira-cartas" data-ir-once>${htmlCarta(n ? ordenadas([...puestasEn(cartas, original).values()])[0].rareza : 'bronce', 0)}<span><b>${n ? `${n} ${n === 1 ? 'carta puesta' : 'cartas puestas'}` : 'Sin cartas puestas'}</b><small>${n ? 'Cada una gasta 1 partido al jugar' : cartas.lista.length ? `Tienes ${entero(cartas.lista.length)} para mejorar tu once` : 'Gánalas en el reto del día'}</small></span><i aria-hidden="true">›</i></button>
+      <div class="tus-cartas"><h3>Tus cartas</h3><button data-ir-once>Poner en el once ›</button>${htmlExistencias(cartas, puestasEn(cartas, original))}
+        <p class="ayuda">${n ? `Llevas ${n} ${n === 1 ? 'puesta: gasta' : 'puestas: cada una gasta'} 1 partido al jugar.` : cartas.lista.length ? 'Ahora no llevas ninguna puesta.' : 'Todavía no tienes. <a href="#/reto">Gánalas en el reto del día</a>'}</p></div>
       <button class="boton principal" data-jugar="directo">Jugar el nivel ${nivel}</button>
       <button class="boton" data-jugar="rapido">Ver solo el resultado</button>
       <p class="ayuda">Si empatas, hay prórroga y penaltis. El resultado se guarda al empezar: salir a mitad no lo cambia.</p>`;
@@ -76,6 +77,7 @@ export function rachas(raiz, contexto) {
     return `<section class="panel once-cartas" id="once-cartas"><h2>Tu once y tus cartas</h2>
       <p class="efecto-cartas">Ganas: ${puestas.size ? `<s>${porcentaje(antes)}</s> <b>${porcentaje(ahora)}</b>` : `<b>${porcentaje(ahora)}</b>`}</p>
       ${cartas.lista.length ? `<div class="mandos-cartas"><button class="boton" data-mejores>Poner las mejores</button><button class="boton" data-quitar-todas${puestas.size ? '' : ' disabled'}>Quitar todas</button></div>` : ''}
+      ${htmlExistencias(cartas, puestas)}
       ${campo(conCartas(a, cartas), 'Tu once', new Map(), new Map([...puestas].map(([j, c]) => [j, c.rareza])))}
       <p class="ayuda">Toca a un jugador para ponerle una carta.</p>${misCartas}</section>`;
   }
@@ -104,10 +106,10 @@ export function rachas(raiz, contexto) {
 
   const suyas = Object.entries(datos.mejores).filter(([id, n]) => n && equipo(id)).sort((x, y) => y[1] - x[1]).slice(0, CONFIG.rachas.mejores);
   raiz.innerHTML = `<a class="volver" href="#/inicio">‹ Inicio</a>
-    <header class="cabeza-rachas${resultado ? ' breve' : ''}"><h1>Rachas</h1><p>${enJuego || resultado ? '' : 'Gana todos los partidos que puedas con el mismo equipo. Cada victoria sube un nivel.'}</p>
+    <header class="cabeza-rachas${resultado ? ' breve' : enPartido ? ' breve con-cuenta' : ''}"><h1>Rachas</h1><p>${enJuego || resultado ? '' : 'Gana todos los partidos que puedas con el mismo equipo. Cada victoria sube un nivel.'}</p>
       ${enJuego && !resultado ? `<div class="cuenta-racha">${LLAMA}<strong>${entero(victorias)}</strong><span>${victorias === 1 ? 'victoria' : 'victorias'}<br>Nivel ${nivel} de ${NIVELES.length}</span></div>` : ''}</header>
     ${torre}
-    ${resultado || enPartido ? '' : misCartas}
+    ${resultado || enPartido ? '' : `<section class="panel tus-cartas sueltas"><h2>Tus cartas</h2>${htmlExistencias(cartas)}${misCartas}</section>`}
     <div class="columnas"><div><section class="panel">${resultado ? htmlResultado() : enJuego ? htmlJuego() : htmlEmpezar()}</section>${hayUltimo && ultimo.visto ? '<button class="boton anterior-racha" data-visto="false">Ver el partido anterior</button>' : ''}${enPartido ? htmlOnce() : ''}</div>
     <div><section class="panel"><h2>Niveles alcanzados</h2>${htmlContador()}</section>
     <section class="panel"><h2>Tus mejores rachas</h2>${mejor ? `<ol class="mejores-rachas">${suyas.map(([id, n]) => `<li>${escudo(equipo(id), 32)}<span>${sinCorte(equipo(id).nombre)}</span><b>${LLAMA}${entero(n)}</b></li>`).join('')}</ol>` : '<p class="ayuda">Todavía no has ganado ningún partido en este modo.</p>'}
