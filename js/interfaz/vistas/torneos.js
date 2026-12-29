@@ -52,8 +52,8 @@ export function torneos(raiz, { almacen, equipos }) {
   const vivos = todos.filter((t) => !terminados.includes(t));
   const lista = (l) => `<ul class="lista rejilla">${l.map((t) => filaTorneo(t, equipos)).join('')}</ul>`;
   raiz.innerHTML = todos.length ? `
-    <div class="titulo-accion"><h1>Torneos</h1><a class="boton principal" href="#/crear-torneo">Crear torneo</a></div>
+    <a class="volver" href="#/libre">‹ Modo libre</a><div class="titulo-accion"><h1>Torneos</h1><a class="boton principal" href="#/crear-torneo">Crear torneo</a></div>
     ${vivos.length ? `<section><h2>En juego</h2>${lista(vivos)}</section>` : ''}
     ${terminados.length ? `<section><h2>Historial</h2>${lista(terminados)}</section>` : ''}`
-    : `<h1>Torneos</h1><div class="vacio"><p>Todavía no tienes torneos. Monta una liguilla, unas eliminatorias o un torneo con grupos, con los equipos que quieras.</p><a class="boton principal" href="#/crear-torneo">Crear torneo</a></div>`;
+    : `<a class="volver" href="#/libre">‹ Modo libre</a><h1>Torneos</h1><div class="vacio"><p>Todavía no tienes torneos. Monta una liguilla, unas eliminatorias o un torneo con grupos, con los equipos que quieras.</p><a class="boton principal" href="#/crear-torneo">Crear torneo</a></div>`;
 }

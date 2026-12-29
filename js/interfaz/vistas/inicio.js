@@ -13,7 +13,7 @@ export function inicio(raiz, contexto) {
   const porId = new Map(equipos.map((e) => [e.id, e]));
   const enJuego = almacen.datos.torneos.filter((t) => !estaTerminado(t)).slice(0, 3);
   raiz.innerHTML = `
-    ${htmlPortada(`<div class="modos">${enlaceReto(contexto)}${enlaceRachas(contexto)}</div>`)}
+    ${htmlPortada(`${enlaceRachas(contexto)}<div class="modos"><a class="enlace-modo" href="#/libre"><b>Modo libre</b><span>Cara a cara y torneos</span></a>${enlaceReto(contexto)}</div>`)}
     ${tarjetaReto(contexto)}
     ${enJuego.length ? `<section><h2>Torneos en juego</h2><ul class="lista">${enJuego.map((t) => filaTorneo(t, equipos)).join('')}</ul></section>` : ''}
     <section><h2>Últimos partidos</h2>

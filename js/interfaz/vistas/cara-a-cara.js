@@ -31,7 +31,7 @@ export function caraACara(raiz, contexto) {
     .map((e) => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('')}</optgroup>`).join('');
 
   raiz.innerHTML = `
-    <h1>Cara a cara</h1>${avisoDirecto(contexto)}
+    <a class="volver" href="#/libre">‹ Modo libre</a><h1>Cara a cara</h1>${avisoDirecto(contexto)}
     <div class="columnas">
       <section class="panel">
         <div class="selector">

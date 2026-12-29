@@ -17,6 +17,7 @@ import { crearTorneoVista } from './interfaz/vistas/crear-torneo.js';
 import { apuestas } from './interfaz/vistas/apuestas.js';
 import { ranking } from './interfaz/vistas/ranking.js';
 import { reto } from './interfaz/vistas/reto.js';
+import { libre } from './interfaz/vistas/libre.js';
 import { rachas } from './interfaz/vistas/rachas.js';
 import { cartas } from './interfaz/vistas/cartas.js';
 import { cobrarCartas } from './interfaz/cartas.js';
@@ -26,7 +27,7 @@ import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';
 import { ajustes } from './interfaz/vistas/ajustes.js';
 
-const VISTAS = { inicio, equipos, equipo, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ranking, reto, rachas, cartas, ajustes, creditos, crear, editar, escudos };
+const VISTAS = { inicio, equipos, equipo, libre, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ranking, reto, rachas, cartas, ajustes, creditos, crear, editar, escudos };
 const raiz = document.getElementById('vista');
 
 // Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
@@ -66,8 +67,11 @@ function mostrar() {
   raiz.onchange = null;
   const [, nombre = 'inicio', parametro] = location.hash.split('/');
   const clave = Object.hasOwn(VISTAS, nombre) ? nombre : 'inicio';
-  const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos' : ['torneo', 'crear-torneo'].includes(clave) ? 'torneos'
-    : clave === 'directo' ? (almacen.datos.directo?.torneo ? 'torneos' : almacen.datos.directo?.reto || almacen.datos.directo?.racha ? 'inicio' : 'cara-a-cara') : ['reto', 'rachas', 'cartas'].includes(clave) ? 'inicio' : clave;
+  const enVivo = almacen.datos.directo;
+  const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos'
+    : ['cara-a-cara', 'torneos', 'torneo', 'crear-torneo'].includes(clave) ? 'libre'
+      : clave === 'directo' ? (enVivo?.reto ? 'inicio' : enVivo?.racha ? 'rachas' : 'libre')
+        : clave === 'cartas' ? 'rachas' : clave === 'reto' ? 'inicio' : clave;
   document.querySelectorAll('.navegacion a').forEach((a) => {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

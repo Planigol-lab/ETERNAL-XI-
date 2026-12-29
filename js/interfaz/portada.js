@@ -9,8 +9,8 @@ let siguienteVisita = 0; // al volver a Inicio sigue por donde iba
 let parado = null; // lo decide el usuario; si no, según el ajuste "Reducir movimiento"
 let reloj;
 
-// extra: un enlace más, encima de los botones.
-export const htmlPortada = (extra = '') => `
+// modos: los enlaces a los modos de juego, debajo del texto.
+export const htmlPortada = (modos) => `
     <section class="portada" style="--turno:${CONFIG.portada.turno}ms">
       <div class="humo"></div>
       <div class="elenco" aria-hidden="true">${PORTADA.map(() => '<img alt="" width="840" height="1000">').join('')}</div>
@@ -20,7 +20,7 @@ export const htmlPortada = (extra = '') => `
         <div class="ritmo" aria-hidden="true">${PORTADA.map(() => '<i></i>').join('')}</div>
         <h1>¿Quién ganaría?</h1>
         <p>Los mejores equipos de la historia, por fin en el mismo campo.</p>
-        ${extra}<div class="acciones"><a class="boton principal" href="#/cara-a-cara">Jugar un cara a cara</a><a class="boton" href="#/torneos">Torneos</a></div>
+        ${modos}
       </div>
     </section>`;
 
