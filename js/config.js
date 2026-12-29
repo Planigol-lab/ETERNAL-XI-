@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.48.0' },
+  app: { nombre: 'Eternal XI', version: '0.49.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -121,9 +121,20 @@ export const CONFIG = {
     cara: { partidos: 3, rareza: 'bronce' },
     torneo: { equipos: 8, rareza: 'plata' },
     regalo: { bronce: 2, plata: 2, oro: 2, diamante: 2 }, // stock inicial, una sola vez por usuario
-    // Animación al ganarlas, en milisegundos. espera: lo que se deja ver el resultado antes; pausa: tras girar cada carta;
-    // tiembla: lo que se agita antes de girarse; chispas: cuántas saltan.
-    entrega: { espera: 1100, primera: 650, efectos: { bronce: { pausa: 420, chispas: 6 }, plata: { pausa: 520, chispas: 14 }, oro: { pausa: 800, chispas: 28, tiembla: 350 }, diamante: { pausa: 1100, chispas: 46, tiembla: 800 } } },
+    // Animación al ganarlas, en milisegundos. espera: lo que se deja ver el resultado antes; monton, reparto y vuelo: el mazo,
+    // el hueco entre carta y carta y lo que tarda cada una en llegar a su sitio; salto: lo que tarda una buena en ir al centro,
+    // donde mide "grande" píxeles. En cada rareza: carga (se llena de luz antes de girar; con ella, siempre va al centro), gira,
+    // pausa tras girar y cuántas chispas saltan. lluvia: las que caen al acabar, según la mejor carta.
+    entrega: {
+      espera: 1100, primera: 200, monton: 350, reparto: 90, vuelo: 420, salto: 360, cargaMinima: 450, grande: 230,
+      efectos: {
+        bronce: { gira: 550, pausa: 160, chispas: 26 },
+        plata: { gira: 600, pausa: 200, chispas: 36 },
+        oro: { carga: 650, gira: 850, pausa: 450, chispas: 60 },
+        diamante: { carga: 1100, gira: 1150, pausa: 700, chispas: 110 },
+      },
+      lluvia: { bronce: 24, plata: 40, oro: 80, diamante: 110 },
+    },
     // Premios de Rachas según el grupo del equipo elegido, del 1 (los mejores) al 10 (los más flojos): cuanto peor es el
     // equipo, mejor es el premio (lo pidió el usuario). Cada letra es una carta: B bronce, P plata, O oro, D diamante.
     // Se reparten las cuatro rarezas (también lo pidió): el diamante es escaso a propósito.
