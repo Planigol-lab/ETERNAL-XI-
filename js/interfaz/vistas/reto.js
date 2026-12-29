@@ -76,7 +76,7 @@ export function reto(raiz, contexto) {
       <h2 class="titulo-reto tuyo">Tu pronóstico</h2>${tuyo.replace('Tu pronóstico: ', 'Dijiste ')}
       <ul class="puntos-reto">${linea(hecho.signo, 'Quién gana', P.puntos.signo)}${linea(hecho.exacto, 'Marcador exacto', P.puntos.exacto)}${autor ? linea(hecho.goleador, `${hecho.goleador ? 'Marcó' : 'No marcó'} ${esc(nombreEnCampo(autor))}`, P.puntos.goleador) : ''}</ul>
       <p class="total-reto"><strong>${hecho.puntos}</strong> de ${MAXIMO} puntos</p>
-      ${hecho.carta ? htmlPremio(hecho.carta) : ''}
+      ${hecho.carta ? htmlPremio([hecho.carta]) : ''}
       <button class="boton principal" data-compartir>Retar a un amigo</button>
       <p class="ayuda">Se envían tus puntos y el enlace, sin el resultado, para no estropearle el partido.</p>`;
   }

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
-import { apuntarActividad, cartasVacias, conCartas, entregarCartas, entregarRetos, gastar, poner, ponerMejores, premioReto, puestasEn } from '../js/cartas/index.js';
+import { apuntarActividad, cartasVacias, conCartas, entregarCartas, entregarRetos, premiosGrupo, gastar, poner, ponerMejores, premioReto, puestasEn } from '../js/cartas/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { crearAlmacen } from '../js/guardado/almacen.js';
-import { empezarRacha, jugarRacha, motorRachas, rachasVacias, siguientePartido } from '../js/rachas/index.js';
+import { NIVELES, empezarRacha, equiposDelGrupo, grupoDe, jugarRacha, motorRachas, rachasVacias, siguientePartido } from '../js/rachas/index.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
 const equipos = leerTodos().map((e) => prepararEquipo(e));
@@ -130,7 +130,7 @@ test('actividad: 3 cara a cara dan un bronce y un torneo una plata, una vez al d
   assert.equal(new Set(d.cartas.lista.map((c) => c.id)).size, 4);
 });
 
-const trasGanar = (victorias, gana = true) => ({ ...rachasVacias(), ultimo: { gana, previas: victorias - (gana ? 1 : 0), premio: null } });
+const trasGanar = (victorias, gana = true) => ({ ...rachasVacias(), ultimo: { equipo: 'espana-2010', gana, previas: victorias - (gana ? 1 : 0), premio: null } });
 
 test('niveles de racha: 3, 5, 7 y 9 dan carta al llegar, y superar el 10 da tres diamantes', () => {
   const premios = {};
@@ -172,4 +172,20 @@ test('los datos de la fase 1 se conservan y su último partido no da carta', () 
   assert.equal(b.aviso, null);
   assert.deepEqual(b.datos.cartas, once('plata'));
   assert.deepEqual(b.datos.rachas.ultimo, { ...r.rachas.ultimo, premio: [] });
+});
+
+test('cuanto más flojo es el equipo elegido, mejor es el premio de cada nivel', () => {
+  assert.deepEqual([grupoDe('espana-2010'), grupoDe('barcelona-2010-11'), grupoDe('manchester-united-2026-27')], [1, 1, 10]);
+  assert.deepEqual(NIVELES.map((_, i) => equiposDelGrupo(10 - i)), NIVELES);
+  const valor = (cartas) => cartas.reduce((n, r) => n + CONFIG.cartas.rarezas[r].mejora, 0);
+  const grupos = NIVELES.map((_, i) => premiosGrupo(i + 1));
+  // El grupo 1 conserva la tabla que aprobó el usuario.
+  assert.deepEqual(grupos[0].map((p) => [p.clave, p.cartas]), [['nivel3', ['bronce']], ['nivel5', ['plata']], ['nivel7', ['oro']], ['nivel9', ['diamante']], ['cima', ['diamante', 'diamante', 'diamante']]]);
+  grupos.forEach((g, i) => g.forEach((p, k) => {
+    assert.ok(p.cartas.every(Boolean));
+    if (i) assert.ok(valor(p.cartas) > valor(grupos[i - 1][k].cartas), `grupo ${i + 1}, ${p.clave}`);
+    if (k) assert.ok(valor(p.cartas) > valor(g[k - 1].cartas), `grupo ${i + 1}, ${p.clave}`); // y más nivel, más premio
+  }));
+  const r = { ...trasGanar(4), ultimo: { ...trasGanar(4).ultimo, equipo: 'manchester-united-2026-27' } };
+  assert.deepEqual(entregarCartas(base({ rachas: r }), { dia: HOY }).rachas.ultimo.premio, ['diamante', 'diamante', 'diamante', 'plata']);
 });

@@ -22,3 +22,7 @@ export const NIVELES = [
   // Nivel 10
   ['francia-1998', 'espana-2008', 'barcelona-2008-09', 'manchester-city-2022-23', 'psg-2024-25', 'alemania-2014', 'espana-2012', 'bayern-2012-13', 'barcelona-2010-11', 'espana-2010'],
 ];
+
+// Grupo de un equipo cuando lo elige el usuario: 1 los mejores (los rivales del nivel 10) y 10 los más flojos.
+export const grupoDe = (id) => NIVELES.length - NIVELES.findIndex((ids) => ids.includes(id));
+export const equiposDelGrupo = (grupo) => NIVELES[NIVELES.length - grupo];

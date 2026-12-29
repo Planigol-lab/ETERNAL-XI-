@@ -24,9 +24,9 @@
 import { CONFIG } from '../config.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../motor/index.js';
 import { cartasVacias, conCartas, gastar } from '../cartas/index.js';
-import { NIVELES } from './niveles.js';
+import { NIVELES, equiposDelGrupo, grupoDe } from './niveles.js';
 
-export { NIVELES };
+export { NIVELES, equiposDelGrupo, grupoDe };
 export const rachasVacias = () => ({ actual: null, ultimo: null, mejores: {}, jugadas: 0, veces: Array(NIVELES.length + 1).fill(0), primeras: Array(NIVELES.length + 1).fill(null) });
 export const nivelDe = (victorias) => Math.min(victorias + 1, NIVELES.length);
 

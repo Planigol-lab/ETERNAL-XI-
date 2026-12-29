@@ -1,6 +1,6 @@
 // Dibujo de las cartas y su entrega, para las pantallas de Rachas, Mis cartas, reto del día y directo.
 import { CONFIG } from '../config.js';
-import { RAREZAS, entregarCartas } from '../cartas/index.js';
+import { RAREZAS, entregarCartas, premiosGrupo } from '../cartas/index.js';
 import { fechaReto } from '../reto/index.js';
 
 const { rarezas, usos } = CONFIG.cartas;
@@ -32,15 +32,30 @@ export function motivoCarta(origen) {
   if (origen.startsWith('nivel')) return `Has llegado al nivel ${origen.slice(5)}`;
   return { reto: 'Reto del día', cara: `Has jugado ${cara.partidos} cara a cara hoy`, torneo: 'Has acabado un torneo', cima: '¡Has superado el nivel 10!' }[origen] ?? '';
 }
-const cuantasSon = (rareza, n) => (n === 1 ? `una carta ${nombreCarta(rareza).toLowerCase()}` : `${n} cartas ${nombreCarta(rareza).toLowerCase()}`);
+// ['diamante', 'diamante', 'oro'] -> [['diamante', 2], ['oro', 1]]
+const contar = (lista) => [...new Set(lista)].map((r) => [r, lista.filter((x) => x === r).length]);
+// "2 diamantes y 1 oro"; si son todas iguales, "una carta oro" o "3 cartas diamante".
+export const textoCartas = (lista) => contar(lista).map(([r, n]) => `${n} ${nombreCarta(r).toLowerCase()}${n > 1 ? 's' : ''}`).join(' y ');
+const cuantasSon = (lista) => (new Set(lista).size > 1 ? `${lista.length} cartas: ${textoCartas(lista)}` : `${lista.length === 1 ? 'una carta' : `${lista.length} cartas`} ${nombreCarta(lista[0]).toLowerCase()}`);
+// Cartas pequeñas con su cantidad, para las tablas de premios.
+export const htmlFichas = (lista) => `<span class="fichas">${contar(lista).map(([r, n]) => `<span class="carta ${r}" role="img" aria-label="${n} ${nombreCarta(r).toLowerCase()}"><b>${n}</b></span>`).join('')}</span>`;
 
-export const htmlPremio = (rareza, n = 1, origen = 'reto') => `<section class="premio-carta" role="status">${htmlCarta(rareza)}<div><small>${motivoCarta(origen)}</small><strong>Has ganado ${cuantasSon(rareza, n)}</strong><p>Sube un ${mejoraCarta(rareza).slice(1)} la nota de un jugador en Rachas, durante ${usos} partidos.</p><a href="#/cartas">Ver mis cartas</a></div></section>`;
-
-// Las recién ganadas, una tarjeta por motivo.
-export function htmlPremios(nuevas) {
-  return [...new Set(nuevas.map((c) => c.origen))].map((o) => { const suyas = nuevas.filter((c) => c.origen === o); return htmlPremio(suyas[0].rareza, suyas.length, o); }).join('');
+export function htmlPremio(lista, origen = 'reto') {
+  const distintas = contar(lista);
+  return `<section class="premio-carta" role="status"><div class="abanico">${distintas.map(([r, n]) => `<span>${htmlCarta(r)}${n > 1 ? `<em>×${n}</em>` : ''}</span>`).join('')}</div><div><small>${motivoCarta(origen)}</small><strong>Has ganado ${cuantasSon(lista)}</strong><p>${distintas.length === 1 ? `Sube un ${mejoraCarta(lista[0]).slice(1)}` : 'Suben'} la nota de un jugador en Rachas, durante ${usos} partidos.</p><a href="#/cartas">Ver mis cartas</a></div></section>`;
 }
-export const textoPremios = (nuevas) => (new Set(nuevas.map((c) => c.origen)).size === 1 ? `${motivoCarta(nuevas[0].origen)}: ${cuantasSon(nuevas[0].rareza, nuevas.length)} para Rachas.` : `Has ganado ${nuevas.length} cartas para Rachas.`);
+// Las recién ganadas, una tarjeta por motivo.
+const porMotivo = (nuevas) => [...new Set(nuevas.map((c) => c.origen))].map((o) => [o, nuevas.filter((c) => c.origen === o).map((c) => c.rareza)]);
+export const htmlPremios = (nuevas) => porMotivo(nuevas).map(([o, lista]) => htmlPremio(lista, o)).join('');
+export function textoPremios(nuevas) {
+  const [[origen, lista], otro] = porMotivo(nuevas);
+  return otro ? `Has ganado ${nuevas.length} cartas para Rachas.` : `${motivoCarta(origen)}: ${cuantasSon(lista)} para Rachas.`;
+}
+
+// Premios de Rachas con un equipo de ese grupo, señalando los que ya se han ganado hoy.
+export function htmlPremiosGrupo(grupo, dados = []) {
+  return `<ul class="tabla-premios">${premiosGrupo(grupo).map((p) => `<li${dados.includes(p.clave) ? ' class="dado"' : ''}><span>${p.clave === 'cima' ? `Superar el ${p.nivel}` : `Nivel ${p.nivel}`}${dados.includes(p.clave) ? '<small>✓ Hoy ya</small>' : ''}</span>${htmlFichas(p.cartas)}</li>`).join('')}</ul>`;
+}
 
 // Lo que se lleva hecho hoy.
 export function avanceHoy({ almacen }) {

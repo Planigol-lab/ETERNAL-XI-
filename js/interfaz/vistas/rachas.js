@@ -1,10 +1,10 @@
 // Pantalla del modo Rachas, con aspecto propio (clase en-rachas en <body>). Y su enlace en la portada.
 import { CONFIG } from '../../config.js';
 import { nuevaSemilla } from '../../motor/index.js';
-import { NIVELES, empezarRacha, jugarRacha, mejorRacha, motorRachas, nivelDe, rachasVistas, siguientePartido, verResultado } from '../../rachas/index.js';
-import { conCartas, notaCon, ordenadas, poner, ponerMejores, puestasEn, quitarTodas } from '../../cartas/index.js';
+import { NIVELES, empezarRacha, grupoDe, jugarRacha, mejorRacha, motorRachas, nivelDe, rachasVistas, siguientePartido, verResultado } from '../../rachas/index.js';
+import { conCartas, notaCon, ordenadas, premiosGrupo, poner, ponerMejores, puestasEn, quitarTodas } from '../../cartas/index.js';
 import { avatar, campo, escudo, listaGoles, marcador, nombreEnCampo } from '../componentes.js';
-import { avanceHoy, cobrarCartas, htmlCarta, htmlExistencias, htmlPremio, mejoraCarta, nombreCarta, quedan } from '../cartas.js';
+import { avanceHoy, cobrarCartas, htmlCarta, htmlExistencias, htmlPremio, htmlPremiosGrupo, mejoraCarta, nombreCarta, quedan, textoCartas } from '../cartas.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -41,7 +41,8 @@ export function rachas(raiz, contexto) {
   const misCartas = `<a class="boton mis-cartas" href="#/cartas">Ver mis cartas una a una</a>`;
   // Los niveles que dan carta llevan su color debajo; apagado si hoy ya se ha ganado.
   const { dados } = avanceHoy(contexto);
-  const conPremio = (n) => { const x = CONFIG.cartas.niveles[n] ?? (n === NIVELES.length ? CONFIG.cartas.cima.rareza : ''); return x && ` premio ${x}${dados.includes(n === NIVELES.length ? 'cima' : `nivel${n}`) ? ' dado' : ''}`; };
+  const suGrupo = enJuego ? premiosGrupo(grupoDe(enDirecto ? ultimo.equipo : actual.equipo)) : resultado ? premiosGrupo(grupoDe(ultimo.equipo)) : [];
+  const conPremio = (n) => { const p = suGrupo.find((x) => x.nivel === n); return p ? ` premio ${p.cartas[0]}${dados.includes(p.clave) ? ' dado' : ''}` : ''; };
   const torre = `<ol class="torre" aria-label="Niveles">${NIVELES.map((_, i) => `<li class="${i + 1 < nivel ? 'hecho' : i + 1 === nivel ? 'ahora' : ''}${conPremio(i + 1)}"${i + 1 === nivel ? ' aria-current="step"' : ''}>${i + 1}</li>`).join('')}</ol>`;
   const lado = (e) => `<div>${escudo(e, 72)}<strong>${sinCorte(e.nombreCorto)}</strong><small>${sinCorte(e.temporada)} · nota ${nota3(e.nota)}</small></div>`;
   const cartel = (a, b) => `<div class="duelo-racha" style="--a:${esc(a.colores[0])};--b:${esc(b.colores[0])}">${lado(a)}<span aria-hidden="true">vs</span>${lado(b)}</div>`;
@@ -52,9 +53,9 @@ export function rachas(raiz, contexto) {
     const [a, b] = [equipo(u.equipo), equipo(u.rival)];
     const record = (u.gana ? u.previas + 1 : u.previas) > (u.mejorAntes ?? 0);
     return `<div class="ultimo-racha ${u.gana ? 'gana' : 'pierde'}" role="status"><strong>${u.gana ? `¡Nivel ${u.nivel} superado!` : 'Fin de la racha'}</strong>
-      ${u.gana ? '' : `<p class="total">${LLAMA}${u.previas ? victoriasSeguidas(u.previas) : 'Sin victorias esta vez'}</p>`}${record ? '<em>Tu mejor racha con este equipo</em>' : ''}${u.premio?.length ? `<em>+${u.premio.length} ${u.premio.length === 1 ? 'carta' : 'cartas'} ${nombreCarta(u.premio[0]).toLowerCase()}</em>` : ''}</div>
+      ${u.gana ? '' : `<p class="total">${LLAMA}${u.previas ? victoriasSeguidas(u.previas) : 'Sin victorias esta vez'}</p>`}${record ? '<em>Tu mejor racha con este equipo</em>' : ''}${u.premio?.length ? `<em>Ganas ${u.premio.length === 1 ? 'una carta' : 'cartas'}: ${textoCartas(u.premio)}</em>` : ''}</div>
       ${marcador(u, a, b)}${u.goles ? listaGoles(u.goles, a, b) : ''}
-      ${u.premio?.length ? htmlPremio(u.premio[0], u.premio.length, u.nivel === NIVELES.length ? 'cima' : `nivel${u.nivel + 1}`) : ''}
+      ${u.premio?.length ? htmlPremio(u.premio, u.nivel === NIVELES.length ? 'cima' : `nivel${u.nivel + 1}`) : ''}
       <button class="boton principal" data-visto="true">${u.gana ? `Avanzar al nivel ${nivelDe(u.previas + 1)}` : 'Empezar otra racha'}</button>`;
   }
 
@@ -92,7 +93,8 @@ export function rachas(raiz, contexto) {
     return `<h2>Elige tu equipo</h2>
       <div class="elige-racha"><span data-escudo></span><label><span class="oculto">Equipo</span><select name="equipo">${clubes.map((c) => `<optgroup label="${esc(c)}">${equipos.filter((e) => e.club === c).sort((x, y) => x.anio - y.anio).map((e) => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('')}</optgroup>`).join('')}</select><small data-info></small></label></div>
       <button class="boton principal" data-empezar>Empezar la racha</button>
-      <p class="ayuda">Jugarás siempre con él: no podrás cambiarlo hasta que la racha se acabe.</p>`;
+      <p class="ayuda">Jugarás siempre con él: no podrás cambiarlo hasta que la racha se acabe.</p>
+      <div class="premios-equipo"><h3 data-grupo></h3><div data-premios></div><p class="ayuda">Cuanto más flojo es tu equipo, mejores son las cartas. Cada una se gana una vez al día.</p></div>`;
   }
 
   // Veces que se ha llegado a cada nivel: llegar al nivel n es tener n - 1 victorias en una racha.
@@ -126,7 +128,7 @@ export function rachas(raiz, contexto) {
   if (elige) {
     const favorito = [ultimo?.equipo, almacen.datos.caraACara.a].find((id) => id && equipo(id));
     if (favorito) elige.value = favorito;
-    const pintar = () => { const e = equipo(elige.value); $('[data-escudo]').innerHTML = escudo(e, 64); $('[data-info]').textContent = `Nota ${nota3(e.nota)} · ${datos.mejores[e.id] ? `tu mejor racha: ${datos.mejores[e.id]}` : 'sin rachas todavía'}`; };
+    const pintar = () => { const e = equipo(elige.value); $('[data-escudo]').innerHTML = escudo(e, 64); $('[data-info]').textContent = `Nota ${nota3(e.nota)} · grupo ${grupoDe(e.id)} · ${datos.mejores[e.id] ? `tu mejor racha: ${datos.mejores[e.id]}` : 'sin rachas todavía'}`; const g = grupoDe(e.id); $('[data-grupo]').textContent = `Premios con el grupo ${g}${g === 1 ? ' (los mejores equipos)' : g === NIVELES.length ? ' (los más flojos)' : ''}`; $('[data-premios]').innerHTML = htmlPremiosGrupo(g, dados); };
     pintar();
     elige.addEventListener('change', pintar);
     $('[data-empezar]').addEventListener('click', () => {

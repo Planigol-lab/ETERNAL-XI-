@@ -8,6 +8,7 @@
 //   apuntarActividad(cartas, que, dia) -> cuenta un partido de cara a cara ('caras') o un torneo acabado ('torneos')
 //   entregarCartas(datos, { dia, directo }) -> todo lo pendiente (retos, actividad y nivel de racha):
 //                                      { cartas, reto, rachas, nuevas } o null. "directo": almacen.datos.directo
+//   premiosGrupo(grupo)             -> premios de Rachas con un equipo de ese grupo
 //   poner(cartas, jugador, carta)   -> se la pone a ese jugador (y se la quita a quien la tuviera); null la quita
 //   ponerMejores(cartas, equipo)    -> las mejores cartas, a los jugadores a los que más suben
 //   quitarTodas(cartas)
@@ -19,6 +20,7 @@
 //           hoy: { dia, caras, torneos, dados: [premios ya dados ese día] } }
 import { CONFIG } from '../config.js';
 import { notaEquipo, redondear } from '../datos/notas.js';
+import { NIVELES, grupoDe } from '../rachas/niveles.js';
 
 const P = CONFIG.cartas;
 export const RAREZAS = Object.keys(P.rarezas); // de menos a más
@@ -47,33 +49,38 @@ export function apuntarActividad(cartas, que, dia) {
   return { ...cartas, hoy: { ...hoy, [que]: hoy[que] + 1 } };
 }
 
-// Premio de Rachas por el último partido: { clave, rareza, cuantas } o null. Ganar en el nivel n es llegar al n + 1.
-function premioRacha({ gana, previas }, ultimoNivel) {
-  if (!gana) return null;
+const LETRAS = Object.fromEntries(RAREZAS.map((r) => [r[0].toUpperCase(), r]));
+const leer = (letras) => [...letras].map((l) => LETRAS[l]);
+// Lo que da cada nivel con un equipo de ese grupo: [{ clave, nivel, cartas: [rareza] }]; el último es superar el nivel 10.
+export const premiosGrupo = (grupo) => [
+  ...Object.entries(P.niveles).map(([n, g]) => ({ clave: `nivel${n}`, nivel: Number(n), cartas: leer(g[grupo - 1]) })),
+  { clave: 'cima', nivel: NIVELES.length, cartas: leer(P.cima[grupo - 1]) },
+];
+
+// Premio de Rachas por el último partido, o undefined. Ganar en el nivel n es llegar al n + 1.
+function premioRacha({ equipo, gana, previas }) {
   const victorias = previas + 1;
-  if (victorias === ultimoNivel) return { clave: 'cima', ...P.cima };
-  const rareza = victorias < ultimoNivel ? P.niveles[victorias + 1] : null;
-  return rareza ? { clave: `nivel${victorias + 1}`, rareza, cuantas: 1 } : null;
+  return gana ? premiosGrupo(grupoDe(equipo)).find((p) => (p.clave === 'cima' ? victorias === NIVELES.length : victorias + 1 === p.nivel && victorias < NIVELES.length)) : undefined;
 }
 
 export function entregarCartas({ cartas, reto, rachas }, { dia, directo = null }) {
   const nuevas = [];
   let c = cartas;
-  const dar = (clave, rareza, cuantas = 1) => {
+  const dar = (clave, rarezas) => {
     if (c.hoy.dados.includes(clave)) return [];
-    const suyas = Array.from({ length: cuantas }, (_, k) => ({ id: `${clave}|${c.hoy.dia}|${k}`, rareza, usos: P.usos, origen: clave, fecha: c.hoy.dia }));
+    const suyas = rarezas.map((rareza, k) => ({ id: `${clave}|${c.hoy.dia}|${k}`, rareza, usos: P.usos, origen: clave, fecha: c.hoy.dia }));
     nuevas.push(...suyas);
     c = { ...c, lista: [...c.lista, ...suyas], hoy: { ...c.hoy, dados: [...c.hoy.dados, clave] } };
-    return suyas.map((x) => x.rareza);
+    return rarezas;
   };
   // La actividad va con el día en que se hizo, aunque se entregue pasada la medianoche.
-  if (c.hoy.caras >= P.cara.partidos) dar('cara', P.cara.rareza);
-  if (c.hoy.torneos) dar('torneo', P.torneo.rareza);
+  if (c.hoy.caras >= P.cara.partidos) dar('cara', [P.cara.rareza]);
+  if (c.hoy.torneos) dar('torneo', [P.torneo.rareza]);
   let r = rachas;
   if (r.ultimo?.premio === null && !directo?.racha) {
-    const p = premioRacha(r.ultimo, rachas.veces.length - 1);
+    const p = premioRacha(r.ultimo);
     if (p) c = { ...c, hoy: deHoy(c, dia) };
-    r = { ...r, ultimo: { ...r.ultimo, premio: p ? dar(p.clave, p.rareza, p.cuantas) : [] } };
+    r = { ...r, ultimo: { ...r.ultimo, premio: p ? dar(p.clave, p.cartas) : [] } };
   }
   const deRetos = entregarRetos({ cartas: c, reto }, directo?.reto);
   if (deRetos) nuevas.push(...deRetos.nuevas);
