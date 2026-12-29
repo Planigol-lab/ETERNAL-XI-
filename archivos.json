@@ -1,7 +1,7 @@
 {
- "version": "4c77846f708a",
+ "version": "1e430cbe1b61",
  "base": {
-  "css/estilos.css": "047c363702da64a1907e1f22c534b7e52497a54dce478cc0435a159ce229fe85",
+  "css/estilos.css": "38e2ee89da32f5b12586c4ee43508e305aff5a51179711e034802b90afacb763",
   "datos/escudos.json": "a80d3150444426feb30b91514234ebdbe65e12572c302d86828db757332be00c",
   "datos/fotos.json": "626016ef5b21df382263d22c8a654cfb0d0d496fd4400bc93aa55d0b130efb76",
   "datos/indice.json": "ab68a951ed5376cd4595aa103c648dc651c78ad4c7232d6da6a254e7203dfca5",
@@ -20,7 +20,7 @@
   "iconos/app-192.png": "0d395db16c41440e99ae0c2a678128d91f9630af248c898e0bacf182a034ce48",
   "iconos/app-512-recortable.png": "0c07d611e7e590dc472c853aa45a553eabfd40064558502bacb3317b6012551b",
   "iconos/app-512.png": "9122597d58b82b00b270acdf5aff690faa614114ec511c20f08f907578453db3",
-  "index.html": "aa339fd12d9de5098cf6b34df2dbd02b373a3479977d041b433dccc1d2a01c39",
+  "index.html": "1bc204c01c210e844e16643beca4ffce3b67cce9c680fd8c53e340d2c0793ff4",
   "js/app.js": "889e2b21415273af3880d129544aae88c25a5f68173af423ccd8b22ecb765380",
   "js/apuestas/calculo.js": "a74a817c982ed5e567de08c7d24f92c5f55d8565a3c117be2ee2735e50655a0b",
   "js/apuestas/envivo.js": "1b250723ef8ac0550c68d6cd055890c9860a688f127dea9a000898583f24bb32",
@@ -33,7 +33,7 @@
   "js/apuestas/mercados/tercero.js": "99b1a0f41822df88def2bd9a0d60effa95742599f126b3877c54b48762279fe3",
   "js/apuestas/trabajador.js": "de29f336ac384255732be22a9c5081e81d9bf66bda5e7b442d684cb0dd320a8e",
   "js/cartas/index.js": "3e3d6c099f8be1b97d9e68033a8581fb128337a1cf0d6ff55679d16d20de7928",
-  "js/config.js": "c72d1bf29dfc6847c4f2f6ed42e354aac714c19f2fbb54c1d02cae6478207c25",
+  "js/config.js": "12224c0b2700751d38722f456076d70e825a8e64c0b2f208cee1cd090c8e3741",
   "js/datos/equipos.js": "b2bbb270f800e76b2ca303558b09eab51e10199826d67663fa35c695c1e3fbed",
   "js/datos/formaciones.js": "564bf2776b8a2da0a9fb5423b17fdd073e678f3b6d77019f49c546a6bae98d26",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
