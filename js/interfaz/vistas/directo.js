@@ -9,6 +9,7 @@ import { avisarCierre } from '../boleto.js';
 import { PROPORCION, crearDibujo } from '../campo2d.js';
 import { celebrarCampeon } from '../ceremonia.js';
 import { activarSonido, murmurar, sonarGrada, sonarSilbato, sonarUy, temblar, vibrar } from '../efectos.js';
+import { cobrarCartas, htmlPremio } from '../cartas.js';
 import { avatar, campo, escudo, listaGoles, nombreEnCampo } from '../componentes.js';
 import { avisar, entero, esc, nota3 } from '../util.js';
 import { htmlNovedades } from './ranking.js';
@@ -382,6 +383,8 @@ export function directo(raiz, contexto) {
       const guardado = almacen.datos.ranking ?? rankingVacio();
       if (!x.d.racha) $('#fin').insertAdjacentHTML('beforeend', htmlNovedades(contexto, calcularRanking(guardado, claveDirecto(x.d)), calcularRanking(guardado), [a.id, b.id]));
       almacen.guardar({ directo: null });
+      const [carta] = cobrarCartas(contexto);
+      if (carta) $('#fin').insertAdjacentHTML('afterbegin', htmlPremio(carta.rareza));
       // El récord puede quedar más abajo de lo que se ve; si hay copa o cobro, esos avisos mandan.
       const nuevo = $('.nuevo-record small');
       if (nuevo && !x.final && !cerradas.length) avisar(`¡Nuevo récord! ${nuevo.textContent}`);

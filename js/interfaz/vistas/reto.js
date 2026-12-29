@@ -3,6 +3,7 @@ import { CONFIG } from '../../config.js';
 import { apuntarCara, rankingVacio } from '../../ranking/index.js';
 import { apuntarReto, faltaReto, fechaReto, jugarReto, motorReto, pronosticoCompleto, resumenReto, retoDe } from '../../reto/index.js';
 import { escudo, nombreEnCampo } from '../componentes.js';
+import { cobrarCartas, htmlPremio } from '../cartas.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -57,7 +58,8 @@ export function reto(raiz, contexto) {
       <label class="campo-form">Un goleador (opcional, suma puntos)<select name="goleador"><option value="">Sin elegir</option>${opciones}</select></label>
       <button class="boton principal" data-jugar="directo" disabled>Pon tu marcador para jugar</button>
       <button class="boton" data-jugar="rapido" disabled>Ver solo el resultado</button>
-      <p class="ayuda">Aciertas quién gana: ${P.puntos.signo} puntos. Marcador exacto: ${P.puntos.exacto} más. Goleador: ${P.puntos.goleador} más. Es a 90 minutos y, al empezar, el pronóstico ya no se puede cambiar.</p>`;
+      <p class="ayuda">Aciertas quién gana: ${P.puntos.signo} puntos. Marcador exacto: ${P.puntos.exacto} más. Goleador: ${P.puntos.goleador} más. Es a 90 minutos y, al empezar, el pronóstico ya no se puede cambiar.</p>
+      <p class="ayuda">Además ganas una carta para Rachas: bronce por jugar, plata si aciertas quién gana, oro si aciertas también el goleador y diamante si clavas el marcador.</p>`;
   }
 
   function htmlHecho() {
@@ -69,6 +71,7 @@ export function reto(raiz, contexto) {
     return `<p class="final-reto">${hecho.golesA}<span aria-hidden="true">-</span>${hecho.golesB}</p>${tuyo}
       <ul class="puntos-reto">${linea(hecho.signo, 'Quién gana', P.puntos.signo)}${linea(hecho.exacto, 'Marcador exacto', P.puntos.exacto)}${autor ? linea(hecho.goleador, `Gol de ${esc(nombreEnCampo(autor))}`, P.puntos.goleador) : ''}</ul>
       <p class="total-reto"><strong>${hecho.puntos}</strong> de ${MAXIMO} puntos</p>
+      ${hecho.carta ? htmlPremio(hecho.carta) : ''}
       <button class="boton principal" data-compartir>Retar a un amigo</button>
       <p class="ayuda">Se envían tus puntos y el enlace, sin el resultado, para no estropearle el partido.</p>`;
   }
@@ -128,6 +131,6 @@ export function reto(raiz, contexto) {
     if (directo) cambios.directo = { reto: hoy, a: a.id, b: b.id, semilla: elReto.semilla, partido, goles, repetido: cambios.ranking === previo, reloj: 0, velocidad: 1 };
     if (!almacen.guardar(cambios)) { avisar('No se ha podido guardar el reto en este dispositivo.'); return; }
     if (directo) location.hash = '#/directo';
-    else { reto(raiz, contexto); window.scrollTo(0, 0); }
+    else { cobrarCartas(contexto); reto(raiz, contexto); window.scrollTo(0, 0); }
   }));
 }

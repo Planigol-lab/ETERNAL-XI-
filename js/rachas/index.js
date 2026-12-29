@@ -1,13 +1,13 @@
 // Modo Rachas: con un mismo equipo, ganar todos los partidos seguidos que se pueda contra rivales cada vez más difíciles.
 // Es un modo aparte: no toca apuestas, torneos, reto del día ni ranking, y se irá ampliando (el usuario quiere «boosts»).
 // Cada victoria sube un nivel; tras el último se sigue en él. Si hay empate, prórroga y penaltis. Al perder, se acaba.
-// Usa los equipos ORIGINALES y el motor de config.js, sin ninguna ayuda: las probabilidades son las de siempre.
+// Usa los equipos ORIGINALES y el motor de config.js. La única ayuda son las cartas que ponga el usuario (js/cartas/).
 //
 //   rachasVacias()                              -> lo que se guarda en almacen.datos.rachas
 //   nivelDe(victorias)                          -> nivel (de 1 a 10) del siguiente partido
 //   empezarRacha(rachas, { equipo, semilla, fecha }) -> rachas nuevas; no hace nada si ya hay una en juego
 //   siguientePartido(actual, equipos)           -> { a, b, nivel, semilla }: a es siempre el equipo del usuario
-//   jugarRacha(rachas, equipos, { fecha, directo }) -> { rachas, partido, goles, a, b, nivel, semilla, gana }
+//   jugarRacha(rachas, equipos, { fecha, directo, cartas }) -> { rachas, partido, goles, a, b, nivel, semilla, gana, cartas ya gastadas }
 //   verResultado(rachas, visto)                 -> deja atrás el resultado del último partido (true) o vuelve a él (false)
 //   rachasVistas(rachas)                        -> como estaban antes del último partido (mientras se ve en directo)
 //   contarAntiguas(rachas)                      -> añade el contador a lo guardado antes de que existiera
@@ -22,6 +22,7 @@
 // que se ha alcanzado el nivel n, y veces[10] las que se ha superado el último. primeras: con qué equipo y cuándo la primera vez.
 import { CONFIG } from '../config.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../motor/index.js';
+import { cartasVacias, conCartas, gastar } from '../cartas/index.js';
 import { NIVELES } from './niveles.js';
 
 export { NIVELES };
@@ -55,11 +56,12 @@ export function siguientePartido({ equipo, semilla, victorias, rivales }, equipo
 
 export const motorRachas = () => crearMotor(CONFIG.motor);
 
-export function jugarRacha(rachas, equipos, { fecha, directo = false }) {
+export function jugarRacha(rachas, equipos, { fecha, directo = false, cartas = cartasVacias() }) {
   const { actual } = rachas;
   const { a, b, nivel, semilla } = siguientePartido(actual, equipos);
-  const partido = motorRachas().jugar(a, b, { azar: crearAzar(semilla), campo: 'neutral', eliminatoria: true });
-  const goles = goleadoresPartido(partido, a, b, { semilla, parametros: CONFIG.motor.goleadores });
+  const suyo = conCartas(a, cartas);
+  const partido = motorRachas().jugar(suyo, b, { azar: crearAzar(semilla), campo: 'neutral', eliminatoria: true });
+  const goles = goleadoresPartido(partido, suyo, b, { semilla, parametros: CONFIG.motor.goleadores });
   const gana = partido.ganador === 'a';
   const victorias = actual.victorias + (gana ? 1 : 0);
   const mejorAntes = rachas.mejores[a.id] ?? null;
@@ -72,7 +74,7 @@ export function jugarRacha(rachas, equipos, { fecha, directo = false }) {
     jugadas: rachas.jugadas + (gana ? 0 : 1),
     ...(gana ? contar(rachas, victorias, a.id, fecha) : { veces: rachas.veces, primeras: rachas.primeras }),
   };
-  return { rachas: nuevas, partido, goles, a, b, nivel, semilla, gana };
+  return { rachas: nuevas, partido, goles, a, b, nivel, semilla, gana, cartas: gastar(cartas, a) };
 }
 
 export const verResultado = (rachas, visto) => ({ ...rachas, ultimo: { ...rachas.ultimo, visto } });

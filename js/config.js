@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.38.0' },
+  app: { nombre: 'Eternal XI', version: '0.39.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -104,6 +104,19 @@ export const CONFIG = {
 
   // Modo Rachas. Los rivales de cada nivel están en js/rachas/niveles.js.
   rachas: { mejores: 10 }, // equipos que salen en la lista de mejores rachas
+
+  // Cartas de Rachas (porcentajes y premios decididos por el usuario).
+  cartas: {
+    usos: 5, // partidos que dura cada una
+    rarezas: { // de menos a más
+      bronce: { nombre: 'Bronce', mejora: 0.04 },
+      plata: { nombre: 'Plata', mejora: 0.06 },
+      oro: { nombre: 'Oro', mejora: 0.08 },
+      diamante: { nombre: 'Diamante', mejora: 0.12 },
+    },
+    // Reto del día: solo se da el mejor. "goleador" exige acertar también quién gana.
+    reto: { jugar: 'bronce', signo: 'plata', goleador: 'oro', exacto: 'diamante' },
+  },
 
   torneos: {
     minimoEquipos: 2,

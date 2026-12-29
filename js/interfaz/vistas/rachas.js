@@ -2,7 +2,9 @@
 import { CONFIG } from '../../config.js';
 import { nuevaSemilla } from '../../motor/index.js';
 import { NIVELES, empezarRacha, jugarRacha, mejorRacha, motorRachas, nivelDe, rachasVistas, siguientePartido, verResultado } from '../../rachas/index.js';
-import { escudo, listaGoles, marcador } from '../componentes.js';
+import { conCartas, notaCon, ordenadas, poner, ponerMejores, puestasEn, quitarTodas } from '../../cartas/index.js';
+import { avatar, campo, escudo, listaGoles, marcador, nombreEnCampo } from '../componentes.js';
+import { htmlCarta, mejoraCarta, nombreCarta, quedan } from '../cartas.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -32,7 +34,11 @@ export function rachas(raiz, contexto) {
   const resultado = hayUltimo && !ultimo.visto;
   const nivel = enJuego ? nivelDe(victorias) : resultado ? ultimo.nivel : 0;
   const mejor = mejorRacha(datos);
+  const { cartas } = almacen.datos;
+  const enPartido = !enDirecto && !resultado && actual ? siguientePartido(actual, equipos) : null;
+  const ganas = (cs) => motorRachas().probabilidades(conCartas(enPartido.a, cs), enPartido.b, { campo: 'neutral' }).a;
 
+  const misCartas = `<a class="boton mis-cartas" href="#/cartas">Mis cartas <b>${entero(cartas.lista.length)}</b></a>`;
   const torre = `<ol class="torre" aria-label="Niveles">${NIVELES.map((_, i) => `<li class="${i + 1 < nivel ? 'hecho' : i + 1 === nivel ? 'ahora' : ''}"${i + 1 === nivel ? ' aria-current="step"' : ''}>${i + 1}</li>`).join('')}</ol>`;
   const lado = (e) => `<div>${escudo(e, 72)}<strong>${sinCorte(e.nombreCorto)}</strong><small>${sinCorte(e.temporada)} · nota ${nota3(e.nota)}</small></div>`;
   const cartel = (a, b) => `<div class="duelo-racha" style="--a:${esc(a.colores[0])};--b:${esc(b.colores[0])}">${lado(a)}<span aria-hidden="true">vs</span>${lado(b)}</div>`;
@@ -50,14 +56,28 @@ export function rachas(raiz, contexto) {
 
   function htmlJuego() {
     if (enDirecto) return `${cartel(equipo(ultimo.equipo), equipo(ultimo.rival))}${avisoDirecto(contexto, 'racha')}<p class="ayuda">El resultado sale al acabar el partido.</p>`;
-    const { a, b } = siguientePartido(actual, equipos);
+    const { a: original, b } = enPartido;
+    const a = conCartas(original, cartas);
+    const n = puestasEn(cartas, original).size;
     const p = motorRachas().probabilidades(a, b, { campo: 'neutral' });
     return `${cartel(a, b)}
       <div class="barra-1x2" aria-hidden="true"><i class="a" style="flex:${p.a}"></i><i class="x" style="flex:${p.empate}"></i><i class="b" style="flex:${p.b}"></i></div>
       <dl class="valores-1x2"><div class="a"><dt>Ganas</dt><dd>${porcentaje(p.a)}</dd></div><div class="x"><dt>Prórroga</dt><dd>${porcentaje(p.empate)}</dd></div><div class="b"><dt>Pierdes</dt><dd>${porcentaje(p.b)}</dd></div></dl>
+      <button class="tira-cartas" data-ir-once>${htmlCarta(n ? ordenadas([...puestasEn(cartas, original).values()])[0].rareza : 'bronce', 0)}<span><b>${n ? `${n} ${n === 1 ? 'carta puesta' : 'cartas puestas'}` : 'Sin cartas puestas'}</b><small>${n ? 'Cada una gasta 1 partido al jugar' : cartas.lista.length ? `Tienes ${entero(cartas.lista.length)} para mejorar tu once` : 'Gánalas en el reto del día'}</small></span><i aria-hidden="true">›</i></button>
       <button class="boton principal" data-jugar="directo">Jugar el nivel ${nivel}</button>
       <button class="boton" data-jugar="rapido">Ver solo el resultado</button>
       <p class="ayuda">Si empatas, hay prórroga y penaltis. El resultado se guarda al empezar: salir a mitad no lo cambia.</p>`;
+  }
+
+  function htmlOnce() {
+    const { a } = enPartido;
+    const puestas = puestasEn(cartas, a);
+    const [antes, ahora] = [ganas(quitarTodas(cartas)), ganas(cartas)];
+    return `<section class="panel once-cartas" id="once-cartas"><h2>Tu once y tus cartas</h2>
+      <p class="efecto-cartas">Ganas: ${puestas.size ? `<s>${porcentaje(antes)}</s> <b>${porcentaje(ahora)}</b>` : `<b>${porcentaje(ahora)}</b>`}</p>
+      ${cartas.lista.length ? `<div class="mandos-cartas"><button class="boton" data-mejores>Poner las mejores</button><button class="boton" data-quitar-todas${puestas.size ? '' : ' disabled'}>Quitar todas</button></div>` : ''}
+      ${campo(conCartas(a, cartas), 'Tu once', new Map(), new Map([...puestas].map(([j, c]) => [j, c.rareza])))}
+      <p class="ayuda">Toca a un jugador para ponerle una carta.</p>${misCartas}</section>`;
   }
 
   function htmlEmpezar() {
@@ -87,11 +107,12 @@ export function rachas(raiz, contexto) {
     <header class="cabeza-rachas${resultado ? ' breve' : ''}"><h1>Rachas</h1><p>${enJuego || resultado ? '' : 'Gana todos los partidos que puedas con el mismo equipo. Cada victoria sube un nivel.'}</p>
       ${enJuego && !resultado ? `<div class="cuenta-racha">${LLAMA}<strong>${entero(victorias)}</strong><span>${victorias === 1 ? 'victoria' : 'victorias'}<br>Nivel ${nivel} de ${NIVELES.length}</span></div>` : ''}</header>
     ${torre}
-    <div class="columnas"><div><section class="panel">${resultado ? htmlResultado() : enJuego ? htmlJuego() : htmlEmpezar()}</section>${hayUltimo && ultimo.visto ? '<button class="boton anterior-racha" data-visto="false">Ver el partido anterior</button>' : ''}</div>
+    ${resultado || enPartido ? '' : misCartas}
+    <div class="columnas"><div><section class="panel">${resultado ? htmlResultado() : enJuego ? htmlJuego() : htmlEmpezar()}</section>${hayUltimo && ultimo.visto ? '<button class="boton anterior-racha" data-visto="false">Ver el partido anterior</button>' : ''}${enPartido ? htmlOnce() : ''}</div>
     <div><section class="panel"><h2>Niveles alcanzados</h2>${htmlContador()}</section>
     <section class="panel"><h2>Tus mejores rachas</h2>${mejor ? `<ol class="mejores-rachas">${suyas.map(([id, n]) => `<li>${escudo(equipo(id), 32)}<span>${sinCorte(equipo(id).nombre)}</span><b>${LLAMA}${entero(n)}</b></li>`).join('')}</ol>` : '<p class="ayuda">Todavía no has ganado ningún partido en este modo.</p>'}
       ${datos.jugadas ? `<p class="ayuda">Rachas terminadas: ${entero(datos.jugadas)}</p>` : ''}</section>
-    <section class="panel niveles-rachas"><h2>Rivales de cada nivel</h2>${NIVELES.map((ids, i) => `<details><summary>Nivel ${i + 1}</summary>${primera(i) ? `<p class="ayuda">${primera(i)}</p>` : ''}<ul>${ids.map(equipo).filter(Boolean).map((e) => `<li>${escudo(e, 26)}${sinCorte(e.nombre)}<small>${nota3(e.nota)}</small></li>`).join('')}</ul></details>`).join('')}</section></div></div>`;
+    <section class="panel niveles-rachas"><h2>Rivales de cada nivel</h2>${NIVELES.map((ids, i) => `<details><summary>Nivel ${i + 1}</summary>${primera(i) ? `<p class="ayuda">${primera(i)}</p>` : ''}<ul>${ids.map(equipo).filter(Boolean).map((e) => `<li>${escudo(e, 26)}${sinCorte(e.nombre)}<small>${nota3(e.nota)}</small></li>`).join('')}</ul></details>`).join('')}</section></div></div>${enPartido ? '<dialog class="hoja" aria-labelledby="nombre-carta"></dialog>' : ''}`;
 
   const $ = (s) => raiz.querySelector(s);
   const repintar = () => { rachas(raiz, contexto); window.scrollTo(0, 0); };
@@ -103,10 +124,43 @@ export function rachas(raiz, contexto) {
     pintar();
     elige.addEventListener('change', pintar);
     $('[data-empezar]').addEventListener('click', () => {
-      if (almacen.guardar({ rachas: empezarRacha(almacen.datos.rachas, { equipo: elige.value, semilla: `racha|${nuevaSemilla()}`, fecha: new Date().toISOString() }) })) repintar();
+      if (almacen.guardar({ rachas: empezarRacha(almacen.datos.rachas, { equipo: elige.value, semilla: `racha|${nuevaSemilla()}`, fecha: new Date().toISOString() }), cartas: quitarTodas(cartas) })) repintar();
       else avisar('No se ha podido guardar en este dispositivo.');
     });
   }
+  if (enPartido) activarOnce();
+  function activarOnce() {
+    const { a } = enPartido;
+    const hoja = $('dialog');
+    const cambiar = (nuevas) => {
+      if (!almacen.guardar({ cartas: nuevas })) { avisar('No se ha podido guardar en este dispositivo.'); return; }
+      const alto = window.scrollY;
+      if (hoja.open) hoja.close();
+      rachas(raiz, contexto);
+      window.scrollTo(0, alto);
+    };
+    $('[data-ir-once]').addEventListener('click', () => $('#once-cartas').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    $('[data-mejores]')?.addEventListener('click', () => cambiar(ponerMejores(cartas, a)));
+    $('[data-quitar-todas]')?.addEventListener('click', () => cambiar(quitarTodas(cartas)));
+    $('.once-cartas').querySelectorAll('[data-jugador]').forEach((x) => x.addEventListener('click', () => {
+      const j = a.titulares.find((y) => y.id === x.dataset.jugador);
+      const puestas = puestasEn(cartas, a);
+      const suya = puestas.get(j.id);
+      const ocupadas = new Set([...puestas.values()].map((c) => c.id));
+      // Las cartas iguales (misma rareza y usos) salen una sola vez, con cuántas hay.
+      const grupos = new Map();
+      for (const c of ordenadas(cartas.lista)) if (!ocupadas.has(c.id)) grupos.set(`${c.rareza}${c.usos}`, [...(grupos.get(`${c.rareza}${c.usos}`) ?? []), c]);
+      hoja.innerHTML = `<div class="hoja-cabecera">${avatar(j, a)}<div><h2 id="nombre-carta">${esc(j.nombre)}</h2><p>${suya ? `Lleva una carta ${nombreCarta(suya.rareza).toLowerCase()} (${mejoraCarta(suya.rareza)}). ${quedan(suya.usos)}.` : 'Sin carta'}</p></div><strong>${nota3(suya ? notaCon(j.nota, suya.rareza) : j.nota)}</strong></div>
+        ${grupos.size ? `<ul class="elige-carta">${[...grupos.values()].map(([c, ...mas]) => `<li><button data-carta="${esc(c.id)}">${htmlCarta(c.rareza, c.usos)}<span><b>Nota ${nota3(j.nota)} → ${nota3(notaCon(j.nota, c.rareza))}</b><small>Ganas: ${porcentaje(ganas(poner(cartas, j.id, c.id)))}</small><small>${quedan(c.usos)}${mas.length ? ` · tienes ${mas.length + 1}` : ''}</small></span></button></li>`).join('')}</ul>`
+          : `<p>${cartas.lista.length ? 'Ya tienes todas tus cartas puestas. Quita una a otro jugador para dársela a ' + esc(nombreEnCampo(j)) + '.' : 'Todavía no tienes cartas. Juega el reto del día y te llevas una seguro.'}</p>${cartas.lista.length ? '' : '<a class="boton principal" href="#/reto">Ir al reto del día</a>'}`}
+        ${suya ? '<button class="boton" data-quitar>Quitar la carta</button>' : ''}<form method="dialog"><button class="boton">Cerrar</button></form>`;
+      hoja.querySelectorAll('[data-carta]').forEach((y) => y.addEventListener('click', () => cambiar(poner(cartas, j.id, y.dataset.carta))));
+      hoja.querySelector('[data-quitar]')?.addEventListener('click', () => cambiar(poner(cartas, j.id, null)));
+      hoja.showModal();
+    }));
+    hoja.addEventListener('click', (ev) => { if (ev.target === hoja) hoja.close(); });
+  }
+
   $('[data-visto]')?.addEventListener('click', (ev) => {
     if (almacen.guardar({ rachas: verResultado(almacen.datos.rachas, ev.currentTarget.dataset.visto === 'true') })) repintar();
     else avisar('No se ha podido guardar en este dispositivo.');
@@ -114,8 +168,8 @@ export function rachas(raiz, contexto) {
   raiz.querySelectorAll('[data-jugar]').forEach((x) => x.addEventListener('click', () => {
     if (!almacen.datos.rachas.actual) return;
     const directo = x.dataset.jugar === 'directo';
-    const r = jugarRacha(almacen.datos.rachas, equipos, { fecha: new Date().toISOString(), directo });
-    const cambios = { rachas: r.rachas };
+    const r = jugarRacha(almacen.datos.rachas, equipos, { fecha: new Date().toISOString(), directo, cartas: almacen.datos.cartas });
+    const cambios = { rachas: r.rachas, cartas: r.cartas };
     if (directo) cambios.directo = { racha: true, a: r.a.id, b: r.b.id, semilla: r.semilla, partido: r.partido, goles: r.goles, repetido: true, reloj: 0, velocidad: 1 };
     if (!almacen.guardar(cambios)) avisar('No se ha podido guardar en este dispositivo.');
     else if (directo) location.hash = '#/directo';

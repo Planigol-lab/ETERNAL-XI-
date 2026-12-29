@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { CONFIG } from '../js/config.js';
+import { cartasVacias, conCartas, entregarRetos, gastar, poner, ponerMejores, premioReto, puestasEn } from '../js/cartas/index.js';
+import { prepararEquipo } from '../js/datos/equipos.js';
+import { crearAlmacen } from '../js/guardado/almacen.js';
+import { empezarRacha, jugarRacha, motorRachas, rachasVacias, siguientePartido } from '../js/rachas/index.js';
+import { leerTodos } from '../herramientas/leer-datos.js';
+
+const equipos = leerTodos().map((e) => prepararEquipo(e));
+const barsa = equipos.find((e) => e.id === 'barcelona-2010-11');
+const fecha = '2026-12-30T10:00:00.000Z';
+const carta = (id, rareza, usos = 5) => ({ id, rareza, usos, origen: 'reto', fecha });
+const once = (rareza) => ponerMejores({ ...cartasVacias(), lista: barsa.titulares.map((_, i) => carta(`c${i}`, rareza)) }, barsa);
+const cerca = (x, y) => assert.ok(Math.abs(x - y) < 0.002, `${x} ${y}`);
+
+test('las rarezas suben 4, 6, 8 y 12 %, pueden pasar de 10 y no tocan el equipo original', () => {
+  assert.deepEqual(Object.values(CONFIG.cartas.rarezas).map((r) => r.mejora), [0.04, 0.06, 0.08, 0.12]);
+  const antes = structuredClone(barsa);
+  for (const [rareza, { mejora }] of Object.entries(CONFIG.cartas.rarezas)) {
+    const e = conCartas(barsa, once(rareza));
+    e.titulares.forEach((j, i) => cerca(j.nota, barsa.titulares[i].nota * (1 + mejora)));
+    cerca(e.nota, barsa.nota * (1 + mejora));
+  }
+  assert.ok(conCartas(barsa, once('diamante')).nota > 10);
+  assert.equal(conCartas(barsa, cartasVacias()), barsa);
+  assert.deepEqual(barsa, antes);
+});
+
+test('una carta por jugador y cada carta en un solo jugador', () => {
+  let c = { lista: [carta('x', 'oro'), carta('y', 'plata')], puestas: {} };
+  const [j1, j2] = barsa.titulares.map((j) => j.id);
+  c = poner(c, j1, 'x');
+  c = poner(c, j2, 'x');
+  assert.deepEqual(c.puestas, { [j2]: 'x' });
+  c = poner(c, j2, 'y');
+  assert.deepEqual(c.puestas, { [j2]: 'y' });
+  assert.deepEqual(poner(c, j2, null).puestas, {});
+  assert.deepEqual(poner(c, j1, 'no-existe').puestas, { [j2]: 'y' });
+});
+
+test('«Poner las mejores» da la mejor carta a la mejor nota y no pone más de once', () => {
+  const lista = [carta('b', 'bronce'), carta('d', 'diamante'), ...Array.from({ length: 12 }, (_, i) => carta(`p${i}`, 'plata'))];
+  const puestas = puestasEn(ponerMejores({ lista, puestas: {} }, barsa), barsa);
+  assert.equal(puestas.size, 11);
+  const mejor = [...barsa.titulares].sort((x, y) => y.nota - x.nota)[0];
+  assert.equal(puestas.get(mejor.id).id, 'd');
+  assert.ok(![...puestas.values()].some((c) => c.id === 'b'));
+});
+
+test('cada partido gasta un uso, ganes o pierdas, solo de las puestas en ese once, y a los 5 desaparece', () => {
+  let c = { lista: [carta('x', 'oro'), carta('y', 'plata'), carta('z', 'bronce')], puestas: { [barsa.titulares[0].id]: 'x', 'de-otro-equipo': 'z' } };
+  const vistos = new Set();
+  for (let n = 0; n < 5; n++) {
+    const r = jugarRacha(empezarRacha(rachasVacias(), { equipo: barsa.id, semilla: `g${n}`, fecha }), equipos, { fecha, cartas: c });
+    vistos.add(r.gana);
+    c = r.cartas;
+    assert.equal(c.lista.find((y) => y.id === 'x')?.usos, n < 4 ? 4 - n : undefined);
+  }
+  assert.equal(vistos.size, 2);
+  assert.deepEqual(c, { lista: [carta('y', 'plata'), carta('z', 'bronce')], puestas: { 'de-otro-equipo': 'z' } });
+  assert.deepEqual(gastar(cartasVacias(), barsa), cartasVacias());
+});
+
+test('las cartas ayudan de verdad: el partido se juega con las notas subidas', () => {
+  const suben = { sin: 0, con: 0, previsto: 0 };
+  const total = 1500;
+  for (let n = 0; n < total; n++) {
+    const r = empezarRacha(rachasVacias(), { equipo: barsa.id, semilla: `a${n}`, fecha });
+    if (jugarRacha(r, equipos, { fecha }).partido.golesA > jugarRacha(r, equipos, { fecha }).partido.golesB) suben.sin++;
+    const con = jugarRacha(r, equipos, { fecha, cartas: once('diamante') }).partido;
+    if (con.golesA > con.golesB) suben.con++;
+    const { a, b } = siguientePartido(r.actual, equipos);
+    suben.previsto += motorRachas().probabilidades(conCartas(a, once('diamante')), b, { campo: 'neutral' }).a;
+  }
+  assert.ok(suben.con > suben.sin + total * 0.1, JSON.stringify(suben));
+  assert.ok(Math.abs(suben.con - suben.previsto) < total * 0.04, JSON.stringify(suben)); // lo que promete la pantalla
+});
+
+test('premios del reto: solo el mejor, una vez, y nunca mientras se está viendo', () => {
+  const r = (signo, exacto, goleador) => premioReto({ signo, exacto, goleador });
+  assert.deepEqual([r(false, false, false), r(false, false, true), r(true, false, false), r(true, false, true), r(true, true, false)], ['bronce', 'bronce', 'plata', 'oro', 'diamante']);
+  const reto = [{ fecha: '2026-12-29', signo: true, exacto: false, goleador: false }, { fecha: '2026-12-30', signo: true, exacto: true, goleador: false }];
+  const una = entregarRetos({ cartas: cartasVacias(), reto }, '2026-12-30');
+  assert.deepEqual(una.cartas.lista.map((c) => [c.rareza, c.usos]), [['plata', 5]]);
+  assert.equal(entregarRetos(una, '2026-12-30'), null);
+  const dos = entregarRetos(una);
+  assert.deepEqual(dos.nuevas.map((c) => c.rareza), ['diamante']);
+  assert.equal(dos.cartas.lista.length, 2);
+  assert.equal(entregarRetos(dos), null);
+});
+
+test('las cartas se guardan, y los datos anteriores se conservan', () => {
+  const m = new Map();
+  const soporte = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const a = crearAlmacen(soporte);
+  assert.ok(a.guardar({ cartas: once('oro') }));
+  assert.deepEqual(crearAlmacen(soporte).datos.cartas, once('oro'));
+  const [clave] = m.keys();
+  const { cartas, ...viejos } = JSON.parse(m.get(clave));
+  const reto = [{ fecha: '2026-12-29', a: 'x', b: 'y', pronostico: { a: 1, b: 0, goleador: null }, golesA: 1, golesB: 0, puntos: 7, signo: true, exacto: true, goleador: false }];
+  m.set(clave, JSON.stringify({ ...viejos, version: 12, reto }));
+  const b = crearAlmacen(soporte);
+  assert.equal(b.aviso, null);
+  assert.deepEqual(b.datos.reto, reto);
+  assert.equal(entregarRetos(b.datos).nuevas[0].rareza, 'diamante'); // el reto ya jugado también da su carta
+});
