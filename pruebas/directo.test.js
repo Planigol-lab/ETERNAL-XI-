@@ -4,7 +4,7 @@ import { CONFIG } from '../js/config.js';
 import { ANCHO, LARGO, crearCamara, crearCampo, crearGuion, crearResumen, estadoEn } from '../js/directo/index.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
-import { GOLPEO, TIPOS, postura } from '../js/interfaz/posturas3d.js';
+import { ALZA, GOLPEO, TIPOS, manosCopa, postura } from '../js/interfaz/posturas3d.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
 const equipos = leerTodos().map((e) => prepararEquipo(e));
@@ -373,4 +373,10 @@ test('cada gol se repite a cámara lenta sin mover el reloj ni el marcador', () 
     assert.ok(goles.length > 5 || repetidos === goles.length, `${i}: ${repetidos} de ${goles.length}`);
   }
   for (const t of ['porteria', 'tirador', 'contraria']) assert.ok(tipos.has(t), t);
+});
+
+test('la copa va en las manos: sube de golpe y nunca atraviesa la cabeza', () => {
+  assert.ok(manosCopa(0).y < 1.5 && manosCopa(0).z > 0.3); // delante del pecho
+  for (let t = ALZA; t < 12; t += 0.05) assert.ok(manosCopa(t).y > 1.85, String(t)); // por encima de la cabeza
+  for (let t = 0; t < 12; t += 0.01) { const [p, q] = [manosCopa(t), manosCopa(t + 0.01)]; assert.ok(Math.hypot(p.y - q.y, p.z - q.z) < 0.12); }
 });

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CONFIG } from '../js/config.js';
 import { crearAzar } from '../js/motor/index.js';
-import { calcular, configInicial, crearTorneo, jugarJornada, jugarPartido, simularTorneo } from '../js/torneos/index.js';
-import { anular, apostar, balance, calcularCuotas, crearContexto, cuota, liquidar, mercadosDe, ofrecer, premio, reiniciar } from '../js/apuestas/index.js';
+import { calcular, configInicial, coronado, crearTorneo, jugarJornada, jugarPartido, simularTorneo } from '../js/torneos/index.js';
+import { anular, apostar, apuestasEnVivo, balance, calcularCuotas, crearContexto, cuota, liquidar, mercadosDe, ofrecer, premio, reiniciar } from '../js/apuestas/index.js';
 import { apuestasIniciales } from '../js/guardado/almacen.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
@@ -142,4 +142,42 @@ test('las cuotas de un torneo normal usan 10.000 simulaciones y las de uno enorm
   assert.equal(con(16, { formato: 'liga', vueltasLiga: 2 }), 10000);
   assert.equal(con(41, { formato: 'copa' }), 10000);
   assert.ok(con(41, { formato: 'liga', vueltasLiga: 2 }) < 4000);
+});
+
+test('el boleto en vivo: con el marcador final dice lo mismo que se cobra', () => {
+  let [miradas, conPenaltis] = [0, 0];
+  const formatos = [{ formato: 'liga' }, { formato: 'copa', tercerPuesto: true }, { formato: 'copa', vueltasCopa: 2 }, { formato: 'grupos', tercerPuesto: true }];
+  for (let i = 0; i < 24; i++) {
+    let t = nuevo(8, formatos[i % 4], `vivo${i}`);
+    while (!calcular(t).terminado) {
+      const antes = contexto(t, 20);
+      const p = antes.estado.jornadas[antes.estado.actual].partidos.find((x) => !x.resultado);
+      // Una apuesta de cada opción, sin mirar saldo ni cuota: aquí solo importa cómo se siguen.
+      const lista = mercadosDe(antes).flatMap((m) => m.opciones(antes).filter((o) => !m.resolver(antes, o.seleccion)).map((o) => ({ id: `${m.id}|${o.seleccion}`, torneo: 't', mercado: m.id, seleccion: o.seleccion, importe: 1, cuota: 2, estado: 'abierta', pago: 0 })));
+      t = jugarPartido(t, p.id);
+      const { apuestas, cerradas } = liquidar({ ...apuestasIniciales(), lista }, crearContexto(t));
+      const estado = calcular(t);
+      const jugado = estado.jornadas.flatMap((j) => j.partidos).find((x) => x.id === p.id);
+      const r = jugado.resultado;
+      const vivas = apuestasEnVivo({ lista: apuestas.lista, torneo: t, estado, partido: jugado, cobros: cerradas.map((x) => x.id) });
+      assert.equal(vivas.filter((v) => v.apuesta.mercado === 'resultado').length, 3);
+      const final = { cerrado: true, noventa: { a: r.golesA, b: r.golesB }, goles: { a: r.golesA + (r.prorroga?.a ?? 0), b: r.golesB + (r.prorroga?.b ?? 0) }, penaltis: r.penaltis };
+      if (r.penaltis) conPenaltis++;
+      for (const { apuesta, situacion } of vivas) {
+        miradas++;
+        assert.ok([p.a, p.b].includes(apuesta.seleccion) || apuesta.seleccion.startsWith(`${p.id}:`));
+        const va = situacion(final);
+        if (apuesta.estado === 'ganada') assert.equal(va, 'gana', apuesta.id);
+        // Perder la semifinal cierra «campeón», y ganarla cierra «finalista»; lo que sigue abierto no se comprueba.
+        if (apuesta.estado === 'perdida') assert.equal(va, 'pierde', apuesta.id);
+      }
+      const inicio = { noventa: { a: 0, b: 0 }, goles: { a: 0, b: 0 }, penaltis: null };
+      for (const v of vivas) if (v.apuesta.mercado === 'resultado') assert.equal(v.situacion(inicio), v.apuesta.seleccion.endsWith(':empate') ? 'gana' : 'aire');
+    }
+    const { campeon, subcampeon } = coronado(calcular(t));
+    assert.equal(campeon, calcular(t).podio.campeon);
+    assert.equal(subcampeon, calcular(t).podio.subcampeon);
+  }
+  assert.ok(miradas > 500 && conPenaltis > 0);
+  assert.equal(coronado(calcular(nuevo(4, { formato: 'copa' }))), null);
 });

@@ -18,6 +18,7 @@ import { tercero } from './mercados/tercero.js';
 import { clasificado } from './mercados/clasificado.js';
 
 export { calcularCuotas } from './calculo.js';
+export { apuestasEnVivo } from './envivo.js';
 
 const MERCADOS = [resultado, campeon, finalista, tercero, clasificado];
 export const mercadoPorId = (id) => MERCADOS.find((m) => m.id === id);

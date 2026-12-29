@@ -2,12 +2,12 @@
 // Centro del campo en (0, 0): X a lo largo, Z a lo ancho (la cámara está en Z positiva), Y hacia arriba.
 import { ANCHO, LARGO } from '../directo/index.js';
 import { crearAzar } from '../motor/index.js';
-import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Vector3 } from '../terceros/three.js';
+import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Vector3 } from '../terceros/three.js';
 
 const [L2, A2] = [LARGO / 2, ANCHO / 2];
 export const ALTO_PORTERIA = 3.3; // algo más alta que la real, como los muñecos
 
-function lienzo(ancho, alto, pintar, repetir) {
+export function lienzo(ancho, alto, pintar, repetir) {
   const c = document.createElement('canvas');
   [c.width, c.height] = [ancho, alto];
   pintar(c.getContext('2d'), ancho, alto);
@@ -142,6 +142,21 @@ function grada(p0, p1, [ox, oz], fondo, y0, y1, material, metros = 32) {
   g.setAttribute('uv', new BufferAttribute(new Float32Array([0, 0, largo / metros, 0, 0, 1, largo / metros, 1]), 2));
   g.setIndex([0, 1, 2, 2, 1, 3]);
   return new Mesh(g, material);
+}
+
+// Luz de noche con focos: ambiente frío, un foco principal con sombras de verdad y dos a contraluz que recortan las figuras.
+export function crearLuces(escenario) {
+  escenario.add(new HemisphereLight('#dcecff', '#4d7a52', 1.7));
+  const foco = new DirectionalLight('#fff8ea', 2.3);
+  foco.castShadow = true;
+  foco.shadow.mapSize.set(1536, 1536);
+  Object.assign(foco.shadow.camera, { left: -38, right: 38, top: 30, bottom: -30, near: 10, far: 140 });
+  foco.shadow.bias = -0.0008;
+  foco.shadow.normalBias = 0.03;
+  foco.shadow.intensity = 0.6;
+  escenario.add(foco, foco.target);
+  for (const [x, luz] of [[-60, 1.3], [60, 1.1]]) { const c = new DirectionalLight('#cfe4ff', luz); c.position.set(x, 34, -70); escenario.add(c); }
+  return foco;
 }
 
 export function crearEstadio(escenario, { a, b }) {
@@ -417,7 +432,7 @@ export function crearEstadio(escenario, { a, b }) {
 const tamanoFlash = new Vector3(2.6, 2.6, 2.6);
 const NADA = new Vector3(0, 0, 0);
 
-function resplandor() {
+export function resplandor() {
   return lienzo(128, 128, (g) => {
     const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
     r.addColorStop(0, 'rgba(235,245,255,.95)'); r.addColorStop(0.18, 'rgba(200,225,255,.45)'); r.addColorStop(0.5, 'rgba(150,190,240,.12)'); r.addColorStop(1, 'rgba(120,170,230,0)');

@@ -7,4 +7,4 @@ export { DESEMPATES, FORMATOS, SORTEOS, configInicial, equiposEnCuadro, explicar
 export { sortear, validarSorteo } from './sorteo.js';
 export { simularTorneo, crearSimulador } from './simulador.js';
 export { estadisticasTorneo } from './estadisticas.js';
-export { calcular, crearTorneo, goleadoresTorneo, golesPartido, jugarJornada, jugarPartido, jugarTodo, semillaPartido } from './torneo.js';
+export { calcular, coronado, crearTorneo, goleadoresTorneo, golesPartido, jugarJornada, jugarPartido, jugarTodo, semillaPartido } from './torneo.js';

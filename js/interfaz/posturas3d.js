@@ -20,7 +20,23 @@ function claves(t, ...puntos) {
 const nueva = (w, mas) => ({ w, sube: 0, lado: 0, giraX: 0, giraZ: 0, troncoX: 0, cabezaX: 0, piernas: [[0, 0.04, 0.05], [0, 0.04, 0.05]], brazos: [[0, 0.16, -0.15], [0, 0.16, -0.15]], ...mas });
 const ALTO_CADERA = 0.93;
 
+// Levantar la copa: brazos por delante, a la altura del pecho, y arriba del todo a los ALZA segundos.
+export const ALZA = 2;
+const brazoCopa = (t) => [claves(t, [0, -0.55], [ALZA - 0.45, -0.35], [ALZA, -2.95]), claves(t, [ALZA - 0.45, -0.3], [ALZA, 0.24]), claves(t, [0, -1.05], [ALZA - 0.45, -1.3], [ALZA, -0.12])];
+const botaCopa = (t) => claves(t, [ALZA - 0.45, -0.12], [ALZA, 0.1], [ALZA + 0.3, 0]) + (t > ALZA + 0.3 ? Math.abs(Math.sin((t - ALZA - 0.3) * 4)) * 0.12 : 0);
+// Dónde quedan las manos (alto y hacia delante, para alguien de 1,80 m), que es donde va la copa.
+export function manosCopa(t) {
+  const [hombro, , codo] = brazoCopa(t);
+  const antebrazo = hombro + codo;
+  return { y: ALTO_CADERA + botaCopa(t) + 0.485 - 0.24 * Math.cos(hombro) - 0.29 * Math.cos(antebrazo), z: -0.24 * Math.sin(hombro) - 0.29 * Math.sin(antebrazo) };
+}
+
 const GESTOS = {
+  copa({ t }) {
+    const bota = botaCopa(t);
+    const pierna = [-Math.max(0, -bota) * 3, 0.1, 0.08 + Math.max(0, -bota) * 6 + Math.max(0, bota) * 2.5];
+    return nueva(1, { sube: bota, cabezaX: claves(t, [ALZA - 0.6, 0.3], [ALZA, -0.35]), piernas: [pierna, pierna], brazos: [brazoCopa(t), brazoCopa(t)] });
+  },
   // Pierna atrás, golpeo y acompañamiento; el brazo contrario equilibra.
   chuta({ t, fuerza = 1, zurdo = false }) {
     const f = 0.45 + 0.55 * fuerza;

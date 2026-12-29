@@ -1,12 +1,14 @@
 import { CONFIG } from '../../config.js';
 import { crearCampo, crearGuion, crearResumen, estadoEn } from '../../directo/index.js';
-import { calcular, golesPartido, semillaPartido } from '../../torneos/index.js';
+import { apuestasEnVivo, premio } from '../../apuestas/index.js';
+import { calcular, coronado, golesPartido, semillaPartido } from '../../torneos/index.js';
 import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
 import { PROPORCION, crearDibujo } from '../campo2d.js';
+import { celebrarCampeon } from '../ceremonia.js';
 import { activarSonido, murmurar, sonarGrada, sonarSilbato, sonarUy, temblar, vibrar } from '../efectos.js';
 import { avatar, campo, escudo, listaGoles, nombreEnCampo } from '../componentes.js';
-import { avisar, esc, nota3 } from '../util.js';
+import { avisar, entero, esc, nota3 } from '../util.js';
 import { equipoTorneo } from './torneos.js';
 
 const P = CONFIG.directo;
@@ -27,9 +29,12 @@ function leerDirecto({ almacen, equipos, configMotor }) {
     let motor;
     let volver;
     let titulo = 'Cara a cara';
+    let final = null;
+    let vivas = [];
     if (d.torneo) {
       const t = almacen.datos.torneos.find((x) => x.id === d.torneo);
-      const p = calcular(t).jornadas.flatMap((j) => j.partidos.map((x) => ({ ...x, jornada: j.titulo }))).find((x) => x.id === d.partido);
+      const estado = calcular(t);
+      const p = estado.jornadas.flatMap((j) => j.partidos.map((x) => ({ ...x, jornada: j.titulo }))).find((x) => x.id === d.partido);
       partido = p.resultado;
       if (!partido) return null;
       [a, b] = [p.a, p.b].map((id) => equipoTorneo(t, id, equipos));
@@ -39,6 +44,9 @@ function leerDirecto({ almacen, equipos, configMotor }) {
       motor = t.motor;
       titulo = `${t.nombre} · ${p.jornada}`;
       volver = `#/torneo/${t.id}`;
+      const { campeon, subcampeon } = (d.corona && coronado(estado)) || {};
+      if (campeon) final = [equipoTorneo(t, campeon, equipos), equipoTorneo(t, subcampeon, equipos), t.nombre];
+      vivas = apuestasEnVivo({ lista: almacen.datos.apuestas.lista, torneo: t, estado, partido: p, cobros: d.cobros });
     } else {
       ({ partido, goles, semilla } = d);
       [a, b] = [d.a, d.b].map((id) => equipos.find((e) => e.id === id));
@@ -47,7 +55,7 @@ function leerDirecto({ almacen, equipos, configMotor }) {
     }
     const guion = crearGuion(partido, goles, a, b, { semilla, parametros: P, pesos: motor.goleadores.pesoPosicion, penaltis: motor.penaltis, ida });
     if (!guion.eventos.every((e) => typeof e.texto === 'string')) return null;
-    return { d, a, b, semilla, partido, goles, guion, titulo, volver };
+    return { d, a, b, semilla, partido, goles, guion, titulo, volver, final, vivas };
   } catch {
     return null;
   }
@@ -76,12 +84,13 @@ export function directo(raiz, contexto) {
   let acabado = !enMarcha;
   const corto = (e) => esc((a.nombreCorto === b.nombreCorto ? e.nombre : e.nombreCorto).replaceAll('-', '\u2011'));
 
-  raiz.innerHTML = `<div class="titulo-directo"><a class="volver" href="${esc(x.volver)}">‹ Salir</a><div><h1>Partido en directo</h1><small>${esc(x.titulo)}</small></div></div>
+  raiz.innerHTML = `<div class="titulo-directo"><a class="volver" href="${esc(x.volver)}">‹ Salir</a><div><h1>Partido en directo</h1><small>${esc(x.titulo)}</small></div><p class="boleto-vivo" data-boleto hidden></p></div>
     <div class="directo" data-vista="campo">
       <div class="tablero" style="--club-a:${esc(a.colores[0])};--club-b:${esc(b.colores[0])}">
         <div class="lado">${escudo(a, 48)}<span><i data-color="a"></i>${corto(a)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(a.temporada)}</small>`}</span><p class="marcan" data-marcan="a"></p></div>
         <div class="centro"><strong><span data-goles="a">0</span><i aria-hidden="true">-</i><span data-goles="b">0</span></strong><b data-minuto></b><small data-tramo></small></div>
         <div class="lado">${escudo(b, 48)}<span><i data-color="b"></i>${corto(b)}${a.nombreCorto === b.nombreCorto ? '' : `<small>${esc(b.temporada)}</small>`}</span><p class="marcan" data-marcan="b"></p></div>
+        <p class="boleto-vivo" data-boleto hidden></p>
         <progress max="${guion.duracion}" aria-label="Avance del partido"></progress>
       </div>
       <div class="mandos">
@@ -267,6 +276,32 @@ export function directo(raiz, contexto) {
     $('.mandos').hidden = acabado;
   }
 
+  // Las apuestas de este partido, una a una si hay varias, según el marcador que se está viendo.
+  let situacion = '';
+  function pintarBoleto(e) {
+    if (!x.vivas.length) return;
+    const n = Math.floor(reloj / 5) % x.vivas.length;
+    const { apuesta, situacion: mirar } = x.vivas[n];
+    const noventa = { a: 0, b: 0 };
+    for (const y of e.eventos) if (y.tipo === 'gol' && y.minuto <= 90) noventa[y.lado]++;
+    // Acabado el partido, si ya está cerrada manda lo que se cobró.
+    const cerrada = e.terminado && x.d.cobros?.includes(apuesta.id);
+    const va = cerrada ? (apuesta.estado === 'ganada' ? 'gana' : 'pierde') : mirar({ noventa, cerrado: e.terminado || e.minuto > 90, goles: { a: e.datos.a.goles, b: e.datos.b.goles }, penaltis: e.penaltis });
+    const texto = cerrada ? { gana: 'Acertada', pierde: 'Fallada' }[va] : { gana: 'Va ganando', pierde: 'Va perdiendo', aire: apuesta.mercado === 'resultado' ? 'Falta un gol' : 'En el aire' }[va];
+    const cajas = [...raiz.querySelectorAll('[data-boleto]')]; // una arriba para el iPhone de pie y otra en el marcador; solo se ve una
+    const nueva = `${n}|${va}|${texto}`;
+    for (const c of cajas) c.classList.toggle('tension', enMarcha && e.minuto >= 80);
+    if (nueva === situacion) return;
+    const cambia = situacion.startsWith(`${n}|`);
+    situacion = nueva;
+    for (const c of cajas) {
+      c.hidden = false;
+      c.dataset.va = va;
+      c.innerHTML = `<i aria-hidden="true">${{ gana: '▲', pierde: '▼', aire: '=' }[va]}</i><span>${esc(apuesta.texto)}</span><b>${texto}${va === 'gana' ? ` +${entero(premio(apuesta.importe, apuesta.cuota))}` : ''}</b>`;
+      if (cambia && !calma.matches) c.animate?.([{ transform: 'scale(1.06)', filter: 'brightness(1.8)' }, { transform: 'none', filter: 'none' }], { duration: 600, easing: 'ease-out' });
+    }
+  }
+
   function pintar(celebrar = true) {
     const e = estadoEn(guion, reloj);
     const nuevos = e.eventos.slice(vistos);
@@ -297,6 +332,7 @@ export function directo(raiz, contexto) {
     if (nuevos.length) $('[data-frase]').innerHTML = `<b>${ultimo.penaltis ? 'Pen.' : `${ultimo.minuto}'`}</b> ${esc(ultimo.texto)}`;
     if (nuevos.length || !vistos || !e.parado) pintarDatos(e);
     pintarOnces(e.datos.a.goles + e.datos.b.goles);
+    pintarBoleto(e);
     vistos = e.eventos.length;
     return nuevos.length > 0;
   }
@@ -312,8 +348,18 @@ export function directo(raiz, contexto) {
     const cerradas = almacen.datos.apuestas.lista.filter((y) => x.d.cobros?.includes(y.id));
     if (almacen.datos.directo) {
       almacen.guardar({ directo: null });
-      avisarCierre(cerradas);
+      if (x.final) coronar().then(() => avisarCierre(cerradas, contexto));
+      else avisarCierre(cerradas, contexto);
     }
+  }
+  // Si este partido decidió el título, el campeón levanta la copa. Después del final, para no alargar el partido.
+  async function coronar() {
+    await new Promise((listo) => { setTimeout(listo, P.esperaCeremonia); });
+    if (!caja.isConnected) return;
+    const estaba = Boolean(tresD);
+    quitar3d(); // un solo visor 3D a la vez
+    await celebrarCampeon(contexto, ...x.final);
+    if (estaba && caja.isConnected) elegirVisor('3d', false);
   }
 
   // La pantalla no se apaga mientras se juega, si el teléfono lo permite.

@@ -239,3 +239,10 @@ export function goleadoresTorneo(torneo, estado = calcular(torneo)) {
   }
   return [...cuenta.values()].sort((x, y) => y.goles - x.goles || x.id.localeCompare(y.id));
 }
+
+// { campeon, subcampeon } en cuanto se decide el título (en una copa, al acabar la final aunque falte el tercer puesto), o null.
+export function coronado(estado) {
+  const final = estado.cuadro?.rondas.at(-1).cruces[0];
+  if (final) return final.ganador ? { campeon: final.ganador, subcampeon: final.perdedor } : null;
+  return estado.terminado ? { campeon: estado.podio.campeon, subcampeon: estado.podio.subcampeon } : null;
+}

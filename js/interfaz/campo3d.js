@@ -3,10 +3,10 @@
 // Enseña el resumen (js/directo/resumen.js): solo jugadas que acaban en remate, y cada gol repetido a cámara lenta.
 //   crearVisor3d(lienzo, recreo, a, b, { colores, parametros, alPerder }) -> { pintar(segundo), enPantalla, cerrar }
 import { ANCHO, LARGO, crearCamara } from '../directo/index.js';
-import { CanvasTexture, Color, DirectionalLight, Fog, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
+import { CanvasTexture, Color, Fog, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
 import { distancia, texto } from './campo2d.js';
 import { nombreEnCampo } from './componentes.js';
-import { crearEstadio } from './estadio3d.js';
+import { crearEstadio, crearLuces } from './estadio3d.js';
 import { crearMunecos, manchon } from './muneco3d.js';
 
 const [L2, A2] = [LARGO / 2, ANCHO / 2];
@@ -26,6 +26,17 @@ function texturaBalon() {
   return t;
 }
 
+// Qué lleva puesto cada titular. El pantalón, con otro color del club si no se confunde con el césped.
+export function vestir(e, lado, colores) {
+  const camiseta = colores[lado];
+  const pantalon = [...e.colores, '#ffffff', '#15151a'].find((c) => distancia(c, camiseta) > 60 && distancia(c, '#2f8545') > 60) ?? '#ffffff';
+  return e.titulares.map((j, i) => {
+    const c = i ? camiseta : colores.porteros[lado];
+    const detalle = [...e.colores, '#ffffff', '#15151a'].find((x) => distancia(x, c) > 60) ?? '#ffffff';
+    return { camiseta: c, detalle, pantalon: i ? pantalon : '#15181b', medias: c, dorsal: String(j.dorsal ?? ''), nombre: nombreEnCampo(j).toLocaleUpperCase('es'), tinta: texto(c), guantes: i ? undefined : '#eef2f4', botas: BOTAS[(i * 5 + (lado === 'a' ? 0 : 2)) % BOTAS.length] };
+  });
+}
+
 export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alPerder }) {
   const pintor = new WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
   pintor.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -33,31 +44,11 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
   const escenario = new Scene();
   escenario.background = cielo;
   escenario.fog = new Fog(cielo, 120, 260);
-  // Luz de noche con focos: ambiente frío, un foco principal con sombras de verdad y dos a contraluz que recortan las figuras.
-  escenario.add(new HemisphereLight('#dcecff', '#4d7a52', 1.7));
-  const foco = new DirectionalLight('#fff8ea', 2.3);
-  foco.castShadow = true;
-  foco.shadow.mapSize.set(1536, 1536);
-  Object.assign(foco.shadow.camera, { left: -38, right: 38, top: 30, bottom: -30, near: 10, far: 140 });
-  foco.shadow.bias = -0.0008;
-  foco.shadow.normalBias = 0.03;
-  foco.shadow.intensity = 0.6;
-  escenario.add(foco, foco.target);
-  for (const [x, luz] of [[-60, 1.3], [60, 1.1]]) { const c = new DirectionalLight('#cfe4ff', luz); c.position.set(x, 34, -70); escenario.add(c); }
+  const foco = crearLuces(escenario);
   pintor.shadowMap.enabled = true;
   const estadio = crearEstadio(escenario, { a, b });
 
-  // El pantalón, con otro color del club si no se confunde con el césped.
-  const equipar = (e, lado) => {
-    const camiseta = colores[lado];
-    const pantalon = [...e.colores, '#ffffff', '#15151a'].find((c) => distancia(c, camiseta) > 60 && distancia(c, '#2f8545') > 60) ?? '#ffffff';
-    return e.titulares.map((j, i) => {
-      const c = i ? camiseta : colores.porteros[lado];
-      const detalle = [...e.colores, '#ffffff', '#15151a'].find((x) => distancia(x, c) > 60) ?? '#ffffff';
-      return { camiseta: c, detalle, pantalon: i ? pantalon : '#15181b', medias: c, dorsal: String(j.dorsal ?? ''), nombre: nombreEnCampo(j).toLocaleUpperCase('es'), tinta: texto(c), guantes: i ? undefined : '#eef2f4', botas: BOTAS[(i * 5 + (lado === 'a' ? 0 : 2)) % BOTAS.length] };
-    });
-  };
-  const munecos = crearMunecos(escenario, [...equipar(a, 'a'), ...equipar(b, 'b'), { camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' }], p.escala);
+  const munecos = crearMunecos(escenario, [...vestir(a, 'a', colores), ...vestir(b, 'b', colores), { camiseta: colores.arbitro, detalle: '#e9edf0', pantalon: '#15181b', medias: '#15181b', dorsal: '', nombre: '', tinta: '#fff', botas: '#15181b' }], p.escala);
 
   const RADIO = 0.2 * p.escala;
   const balon = new Mesh(new SphereGeometry(RADIO, 18, 14), new MeshStandardMaterial({ map: texturaBalon(), roughness: 0.45, emissive: '#2c2f31' }));

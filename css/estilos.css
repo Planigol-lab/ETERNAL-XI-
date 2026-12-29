@@ -429,3 +429,31 @@ details.panel { margin-top: 0; } .hoja .premio { margin: 14px 0 0; } .boton.apos
   body:has(.directo[data-vista=campo]) .titulo-directo { position: fixed; z-index: 2; right: max(16px, env(safe-area-inset-right)); bottom: 2px; margin: 0; } .directo[data-vista=campo] .mandos { margin: 0; gap: 5px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .directo[data-vista=campo] .mandos [data-pausa] { grid-column: span 2; } .directo[data-vista=campo] .mandos [data-final] { white-space: normal; font-size: .8rem; line-height: 1.1; padding: 4px; } .directo[data-vista=campo] #fin { margin: 0; }
 }
 @media (max-width: 350px) { .directo[data-vista=campo] .tablero.con-goles { padding-inline: 4px; gap: 2px; } .directo[data-vista=campo] .tablero.con-goles .centro { min-width: 104px; } .directo[data-vista=campo] .tablero .marcan { font-size: .72rem; } .mandos { grid-template-columns: minmax(0, 1.35fr) 44px 44px minmax(0, 1fr) 44px; gap: 5px; } .mandos .boton { padding: 6px 3px; font-size: .86rem; gap: 3px; } .mandos [data-final] { white-space: normal; line-height: 1.1; } .directo[data-vista=campo] .tablero .lado { font-size: .8rem; } }
+
+/* Boleto en vivo, dentro del marcador */
+.boleto-vivo { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; min-width: 0; margin: 0; padding: 4px 10px; border-radius: 99px; color: #fff; background: #26332d; font-size: .82rem; line-height: 1.35; text-align: left; --va: #ffd35a; box-shadow: inset 0 0 0 1.5px var(--va); }
+.boleto-vivo[data-va=gana] { --va: #4fe08f; background: #0f5a37; } .boleto-vivo[data-va=pierde] { --va: #ff8f86; background: #5c1c1c; }
+.boleto-vivo i { flex: none; font-style: normal; color: var(--va); } .boleto-vivo span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .boleto-vivo b { flex: none; color: var(--va); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .boleto-vivo i { animation: late 1.5s ease-in-out infinite; } .boleto-vivo.tension i { animation-duration: .65s; } .boleto-vivo.tension { animation: brilla .65s ease-in-out infinite alternate; } }
+@keyframes late { 50% { transform: scale(1.45); } } @keyframes brilla { to { box-shadow: inset 0 0 0 1.5px var(--va), 0 0 12px var(--va); } }
+/* De pie en el iPhone va arriba, en el sitio del título, para que no empuje los mandos hacia abajo */
+.titulo-directo .boleto-vivo { display: none; }
+@media (max-width: 739px) and (orientation: portrait) {
+  .tablero .boleto-vivo, .titulo-directo:has(.boleto-vivo:not([hidden])) div { display: none; }
+  .titulo-directo .boleto-vivo { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 9px; border-radius: 12px; color: #fff; font-size: .8rem; line-height: 1.3; } .titulo-directo .boleto-vivo i { grid-row: 1 / 3; align-self: center; } .titulo-directo .boleto-vivo b { grid-column: 2; }
+}
+@media (orientation: landscape) and (max-height: 500px) { .directo[data-vista=campo] .boleto-vivo { flex-wrap: wrap; justify-content: center; padding: 3px 6px; border-radius: 9px; font-size: .68rem; } .directo[data-vista=campo] .boleto-vivo span { display: none; } }
+
+/* Cobro: monedas que vuelan al saldo */
+.cobro { position: fixed; inset: 0; z-index: 20; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; pointer-events: none; transition: opacity .3s; } .cobro.sale { opacity: 0; }
+.monedero { position: absolute; top: calc(env(safe-area-inset-top) + 14px); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 9px; padding: 9px 18px 9px 11px; border-radius: 99px; background: #0b1712; color: #fff; font: 800 1.5rem/1 var(--titulares); font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 6px 26px #0007, 0 0 0 2px #f0b429; } .monedero b { color: #4fe08f; font-size: 1.1rem; }
+.moneda { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #ffdf7a 0 42%, #c98a10 44% 50%, #ffcf4d 52% 100%); box-shadow: inset 0 0 0 2px #b87608, 0 2px 5px #0005; } .moneda.vuela { position: absolute; }
+
+/* Ceremonia del campeón */
+.ceremonia { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: #fff; background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--club) 70%, #0b1712), #070d12 68%); } .ceremonia::backdrop { background: #070d12; }
+.ceremonia canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s; } .ceremonia.en-3d canvas { opacity: 1; } .ceremonia.en-3d .quieta { display: none; }
+.quieta { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; } .copa { width: min(46vw, 210px, 34dvh); filter: drop-shadow(0 0 34px #ffd35a88); }
+.titular { position: absolute; inset: calc(env(safe-area-inset-top) + 18px) 16px auto; text-align: center; text-shadow: 0 2px 10px #000c; } .titular small { display: block; font-size: .95rem; opacity: .9; } .titular b { display: block; font: 800 clamp(2.4rem, 11vmin, 4.6rem)/1.05 var(--titulares); color: #ffd35a; } .titular h2 { margin: 2px 0 0; font-size: clamp(1.3rem, 6vmin, 2.2rem); }
+.ceremonia.en-3d .titular { opacity: 0; transform: scale(.7); transition: opacity .35s, transform .5s cubic-bezier(.2, 1.6, .4, 1); } .ceremonia.en-3d.alzada .titular { opacity: 1; transform: none; }
+.ceremonia > .boton { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); translate: -50% 0; width: min(280px, calc(100vw - 32px)); margin: 0; }
+@media (orientation: landscape) and (max-height: 500px) { .quieta { grid-auto-flow: column; align-items: center; } .ceremonia.en-3d .titular { inset-inline: 20px auto; text-align: left; } .ceremonia.en-3d > .boton { left: auto; right: 20px; translate: none; width: 170px; } }

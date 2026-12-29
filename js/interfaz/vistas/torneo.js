@@ -1,7 +1,8 @@
 import { CONFIG } from '../../config.js';
 import { anular, crearContexto, liquidar, mercadoPorId, ofrecer } from '../../apuestas/index.js';
-import { DESEMPATES, FORMATOS, SORTEOS, calcular, estadisticasTorneo, explicar, golesPartido, jugarJornada, jugarPartido, jugarTodo, ordinal } from '../../torneos/index.js';
+import { DESEMPATES, FORMATOS, SORTEOS, calcular, coronado, estadisticasTorneo, explicar, golesPartido, jugarJornada, jugarPartido, jugarTodo, ordinal } from '../../torneos/index.js';
 import { abrirBoleto, avisarCierre, botonCuota } from '../boleto.js';
+import { celebrarCampeon } from '../ceremonia.js';
 import { avatar, escudo, listaGoles, marcador } from '../componentes.js';
 import { avisar, decimal, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
@@ -79,7 +80,7 @@ export function torneo(raiz, contexto, id) {
     if (e.terminado) {
       const { campeon, subcampeon, terceros } = e.podio;
       const puesto = (ids, n, texto) => (ids.length ? `<li class="p${n}">${ids.map((x) => `<div>${escudo(mapa.get(x), n === 1 ? 60 : 44)}<b>${esc(mapa.get(x).nombreCorto)}</b><small>${esc(mapa.get(x).temporada)}</small></div>`).join('')}<span>${texto}</span></li>` : '');
-      $('#cabecera').innerHTML = `<ol class="podio" aria-label="Podio">${puesto([subcampeon], 2, 'Subcampeón')}${puesto([campeon], 1, 'Campeón')}${puesto(terceros, 3, terceros.length > 1 ? 'Semifinalistas' : 'Tercero')}</ol>${premios(estadisticasTorneo(t, e))}`;
+      $('#cabecera').innerHTML = `<ol class="podio" aria-label="Podio">${puesto([subcampeon], 2, 'Subcampeón')}${puesto([campeon], 1, 'Campeón')}${puesto(terceros, 3, terceros.length > 1 ? 'Semifinalistas' : 'Tercero')}</ol><button class="boton" data-celebrar>Ver la celebración</button>${premios(estadisticasTorneo(t, e))}`;
       return;
     }
     const j = e.jornadas[e.actual];
@@ -218,10 +219,11 @@ export function torneo(raiz, contexto, id) {
   function avanzar(nuevo, unPartido = null, directo = false) {
     const jornada = e.actual;
     const estado = calcular(nuevo);
+    const corona = !coronado(e) && Boolean(coronado(estado)); // este partido decide el título
     // El resultado y el cobro se guardan juntos.
     const { apuestas, cerradas } = liquidar(almacen.datos.apuestas, crearContexto(nuevo, null, estado));
     const cambios = { torneos: almacen.datos.torneos.map((x) => (x.id === id ? nuevo : x)), apuestas };
-    if (directo) cambios.directo = { torneo: id, partido: unPartido, cobros: cerradas.map((x) => x.id), reloj: 0, velocidad: 1 };
+    if (directo) cambios.directo = { torneo: id, partido: unPartido, cobros: cerradas.map((x) => x.id), reloj: 0, velocidad: 1, corona };
     if (!almacen.guardar(cambios)) {
       avisar('No hay espacio para guardar el resultado en este dispositivo.');
       return false;
@@ -235,8 +237,13 @@ export function torneo(raiz, contexto, id) {
       return true;
     }
     pintar();
-    avisarCierre(cerradas);
+    if (corona) celebrar().then(() => avisarCierre(cerradas, contexto));
+    else avisarCierre(cerradas, contexto);
     return true;
+  }
+  function celebrar() {
+    const { campeon, subcampeon } = coronado(e);
+    return celebrarCampeon(contexto, mapa.get(campeon), mapa.get(subcampeon), t.nombre);
   }
   const enDirecto = (idPartido) => avanzar(jugarPartido(t, idPartido), idPartido, true);
 
@@ -251,6 +258,7 @@ export function torneo(raiz, contexto, id) {
   }
 
   $('#cabecera').addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-celebrar]')) { celebrar(); return; }
     const que = ev.target.closest('[data-avanzar]')?.dataset.avanzar;
     if (que === 'partido') {
       const p = e.jornadas[e.actual].partidos.find((x) => !x.resultado);

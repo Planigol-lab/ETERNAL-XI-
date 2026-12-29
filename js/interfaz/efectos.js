@@ -148,7 +148,39 @@ export function montarSilbato(ctx, veces = 1, cuando = ctx.currentTime) {
     bolita.start(t); bolita.stop(t + dura);
   }
 }
+// Monedas que caen una tras otra: campanitas cada vez más agudas.
+export function montarMonedas(ctx, cuantas, espera, cada, cuando = ctx.currentTime) {
+  for (let n = 0; n < cuantas; n++) {
+    const t = cuando + espera + n * cada;
+    for (const [veces, fuerza] of [[1, 0.09], [2.76, 0.04]]) {
+      const o = ctx.createOscillator();
+      o.frequency.value = (1150 + n * 55) * veces;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(fuerza, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + 0.3);
+    }
+  }
+}
+// Un cohete que estalla a lo lejos.
+export function montarPetardo(ctx, cuando = ctx.currentTime) {
+  const f = ctx.createBiquadFilter();
+  f.type = 'lowpass';
+  f.frequency.setValueAtTime(900, cuando);
+  f.frequency.exponentialRampToValueAtTime(110, cuando + 0.5);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, cuando);
+  g.gain.exponentialRampToValueAtTime(0.5, cuando + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, cuando + 0.7);
+  const ruido = ruidoDe(ctx, 1, 'petardo');
+  ruido.connect(f).connect(g).connect(ctx.destination);
+  ruido.start(cuando); ruido.stop(cuando + 0.75);
+}
 const sonar = (montar, ...mas) => { if (!pedido || audio?.state !== 'running') return; try { montar(audio, ...mas); } catch { /* sin sonido, el partido sigue */ } };
+export const sonarMonedas = (...mas) => sonar(montarMonedas, ...mas);
+export const sonarPetardo = () => sonar(montarPetardo);
 export const sonarUy = () => sonar(montarUy);
 export const sonarSilbato = (veces) => sonar(montarSilbato, veces);
 if (typeof document !== 'undefined') document.addEventListener('click', despertar, true);

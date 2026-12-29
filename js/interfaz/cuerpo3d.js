@@ -5,7 +5,7 @@ import { BufferAttribute, BufferGeometry, CanvasTexture, RepeatWrapping, SRGBCol
 const suave = (v) => { const q = Math.max(0, Math.min(1, v)); return q * q * (3 - 2 * q); };
 
 // Tubo de anillos ovalados: [[altura, radio en x, radio en z, desplazamiento en z], ...]
-function tubo(anillos, lados = 14) {
+export function tubo(anillos, lados = 14) {
   const [p, uv, idx] = [[], [], []];
   const filas = [[anillos[0][0], 0.001, 0.001, anillos[0][3] ?? 0], ...anillos, [anillos.at(-1)[0], 0.001, 0.001, anillos.at(-1)[3] ?? 0]];
   const [y0, y1] = [anillos[0][0], anillos.at(-1)[0]];

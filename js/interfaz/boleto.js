@@ -1,6 +1,8 @@
 // Hoja para confirmar una apuesta. La usan la pantalla de Apuestas y la ficha de un partido.
 import { CONFIG } from '../config.js';
 import { apostar, balance, premio } from '../apuestas/index.js';
+import { activarSonido } from './efectos.js';
+import { volarMonedas } from './monedero.js';
 import { avisar, decimal, entero, esc, porcentaje } from './util.js';
 
 export const monedas = (n) => `${entero(n)} ${Math.abs(n) === 1 ? 'moneda' : 'monedas'}`;
@@ -62,11 +64,12 @@ export function abrirBoleto({ almacen }, contexto, mercado, opcion, oferta, alAp
 }
 
 // Resumen de lo que se ha cerrado al jugar.
-export function avisarCierre(cerradas) {
+export function avisarCierre(cerradas, { almacen }) {
   if (!cerradas.length) return;
   const ganadas = cerradas.filter((a) => a.estado === 'ganada');
   const cobro = ganadas.reduce((s, a) => s + a.pago, 0);
   const falladas = cerradas.length - ganadas.length;
+  if (cobro) { activarSonido(Boolean(almacen.datos.ajustes.sonido)); volarMonedas(cobro, balance(almacen.datos.apuestas).saldo); }
   avisar(ganadas.length
     ? `¡Has acertado ${ganadas.length === 1 ? 'una apuesta' : `${ganadas.length} apuestas`}! Cobras ${monedas(cobro)}.${falladas ? ` Fallas ${falladas}.` : ''}`
     : `${falladas === 1 ? 'Has fallado una apuesta' : `Has fallado ${falladas} apuestas`}.`);
