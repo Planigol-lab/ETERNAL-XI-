@@ -1,8 +1,8 @@
 // Pantalla del modo Rachas, con aspecto propio (clase en-rachas en <body>). Y su enlace en la portada.
 import { CONFIG } from '../../config.js';
 import { nuevaSemilla } from '../../motor/index.js';
-import { NIVELES, empezarRacha, jugarRacha, mejorRacha, motorRachas, nivelDe, rachasVistas, siguientePartido } from '../../rachas/index.js';
-import { escudo } from '../componentes.js';
+import { NIVELES, empezarRacha, jugarRacha, mejorRacha, motorRachas, nivelDe, rachasVistas, siguientePartido, verResultado } from '../../rachas/index.js';
+import { escudo, listaGoles, marcador } from '../componentes.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -28,22 +28,24 @@ export function rachas(raiz, contexto) {
   const { actual, ultimo } = datos;
   const victorias = enDirecto ? ultimo.previas : actual?.victorias ?? 0;
   const enJuego = enDirecto || Boolean(actual);
-  const nivel = enJuego ? nivelDe(victorias) : 0;
+  const hayUltimo = !enDirecto && ultimo && equipo(ultimo.equipo) && equipo(ultimo.rival);
+  const resultado = hayUltimo && !ultimo.visto;
+  const nivel = enJuego ? nivelDe(victorias) : resultado ? ultimo.nivel : 0;
   const mejor = mejorRacha(datos);
 
   const torre = `<ol class="torre" aria-label="Niveles">${NIVELES.map((_, i) => `<li class="${i + 1 < nivel ? 'hecho' : i + 1 === nivel ? 'ahora' : ''}"${i + 1 === nivel ? ' aria-current="step"' : ''}>${i + 1}</li>`).join('')}</ol>`;
   const lado = (e) => `<div>${escudo(e, 72)}<strong>${sinCorte(e.nombreCorto)}</strong><small>${sinCorte(e.temporada)} · nota ${nota3(e.nota)}</small></div>`;
   const cartel = (a, b) => `<div class="duelo-racha" style="--a:${esc(a.colores[0])};--b:${esc(b.colores[0])}">${lado(a)}<span aria-hidden="true">vs</span>${lado(b)}</div>`;
 
-  function htmlUltimo() {
-    if (!ultimo || enDirecto) return '';
+  // El partido recién jugado, con su marcador y sus goleadores, hasta que se pulsa avanzar.
+  function htmlResultado() {
     const u = ultimo;
-    const total = [u.golesA + (u.prorroga?.a ?? 0), u.golesB + (u.prorroga?.b ?? 0)];
-    const como = u.penaltis ? ` (penaltis ${u.penaltis.a}-${u.penaltis.b})` : u.prorroga ? ' (en la prórroga)' : '';
-    const detalle = `${sinCorte(equipo(u.equipo)?.nombre ?? 'Equipo')} <b>${total.join('-')}</b> ${sinCorte(equipo(u.rival)?.nombre ?? 'Equipo')}${como}`;
+    const [a, b] = [equipo(u.equipo), equipo(u.rival)];
     const record = (u.gana ? u.previas + 1 : u.previas) > (u.mejorAntes ?? 0);
-    return `<section class="ultimo-racha ${u.gana ? 'gana' : 'pierde'}" role="status"><strong>${u.gana ? `¡Nivel ${u.nivel} superado!` : 'Fin de la racha'}</strong><p>${detalle}</p>
-      ${u.gana ? '' : `<p class="total">${LLAMA}${u.previas ? victoriasSeguidas(u.previas) : 'Sin victorias esta vez'}</p>`}${record ? '<em>Tu mejor racha con este equipo</em>' : ''}</section>`;
+    return `<div class="ultimo-racha ${u.gana ? 'gana' : 'pierde'}" role="status"><strong>${u.gana ? `¡Nivel ${u.nivel} superado!` : 'Fin de la racha'}</strong>
+      ${u.gana ? '' : `<p class="total">${LLAMA}${u.previas ? victoriasSeguidas(u.previas) : 'Sin victorias esta vez'}</p>`}${record ? '<em>Tu mejor racha con este equipo</em>' : ''}</div>
+      ${marcador(u, a, b)}${u.goles ? listaGoles(u.goles, a, b) : ''}
+      <button class="boton principal" data-visto="true">${u.gana ? `Avanzar al nivel ${nivelDe(u.previas + 1)}` : 'Empezar otra racha'}</button>`;
   }
 
   function htmlJuego() {
@@ -82,10 +84,10 @@ export function rachas(raiz, contexto) {
 
   const suyas = Object.entries(datos.mejores).filter(([id, n]) => n && equipo(id)).sort((x, y) => y[1] - x[1]).slice(0, CONFIG.rachas.mejores);
   raiz.innerHTML = `<a class="volver" href="#/inicio">‹ Inicio</a>
-    <header class="cabeza-rachas"><h1>Rachas</h1><p>${enJuego ? '' : 'Gana todos los partidos que puedas con el mismo equipo. Cada victoria sube un nivel.'}</p>
-      ${enJuego ? `<div class="cuenta-racha">${LLAMA}<strong>${entero(victorias)}</strong><span>${victorias === 1 ? 'victoria' : 'victorias'}<br>Nivel ${nivel} de ${NIVELES.length}</span></div>` : ''}</header>
+    <header class="cabeza-rachas${resultado ? ' breve' : ''}"><h1>Rachas</h1><p>${enJuego || resultado ? '' : 'Gana todos los partidos que puedas con el mismo equipo. Cada victoria sube un nivel.'}</p>
+      ${enJuego && !resultado ? `<div class="cuenta-racha">${LLAMA}<strong>${entero(victorias)}</strong><span>${victorias === 1 ? 'victoria' : 'victorias'}<br>Nivel ${nivel} de ${NIVELES.length}</span></div>` : ''}</header>
     ${torre}
-    <div class="columnas"><div>${htmlUltimo()}<section class="panel">${enJuego ? htmlJuego() : htmlEmpezar()}</section></div>
+    <div class="columnas"><div><section class="panel">${resultado ? htmlResultado() : enJuego ? htmlJuego() : htmlEmpezar()}</section>${hayUltimo && ultimo.visto ? '<button class="boton anterior-racha" data-visto="false">Ver el partido anterior</button>' : ''}</div>
     <div><section class="panel"><h2>Niveles alcanzados</h2>${htmlContador()}</section>
     <section class="panel"><h2>Tus mejores rachas</h2>${mejor ? `<ol class="mejores-rachas">${suyas.map(([id, n]) => `<li>${escudo(equipo(id), 32)}<span>${sinCorte(equipo(id).nombre)}</span><b>${LLAMA}${entero(n)}</b></li>`).join('')}</ol>` : '<p class="ayuda">Todavía no has ganado ningún partido en este modo.</p>'}
       ${datos.jugadas ? `<p class="ayuda">Rachas terminadas: ${entero(datos.jugadas)}</p>` : ''}</section>
@@ -105,11 +107,15 @@ export function rachas(raiz, contexto) {
       else avisar('No se ha podido guardar en este dispositivo.');
     });
   }
+  $('[data-visto]')?.addEventListener('click', (ev) => {
+    if (almacen.guardar({ rachas: verResultado(almacen.datos.rachas, ev.currentTarget.dataset.visto === 'true') })) repintar();
+    else avisar('No se ha podido guardar en este dispositivo.');
+  });
   raiz.querySelectorAll('[data-jugar]').forEach((x) => x.addEventListener('click', () => {
     if (!almacen.datos.rachas.actual) return;
-    const r = jugarRacha(almacen.datos.rachas, equipos, { fecha: new Date().toISOString() });
-    const cambios = { rachas: r.rachas };
     const directo = x.dataset.jugar === 'directo';
+    const r = jugarRacha(almacen.datos.rachas, equipos, { fecha: new Date().toISOString(), directo });
+    const cambios = { rachas: r.rachas };
     if (directo) cambios.directo = { racha: true, a: r.a.id, b: r.b.id, semilla: r.semilla, partido: r.partido, goles: r.goles, repetido: true, reloj: 0, velocidad: 1 };
     if (!almacen.guardar(cambios)) avisar('No se ha podido guardar en este dispositivo.');
     else if (directo) location.hash = '#/directo';

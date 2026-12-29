@@ -4,7 +4,7 @@ import { CONFIG } from '../js/config.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { crearAlmacen } from '../js/guardado/almacen.js';
 import { crearAzar, crearMotor } from '../js/motor/index.js';
-import { NIVELES, contarAntiguas, empezarRacha, jugarRacha, mejorRacha, nivelDe, rachasVacias, rachasVistas, siguientePartido } from '../js/rachas/index.js';
+import { NIVELES, contarAntiguas, empezarRacha, jugarRacha, mejorRacha, nivelDe, rachasVacias, rachasVistas, siguientePartido, verResultado } from '../js/rachas/index.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
 const equipos = leerTodos().map((e) => prepararEquipo(e));
@@ -124,4 +124,31 @@ test('lo jugado antes de existir el contador se conserva y se cuenta', () => {
   const b = crearAlmacen(soporte);
   assert.equal(b.aviso, null);
   assert.deepEqual(b.datos.rachas, contarAntiguas(viejas));
+});
+
+test('el resultado espera con sus goleadores hasta que se avanza, sin tocar la racha', () => {
+  for (let n = 0; n < 60; n++) {
+    const inicio = empezarRacha(rachasVacias(), { equipo: 'espana-2010', semilla: `r${n}`, fecha });
+    const { rachas: r, goles, partido, gana } = jugarRacha(inicio, equipos, { fecha });
+    assert.equal(r.ultimo.visto, false);
+    assert.deepEqual(r.ultimo.goles, goles);
+    assert.equal(goles.length, partido.golesA + partido.golesB + (partido.prorroga?.a ?? 0) + (partido.prorroga?.b ?? 0));
+    const tras = verResultado(r, true);
+    assert.deepEqual({ ...tras, ultimo: null }, { ...r, ultimo: null });
+    assert.deepEqual(verResultado(tras, false), r);
+    assert.equal(jugarRacha(inicio, equipos, { fecha, directo: true }).rachas.ultimo.visto, gana);
+  }
+});
+
+test('los datos de antes de la pantalla del resultado se siguen leyendo', () => {
+  const r = jugarRacha(empezarRacha(rachasVacias(), { equipo: 'espana-2010', semilla: 'q', fecha }), equipos, { fecha }).rachas;
+  const { goles, visto, ...ultimo } = r.ultimo;
+  const m = new Map();
+  const soporte = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  assert.ok(crearAlmacen(soporte).guardar({}));
+  const [clave] = m.keys();
+  m.set(clave, JSON.stringify({ ...JSON.parse(m.get(clave)), version: 11, rachas: { ...r, ultimo } }));
+  const b = crearAlmacen(soporte);
+  assert.equal(b.aviso, null);
+  assert.deepEqual(b.datos.rachas, { ...r, ultimo: { ...ultimo, goles: null, visto: true } });
 });

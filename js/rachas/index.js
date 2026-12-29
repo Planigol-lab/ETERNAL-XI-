@@ -7,13 +7,15 @@
 //   nivelDe(victorias)                          -> nivel (de 1 a 10) del siguiente partido
 //   empezarRacha(rachas, { equipo, semilla, fecha }) -> rachas nuevas; no hace nada si ya hay una en juego
 //   siguientePartido(actual, equipos)           -> { a, b, nivel, semilla }: a es siempre el equipo del usuario
-//   jugarRacha(rachas, equipos, { fecha })      -> { rachas, partido, goles, a, b, nivel, semilla, gana }
+//   jugarRacha(rachas, equipos, { fecha, directo }) -> { rachas, partido, goles, a, b, nivel, semilla, gana }
+//   verResultado(rachas, visto)                 -> deja atrás el resultado del último partido (true) o vuelve a él (false)
 //   rachasVistas(rachas)                        -> como estaban antes del último partido (mientras se ve en directo)
 //   contarAntiguas(rachas)                      -> añade el contador a lo guardado antes de que existiera
 //   mejorRacha(rachas)                          -> { equipo, victorias } o null
 //
 // rachas: { actual: { equipo, semilla, victorias, rivales: [id] } | null,
-//           ultimo: { equipo, rival, nivel, gana, golesA, golesB, prorroga, penaltis, previas, mejorAntes, fecha } | null,
+//           ultimo: { equipo, rival, nivel, gana, golesA, golesB, prorroga, penaltis, previas, mejorAntes, fecha, goles, visto } | null,
+//             (goles: como los da goleadoresPartido, o null si es de antes de guardarlos; visto: ya se ha pasado de su resultado)
 //           mejores: { idEquipo: victorias }, jugadas: rachas terminadas,
 //           veces: [n], primeras: [{ equipo, fecha } | null] }
 // veces[v] = rachas que han llegado a v victorias, de 0 a 10. Como cada victoria sube un nivel, veces[n - 1] son las veces
@@ -53,7 +55,7 @@ export function siguientePartido({ equipo, semilla, victorias, rivales }, equipo
 
 export const motorRachas = () => crearMotor(CONFIG.motor);
 
-export function jugarRacha(rachas, equipos, { fecha }) {
+export function jugarRacha(rachas, equipos, { fecha, directo = false }) {
   const { actual } = rachas;
   const { a, b, nivel, semilla } = siguientePartido(actual, equipos);
   const partido = motorRachas().jugar(a, b, { azar: crearAzar(semilla), campo: 'neutral', eliminatoria: true });
@@ -61,7 +63,8 @@ export function jugarRacha(rachas, equipos, { fecha }) {
   const gana = partido.ganador === 'a';
   const victorias = actual.victorias + (gana ? 1 : 0);
   const mejorAntes = rachas.mejores[a.id] ?? null;
-  const ultimo = { equipo: a.id, rival: b.id, nivel, gana, golesA: partido.golesA, golesB: partido.golesB, prorroga: partido.prorroga, penaltis: partido.penaltis, previas: actual.victorias, mejorAntes, fecha };
+  // Quien gana en directo ya ha visto marcador y goleadores al acabar: pasa derecho al siguiente nivel.
+  const ultimo = { equipo: a.id, rival: b.id, nivel, gana, golesA: partido.golesA, golesB: partido.golesB, prorroga: partido.prorroga, penaltis: partido.penaltis, previas: actual.victorias, mejorAntes, fecha, goles, visto: directo && gana };
   const nuevas = {
     actual: gana ? { ...actual, victorias, rivales: [...actual.rivales, b.id] } : null,
     ultimo,
@@ -71,6 +74,8 @@ export function jugarRacha(rachas, equipos, { fecha }) {
   };
   return { rachas: nuevas, partido, goles, a, b, nivel, semilla, gana };
 }
+
+export const verResultado = (rachas, visto) => ({ ...rachas, ultimo: { ...rachas.ultimo, visto } });
 
 export function rachasVistas(rachas) {
   const { ultimo } = rachas;
