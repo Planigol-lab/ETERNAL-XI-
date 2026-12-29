@@ -1,20 +1,19 @@
 // Salón de la fama: clasificación histórica de equipos y jugadores con todos los partidos jugados.
 import { CONFIG } from '../../config.js';
-import { calcularRanking, claveDirecto, goleadoresRanking, ordenarEquipos, porterosRanking, rankingVacio } from '../../ranking/index.js';
+import { calcularRanking, claveDirecto, goleadoresRanking, mediasRanking, ordenarEquipos, porterosRanking, rankingVacio } from '../../ranking/index.js';
 import { avatar, escudo } from '../componentes.js';
 import { decimal, entero, esc, porcentaje } from '../util.js';
 
 const cuantos = (n, uno, varios) => `${entero(n)} ${n === 1 ? uno : varios}`;
-const victorias = (e) => cuantos(e.victorias, 'victoria', 'victorias');
 const historial = (e) => `${e.victorias} G · ${e.empates} E · ${e.derrotas} P`;
 const ORDENES = {
-  victorias: { nombre: 'Victorias', dato: (e) => entero(e.victorias), texto: (e) => (e.victorias === 1 ? 'victoria' : 'victorias'), ayuda: 'Una eliminatoria que se decide por penaltis cuenta como empate.' },
   porcentaje: { nombre: '% ganados', dato: (e) => porcentaje(e.victorias / e.pj), texto: (e) => cuantos(e.pj, 'partido', 'partidos'), ayuda: `Los equipos con menos de ${CONFIG.ranking.minimoPartidos} partidos van detrás.` },
+  victorias: { nombre: 'Victorias', dato: (e) => entero(e.victorias), texto: (e) => (e.victorias === 1 ? 'victoria' : 'victorias'), ayuda: 'Una eliminatoria que se decide por penaltis cuenta como empate.' },
   titulos: { nombre: 'Títulos', dato: (e) => entero(e.titulos), texto: (e) => (e.titulos === 1 ? 'título' : 'títulos'), ayuda: 'Torneos ganados.' },
   puntos: { nombre: 'Puntos', dato: (e) => entero(Math.round(e.puntos)), texto: () => 'puntos', ayuda: 'Puntos Eternal: cada equipo empieza según su nota. Ganar a uno mejor da muchos puntos y ganar a uno flojo, pocos. Al perder se restan.' },
 };
-// Lo que se estaba viendo.
-const visto = { parte: 'equipos', orden: 'victorias', jugadores: 'goles', todos: false };
+// Lo que se estaba viendo. Se abre por porcentaje y por media: por totales ganaría siempre quien más juega (lo pidió el usuario).
+const visto = { parte: 'equipos', orden: 'porcentaje', jugadores: 'media', todos: false };
 
 // El partido en directo ya está guardado, pero no se cuenta hasta que se acaba de ver.
 const leer = ({ almacen }) => calcularRanking(almacen.datos.ranking ?? rankingVacio(), claveDirecto(almacen.datos.directo));
@@ -25,9 +24,9 @@ const equipoActual = (contexto, e) => contexto.equipos.find((x) => x.id === e.id
 // Botón de la portada.
 export function accesoRanking(contexto) {
   const { equipos, partidos } = leer(contexto);
-  const [primero] = ordenarEquipos(equipos, 'victorias');
+  const [primero] = ordenarEquipos(equipos, 'porcentaje');
   return `<a class="fila acceso-ranking" href="#/ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7h6v7M9 20V6h6v14M15 20v-10h6v10zM3 20h12"/></svg>
-    <span class="fila-texto"><b>Salón de la fama</b><small>${primero ? `1.º ${esc(primero.nombre)}, ${victorias(primero)} · ${cuantos(partidos, 'partido', 'partidos')}` : 'Juega y empieza tu ranking'}</small></span><i aria-hidden="true">›</i></a>`;
+    <span class="fila-texto"><b>Salón de la fama</b><small>${primero ? `1.º ${esc(primero.nombre)}, ${porcentaje(primero.victorias / primero.pj)} de victorias · ${cuantos(partidos, 'partido', 'partidos')}` : 'Juega y empieza tu ranking'}</small></span><i aria-hidden="true">›</i></a>`;
 }
 
 // Historial de un equipo, para su ficha.
@@ -35,11 +34,11 @@ export function historialEquipo(contexto, id) {
   const r = leer(contexto);
   const e = r.equipos.find((x) => x.id === id);
   if (!e) return '';
-  const puesto = ordenarEquipos(r.equipos, 'victorias').indexOf(e) + 1;
+  const puesto = ordenarEquipos(r.equipos, 'porcentaje').indexOf(e) + 1;
   const [mejor] = [...e.goleadores].sort((x, y) => y[1] - x[1]);
   const datos = [
-    ['Puesto', `${puesto}.º de ${r.equipos.length} por victorias`],
-    ['Partidos', `${entero(e.pj)}: ${historial(e)}`],
+    ['Puesto', `${puesto}.º de ${r.equipos.length} por % de victorias`],
+    ['Partidos', `${entero(e.pj)}: ${historial(e)} (${porcentaje(e.victorias / e.pj)} ganados)`],
     ['Goles', `${entero(e.goles)} a favor, ${entero(e.encajados)} en contra`],
     ['Títulos', entero(e.titulos)],
     ...(mejor ? [['Máximo goleador', `${esc(r.jugadores.find((j) => j.clave === mejor[0]).nombre)} (${mejor[1]})`]] : []),
@@ -74,19 +73,20 @@ export function ranking(raiz, contexto) {
   }
 
   function parteJugadores() {
-    const goles = visto.jugadores === 'goles';
-    const lista = goles ? goleadoresRanking(r.jugadores) : porterosRanking(r.jugadores);
+    const media = visto.jugadores === 'media';
+    const goles = visto.jugadores !== 'porteros';
+    const lista = (media ? mediasRanking : goles ? goleadoresRanking : porterosRanking)(r.jugadores);
     const fila = (j, i) => {
       const suyos = [...j.equipos].sort((x, y) => y[1] - x[1]).map(([id]) => equipoActual(contexto, r.equipos.find((e) => e.id === id)));
       const ficha = suyos.flatMap((e) => e.plantilla ?? []).find((x) => j.clave === x.id || j.clave.endsWith(`/${x.id}`)) ?? { nombre: j.nombre };
       const otros = suyos.length - 1;
-      return `<li class="fila"><span class="puesto">${i + 1}</span>${avatar(ficha, suyos[0])}<span class="fila-texto"><b>${esc(j.nombre)}</b><small>${esc(suyos[0].nombre)}${otros ? ` y ${otros} más` : ''}<br>${goles ? `${decimal(j.goles / j.pj)} por partido` : `${cuantos(j.porteria, 'partido', 'partidos')}, ${j.aCero} a cero`}</small></span>
-        <span class="goles">${goles ? `<b>${entero(j.goles)}</b><small>${j.goles === 1 ? 'gol' : 'goles'}</small>` : `<b>${decimal(j.encajados / j.porteria)}</b><small>${cuantos(j.encajados, 'gol', 'goles')}</small>`}</span></li>`;
+      return `<li class="fila"><span class="puesto">${i + 1}</span>${avatar(ficha, suyos[0])}<span class="fila-texto"><b>${esc(j.nombre)}</b><small>${esc(suyos[0].nombre)}${otros ? ` y ${otros} más` : ''}<br>${goles ? media ? `${cuantos(j.goles, 'gol', 'goles')} en ${cuantos(j.pj, 'partido', 'partidos')}` : `${decimal(j.goles / j.pj)} por partido` : `${cuantos(j.porteria, 'partido', 'partidos')}, ${j.aCero} a cero`}</small></span>
+        <span class="goles">${media ? `<b>${decimal(j.goles / j.pj)}</b><small>por partido</small>` : goles ? `<b>${entero(j.goles)}</b><small>${j.goles === 1 ? 'gol' : 'goles'}</small>` : `<b>${decimal(j.encajados / j.porteria)}</b><small>${cuantos(j.encajados, 'gol', 'goles')}</small>`}</span></li>`;
     };
     const vacio = goles ? 'Todavía no hay goles.' : `Para entrar hay que haber jugado al menos ${CONFIG.ranking.minimoPartidos} partidos.`;
-    return `${grupo('jugadores', 'Tipo de jugador', [['goles', 'Goleadores'], ['porteros', 'Porteros']])}
+    return `${grupo('jugadores', 'Tipo de jugador', [['media', 'Goles/partido'], ['goles', 'Goles'], ['porteros', 'Porteros']])}
       ${lista.length ? `<ol class="lista ranking">${recortar(lista).map(fila).join('')}</ol>${verTodos(lista)}` : `<p class="vacio">${vacio}</p>`}
-      <p class="ayuda">Cada jugador suma lo que ha hecho en todos sus equipos. ${goles ? 'Los goles de las tandas de penaltis no cuentan.' : `Goles encajados por partido, con al menos ${CONFIG.ranking.minimoPartidos} partidos.`}</p>`;
+      <p class="ayuda">Cada jugador suma lo que ha hecho en todos sus equipos. ${media ? `Los que tienen menos de ${CONFIG.ranking.minimoPartidos} partidos van detrás. ` : ''}${goles ? 'Los goles de las tandas de penaltis no cuentan.' : `Goles encajados por partido, con al menos ${CONFIG.ranking.minimoPartidos} partidos.`}</p>`;
   }
 
   function pintar() {

@@ -135,5 +135,8 @@ const ORDENES = {
   puntos: (x, y) => y.puntos - x.puntos || desempate(x, y),
 };
 export const ordenarEquipos = (equipos, orden) => [...equipos].sort(ORDENES[orden]);
-export const goleadoresRanking = (jugadores) => jugadores.filter((j) => j.goles).sort((x, y) => y.goles - x.goles || x.pj - y.pj || x.nombre.localeCompare(y.nombre, 'es'));
+const masGoles = (x, y) => y.goles - x.goles || x.pj - y.pj || x.nombre.localeCompare(y.nombre, 'es');
+export const goleadoresRanking = (jugadores) => jugadores.filter((j) => j.goles).sort(masGoles);
+// Por goles por partido, con los que han jugado poco detrás.
+export const mediasRanking = (jugadores) => jugadores.filter((j) => j.goles).sort((x, y) => llega(y.pj) - llega(x.pj) || y.goles / y.pj - x.goles / x.pj || masGoles(x, y));
 export const porterosRanking = (jugadores) => jugadores.filter((j) => llega(j.porteria)).sort((x, y) => x.encajados / x.porteria - y.encajados / y.porteria || y.porteria - x.porteria || x.nombre.localeCompare(y.nombre, 'es'));

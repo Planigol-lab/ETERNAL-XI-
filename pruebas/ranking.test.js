@@ -4,7 +4,7 @@ import { CONFIG } from '../js/config.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { crearAlmacen } from '../js/guardado/almacen.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
-import { apuntarCara, apuntarTorneo, calcularRanking, claveDirecto, construirRanking, goleadoresRanking, ordenarEquipos, porterosRanking, rankingVacio } from '../js/ranking/index.js';
+import { apuntarCara, apuntarTorneo, calcularRanking, claveDirecto, construirRanking, goleadoresRanking, mediasRanking, ordenarEquipos, porterosRanking, rankingVacio } from '../js/ranking/index.js';
 import { calcular, configInicial, crearTorneo, estadisticasTorneo, jugarJornada, jugarPartido, jugarTodo } from '../js/torneos/index.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
 
@@ -118,6 +118,10 @@ test('pide un mínimo de partidos en porcentaje y porteros', () => {
   r = apuntarCara(r, ...partido);
   const c = calcularRanking(r);
   assert.ok(ordenarEquipos(c.equipos, 'porcentaje').findIndex((e) => e.id === equipos[20].id) >= 8);
+  const medias = mediasRanking(c.jugadores);
+  const poco = medias.findIndex((j) => j.pj < CONFIG.ranking.minimoPartidos);
+  assert.ok(poco > 0 && medias.slice(poco).every((j) => j.pj < CONFIG.ranking.minimoPartidos));
+  for (let k = 1; k < poco; k++) assert.ok(medias[k - 1].goles / medias[k - 1].pj >= medias[k].goles / medias[k].pj);
   assert.ok(porterosRanking(c.jugadores).every((j) => j.porteria >= CONFIG.ranking.minimoPartidos));
 });
 
