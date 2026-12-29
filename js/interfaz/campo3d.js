@@ -1,5 +1,6 @@
 // Visor 3D del directo (fase 1): estadio, muñecos que corren, balón y cámara de televisión.
-// Igual que el 2D, NO decide nada: dibuja lo que calcula js/directo/campo.js. Se carga solo si el usuario elige el 3D.
+// Igual que el 2D, NO decide nada: dibuja lo que calcula js/directo/. Se carga solo si el usuario elige el 3D.
+// Enseña el resumen (js/directo/resumen.js): solo jugadas que acaban en remate, a velocidad real.
 //   crearVisor3d(lienzo, recreo, a, b, { colores, parametros, alPerder }) -> { pintar(segundo), enPantalla, cerrar }
 import { ANCHO, LARGO, crearCamara } from '../directo/index.js';
 import { CanvasTexture, Color, DirectionalLight, Fog, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, PerspectiveCamera, PlaneGeometry, SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer } from '../terceros/three.js';
@@ -61,6 +62,7 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
   const eje = new Vector3();
   const v = new Vector3();
   let antes = null;
+  let plano = null;
   let tamano = '';
   let cuadro = null;
 
@@ -69,7 +71,9 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, alP
     if (!w || !h || pintor.getContext().isContextLost()) return null;
     if (tamano !== `${w}x${h}`) { tamano = `${w}x${h}`; pintor.setSize(w, h, false); camara.aspect = w / h; }
     const e = recreo.escena(s);
-    const [atras, delante] = [recreo.escena(s - PASO), recreo.escena(s + PASO)];
+    const corte = recreo.tramo(s);
+    if (corte.t0 !== plano) { plano = corte.t0; antes = null; } // al cambiar de plano, cada uno mira ya a su sitio
+    const [atras, delante] = [recreo.escena(Math.max(s - PASO, corte.t0)), recreo.escena(Math.min(s + PASO, corte.t1 - 0.001))];
     const gestos = new Map(e.gestos.map((q) => [q.lado + q.i, q]));
     const gente = [];
     const anadir = (q, q0, q1, gesto) => gente.push({ x: q.x - L2, z: q.y - A2, vx: (q1.x - q0.x) / (2 * PASO), vz: (q1.y - q0.y) / (2 * PASO), haciaX: e.balon.x - q.x, haciaZ: e.balon.y - q.y, gesto });

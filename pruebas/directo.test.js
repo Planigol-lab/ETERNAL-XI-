@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
-import { ANCHO, LARGO, crearCamara, crearCampo, crearGuion, estadoEn } from '../js/directo/index.js';
+import { ANCHO, LARGO, crearCamara, crearCampo, crearGuion, crearResumen, estadoEn } from '../js/directo/index.js';
 import { crearAzar, crearMotor, goleadoresPartido } from '../js/motor/index.js';
 import { prepararEquipo } from '../js/datos/equipos.js';
 import { leerTodos } from '../herramientas/leer-datos.js';
@@ -221,27 +221,88 @@ test('al cruzar la línea, el gol va entre los palos y el tiro fuera no', () => 
   }
 });
 
+const resumir = (x, campo = crear(x)) => crearResumen(x.guion, campo, x.a, x.b, { semilla: x.semilla, parametros: CONFIG.directo.resumen });
+
+test('el resumen del 3D enseña todos los goles y solo jugadas que acaban en remate', () => {
+  for (let i = 0; i < 20; i++) {
+    const x = jugar(i);
+    const r = resumir(x);
+    assert.deepEqual(r.jugadas.filter((j) => j.evento.tipo === 'gol').map((j) => j.evento), x.guion.eventos.filter((e) => e.tipo === 'gol'));
+    assert.ok(r.jugadas.every((j) => ['gol', 'parada', 'fuera', 'poste', 'bloqueo'].includes(j.evento.tipo)));
+    assert.ok(r.duracion <= x.guion.duracion + 1, `${r.duracion} de ${x.guion.duracion}`);
+    for (const j of r.jugadas) {
+      const e = j.evento;
+      const tira = (e.lado === 'a' ? x.a : x.b).titulares.findIndex((y) => y.id === e.quien.j);
+      assert.equal(j.toques.at(-1).i, tira);
+      // El marcador cambia justo cuando el balón llega a su destino.
+      assert.ok(r.reloj(j.contacto - 0.05) < e.s && r.reloj(j.contacto + 0.02) >= e.s - 1e-6);
+    }
+    let antes = 0;
+    for (let s = 0; s <= r.duracion; s += 0.5) { assert.ok(r.reloj(s) >= antes); antes = r.reloj(s); }
+    assert.equal(r.reloj(r.duracion), x.guion.duracion);
+  }
+});
+
+test('en el resumen nadie pasa a un rival, nadie corre más que una persona y todo acaba como dice la narración', () => {
+  for (let i = 0; i < 8; i++) {
+    const x = jugar(i);
+    const r = resumir(x);
+    for (const j of r.jugadas) {
+      const { lado, tipo } = j.evento;
+      const rival = lado === 'a' ? 'b' : 'a';
+      const donde = `${i} ${tipo} ${j.t0}`;
+      let previa = null;
+      for (let s = j.t0; s < j.t1 - 0.05; s += 0.05) {
+        const e = r.escena(s);
+        if (s < j.contacto - 0.01) assert.notEqual(e.dueno?.lado, rival, donde);
+        if (previa) for (const l of ['a', 'b']) e[l].forEach((q, n) => assert.ok(Math.hypot(q.x - previa[l][n].x, q.y - previa[l][n].y) / 0.05 < 9, donde));
+        previa = e;
+      }
+      for (const w of j.toques) { const e = r.escena(w.recibe + 0.001); assert.ok(Math.hypot(e[lado][w.i].x - e.balon.x, e[lado][w.i].y - e.balon.y) < 1.2, donde); }
+      // Al llegar a la línea: dentro solo si es gol.
+      const { balon } = r.escena(j.contacto);
+      const dentro = Math.abs(balon.y - ANCHO / 2) < 3.6 && balon.alto * 5 < 3.2;
+      if (tipo === 'gol') assert.ok(dentro && (balon.x < 0.1 || balon.x > LARGO - 0.1), donde);
+      if (tipo === 'fuera' || tipo === 'poste') assert.ok(!dentro, donde);
+      if (tipo === 'parada') assert.ok(Math.hypot(balon.x - r.escena(j.contacto)[rival][0].x, balon.y - r.escena(j.contacto)[rival][0].y) < 3, donde);
+      // Cada equipo ataca hacia el lado que toca.
+      const derecha = (lado === 'a') !== r.escena(j.t0).cambiados;
+      assert.equal(balon.x > LARGO / 2, derecha, donde);
+    }
+  }
+});
+
+test('al pasar del 2D al 3D a mitad de partido no se repite ni se salta ningún gol', () => {
+  const x = [0, 1, 2, 3, 4].map((i) => jugar(i)).find((y) => y.guion.eventos.filter((e) => e.tipo === 'gol').length > 1);
+  const r = resumir(x);
+  for (let s = 0; s <= x.guion.duracion; s += 3) {
+    const t = r.desde(s);
+    const quedan = x.guion.eventos.filter((e) => e.tipo === 'gol' && e.s > s).length;
+    assert.equal(r.jugadas.filter((j) => j.evento.tipo === 'gol' && j.t0 >= t).length, quedan, `${s}`);
+  }
+});
+
 test('la cámara del 3D siempre enseña el balón, sin tirones, y solo depende del reloj', () => {
   const p = CONFIG.directo.campo3d;
   for (let i = 0; i < 6; i++) {
     const x = jugar(i);
-    const campo = crear(x);
+    const campo = resumir(x);
     const camara = crearCamara(campo, p);
     let antes = null;
+    let plano = null;
     const pasos = [];
-    for (let s = 0; s < x.guion.duracion; s += 0.1) {
+    for (let s = 0; s < campo.duracion; s += 0.1) {
       const c = camara(s, 360);
       const b = campo.rastro(s);
-      const e = campo.escena(s);
-      assert.deepEqual(b, { x: e.balon.x, y: e.balon.y });
+      if (campo.tramo(s).t0 !== plano) { plano = campo.tramo(s).t0; antes = null; } // en los cortes sí salta
       assert.ok(Math.abs(b.x - c.mira.x) <= c.ancho * 0.5, `${i} ${s}`);
       if (antes !== null) pasos.push(Math.abs(c.mira.x - antes) / c.ancho);
       antes = c.mira.x;
     }
     pasos.sort((q, r) => q - r);
     const casiTodos = pasos[Math.floor(pasos.length * 0.95)]; // parte de la pantalla que se mueve en una décima
-    assert.ok(casiTodos < 0.07, `cámara nerviosa en ${i}: ${casiTodos}`);
-    assert.ok(pasos.at(-1) < 0.45, `tirón en ${i}: ${pasos.at(-1)}`);
-    assert.deepEqual(camara(50, 360), crearCamara(crear(x), p)(50, 360));
+    assert.ok(casiTodos < 0.05, `cámara nerviosa en ${i}: ${casiTodos}`);
+    assert.ok(pasos.at(-1) < 0.12, `tirón en ${i}: ${pasos.at(-1)}`);
+    assert.deepEqual(camara(50, 360), crearCamara(resumir(x), p)(50, 360));
   }
 });

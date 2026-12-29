@@ -1,0 +1,454 @@
+// Resumen del partido para el visor 3D: solo las jugadas que acaban en remate, a velocidad real y sin dejar ninguna a medias.
+// NO decide nada: las jugadas, su autor y cómo acaban salen del guion. Mismo tiempo total que el directo normal.
+//   crearResumen(guion, campo, a, b, { semilla, parametros }) -> {
+//     duracion,          segundos de película (distintos del reloj del partido)
+//     reloj(t)           a qué segundo del guion corresponde ese momento; nunca retrocede
+//     desde(reloj)       dónde empezar la película si el partido va por ahí
+//     escena(t)          lo mismo que campo.escena, más carta: { alfa, titulo, texto } | null
+//     rastro(t)          lo que debe seguir la cámara
+//     tramo(t)           { t0, t1 } del plano sin cortes en el que está
+//     jugadas            [{ evento, t0, t1, remate, contacto, toques }] (tiempos de película) }
+// Cada jugada se piensa con el equipo que ataca hacia la derecha y se gira al enseñarla. Los penaltis son los de campo.js.
+import { crearAzar } from '../motor/index.js';
+import { FORMACIONES } from '../datos/formaciones.js';
+import { ANCHO, LARGO } from './campo.js';
+
+const MEDIO = ANCHO / 2;
+const DT = 0.05;
+const ACABAN = ['gol', 'poste', 'parada', 'fuera', 'bloqueo']; // por orden de interés
+const otro = { a: 'b', b: 'a' };
+const limitar = (v, min, max) => Math.max(min, Math.min(max, v));
+const mezclar = (x, y, p) => x + (y - x) * p;
+const lejos = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+const frena = (u) => 1 - (1 - limitar(u, 0, 1)) ** 2;
+
+export function crearResumen(guion, campo, a, b, { semilla, parametros: p }) {
+  const equipos = { a, b };
+  const tanda = guion.tramos.find((t) => t.nombre === 'Penaltis');
+  const fin = tanda ? tanda.s : guion.duracion;
+  const tiempos = guion.tramos.filter((t) => t.hasta > t.desde);
+
+  // --- Qué jugadas caben: todos los goles y, repartidas por el partido, las mejores de las demás ---
+  const remates = guion.eventos.filter((e) => ACABAN.includes(e.tipo));
+  const cola = { gol: 4.3, parada: 2, fuera: 1.8, poste: 2.2, bloqueo: 1.9 };
+  const fijo = p.carta * 2 + (tiempos.length - 1) * p.cartaLarga;
+  const gasto = (e) => cola[e.tipo] + p.vuelo + p.corte;
+  let elegidas = remates.filter((e) => e.tipo === 'gol');
+  for (const tipo of ACABAN.slice(1)) {
+    const resto = remates.filter((e) => e.tipo === tipo);
+    while (resto.length) {
+      // La más alejada de las que ya están, para que no se junten todas en un rato.
+      const hueco = (e) => Math.min(...elegidas.map((x) => Math.abs(x.s - e.s)), 1e3);
+      const e = resto.reduce((m, x) => (hueco(x) > hueco(m) ? x : m));
+      resto.splice(resto.indexOf(e), 1);
+      if (fijo + [...elegidas, e].reduce((s, x) => s + gasto(x) + p.jugadaNormal, 0) <= fin) elegidas.push(e);
+    }
+  }
+  elegidas = elegidas.sort((x, y) => x.s - y.s);
+  const libre = fin - fijo - elegidas.reduce((s, e) => s + gasto(e), 0);
+  const dura = elegidas.length ? limitar(libre / elegidas.length, p.jugadaMinima, p.jugadaMaxima) : 0;
+
+  // --- La película: cartas y jugadas, una detrás de otra ---
+  const planos = []; // { t0, t1, r0, r1, carta | jugada | tanda }
+  const jugadas = [];
+  let t = 0;
+  let r = 0;
+  const cortos = a.nombreCorto === b.nombreCorto ? [a.nombre, b.nombre] : [a.nombreCorto, b.nombreCorto];
+  const van = { a: 0, b: 0 };
+  const cuenta = () => `${cortos[0]} ${van.a}-${van.b} ${cortos[1]}`;
+  const poner = (duracion, r1, mas) => { planos.push({ t0: t, t1: t + duracion, r0: r, r1: Math.max(r, r1), ...mas }); t += duracion; r = Math.max(r, r1); };
+  poner(p.carta, 0, { carta: { titulo: 'Lo mejor del partido', texto: `${cortos[0]} - ${cortos[1]}` } });
+  tiempos.forEach((tiempo, n) => {
+    if (n) poner(p.cartaLarga, tiempo.s, { carta: { titulo: tiempo.nombre === 'Prórroga' ? 'Prórroga' : 'Descanso', texto: cuenta() } });
+    for (const e of elegidas.filter((x) => x.s > tiempo.s && x.s <= tiempo.fin)) {
+      const siguiente = elegidas[elegidas.indexOf(e) + 1]?.s ?? Infinity;
+      poner(p.corte, Math.min(e.s - 0.05, e.s - 1.5), { carta: { titulo: `Minuto ${e.minuto}`, texto: cuenta() } });
+      const j = { evento: e, t0: t, contacto: t + dura + p.vuelo, t1: t + dura + p.vuelo + cola[e.tipo], cambiados: tiempo.nombre === 'Segunda parte' };
+      jugadas.push(j);
+      poner(j.contacto - t, e.s, { jugada: j });
+      poner(cola[e.tipo], Math.min(e.s + 0.4, siguiente - 0.02, tiempo.fin), { jugada: j });
+      if (e.tipo === 'gol') { van.a = e.a; van.b = e.b; }
+    }
+  });
+  if (tanda) {
+    poner(p.cartaLarga, tanda.s + 3.1, { carta: { titulo: 'Penaltis', texto: cuenta() } });
+    poner(guion.duracion - r, guion.duracion, { tanda: true });
+  } else poner(p.carta, guion.duracion, { carta: { titulo: 'Final', texto: cuenta() } });
+  const duracion = t;
+
+  const planoEn = (s) => { let i = 0; let j = planos.length - 1; while (i < j) { const m = (i + j + 1) >> 1; if (planos[m].t0 <= s) i = m; else j = m - 1; } return planos[i]; };
+  const relojEn = (s) => { const q = planoEn(limitar(s, 0, duracion)); return s >= duracion ? guion.duracion : mezclar(q.r0, q.r1, limitar((s - q.t0) / (q.t1 - q.t0 || 1), 0, 1)); };
+  function desde(reloj) {
+    if (reloj <= 0) return 0;
+    if (reloj >= guion.duracion) return duracion;
+    if (tanda && reloj > tanda.s + 3.1) return duracion - (guion.duracion - reloj);
+    // La primera jugada que aún no ha acabado, desde el principio (con su carta delante).
+    const q = planos.find((x) => x.jugada && x.jugada.evento.s > reloj);
+    const n = q ? planos.indexOf(q) - 1 : planos.findIndex((x) => x.r1 >= reloj && !x.jugada && x.t0 >= (jugadas.at(-1)?.t1 ?? 0));
+    return planos[Math.max(0, n)].t0;
+  }
+
+  // --- Una jugada: primero el plan (quién toca, dónde y cuándo) y luego 22 personas corriendo a velocidad de persona ---
+  function montar(jug) {
+    const { evento: e } = jug;
+    const azar = crearAzar(`${semilla}|resumen|${e.s.toFixed(2)}`);
+    const entre = (min, max) => min + azar() * (max - min);
+    const [at, de] = [e.lado, otro[e.lado]];
+    const gente = { at: FORMACIONES[equipos[at].formacion], de: FORMACIONES[equipos[de].formacion] };
+    const quien = (lado, id) => equipos[lado].titulares.findIndex((x) => x.id === id);
+    const tira = quien(at, e.quien.j);
+    const pasa = quien(at, e.quien.c);
+    const tapa = Math.max(1, quien(de, e.quien.d));
+    const T = dura; // segundo del remate, contando desde el principio de la jugada
+    const cabeza = /abezazo|entro de|entro,/.test(e.texto);
+    const deLejos = /lejos|frontal|fuera del área/.test(e.texto);
+    const calle = (i) => (gente.at[i][1] / 100) * ANCHO;
+
+    // Desde dónde se remata y a dónde va.
+    const remate = { x: deLejos ? entre(84, 87) : cabeza ? entre(95, 98) : entre(87, 95), y: limitar(MEDIO + (calle(tira) - MEDIO) * 0.35 + entre(-4, 4), MEDIO - 11, MEDIO + 11) };
+    const palo = azar() < 0.5 ? -1 : 1;
+    const arriba = /alto|encima|grada|arriba/.test(e.texto);
+    const larguero = /arguero/.test(e.texto);
+    const meta = {
+      gol: { x: LARGO, y: MEDIO + palo * entre(2.2, 3.1), h: /arriba|escuadra|encima/.test(e.texto) ? 2.5 : entre(0.4, 2) },
+      parada: { x: LARGO - 1.6, y: MEDIO + palo * entre(1.6, 2.7), h: entre(0.9, 1.4) },
+      fuera: arriba ? { x: LARGO, y: MEDIO + palo * entre(0, 3), h: entre(4.6, 6) } : { x: LARGO, y: MEDIO + palo * entre(4.7, 6), h: entre(0.4, 1.6) },
+      poste: larguero ? { x: LARGO, y: MEDIO + palo * entre(0.5, 2.5), h: 3.3 } : { x: LARGO, y: MEDIO + palo * 3.66, h: entre(0.5, 1.5) },
+    }[e.tipo] ?? { x: LARGO, y: MEDIO + palo * 2, h: 0.8 };
+    if (e.tipo === 'bloqueo') {
+      const d = lejos(remate, meta);
+      Object.assign(meta, { x: remate.x + ((meta.x - remate.x) * 3.6) / d, y: remate.y + ((meta.y - remate.y) * 3.6) / d, h: 0.7 });
+    }
+
+    // Quién toca el balón: de atrás hacia delante, luego el pase bueno y el remate. Nunca dos veces el mismo.
+    const toques = limitar(Math.round(T / p.porToque), 2, 6);
+    const resto = gente.at.map((_, i) => i).filter((i) => i && i !== tira && i !== pasa).sort(() => azar() - 0.5).slice(0, toques - 2);
+    resto.sort((i, k) => gente.at[k][2] - gente.at[i][2]);
+    const cadena = [...resto, pasa, tira];
+    const n = cadena.length;
+    // Dónde recibe cada uno.
+    const x0 = entre(44, 54);
+    const banda = cabeza || azar() < 0.4;
+    const sitios = cadena.map((i, k) => {
+      if (k === n - 1) return { ...remate };
+      const parte = k / (n - 1);
+      if (k === n - 2 && banda) { const ladoBanda = Math.sign(calle(i) - MEDIO) || palo; return { x: cabeza ? entre(89, 95) : entre(82, 90), y: MEDIO + ladoBanda * entre(17, 25) }; }
+      return { x: mezclar(x0, Math.min(remate.x - 4, 86), parte) + entre(-2, 2), y: limitar(mezclar(calle(i), MEDIO, 0.15) + entre(-3, 3), 8, 60) };
+    });
+    // Pases ni ridículos ni imposibles: de atrás hacia delante, ajustando el anterior.
+    for (let k = n - 2; k >= 0; k--) {
+      const [q, s] = [sitios[k], sitios[k + 1]];
+      const d = lejos(q, s) || 1;
+      const quiere = limitar(d, 10, 25);
+      if (k === n - 2 && banda) continue;
+      q.x = limitar(s.x + ((q.x - s.x) * quiere) / d, 30, 92); q.y = limitar(s.y + ((q.y - s.y) * quiere) / d, 5, 63);
+    }
+    // Cuándo: vuelos a velocidad real; lo que sobra se reparte entre los controles.
+    const rumbo = (k) => { const [q, s] = [sitios[k], sitios[k + 1]]; const d = lejos(q, s) || 1; return { x: (s.x - q.x) / d, y: (s.y - q.y) / d }; };
+    const pases = sitios.slice(0, -1).map((q, k) => {
+      const d = lejos(q, sitios[k + 1]);
+      const centro = k === n - 2 && cabeza;
+      return { d, alto: centro ? 5 : d > 22 ? 3 : 0, llega: centro ? 2.5 : 0, dura: d / (d > 22 || centro ? 17 : 14) };
+    });
+    const control = cabeza ? 0 : 0.7; // lo que tarda en armar el tiro quien remata
+    const sobra = Math.max(0.35 * (n - 1), T - control - pases.reduce((s, q) => s + q.dura, 0));
+    const pesos = pases.map(() => entre(0.8, 1.2));
+    const total = pesos.reduce((s, w) => s + w, 0);
+    const pasos = [];
+    let ahora = 0;
+    cadena.forEach((i, k) => {
+      const recibe = ahora;
+      const conduce = k === n - 1 ? T - recibe : (sobra * pesos[k]) / total;
+      const u = k === n - 1 ? { x: 1, y: 0 } : rumbo(k);
+      // Avanza con el balón hacia portería, un poco hacia donde va a pasar.
+      const d = k === n - 1 ? Math.min(2, conduce * 3) : Math.min(7, conduce * 3.4);
+      const suelta = k === n - 1 ? remate : { x: limitar(sitios[k].x + d * mezclar(0.9, u.x, 0.4), 5, 97), y: limitar(sitios[k].y + d * u.y * 0.4, 3, 65) };
+      if (k === n - 1) sitios[k] = { x: remate.x - d, y: remate.y };
+      ahora = recibe + conduce;
+      pasos.push({ i, k, recibe, suelta: ahora, en: sitios[k], hasta: suelta });
+      if (pases[k]) ahora += pases[k].dura;
+    });
+    const papel = new Map(pasos.map((q) => [q.i, q]));
+
+    // Plan del balón, para que el bloque se mueva con él.
+    const balonPlan = (s) => {
+      const k = pasos.findLastIndex((q) => q.recibe <= s);
+      const q = pasos[Math.max(0, k)];
+      if (s <= q.suelta) return { x: mezclar(q.en.x, q.hasta.x, (s - q.recibe) / (q.suelta - q.recibe || 1)), y: mezclar(q.en.y, q.hasta.y, (s - q.recibe) / (q.suelta - q.recibe || 1)) };
+      const w = pasos[k + 1];
+      if (!w) return meta;
+      const u = (s - q.suelta) / (w.recibe - q.suelta || 1);
+      return { x: mezclar(q.hasta.x, w.en.x, u), y: mezclar(q.hasta.y, w.en.y, u) };
+    };
+
+    const contacto = T + p.vuelo;
+    const largo = contacto + cola[e.tipo];
+    const pasosTiempo = Math.ceil(largo / DT) + 2;
+    const datos = new Float32Array(pasosTiempo * 46);
+    const caras = new Float32Array(pasosTiempo * 22 * 2); // hacia dónde mira cada atacante: dónde lleva el balón
+
+    // Casa de cada uno según el balón.
+    const linea = (q) => limitar(q.x + 13 - Math.max(0, q.x - 78) * 0.75, 66, 96);
+    const casaAt = (i, q, s) => {
+      if (!i) return { x: 14, y: MEDIO };
+      const [, px, py] = gente.at[i];
+      const d = (71 - py) / 60;
+      const area = d > 0.6 ? limitar((q.x - 72) / 14, 0, 1) : 0;
+      return { x: Math.min(limitar(q.x - 27 + d * 40, 24, 97), linea(q) - 0.8 + area * 0.6), y: limitar(MEDIO + ((px / 100) * ANCHO - MEDIO) * mezclar(0.95, 0.5, area) + (q.y - MEDIO) * 0.12 + Math.sin(s * 0.8 + i * 2) * 1.2, 4, 64) };
+    };
+    const casaDe = (i, q, s) => {
+      const [, px, py] = gente.de[i];
+      const d = (71 - py) / 60;
+      return { x: linea(q) - d * 27 - (d > 0.75 ? 8 : 0), y: limitar(MEDIO - ((px / 100) * ANCHO - MEDIO) * 0.7 + (q.y - MEDIO) * 0.34 + Math.sin(s * 0.7 + i * 1.3) * 0.9, 4, 64) };
+    };
+    // El portero, entre el balón y la portería, y en su sitio cuando llega el tiro.
+    const guardaY = { gol: MEDIO + (azar() < 0.4 ? palo * 0.9 : -palo * 0.7), parada: meta.y - palo * 2.1, fuera: MEDIO + palo * 0.8, poste: MEDIO + palo * 0.4 }[e.tipo] ?? MEDIO;
+
+    const todos = []; // 0-10 atacan, 11-21 defienden, 22 árbitro
+    const inicio = balonPlan(0);
+    for (let i = 0; i < 11; i++) {
+      const q = papel.get(i);
+      if (q) {
+        const corre = Math.min(q.recibe, 2.4) * entre(2.6, 4.2);
+        const giro = entre(-0.9, 0.9);
+        q.espera = { x: q.en.x - corre * Math.cos(giro), y: limitar(q.en.y + corre * Math.sin(giro), 3, 65) };
+      }
+      todos.push({ ...(q ? q.espera : casaAt(i, inicio, 0)), vx: 0, vy: 0 });
+    }
+    for (let i = 0; i < 11; i++) todos.push({ ...(i ? casaDe(i, inicio, 0) : { x: LARGO - 1.6, y: MEDIO }), vx: 0, vy: 0 });
+    todos.push({ x: inicio.x - 9, y: inicio.y + (inicio.y < MEDIO ? 7 : -7), vx: 0, vy: 0 });
+    const marca = e.tipo === 'bloqueo' ? 11 + tapa : 11 + gente.de.map((_, i) => i).slice(1).reduce((m, i) => (lejos(casaDe(i, remate, 0), remate) < lejos(casaDe(m, remate, 0), remate) ? i : m), 1);
+    const fiesta = { x: LARGO - 9, y: remate.y < MEDIO ? 7 : ANCHO - 7 };
+    let presiona = null;
+    let festejan = null;
+
+    for (let k = -20; k < pasosTiempo; k++) { // un segundo de calentamiento, para empezar ya en movimiento
+      const s = Math.max(0, k * DT);
+      const q = balonPlan(Math.min(s, contacto));
+      const lleva = pasos.find((w) => s >= w.recibe - 0.6 && s <= w.suelta);
+      if (lleva && s < T && (k % 10 === 0 || presiona === null)) {
+        const orden = todos.map((_, i) => i).slice(12, 22).filter((i) => i !== marca).sort((i, m) => lejos(todos[i], q) - lejos(todos[m], q));
+        if (presiona === null || lejos(todos[orden[0]], q) < lejos(todos[presiona], q) - 2.5) presiona = orden[0];
+      }
+      if (e.tipo === 'gol' && s >= contacto && !festejan) festejan = todos.map((_, i) => i).slice(1, 11).filter((i) => i !== tira).sort((i, m) => lejos(todos[i], todos[tira]) - lejos(todos[m], todos[tira])).slice(0, 5);
+      const acabado = s > contacto + 0.25;
+      const objetivos = todos.map((o, i) => {
+        if (i === 22) return { ...(acabado ? o : { x: limitar(q.x - 9, 5, 92), y: limitar(q.y + (q.y < MEDIO ? 8 : -8), 6, 62) }), v: 6 };
+        if (i === 11) {
+          if (s > T - 0.7) return { x: LARGO - 1.6, y: guardaY, v: s >= contacto ? 0 : 5 };
+          return { x: LARGO - 2.2, y: MEDIO + (q.y - MEDIO) * 0.07, v: 3 };
+        }
+        if (i < 11) {
+          const w = papel.get(i);
+          if (acabado && e.tipo === 'gol') {
+            if (i === tira) return { ...(s > contacto + 2.3 ? o : fiesta), v: 6.6 };
+            const lugar = festejan.indexOf(i);
+            if (lugar >= 0) { const g = lugar * 1.25 - 2.5; return { x: todos[tira].x - 1.9 * Math.cos(g), y: todos[tira].y - (fiesta.y < MEDIO ? -1 : 1) * 1.9 * Math.sin(g + 1.6), v: 7.4 }; }
+          }
+          if (acabado) return { ...o, v: 1 };
+          if (w && s < w.recibe) {
+            const falta = w.recibe - s;
+            if (falta > 2.4) return { x: w.espera.x + Math.sin(s + i) * 0.7, y: w.espera.y + Math.cos(s * 0.8 + i) * 0.7, v: 2 };
+            return { ...w.en, falta };
+          }
+          if (w && s <= w.suelta) return { ...w.hasta, falta: w.suelta - s };
+          return { ...casaAt(i, q, s), v: 5.6 };
+        }
+        // Defensas
+        const d = i - 11;
+        if (acabado) return { ...o, v: 1 };
+        if (i === marca) {
+          if (e.tipo === 'bloqueo' && s > T - 1.3) return { x: meta.x, y: meta.y, falta: contacto - s };
+          const m = todos[tira];
+          return { x: Math.min(m.x + 2.2, 99), y: m.y + (MEDIO - m.y) * 0.12 + (e.tipo === 'bloqueo' ? 0 : -palo * 1.8), v: 6 };
+        }
+        if (i === presiona && lleva) return { x: q.x + 2.6, y: q.y + (MEDIO - q.y) * 0.1, v: 6 };
+        return { ...casaDe(d, q, s), v: 5.6 };
+      });
+      // Nadie se pone en medio de un pase ni del tiro (salvo quien lo bloquea).
+      const pase = pasos.find((w, m) => s > w.suelta - 0.9 && s < (pasos[m + 1]?.recibe ?? contacto));
+      if (pase) {
+        const [o, f] = [pase.hasta, pasos[pase.k + 1]?.en ?? meta];
+        const d = lejos(o, f) || 1;
+        const [ux, uy] = [(f.x - o.x) / d, (f.y - o.y) / d];
+        objetivos.forEach((w, i) => {
+          if (i === 11 || i === pase.i || i === pasos[pase.k + 1]?.i || (e.tipo === 'bloqueo' && i === marca && s > T - 1.3)) return;
+          const r2 = todos[i];
+          const largoEn = (r2.x - o.x) * ux + (r2.y - o.y) * uy;
+          const fuera = (r2.x - o.x) * -uy + (r2.y - o.y) * ux;
+          if (largoEn < -0.5 || largoEn > d + 0.5 || Math.abs(fuera) > 2.4) return;
+          const signo = Math.sign(fuera) || 1;
+          Object.assign(w, { x: r2.x - uy * signo * 3, y: r2.y + ux * signo * 3, v: 6.5, falta: undefined });
+        });
+      }
+      todos.forEach((o, i) => {
+        const w = objetivos[i];
+        let [vx, vy] = [w.x - o.x, w.y - o.y];
+        const d = Math.hypot(vx, vy);
+        const quiere = w.falta === undefined ? Math.min(w.v, d * 1.8) : Math.min(p.velocidadMaxima, d / Math.max(w.falta, DT));
+        if (d > 0.01) { vx *= quiere / d; vy *= quiere / d; }
+        // Sitio para cada uno
+        if (w.falta === undefined) for (let m = 0; m < 23; m++) {
+          if (m === i) continue;
+          const [dx, dy] = [o.x - todos[m].x, o.y - todos[m].y];
+          const c = Math.hypot(dx, dy);
+          const aire = objetivos[m].falta !== undefined ? 2.9 : 2.3; // más sitio a quien va al balón
+          if (c < aire && c > 0.01) { vx += (dx / c) * (aire - c) * 6; vy += (dy / c) * (aire - c) * 6; }
+          // Y a su camino: si viene corriendo hacia aquí, se aparta a un lado.
+          const [mx, my] = [todos[m].vx, todos[m].vy];
+          const mv = Math.hypot(mx, my);
+          if (mv < 2 || c > 5 || c < 0.01) continue;
+          const lado = (dx * -my + dy * mx) / mv;
+          if (dx * mx + dy * my > 0 && Math.abs(lado) < 1.6) { const e2 = (lado < 0 ? -1 : 1) * (1.6 - Math.abs(lado)) * 2.5; vx += (-my / mv) * e2; vy += (mx / mv) * e2; }
+        }
+        const tope = Math.hypot(vx, vy);
+        if (tope > p.velocidadMaxima) { vx *= p.velocidadMaxima / tope; vy *= p.velocidadMaxima / tope; }
+        const g = Math.min(1, DT * (w.falta === undefined ? 5 : 9));
+        o.vx += (vx - o.vx) * g; o.vy += (vy - o.vy) * g;
+      });
+      todos.forEach((o, i) => {
+        o.x += o.vx * DT; o.y += o.vy * DT;
+        if (k < 0) return;
+        datos[k * 46 + i * 2] = o.x; datos[k * 46 + i * 2 + 1] = o.y;
+      });
+    }
+    const sitioEn = (i, s) => {
+      const k = limitar(s / DT, 0, pasosTiempo - 1.001);
+      const m = Math.floor(k);
+      const c = i * 2;
+      return { x: mezclar(datos[m * 46 + c], datos[(m + 1) * 46 + c], k - m), y: mezclar(datos[m * 46 + c + 1], datos[(m + 1) * 46 + c + 1], k - m) };
+    };
+    // Dónde lleva el balón cada uno: delante, según corre, sin girar de golpe.
+    for (let i = 0; i < 11; i++) {
+      let [cx, cy] = [1, 0];
+      for (let k = 0; k < pasosTiempo; k++) {
+        const [q, w] = [sitioEn(i, (k - 2) * DT), sitioEn(i, (k + 2) * DT)];
+        const v = lejos(q, w) / (4 * DT);
+        const u = limitar(v / 3, 0, 1) * 0.25;
+        if (v > 0.2) { cx = mezclar(cx, (w.x - q.x) / (v * 4 * DT), u); cy = mezclar(cy, (w.y - q.y) / (v * 4 * DT), u); }
+        const d = Math.hypot(cx, cy) || 1;
+        caras[k * 44 + i * 2] = cx / d; caras[k * 44 + i * 2 + 1] = cy / d;
+      }
+    }
+    const pie = (i, s) => {
+      const k = Math.round(limitar(s / DT, 0, pasosTiempo - 1));
+      const q = sitioEn(i, s);
+      return { x: q.x + caras[k * 44 + i * 2] * 0.85, y: q.y + caras[k * 44 + i * 2 + 1] * 0.85 };
+    };
+
+    // --- El balón, ya con todos en su sitio ---
+    const guarda = 11;
+    function balon(s) {
+      const k = pasos.findLastIndex((w) => w.recibe <= s);
+      const w = pasos[Math.max(0, k)];
+      if (s < T || k < pasos.length - 1) {
+        if (s <= w.suelta) return { ...pie(w.i, s), h: 0, dueno: w.i };
+        const [q, f] = [pie(w.i, w.suelta), pie(pasos[k + 1].i, pasos[k + 1].recibe)];
+        const u = limitar((s - w.suelta) / pases[k].dura, 0, 1);
+        return { x: mezclar(q.x, f.x, u), y: mezclar(q.y, f.y, u), h: 4 * u * (1 - u) * pases[k].alto + pases[k].llega * u, dueno: null };
+      }
+      const q = pie(tira, T);
+      const h0 = cabeza ? 2.5 : 0;
+      if (s <= contacto) {
+        const u = (s - T) / p.vuelo;
+        return { x: mezclar(q.x, meta.x, u), y: mezclar(q.y, meta.y, u), h: mezclar(h0, meta.h, u) + u * (1 - u) * 1.2, dueno: null };
+      }
+      const pasado = s - contacto;
+      const [ux, uy] = [(meta.x - q.x) / p.vuelo, (meta.y - q.y) / p.vuelo];
+      if (e.tipo === 'gol') { // a la red y al suelo
+        const u = frena(pasado / 0.3);
+        const cae = Math.max(0, pasado - 0.12);
+        return { x: LARGO + 1.25 * u, y: meta.y + limitar(uy * 0.05, -0.35, 0.35) * u, h: Math.max(0, meta.h - 5 * cae * cae), dueno: null };
+      }
+      if (e.tipo === 'parada') {
+        const sujeta = !/lado|dedos|reflejos|Paradón/.test(e.texto);
+        if (sujeta) return { x: meta.x - 0.1, y: meta.y, h: mezclar(meta.h, 0.25, frena(pasado / 0.55)), dueno: guarda };
+        const u = frena(pasado / 1.6);
+        return { x: meta.x + 7 * u, y: meta.y + palo * 11 * u, h: Math.max(0, meta.h + 3 * pasado - 5 * pasado * pasado), dueno: null };
+      }
+      if (e.tipo === 'fuera') {
+        const u = Math.min(pasado, 6 / ux);
+        return { x: meta.x + ux * u, y: meta.y + uy * u, h: arriba ? meta.h + 1.2 * Math.min(1, pasado) : Math.max(0, meta.h - 4 * Math.max(0, pasado - u) ** 2), dueno: null };
+      }
+      const rebote = e.tipo === 'poste' ? { x: 90, y: MEDIO - palo * 9 } : { x: meta.x - 5, y: meta.y + (remate.y < MEDIO ? -1 : 1) * 13 };
+      const u = frena(pasado / 1.9);
+      return { x: mezclar(meta.x, rebote.x, u), y: mezclar(meta.y, rebote.y, u), h: Math.max(0, meta.h + 2.5 * pasado - 5 * pasado * pasado), dueno: null };
+    }
+
+    // Se gira a la vista: quien ataca hacia la izquierda, y todos tras el descanso.
+    const gira = (at === 'b') !== jug.cambiados;
+    const ver = (q) => (gira ? { ...q, x: LARGO - q.x, y: ANCHO - q.y } : q);
+    function escena(s0) {
+      const s = limitar(s0, 0, largo);
+      const { h, dueno, ...q } = balon(s);
+      const pos = (base) => gente.at.map((_, i) => ver(sitioEn(base + i, s)));
+      const deQuien = (i) => (i < 11 ? { lado: at, i } : { lado: de, i: i - 11 });
+      const pasado = s - contacto;
+      const gestos = [];
+      if (['gol', 'parada', 'fuera', 'poste'].includes(e.tipo) && !(e.tipo === 'fuera' && arriba) && pasado > -0.22) {
+        const va = e.tipo === 'gol' && guardaY < MEDIO !== palo < 0 ? -palo : palo;
+        gestos.push({ lado: de, i: 0, tipo: 'vuela', t: pasado + 0.22, hacia: gira ? -va : va });
+      }
+      if (e.tipo === 'gol' && pasado > 2.3) for (const i of [tira, ...festejan]) gestos.push({ lado: at, i, tipo: 'salta', t: pasado - 2.3 });
+      return {
+        [at]: pos(0), [de]: pos(11),
+        balon: { ...ver(q), alto: h / 5 },
+        dueno: dueno === null ? null : deQuien(dueno),
+        arbitro: { ...ver(sitioEn(22, s)), pita: e.tipo === 'gol' && pasado > 0.3 && pasado < 1.2 },
+        cambiados: jug.cambiados,
+        gol: e.tipo === 'gol' && pasado >= 0 && pasado < p.festejo ? e : null,
+        desdeGol: Math.max(0, pasado),
+        cartelAbajo: ver(fiesta).y < MEDIO,
+        celebra: e.tipo === 'gol' && pasado > 0.25 ? { lado: at, i: tira } : null,
+        aviso: pasado >= 0 && e.tipo !== 'gol' ? { texto: { parada: '¡Parada!', fuera: 'Fuera', poste: larguero ? '¡Al larguero!' : '¡Al palo!', bloqueo: 'Bloqueado' }[e.tipo], lado: null, abajo: false } : null,
+        gestos, camara: 0, tanda: null,
+      };
+    }
+    function rastro(s0) {
+      const s = limitar(s0, 0, largo);
+      const q = balon(s);
+      const w = e.tipo === 'gol' ? limitar((s - contacto - 0.5) / 0.9, 0, 1) : 0; // tras el gol, la cámara se va con quien lo celebra
+      const c = w && sitioEn(tira, s);
+      return ver(w ? { x: mezclar(q.x, c.x, w), y: mezclar(q.y, c.y, w) } : { x: q.x, y: q.y });
+    }
+    return { escena, rastro, toques: pasos.map((w) => ({ lado: at, i: w.i, recibe: jug.t0 + w.recibe, suelta: jug.t0 + w.suelta })), remate: jug.t0 + T };
+  }
+  const hechas = new Map(); // solo se calculan cuando hacen falta
+  const vista = (j) => { if (!hechas.has(j)) hechas.set(j, montar(j)); return hechas.get(j); };
+  for (const j of jugadas) {
+    Object.defineProperty(j, 'toques', { get: () => vista(j).toques });
+    Object.defineProperty(j, 'remate', { get: () => vista(j).remate });
+  }
+
+  // Qué se ve en cada momento. Detrás de una carta, la jugada que viene (o la última, al final).
+  function lugar(s) {
+    const q = planoEn(limitar(s, 0, duracion));
+    if (q.jugada) return { q, j: q.jugada, s };
+    if (q.tanda) return { q, s: guion.duracion - (duracion - s) };
+    const j = jugadas.find((x) => x.t0 >= q.t1 - 1e-6) ?? jugadas.at(-1);
+    return { q, j, s: j ? (j.t0 >= q.t1 - 1e-6 ? j.t0 : j.t1) : 0 };
+  }
+  function escena(t1) {
+    const s = limitar(t1, 0, duracion);
+    const { q, j, s: s1 } = lugar(s);
+    const e = q.tanda || !j ? campo.escena(q.tanda ? s1 : q.r1) : vista(j).escena(s1 - j.t0);
+    let carta = null;
+    if (q.carta) carta = { ...q.carta, alfa: 1 };
+    else {
+      // Funde al empezar y al acabar cada jugada.
+      const [ini, final] = j ? [j.t0, j.t1] : [q.t0, Infinity];
+      const alfa = Math.max(1 - (s - ini) / p.fundido, 1 - (final - s) / p.fundido);
+      if (alfa > 0) carta = { alfa, titulo: '', texto: '' };
+    }
+    return { ...e, carta };
+  }
+  function rastro(s) {
+    const { q, j, s: s1 } = lugar(limitar(s, 0, duracion));
+    return q.tanda || !j ? campo.rastro(q.tanda ? s1 : q.r1) : vista(j).rastro(s1 - j.t0);
+  }
+  function tramo(s) {
+    const q = planoEn(limitar(s, 0, duracion));
+    return q.jugada ? { t0: q.jugada.t0, t1: q.jugada.t1 } : { t0: q.t0, t1: q.t1 };
+  }
+  return { duracion, reloj: relojEn, desde, escena, rastro, tramo, jugadas };
+}

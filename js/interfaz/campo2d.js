@@ -196,7 +196,7 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
     g.clearRect(0, 0, ancho, alto);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    if (nombre) {
+    if (nombre && !(e.carta?.alfa > 0.5)) {
       const tamano = Math.max(12, Math.min(18, ancho * 0.026));
       const t = nombreEnCampo(equipos[nombre.lado].titulares[nombre.i]);
       g.font = `700 ${tamano}px ${fuente}`;
@@ -204,6 +204,15 @@ export function crearDibujo(lienzo, a, b, zoom = 1) {
       rotulo(t, Math.max(medio, Math.min(ancho - medio, nombre.x)), Math.max(tamano, nombre.y - tamano * 0.6), tamano, '#fff');
     }
     pintarCarteles(e, alto, calma);
+    if (!e.carta) return;
+    // Corte entre jugadas del resumen.
+    g.globalAlpha = Math.max(0, Math.min(1, e.carta.alfa));
+    g.fillStyle = '#0b1712';
+    g.fillRect(0, 0, ancho, alto);
+    const grande = Math.min(54, ancho * 0.09);
+    rotulo(e.carta.titulo, ancho / 2, alto * 0.45, grande, '#e4ff3a');
+    rotulo(e.carta.texto, ancho / 2, alto * 0.45 + grande * 1.15, grande * 0.5, '#fff');
+    g.globalAlpha = 1;
   }
 
   // El árbitro: más pequeño que los jugadores, sin dorsal, con un silbato, y unas ondas cuando pita.

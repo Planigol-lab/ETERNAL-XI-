@@ -9,11 +9,12 @@ const mezclar = (x, y, p) => x + (y - x) * p;
 
 export function crearCamara(recreo, p) {
   return (s, pantalla) => {
+    const plano = recreo.tramo?.(s) ?? { t0: -Infinity, t1: Infinity }; // en el resumen no mira más allá del corte
     // El operador se adelanta un poco y no da tirones: media del recorrido del balón alrededor de este momento.
     let [x, y, xx, pesos] = [0, 0, 0, 0];
     for (let k = -6; k <= 6; k++) {
       const w = 7 - Math.abs(k);
-      const b = recreo.rastro(s + 0.1 + (k * p.suavidad) / 6);
+      const b = recreo.rastro(limitar(s + 0.1 + (k * p.suavidad) / 6, plano.t0, plano.t1 - 0.001));
       x += b.x * w; y += b.y * w; xx += b.x * b.x * w; pesos += w;
     }
     x /= pesos; y /= pesos;
@@ -24,7 +25,7 @@ export function crearCamara(recreo, p) {
     const ancho = mezclar(limitar(pantalla / p.pixelesPorMetro, p.anchoMinimo, p.anchoMaximo) + Math.min(p.abre, recorre * 0.9), p.anchoPenaltis, cerca);
     const margen = ancho * 0.44;
     x = limitar(x, b.x - margen, b.x + margen);
-    x = mezclar(limitar(x, ancho * 0.36, LARGO - ancho * 0.36), LARGO - ancho * 0.36, cerca);
+    x = mezclar(limitar(x, ancho * 0.27, LARGO - ancho * 0.27), LARGO - ancho * 0.36, cerca);
     y = mezclar(ANCHO / 2 + (y - ANCHO / 2) * 0.62 - 2 + Math.max(0, ancho - 38) * p.baja, ANCHO / 2, cerca); // con plano ancho mira más abajo: más césped y menos grada
     return { mira: { x, y }, desde: { x: LARGO / 2 + (x - LARGO / 2) * 0.86, y: ANCHO + p.lejos, alto: p.altura }, ancho };
   };

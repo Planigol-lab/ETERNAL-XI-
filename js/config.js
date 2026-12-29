@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.22.0' },
+  app: { nombre: 'Eternal XI', version: '0.23.0' },
 
   // Portada: milisegundos que sale cada jugador y píxeles que hay que deslizar para cambiarlo.
   portada: { turno: 5000, deslizar: 40 },
@@ -60,7 +60,9 @@ export const CONFIG = {
     // Campo 2D: solo dibujo, en metros y segundos.
     campo: { separacion: 5, separacionPenaltis: 3.6, velocidadPase: 34, turno: 3.4, suavizado: 3, festejo: 2.6, presion: 1.3, cruce: 4.4, zoomPenaltis: 1.9, prisa: 0.75 }, // prisa: cuánto se acortan córners, faltas y celebraciones; presion: cuánto antes sale quien va a robar; cruce: lo que tarda el cambio de campo
     // Visor 3D: solo dibujo. escala: tamaño de los muñecos; altura y lejos: dónde está la cámara; ancho: metros de campo a la vista.
-    campo3d: { escala: 1.5, altura: 24, lejos: 32, suavidad: 1.5, abre: 20, pixelesPorMetro: 11, anchoMinimo: 35, anchoMaximo: 58, baja: 0.3, anchoPenaltis: 27 },
+    campo3d: { escala: 1.5, altura: 24, lejos: 32, suavidad: 1.5, abre: 8, pixelesPorMetro: 12, anchoMinimo: 32, anchoMaximo: 58, baja: 0.3, anchoPenaltis: 27 },
+    // Resumen que enseña el 3D, en segundos. jugada*: lo que dura hasta el remate; porToque: cada control y pase; vuelo: lo que tarda el tiro en llegar.
+    resumen: { carta: 1.8, cartaLarga: 2.2, corte: 0.9, fundido: 0.3, jugadaNormal: 6, jugadaMinima: 4.2, jugadaMaxima: 14, porToque: 1.9, vuelo: 0.55, festejo: 2.8, velocidadMaxima: 8.2 },
     vibracion: { gol: [220, 90, 220, 90, 420], penalti: [160] }, // milisegundos; solo Android
   },
 

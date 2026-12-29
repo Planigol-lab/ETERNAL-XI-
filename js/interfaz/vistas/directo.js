@@ -1,5 +1,5 @@
 import { CONFIG } from '../../config.js';
-import { crearCampo, crearGuion, estadoEn } from '../../directo/index.js';
+import { crearCampo, crearGuion, crearResumen, estadoEn } from '../../directo/index.js';
 import { calcular, golesPartido, semillaPartido } from '../../torneos/index.js';
 import { POSICIONES } from '../../datos/formaciones.js';
 import { avisarCierre } from '../boleto.js';
@@ -142,11 +142,11 @@ export function directo(raiz, contexto) {
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
   raiz.querySelectorAll('[data-color]').forEach((y) => { y.style.background = dibujo.colores[y.dataset.color]; });
   // Entre un paso del reloj y el siguiente, el campo sigue moviéndose.
-  const pendiente = () => (enMarcha ? Math.min(1, Math.max(0, performance.now() - antes) / 1000) * velocidad : 0);
+  const pendiente = () => (enMarcha && !cargando ? Math.min(1, Math.max(0, performance.now() - antes) / 1000) * velocidad : 0);
   let cambiados = null;
   function pintarCampo() {
-    const e = recreo.escena(reloj + pendiente());
-    const en3d = tresD?.pintar(reloj + pendiente());
+    const en3d = tresD?.pintar(Math.min(resumen.duracion, pelicula + pendiente()));
+    const e = en3d ?? recreo.escena(reloj + pendiente());
     if (en3d) {
       const q = e.dueno ?? e.celebra ?? e.tanda?.tira;
       dibujo.rotular(e, { calma: calma.matches, nombre: q && { ...q, ...tresD.enPantalla(e[q.lado][q.i].x, e[q.lado][q.i].y, 2) } });
@@ -160,6 +160,9 @@ export function directo(raiz, contexto) {
     lienzo.setAttribute('aria-label', `Partido en directo. ${(der === 'a' ? a : b).nombre} ataca hacia la derecha y ${(der === 'a' ? b : a).nombre}, hacia la izquierda.`);
   }
   // --- Visor 3D: se carga solo si se elige, y si el dispositivo no puede se vuelve al 2D ---
+  // El 3D enseña un resumen con su propio tiempo (`pelicula`); el reloj del partido, el marcador y la narración van detrás de él.
+  let resumen = null;
+  let pelicula = 0;
   let tresD = null;
   let cargando = false;
   function quitar3d() {
@@ -185,7 +188,9 @@ export function directo(raiz, contexto) {
       nuevo.className = 'tres-d';
       nuevo.setAttribute('aria-hidden', 'true');
       visor.prepend(nuevo);
-      tresD = crearVisor3d(nuevo, recreo, a, b, { colores: dibujo.colores, parametros: P.campo3d, alPerder: () => { quitar3d(); if (caja.isConnected) poner3d(); } });
+      resumen ??= crearResumen(guion, recreo, a, b, { semilla: x.semilla, parametros: P.resumen });
+      pelicula = resumen.desde(reloj);
+      tresD = crearVisor3d(nuevo, resumen, a, b, { colores: dibujo.colores, parametros: P.campo3d, alPerder: () => { quitar3d(); if (caja.isConnected) poner3d(); } });
     } catch {
       quitar3d();
       if (caja.isConnected) { avisar('Este dispositivo no puede mostrar el 3D. Sigue el 2D.'); elegirVisor('2d'); }
@@ -327,7 +332,11 @@ export function directo(raiz, contexto) {
     antes = ahora;
     if (!enMarcha || document.hidden) return;
     if (!vigilia) pedir();
-    reloj = Math.min(guion.duracion, reloj + paso * velocidad);
+    if (cargando) return; // el partido espera a que el 3D esté listo
+    if (tresD) {
+      pelicula = Math.min(resumen.duracion, pelicula + paso * velocidad);
+      reloj = Math.max(reloj, resumen.reloj(pelicula));
+    } else reloj = Math.min(guion.duracion, reloj + paso * velocidad);
     const hayNuevos = pintar();
     if (reloj >= guion.duracion) terminar();
     else if (hayNuevos) guardar();
@@ -363,6 +372,7 @@ export function directo(raiz, contexto) {
   $('[data-visor]').addEventListener('click', () => { ver('campo'); elegirVisor(almacen.datos.ajustes.visor === '3d' ? '2d' : '3d'); });
   $('[data-final]').addEventListener('click', () => {
     reloj = guion.duracion;
+    if (tresD) pelicula = resumen.duracion;
     pintar(false);
     terminar();
   });

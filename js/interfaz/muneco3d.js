@@ -103,6 +103,7 @@ export function crearMunecos(escenario, vestidos, escala) {
       const salto = tipo === 'salta' ? Math.abs(Math.sin(t * 7 + i)) * 0.5 : tipo === 'vuela' ? Math.sin(limitar(t / 0.8, 0, 1) * Math.PI) * 0.55 : 0;
       // Elige palo al despegar y no cambia en el aire.
       if (!estira) e.palo = null;
+      else if (q.gesto.hacia) e.palo = q.gesto.hacia;
       else if (!e.palo) e.palo = Math.abs(q.vz) > 0.3 ? q.vz : Math.abs(q.haciaZ) > 0.2 ? q.haciaZ : 1;
       const ladoBalon = Math.sign(-(e.palo ?? 1) * Math.sin(e.giro)) || 1;
       const vuelca = tipo === 'vuela' ? -ladoBalon * suave(t / 0.22) * 1.35 : 0;
