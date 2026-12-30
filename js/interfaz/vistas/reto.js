@@ -74,7 +74,7 @@ export function reto(raiz, contexto) {
       ${goles.length ? (mismo ? `<h3 class="titulo-goles">${goles.length === 1 ? 'Gol' : 'Goles'}</h3>${listaGoles(goles, a, b)}` : '') : '<p class="tu-pronostico">No marcó nadie.</p>'}
       <h2 class="titulo-reto tuyo">Tu pronóstico</h2>${tuyo.replace('Tu pronóstico: ', 'Dijiste ')}
       <ul class="aciertos-reto">${linea(hecho.signo, 'Quién gana')}${linea(hecho.exacto, 'Marcador exacto')}${autor ? linea(hecho.goleador, `${hecho.goleador ? 'Marcó' : 'No marcó'} ${esc(nombreEnCampo(autor))}`) : ''}</ul>
-      ${hecho.carta ? htmlPremio([hecho.carta]) : hecho.carta === null ? '<p class="ayuda">La carta de este día ya se había entregado en este dispositivo.</p>' : ''}
+      ${hecho.carta ? htmlPremio([hecho.carta]) : hecho.carta === null ? '<p class="ayuda">La carta de este día ya se había entregado.</p>' : '<p class="ayuda">Tu carta llegará en cuanto haya conexión con el servidor.</p>'}
       <button class="boton principal" data-compartir>Retar a un amigo</button>
       <p class="ayuda">Se envían la carta que has ganado y el enlace, sin el resultado, para no estropearle el partido.</p>`;
   }

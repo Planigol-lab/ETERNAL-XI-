@@ -13,7 +13,7 @@
 //   contarAntiguas(rachas)                      -> añade el contador a lo guardado antes de que existiera
 //   mejorRacha(rachas)                          -> { equipo, victorias } o null
 //
-// rachas: { actual: { equipo, semilla, victorias, rivales: [id] } | null,
+// rachas: { actual: { equipo, semilla, victorias, rivales: [id], sorteado: id del rival, solo con cuenta online } | null,
 //           ultimo: { equipo, rival, nivel, gana, golesA, golesB, prorroga, penaltis, previas, mejorAntes, fecha, goles, visto, premio } | null,
 //             (goles: como los da goleadoresPartido, o null si es de antes de guardarlos; visto: ya se ha pasado de su resultado; premio: cartas
 //              que dio, [] si ninguna o null si está por entregar, ver js/cartas/)
@@ -44,13 +44,14 @@ export function empezarRacha(rachas, { equipo, semilla, fecha }) {
 
 // El rival sale al azar entre los del nivel, sin repetir mientras queden otros. Depende solo de la semilla de la racha:
 // salir y volver a entrar no lo cambia.
-export function siguientePartido({ equipo, semilla, victorias, rivales }, equipos) {
+// Con cuenta online lo ha sorteado ya el servidor ("sorteado"), que se guarda la semilla.
+export function siguientePartido({ equipo, semilla, victorias, rivales, sorteado = null }, equipos) {
   const nivel = nivelDe(victorias);
   const suya = `${semilla}|${victorias + 1}`;
   const candidatos = NIVELES[nivel - 1].filter((id) => id !== equipo);
   const nuevos = candidatos.filter((id) => !rivales.includes(id));
   const lista = nuevos.length ? nuevos : candidatos.filter((id) => id !== rivales.at(-1));
-  const rival = lista[Math.floor(crearAzar(`${suya}|rival`)() * lista.length)];
+  const rival = sorteado ?? lista[Math.floor(crearAzar(`${suya}|rival`)() * lista.length)];
   const [a, b] = [equipo, rival].map((id) => equipos.find((e) => e.id === id));
   return { a, b, nivel, semilla: suya };
 }

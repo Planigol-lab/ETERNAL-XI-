@@ -6,6 +6,7 @@ import { conCartas, notaCon, ordenadas, premiosGrupo, poner, ponerMejores, puest
 import { avatar, campo, escudo, listaGoles, marcador, nombreEnCampo } from '../componentes.js';
 import { cobrarCartas, htmlCarta, htmlExistencias, htmlPremio, htmlPremiosGrupo, htmlTiraPremios, mejoraCarta, nombreCarta, quedan, textoCartas } from '../cartas.js';
 import { entregar } from '../entrega.js';
+import { htmlOnline } from './cuenta.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
@@ -114,7 +115,7 @@ export function rachas(raiz, contexto) {
   raiz.innerHTML = `<a class="volver" href="#/inicio">‹ Inicio</a>
     <header class="cabeza-rachas${resultado ? ' breve' : enPartido ? ' breve con-cuenta' : ''}"><h1>Rachas</h1><p>${enJuego || resultado ? '' : 'Gana todos los partidos que puedas con el mismo equipo. Cada victoria sube un nivel.'}</p>
       ${enJuego && !resultado ? `<div class="cuenta-racha">${LLAMA}<strong>${entero(victorias)}</strong><span>${victorias === 1 ? 'victoria' : 'victorias'}<br>Nivel ${nivel} de ${NIVELES.length}</span></div>` : ''}</header>
-    ${torre}${enPartido ? htmlTiraPremios(grupoDe(actual.equipo), nivel) : ''}
+    ${htmlOnline(contexto)}${torre}${enPartido ? htmlTiraPremios(grupoDe(actual.equipo), nivel) : ''}
     ${resultado || enPartido ? '' : `<section class="panel tus-cartas sueltas"><h2>Tus cartas</h2>${htmlExistencias(cartas)}${misCartas}</section>`}
     <div class="columnas"><div><section class="panel">${resultado ? htmlResultado() : enJuego ? htmlJuego() : htmlEmpezar()}</section>${hayUltimo && ultimo.visto ? '<button class="boton anterior-racha" data-visto="false">Ver el partido anterior</button>' : ''}${enPartido ? htmlOnce() : ''}</div>
     <div><section class="panel"><h2>Niveles alcanzados</h2>${htmlContador()}</section>
@@ -131,7 +132,14 @@ export function rachas(raiz, contexto) {
     const pintar = () => { const e = equipo(elige.value); $('[data-escudo]').innerHTML = escudo(e, 64); $('[data-info]').textContent = `Nota ${nota3(e.nota)} · grupo ${grupoDe(e.id)} · ${datos.mejores[e.id] ? `tu mejor racha: ${datos.mejores[e.id]}` : 'sin rachas todavía'}`; const g = grupoDe(e.id); $('[data-grupo]').textContent = `Premios con el grupo ${g}${g === 1 ? ' (los mejores equipos)' : g === NIVELES.length ? ' (los más flojos)' : ''}`; $('[data-premios]').innerHTML = htmlPremiosGrupo(g); };
     pintar();
     elige.addEventListener('change', pintar);
-    $('[data-empezar]').addEventListener('click', () => {
+    $('[data-empezar]').addEventListener('click', async (ev) => {
+      if (almacen.datos.cuenta) {
+        const boton = ev.currentTarget;
+        boton.disabled = true;
+        try { await contexto.hacerOnline('empezar', { equipo: elige.value }); } catch (e) { avisar(e.message); if (e.codigo !== 'atrasado') { boton.disabled = false; return; } }
+        if (boton.isConnected) repintar();
+        return;
+      }
       if (almacen.guardar({ rachas: empezarRacha(almacen.datos.rachas, { equipo: elige.value, semilla: `racha|${nuevaSemilla()}`, fecha: new Date().toISOString() }), cartas: quitarTodas(cartas) })) repintar();
       else avisar('No se ha podido guardar en este dispositivo.');
     });
@@ -173,14 +181,37 @@ export function rachas(raiz, contexto) {
     if (almacen.guardar({ rachas: verResultado(almacen.datos.rachas, ev.currentTarget.dataset.visto === 'true') })) repintar();
     else avisar('No se ha podido guardar en este dispositivo.');
   });
+  // Con cuenta, el partido lo juega el servidor y aquí llega ya jugado.
+  async function jugarOnline(boton, directo) {
+    const { puestas: puestasAntes, lista } = almacen.datos.cartas;
+    const suyas = [...puestasEn({ lista, puestas: puestasAntes }, enPartido.a)];
+    const botones = raiz.querySelectorAll('[data-jugar]');
+    const texto = boton.textContent;
+    botones.forEach((y) => { y.disabled = true; });
+    boton.textContent = 'Preparando el partido…';
+    try {
+      await contexto.hacerOnline('jugar', { directo, puestas: Object.fromEntries(suyas.map(([j, c]) => [j, c.id])) }, ({ jugado }) => (directo ? { directo: paraDirecto(jugado, suyas) } : {}));
+    } catch (e) {
+      avisar(e.message);
+      if (!boton.isConnected) return;
+      if (e.codigo === 'atrasado') repintar();
+      else { botones.forEach((y) => { y.disabled = false; }); boton.textContent = texto; }
+      return;
+    }
+    if (!boton.isConnected) return; // ha cambiado de pantalla: el resultado le espera en Rachas
+    if (directo) location.hash = '#/directo';
+    else { const nuevas = cobrarCartas(contexto); repintar(); entregar(nuevas, contexto); }
+  }
+  // Las cartas puestas se enseñan en el directo, aunque ya se han gastado al empezar.
+  const paraDirecto = ({ a, b, semilla, partido, goles }, suyas) => ({ racha: true, a, b, semilla, partido, goles, repetido: true, reloj: 0, velocidad: 1, cartas: Object.fromEntries(suyas.map(([j, x]) => [j, x.rareza])), usos: Object.fromEntries(suyas.map(([j, x]) => [j, x.usos])) });
   raiz.querySelectorAll('[data-jugar]').forEach((x) => x.addEventListener('click', () => {
     if (!almacen.datos.rachas.actual) return;
     const directo = x.dataset.jugar === 'directo';
+    if (almacen.datos.cuenta) { jugarOnline(x, directo); return; }
     const r = jugarRacha(almacen.datos.rachas, equipos, { fecha: new Date().toISOString(), directo, cartas: almacen.datos.cartas });
     const suyas = [...puestasEn(almacen.datos.cartas, r.a)];
-    const puestas = Object.fromEntries(suyas.map(([j, x]) => [j, x.rareza])); // para enseñarlas en el directo: ya se han gastado
     const cambios = { rachas: r.rachas, cartas: r.cartas };
-    if (directo) cambios.directo = { racha: true, a: r.a.id, b: r.b.id, semilla: r.semilla, partido: r.partido, goles: r.goles, repetido: true, reloj: 0, velocidad: 1, cartas: puestas, usos: Object.fromEntries(suyas.map(([j, x]) => [j, x.usos])) };
+    if (directo) cambios.directo = paraDirecto({ ...r, a: r.a.id, b: r.b.id }, suyas);
     if (!almacen.guardar(cambios)) avisar('No se ha podido guardar en este dispositivo.');
     else if (directo) location.hash = '#/directo';
     else { const nuevas = cobrarCartas(contexto); repintar(); entregar(nuevas, contexto); }

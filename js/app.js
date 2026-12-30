@@ -19,6 +19,10 @@ import { apuestas } from './interfaz/vistas/apuestas.js';
 import { ranking } from './interfaz/vistas/ranking.js';
 import { reto } from './interfaz/vistas/reto.js';
 import { libre } from './interfaz/vistas/libre.js';
+import { cuenta } from './interfaz/vistas/cuenta.js';
+import { mundial } from './interfaz/vistas/mundial.js';
+import { privacidad } from './interfaz/vistas/privacidad.js';
+import { prepararOnline } from './interfaz/online.js';
 import { rachas } from './interfaz/vistas/rachas.js';
 import { fechaReto } from './reto/index.js';
 import { cartas } from './interfaz/vistas/cartas.js';
@@ -30,7 +34,7 @@ import { crear, editar } from './interfaz/vistas/editor.js';
 import { escudos } from './interfaz/vistas/escudos.js';
 import { ajustes } from './interfaz/vistas/ajustes.js';
 
-const VISTAS = { inicio, equipos, equipo, libre, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ranking, reto, rachas, cartas, ajustes, creditos, crear, editar, escudos };
+const VISTAS = { inicio, equipos, equipo, libre, 'cara-a-cara': caraACara, directo, torneos, torneo, 'crear-torneo': crearTorneoVista, apuestas, ranking, reto, rachas, cartas, cuenta, mundial, privacidad, ajustes, creditos, crear, editar, escudos };
 const raiz = document.getElementById('vista');
 
 // Si el navegador bloquea el almacenamiento, la app funciona sin guardar.
@@ -65,6 +69,10 @@ const contexto = {
   recargar: () => { contexto.actualizarEquipos(); contexto.prepararRanking(); contexto.aplicarTema(); mostrar(); },
 };
 
+const online = prepararOnline(contexto, mostrar);
+contexto.cobrarOnline = online.cobrar;
+contexto.hacerOnline = online.hacer;
+
 function mostrar() {
   raiz.onclick = null;
   raiz.onchange = null;
@@ -74,13 +82,13 @@ function mostrar() {
   const seccion = ['equipo', 'crear', 'editar', 'escudos'].includes(clave) ? 'equipos'
     : ['cara-a-cara', 'torneos', 'torneo', 'crear-torneo'].includes(clave) ? 'libre'
       : clave === 'directo' ? (enVivo?.reto ? 'inicio' : enVivo?.racha ? 'rachas' : 'libre')
-        : clave === 'cartas' ? 'rachas' : clave === 'reto' ? 'inicio' : clave;
+        : ['cartas', 'cuenta', 'mundial'].includes(clave) ? 'rachas' : clave === 'reto' ? 'inicio' : clave;
   document.querySelectorAll('.navegacion a').forEach((a) => {
     if (a.hash === `#/${seccion}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
   document.body.classList.toggle('en-portada', clave === 'inicio');
-  const enRachas = ['rachas', 'cartas'].includes(clave) || (clave === 'directo' && Boolean(almacen.datos.directo?.racha)); // el modo Rachas tiene sus propios colores
+  const enRachas = ['rachas', 'cartas', 'cuenta', 'mundial'].includes(clave) || (clave === 'directo' && Boolean(almacen.datos.directo?.racha)); // el modo Rachas tiene sus propios colores
   document.body.classList.toggle('en-rachas', enRachas);
   fondoRachas(enRachas && clave !== 'directo');
   document.querySelectorAll('meta[name=theme-color]').forEach((m) => {
@@ -90,6 +98,7 @@ function mostrar() {
   const nuevas = clave === 'directo' ? [] : cobrarCartas(contexto); // en el directo, al acabar
   VISTAS[clave](raiz, contexto, parametro);
   entregar(nuevas, contexto);
+  if (['rachas', 'cartas'].includes(clave)) online.refrescar();
   document.title = `${raiz.querySelector('h1')?.textContent ?? ''} · ${CONFIG.app.nombre}`;
 }
 
@@ -123,7 +132,7 @@ async function arrancar() {
   }
   mostrar();
   enHora();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) enHora(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { enHora(); online.refrescar(); } });
   window.addEventListener('hashchange', () => { mostrar(); window.scrollTo(0, 0); raiz.focus({ preventScroll: true }); });
   if (almacen.aviso) avisar(almacen.aviso);
   activarSinConexion();

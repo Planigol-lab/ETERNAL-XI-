@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.52.0' },
+  app: { nombre: 'Eternal XI', version: '0.53.0' },
   // Contra las trampas en Rachas (js/guardado/copias.js y js/reloj.js). memoria: progresos anteriores que recuerda el dispositivo;
   // tolerancia: minutos que puede ir mal el reloj del dispositivo sin corregirlo.
   copias: { memoria: 20, tolerancia: 15 },
@@ -107,6 +107,18 @@ export const CONFIG = {
 
   // Modo Rachas. Los rivales de cada nivel están en js/rachas/niveles.js.
   rachas: { mejores: 10 }, // equipos que salen en la lista de mejores rachas
+
+  // Rachas online: cuentas y ranking mundial (js/online/ en la app y servidor/ en el servidor).
+  online: {
+    url: '',               // dirección del servidor; vacía, la app funciona como si el online no existiera
+    espera: 15000,         // milisegundos que se espera su respuesta
+    refresco: 60000,       // milisegundos hasta volver a preguntar por la cuenta o el ranking
+    apodo: { minimo: 3, maximo: 16 },
+    ranking: 100,          // puestos que se enseñan
+    // Límites del servidor, para que nadie juegue con un programa: milisegundos entre partidos, partidos al día,
+    // cuentas nuevas al día desde una misma conexión y días que se puede tardar en cobrar un reto.
+    entrePartidos: 1000, partidosDia: 500, cuentasDia: 20, diasReto: 7,
+  },
 
   // Cartas de Rachas (porcentajes y premios decididos por el usuario).
   cartas: {

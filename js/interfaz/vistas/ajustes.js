@@ -45,6 +45,7 @@ export function ajustes(raiz, contexto) {
     </section></div>
     <a class="boton" href="#/escudos">Escudos de los equipos</a>
     <a class="boton" href="#/creditos">Créditos</a>
+    <a class="boton" href="#/privacidad">Privacidad</a>
     <p class="ayuda">${esc(CONFIG.app.nombre)} ${esc(CONFIG.app.version)}. App de aficionado, sin relación con ningún club ni federación. Las notas son opiniones. Los escudos son marcas de sus dueños.</p>`;
 
   raiz.querySelectorAll('[data-tema-elegido]').forEach((x) => x.addEventListener('click', () => {
@@ -111,7 +112,7 @@ export function ajustes(raiz, contexto) {
   raiz.querySelector('[data-importar]').addEventListener('change', async (ev) => {
     const [archivo] = ev.target.files;
     ev.target.value = '';
-    if (!archivo || !confirm(`La copia sustituirá los datos actuales de este dispositivo.${almacen.datos.rachas.actual ? ' Tu racha en juego se conserva solo si la copia es de este mismo dispositivo.' : ''} ¿Continuar?`)) return;
+    if (!archivo || !confirm(`La copia sustituirá los datos actuales de este dispositivo.${almacen.datos.cuenta ? ' Tu cuenta online no cambia.' : almacen.datos.rachas.actual ? ' Tu racha en juego se conserva solo si la copia es de este mismo dispositivo.' : ''} ¿Continuar?`)) return;
     try {
       const copia = almacen.leerCopia(await archivo.text());
       const antes = almacen.datos;
@@ -131,7 +132,7 @@ export function ajustes(raiz, contexto) {
     }
   });
   raiz.querySelector('[data-borrar]').addEventListener('click', async () => {
-    if (!confirm('Se borrarán tus equipos, imágenes, torneos, apuestas, partidos, rachas, cartas, Salón de la fama y ajustes de este dispositivo. No se puede deshacer. El regalo de cartas de bienvenida no se da otra vez. Para evitar trampas, la app recordará por dónde ibas en Rachas. ¿Borrar?')) return;
+    if (!confirm(`${almacen.datos.cuenta ? 'También saldrás de tu cuenta online: para volver necesitarás tu código, que está en Rachas, en tu apodo. ' : ''}Se borrarán tus equipos, imágenes, torneos, apuestas, partidos, rachas, cartas, Salón de la fama y ajustes de este dispositivo. No se puede deshacer. El regalo de cartas de bienvenida no se da otra vez. Para evitar trampas, la app recordará por dónde ibas en Rachas. ¿Borrar?`)) return;
     try {
       await imagenes.sustituir({});
       avisar(almacen.borrar() ? 'Datos borrados.' : 'No se han podido borrar los datos.');

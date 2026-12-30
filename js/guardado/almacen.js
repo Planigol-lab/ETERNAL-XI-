@@ -4,13 +4,14 @@ import { CONFIG } from '../config.js';
 import { RAREZAS, cartasVacias } from '../cartas/index.js';
 import { nuevaSemilla } from '../motor/index.js';
 import { comprobarFirma, firmar, juntar, trasBorrar } from './copias.js';
+import { conCuenta, sinCuenta } from '../online/index.js';
 import { contarAntiguas, rachasVacias } from '../rachas/index.js';
 
 const CLAVE = 'eternal-xi';
-export const VERSION_DATOS = 16;
+export const VERSION_DATOS = 17;
 
 export const apuestasIniciales = () => ({ saldoInicial: CONFIG.apuestas.saldoInicial, margen: CONFIG.apuestas.margen, lista: [] });
-const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null, ranking: null, reto: [], rachas: rachasVacias(), cartas: cartasVacias(), partida: nuevaSemilla(), paso: 0, memoria: [] });
+const inicial = () => ({ version: VERSION_DATOS, ajustes: { tema: 'auto', motor: {}, sonido: false, visor: '2d' }, caraACara: {}, historial: [], misEquipos: {}, torneos: [], apuestas: apuestasIniciales(), directo: null, ranking: null, reto: [], rachas: rachasVacias(), cartas: cartasVacias(), partida: nuevaSemilla(), paso: 0, memoria: [], cuenta: null });
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -40,6 +41,7 @@ function migrar(d) {
     const cobrados = Array.isArray(r.reto) ? r.reto.filter((x) => x?.carta).map((x) => x.fecha).sort() : [];
     r = { ...r, version: 16, cartas: { ...r.cartas, retoHasta: cobrados.at(-1) ?? '' }, partida: nuevaSemilla(), paso: 0, memoria: [] };
   }
+  if (r.version === 16) r = { ...r, version: 17, cuenta: null }; // Rachas online
   return r;
 }
 
@@ -49,6 +51,7 @@ function esValido(d) {
     && esObjeto(d.caraACara) && Array.isArray(d.historial) && d.historial.every(esPartido)
     && (d.directo === null || esObjeto(d.directo)) && (d.ranking === null || esRanking(d.ranking))
     && Array.isArray(d.reto) && d.reto.every(esReto) && esProgreso(d)
+    && (d.cuenta === null || esCuenta(d.cuenta))
     && Array.isArray(d.memoria) && d.memoria.every((p) => esObjeto(p) && Array.isArray(p.reto) && p.reto.every(esReto) && esProgreso(p))
     && esObjeto(d.misEquipos) && Object.values(d.misEquipos).every(esObjeto)
     && Array.isArray(d.torneos) && d.torneos.every((t) => esObjeto(t) && typeof t.id === 'string' && typeof t.nombre === 'string')
@@ -73,8 +76,11 @@ const esRachas = (r) => esObjeto(r) && esObjeto(r.mejores) && Object.values(r.me
   && (r.ultimo === null || (esObjeto(r.ultimo) && [r.ultimo.equipo, r.ultimo.rival].every((v) => typeof v === 'string') && [r.ultimo.nivel, r.ultimo.golesA, r.ultimo.golesB, r.ultimo.previas].every(cuenta)
     && typeof r.ultimo.visto === 'boolean' && (r.ultimo.premio === null || (Array.isArray(r.ultimo.premio) && r.ultimo.premio.every((x) => RAREZAS.includes(x)))) && (r.ultimo.goles === null || (Array.isArray(r.ultimo.goles) && r.ultimo.goles.every((g) => esObjeto(g) && ['a', 'b'].includes(g.lado) && typeof g.id === 'string' && cuenta(g.minuto))))));
 const esProgreso = (d) => esRachas(d.rachas) && esCartas(d.cartas) && typeof d.partida === 'string' && cuenta(d.paso);
+const esCuenta = (c) => esObjeto(c) && typeof c.apodo === 'string' && typeof c.codigo === 'string' && cuenta(c.paso) && esObjeto(c.antes) && esRachas(c.antes.rachas) && esCartas(c.antes.cartas)
+  && (c.pendiente === null || (esObjeto(c.pendiente) && Array.isArray(c.pendiente.premio) && Array.isArray(c.pendiente.nuevas) && c.pendiente.nuevas.every(esCarta)));
 const esCartas = (c) => esObjeto(c) && typeof c.retoHasta === 'string' && typeof c.regalo === 'boolean' && esObjeto(c.hoy) && typeof c.hoy.dia === 'string' && cuenta(c.hoy.caras) && cuenta(c.hoy.torneos) && Array.isArray(c.hoy.dados) && Array.isArray(c.lista) && esObjeto(c.puestas) && Object.values(c.puestas).every((v) => typeof v === 'string')
-  && c.lista.every((x) => esObjeto(x) && [x.id, x.origen, x.fecha].every((v) => typeof v === 'string') && RAREZAS.includes(x.rareza) && cuenta(x.usos) && x.usos > 0);
+  && c.lista.every(esCarta);
+const esCarta = (x) => esObjeto(x) && [x.id, x.origen, x.fecha].every((v) => typeof v === 'string') && RAREZAS.includes(x.rareza) && cuenta(x.usos) && x.usos > 0;
 // Los retos de antes de la 0.51.0 llevan también "puntos", que ya no se usan.
 const esReto = (x) => esObjeto(x) && /^\d{4}-\d\d-\d\d$/.test(x.fecha) && [x.a, x.b].every((v) => typeof v === 'string') && esObjeto(x.pronostico)
   && [x.pronostico.a, x.pronostico.b, x.golesA, x.golesB].every((n) => Number.isInteger(n) && n >= 0)
@@ -127,7 +133,7 @@ export function crearAlmacen(soporte) {
     aviso,
     guardar,
     exportar(imagenes = {}) {
-      const { memoria, ...suyos } = datos; // la memoria es de este dispositivo
+      const { memoria, ...suyos } = sinCuenta(datos); // la memoria es de este dispositivo, y la cuenta online no viaja nunca: quien tuviera la copia entraría en ella
       return JSON.stringify({ app: 'eternal-xi', exportado: new Date().toISOString(), firma: firmar(suyos), datos: suyos, imagenes });
     },
     // Comprueba una copia sin tocar nada todavía. Rachas, cartas y retos no vuelven atrás: "progreso" dice de dónde salen.
@@ -135,10 +141,11 @@ export function crearAlmacen(soporte) {
       let copia;
       try { copia = JSON.parse(texto); } catch { throw new Error('El archivo no es una copia válida.'); }
       const migrados = migrar(copia?.datos);
-      const nuevos = esObjeto(migrados) ? { ...migrados, memoria: [] } : migrados;
+      const nuevos = esObjeto(migrados) ? ({ ...migrados, memoria: [], cuenta: null }) : migrados;
       if (copia?.app !== 'eternal-xi' || !esValido(nuevos)) throw new Error('El archivo no es una copia de Eternal XI o está dañado.');
-      return { ...juntar(datos, nuevos, comprobarFirma(copia.datos, copia.firma)), imagenes: esObjeto(copia.imagenes) ? copia.imagenes : {} };
+      const r = juntar(sinCuenta(datos), nuevos, comprobarFirma(copia.datos, copia.firma));
+      return { ...r, datos: conCuenta(r.datos, datos), imagenes: esObjeto(copia.imagenes) ? copia.imagenes : {} };
     },
-    borrar: () => guardar(trasBorrar(datos, inicial())),
+    borrar: () => guardar(trasBorrar(sinCuenta(datos), inicial())),
   };
 }

@@ -1,6 +1,7 @@
 // Dibujo de las cartas y su entrega, para las pantallas de Rachas, Mis cartas, reto del día y directo.
 import { CONFIG } from '../config.js';
 import { RAREZAS, entregarCartas, premiosGrupo } from '../cartas/index.js';
+import { entregarPendiente } from '../online/index.js';
 import { fechaReto } from '../reto/index.js';
 
 const { rarezas, usos } = CONFIG.cartas;
@@ -22,7 +23,15 @@ export function htmlExistencias({ lista }, puestas = new Map()) {
 }
 
 // Da las cartas pendientes. Lo que se está viendo en directo espera a que acabe.
-export function cobrarCartas({ almacen }) {
+// Con cuenta online las reparte el servidor: aquí solo se enseña el premio del último partido y se le pide el resto.
+export function cobrarCartas(contexto) {
+  const { almacen } = contexto;
+  if (almacen.datos.cuenta) {
+    const p = entregarPendiente(almacen.datos);
+    const nuevas = p && almacen.guardar(p.cambios) ? p.nuevas : [];
+    contexto.cobrarOnline();
+    return nuevas;
+  }
   const r = entregarCartas(almacen.datos, { dia: fechaReto(), directo: almacen.datos.directo });
   return r && almacen.guardar({ cartas: r.cartas, reto: r.reto, rachas: r.rachas }) ? r.nuevas : [];
 }
