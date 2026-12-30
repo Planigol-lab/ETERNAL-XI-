@@ -1,6 +1,7 @@
 // El estadio del visor 3D: césped, porterías con red, vallas, gradas con público y focos. Todo se dibuja aquí, sin archivos.
 // Centro del campo en (0, 0): X a lo largo, Z a lo ancho (la cámara está en Z positiva), Y hacia arriba.
 import { ANCHO, LARGO } from '../directo/index.js';
+import { FUERA, ponerHierba } from './cesped3d.js';
 import { crearAzar } from '../motor/index.js';
 import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Vector3 } from '../terceros/three.js';
 
@@ -18,15 +19,14 @@ export function lienzo(ancho, alto, pintar, repetir) {
   return t;
 }
 
-const FUERA = 9; // metros de césped alrededor del campo
 const pintarCesped = (tiempo) => (g, w, h) => {
   const k = w / (LARGO + 2 * FUERA);
   const X = (x) => (x + FUERA) * k;
   const azar = crearAzar('cesped');
-  g.fillStyle = '#2c7a3f';
+  g.fillStyle = '#3c7a40';
   g.fillRect(0, 0, w, h);
   for (let i = -2; i < 20; i++) {
-    g.fillStyle = i % 2 ? '#2f8545' : '#3a9650';
+    g.fillStyle = i % 2 ? '#2f6b35' : '#569a50';
     g.fillRect(X((i * LARGO) / 18), 0, (LARGO / 18) * k + 1, h);
   }
   // Los focos iluminan más el centro.
@@ -38,10 +38,6 @@ const pintarCesped = (tiempo) => (g, w, h) => {
     const m = g.createRadialGradient(0, 0, 0, 0, 0, 1);
     m.addColorStop(0, 'rgba(120,110,60,.3)'); m.addColorStop(1, 'rgba(120,110,60,0)');
     g.save(); g.translate(x * w, y * h); g.scale(rx * w * 1.6, ry * h * 1.6); g.fillStyle = m; g.fillRect(-1, -1, 2, 2); g.restore();
-  }
-  for (let i = 0; i < 26000; i++) { // brizna a brizna, para que no parezca plástico
-    g.fillStyle = azar() < 0.5 ? 'rgba(255,255,220,.05)' : 'rgba(0,30,10,.08)';
-    g.fillRect(azar() * w, azar() * h, 2, 3 + azar() * 3);
   }
   if (tiempo === 'nieve') { // una capa fina, a manchas: se tiene que ver el balón y las líneas
     g.fillStyle = 'rgba(232,242,248,.26)';
@@ -89,7 +85,7 @@ function pintarCharcos(g, w, h) {
 // El brillo tiene tope: visto a ras de suelo, el reflejo de un foco taparía la jugada.
 function mojado(datos) {
   const m = new MeshStandardMaterial(datos);
-  m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directSpecular = 0.2 * (1.0 - exp(-reflectedLight.directSpecular * 5.0));'); };
+  m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directSpecular = 0.12 * (1.0 - exp(-reflectedLight.directSpecular * 5.0));'); };
   return m;
 }
 
@@ -249,8 +245,9 @@ export function crearTiempo(escenario, tiempo) {
 
 export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'claro' }) {
   // Con lluvia el césped brilla a contraluz y a manchas, como mojado; en seco, mate.
-  const telaCesped = tiempo === 'lluvia' ? (mas) => mojado({ ...mas, color: '#c4dcc4', roughness: 1, metalness: 0, roughnessMap: lienzo(512, 512, pintarCharcos) }) : (mas) => new MeshLambertMaterial(mas);
+  const telaCesped = tiempo === 'lluvia' ? (mas) => mojado({ ...mas, color: '#b2e2ae', roughness: 1, metalness: 0, roughnessMap: lienzo(512, 512, pintarCharcos) }) : (mas) => new MeshLambertMaterial(mas);
   const cesped = new Mesh(new PlaneGeometry(LARGO + 2 * FUERA, ANCHO + 2 * FUERA).rotateX(-Math.PI / 2), telaCesped({ map: lienzo(3072, Math.round((3072 * (ANCHO + 2 * FUERA)) / (LARGO + 2 * FUERA)), pintarCesped(tiempo)), color: luces.cesped }));
+  const hierba = ponerHierba(cesped.material, luces.sol);
   cesped.receiveShadow = true;
   escenario.add(cesped);
   const suelo = new Mesh(new PlaneGeometry(320, 260).rotateX(-Math.PI / 2), new MeshLambertMaterial({ color: tiempo === 'nieve' ? '#8b9a9f' : '#1c2a26' }));
@@ -536,7 +533,7 @@ export function crearEstadio(escenario, { a, b, luces = LUCES.noche, tiempo = 'c
       p.needsUpdate = true;
     }
   }
-  return { animar, dentroDe: GZ - 1 };
+  return { animar, hierba, dentroDe: GZ - 1 };
 }
 const tamanoFlash = new Vector3(2.6, 2.6, 2.6);
 const NADA = new Vector3(0, 0, 0);

@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.51.0' },
+  app: { nombre: 'Eternal XI', version: '0.52.0' },
   // Contra las trampas en Rachas (js/guardado/copias.js y js/reloj.js). memoria: progresos anteriores que recuerda el dispositivo;
   // tolerancia: minutos que puede ir mal el reloj del dispositivo sin corregirlo.
   copias: { memoria: 20, tolerancia: 15 },
@@ -69,6 +69,7 @@ export const CONFIG = {
     campo: { separacion: 5, separacionPenaltis: 3.6, velocidadPase: 34, turno: 3.4, suavizado: 3, festejo: 2.6, presion: 1.3, cruce: 4.4, zoomPenaltis: 1.9, prisa: 0.75 }, // prisa: cuánto se acortan córners, faltas y celebraciones; presion: cuánto antes sale quien va a robar; cruce: lo que tarda el cambio de campo
     // Visor 3D: solo dibujo. escala: tamaño de los muñecos; altura y lejos: dónde está la cámara; ancho: metros de campo a la vista.
     campo3d: { escala: 1.5, altura: 20, lejos: 32, suavidad: 1.5, abre: 8, pixelesPorMetro: 14, anchoMinimo: 27, anchoMaximo: 58, baja: 0.3, anchoPenaltis: 27,
+      hierba: { alto: 0.13, pasos: 7 }, // relieve del césped (cesped3d.js): metros de alto de las briznas y pasos de la mirada entre ellas
       color: { juego: 0.55, cine: 1, bordes: 0.5 }, // tono de color: cuánto se nota con la cámara de televisión y en las demás tomas, y cuánto se oscurecen los bordes en estas
       haces: { juego: 0.3, cerca: 0.85, cine: 1, penumbra: 0.55 }, // penumbra: cuánto se oscurece la grada con ellos; el resto, cuánto se ven los haces: con la cámara de televisión, en repeticiones y celebraciones, y en la salida y las vistas aéreas
       ambiente: { hora: { dia: 30, atardecer: 25, noche: 45 }, tiempo: { claro: 68, lluvia: 20, nieve: 12 } } }, // cada cuánto sale cada uno, en peso

@@ -116,8 +116,8 @@ export function crearVisor3d(lienzo, recreo, a, b, { colores, parametros: p, sem
   let tamano = '';
   let cuadro = null;
   let gana = null; // quién ha marcado el último gol visto
-  // Si el dispositivo no llega a unos 30 dibujos por segundo, se baja la calidad: primero los haces de luz y el tono de color, luego la nitidez y las sombras.
-  const rebajas = [() => haces.apagar(), () => color.apagar(), () => pintor.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), () => { foco.castShadow = false; }, () => pintor.setPixelRatio(1)];
+  // Si el dispositivo no llega a unos 30 dibujos por segundo, se baja la calidad: primero los haces de luz y el tono de color, luego el relieve del césped, la nitidez y las sombras.
+  const rebajas = [() => haces.apagar(), () => color.apagar(), () => estadio.hierba.apagar(), () => pintor.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), () => { foco.castShadow = false; }, () => pintor.setPixelRatio(1)];
   let [anterior, lentos, total] = [0, 0, 0];
   function vigilar() {
     const ahora = performance.now();

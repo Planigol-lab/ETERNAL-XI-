@@ -169,7 +169,8 @@ export function crearCeremonia3d(lienzo, campeon, segundo) {
     const ahora = performance.now();
     if (ahora - reloj < 400) { cuadros++; if (ahora - reloj > 36) lentos++; }
     reloj = ahora;
-    if (cuadros === 50 && lentos > 28) { haces.apagar(); color.apagar(); pintor.setPixelRatio(1); foco.castShadow = false; tamano = ''; }
+    if (cuadros === 12 && lentos > 8) estadio.hierba.apagar(); // el relieve del césped, lo primero
+    if (cuadros === 50 && lentos > 28) { estadio.hierba.apagar(); haces.apagar(); color.apagar(); pintor.setPixelRatio(1); foco.castShadow = false; tamano = ''; }
     return Math.max(0, Math.floor((fiesta - 0.5) / CADA) + 1);
   }
   function cerrar() {
