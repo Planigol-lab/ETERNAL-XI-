@@ -75,8 +75,9 @@ const esRachas = (r) => esObjeto(r) && esObjeto(r.mejores) && Object.values(r.me
 const esProgreso = (d) => esRachas(d.rachas) && esCartas(d.cartas) && typeof d.partida === 'string' && cuenta(d.paso);
 const esCartas = (c) => esObjeto(c) && typeof c.retoHasta === 'string' && typeof c.regalo === 'boolean' && esObjeto(c.hoy) && typeof c.hoy.dia === 'string' && cuenta(c.hoy.caras) && cuenta(c.hoy.torneos) && Array.isArray(c.hoy.dados) && Array.isArray(c.lista) && esObjeto(c.puestas) && Object.values(c.puestas).every((v) => typeof v === 'string')
   && c.lista.every((x) => esObjeto(x) && [x.id, x.origen, x.fecha].every((v) => typeof v === 'string') && RAREZAS.includes(x.rareza) && cuenta(x.usos) && x.usos > 0);
+// Los retos de antes de la 0.51.0 llevan también "puntos", que ya no se usan.
 const esReto = (x) => esObjeto(x) && /^\d{4}-\d\d-\d\d$/.test(x.fecha) && [x.a, x.b].every((v) => typeof v === 'string') && esObjeto(x.pronostico)
-  && [x.pronostico.a, x.pronostico.b, x.golesA, x.golesB, x.puntos].every((n) => Number.isInteger(n) && n >= 0)
+  && [x.pronostico.a, x.pronostico.b, x.golesA, x.golesB].every((n) => Number.isInteger(n) && n >= 0)
   && (x.pronostico.goleador === null || typeof x.pronostico.goleador === 'string') && [x.signo, x.exacto, x.goleador].every((v) => typeof v === 'boolean') && (x.carta === undefined || x.carta === null || RAREZAS.includes(x.carta));
 const esApuesta = (a) => esObjeto(a) && [a.id, a.torneo, a.mercado, a.seleccion, a.texto].every((v) => typeof v === 'string')
   && Number.isInteger(a.importe) && a.importe > 0 && a.cuota >= 1 && Number.isInteger(a.pago) && a.pago >= 0

@@ -384,7 +384,7 @@ export function directo(raiz, contexto) {
     pintarCampo();
     pintarMandos();
     const deRacha = x.d.racha ? `<p class="fin-racha ${partido.ganador === 'a' ? 'gana' : 'pierde'}">${partido.ganador === 'a' ? `¡Nivel ${almacen.datos.rachas.ultimo.nivel} superado!` : 'Fin de la racha'}</p>` : '';
-    $('#fin').innerHTML = `${deRacha}${htmlFigura()}${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : x.d.reto ? 'Ver mis puntos' : x.d.racha ? (partido.ganador === 'a' ? 'Avanzar al siguiente nivel' : 'Ver mi racha') : 'Volver a Cara a cara'}</a>`;
+    $('#fin').innerHTML = `${deRacha}${htmlFigura()}${goles.length ? `<section class="panel">${listaGoles(goles, a, b)}</section>` : ''}<a class="boton principal" href="${esc(x.volver)}">${x.d.torneo ? 'Volver al torneo' : x.d.reto ? 'Ver mi carta' : x.d.racha ? (partido.ganador === 'a' ? 'Avanzar al siguiente nivel' : 'Ver mi racha') : 'Volver a Cara a cara'}</a>`;
     // Las apuestas se cobraron al empezar; se cuentan ahora para no estropear el partido.
     const cerradas = almacen.datos.apuestas.lista.filter((y) => x.d.cobros?.includes(y.id));
     if (almacen.datos.directo) {

@@ -40,12 +40,12 @@ test('añadir un equipo casi no cambia los retos', () => {
   assert.ok(iguales > dias.length * 0.85, `${iguales}`);
 });
 
-test('puntos: ganador, marcador exacto y goleador', () => {
+test('aciertos: ganador, marcador exacto y goleador', () => {
   const real = { golesA: 2, golesB: 1, autores: ['x', 'y', 'x'] };
-  assert.equal(puntuar({ a: 2, b: 1, goleador: 'x' }, real).puntos, 10);
-  assert.equal(puntuar({ a: 1, b: 0, goleador: null }, real).puntos, 3);
-  assert.equal(puntuar({ a: 0, b: 0, goleador: 'y' }, real).puntos, 3);
-  assert.equal(puntuar({ a: 0, b: 1, goleador: 'z' }, real).puntos, 0);
+  assert.deepEqual(puntuar({ a: 2, b: 1, goleador: 'x' }, real), { signo: true, exacto: true, goleador: true });
+  assert.deepEqual(puntuar({ a: 1, b: 0, goleador: null }, real), { signo: true, exacto: false, goleador: false });
+  assert.deepEqual(puntuar({ a: 0, b: 0, goleador: 'y' }, real), { signo: false, exacto: false, goleador: true });
+  assert.deepEqual(puntuar({ a: 0, b: 1, goleador: 'z' }, real), { signo: false, exacto: false, goleador: false });
 });
 
 test('sin pronóstico no se juega, un día solo cuenta una vez y la racha no se rompe por faltar', () => {
@@ -53,13 +53,13 @@ test('sin pronóstico no se juega, un día solo cuenta una vez y la racha no se 
   const jugado = jugarReto(r);
   assert.throws(() => apuntarReto([], r, { a: 1, b: null }, jugado));
   const una = apuntarReto([], r, { a: jugado.partido.golesA, b: jugado.partido.golesB }, jugado);
-  assert.equal(una[0].puntos, 7);
+  assert.deepEqual([una[0].signo, una[0].exacto, 'puntos' in una[0]], [true, true, false]);
   assert.equal(apuntarReto(una, r, { a: 9, b: 9 }, jugado), una);
-  const x = (fecha, signo) => ({ fecha, signo, exacto: false, puntos: signo ? 3 : 0 });
-  assert.deepEqual(resumenReto([x('2026-01-09', true), x('2026-01-01', true), x('2026-01-03', false), x('2026-01-05', true)]), { retos: 4, puntos: 9, signos: 3, exactos: 0, racha: 2 });
+  const x = (fecha, signo) => ({ fecha, signo, exacto: false });
+  assert.deepEqual(resumenReto([x('2026-01-09', true), x('2026-01-01', true), x('2026-01-03', false), x('2026-01-05', true)]), { retos: 4, signos: 3, exactos: 0, racha: 2 });
 });
 
-test('el pronóstico en directo acaba diciendo lo mismo que los puntos', () => {
+test('el pronóstico en directo acaba diciendo lo mismo que los aciertos', () => {
   for (const d of dias.slice(0, 60)) {
     const { partido } = jugarReto(retoDe(d, equipos));
     const p = puntuar({ a: 1, b: 0 }, { ...partido, autores: [] });

@@ -6,9 +6,9 @@
 //   faltaReto(ahora)                 -> segundos hasta el siguiente
 //   retoDe(fecha, equipos)           -> { fecha, a, b, semilla }, sin jugarlo
 //   jugarReto(reto)                  -> { partido, goles }, siempre lo mismo para la misma fecha
-//   puntuar(pronostico, real)        -> { signo, exacto, goleador, puntos }
+//   puntuar(pronostico, real)        -> { signo, exacto, goleador }: de ahí sale la carta (js/cartas/)
 //   apuntarReto(lista, reto, pronostico, jugado) -> lista nueva; un día solo se puede jugar una vez
-//   resumenReto(lista)               -> { retos, puntos, signos, exactos, racha }
+//   resumenReto(lista)               -> { retos, signos, exactos, racha }
 //   situacionReto(pronostico, goles, terminado) -> cómo va el pronóstico con el marcador que se está viendo
 //
 // pronostico: { a, b, goleador }   goles de cada equipo (obligatorios) e id de un jugador, o null.
@@ -66,7 +66,7 @@ export function puntuar(p, { golesA, golesB, autores }) {
   const signo = Math.sign(p.a - p.b) === Math.sign(golesA - golesB);
   const exacto = p.a === golesA && p.b === golesB;
   const goleador = Boolean(p.goleador) && autores.includes(p.goleador);
-  return { signo, exacto, goleador, puntos: (signo ? P.puntos.signo : 0) + (exacto ? P.puntos.exacto : 0) + (goleador ? P.puntos.goleador : 0) };
+  return { signo, exacto, goleador };
 }
 
 export function apuntarReto(lista, reto, pronostico, { partido, goles }) {
@@ -82,7 +82,6 @@ export function resumenReto(lista) {
   const fallo = orden.findIndex((x) => !x.signo);
   return {
     retos: lista.length,
-    puntos: lista.reduce((n, x) => n + x.puntos, 0),
     signos: lista.filter((x) => x.signo).length,
     exactos: lista.filter((x) => x.exacto).length,
     racha: fallo < 0 ? orden.length : fallo,

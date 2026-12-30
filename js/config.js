@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.50.0' },
+  app: { nombre: 'Eternal XI', version: '0.51.0' },
   // Contra las trampas en Rachas (js/guardado/copias.js y js/reloj.js). memoria: progresos anteriores que recuerda el dispositivo;
   // tolerancia: minutos que puede ir mal el reloj del dispositivo sin corregirlo.
   copias: { memoria: 20, tolerancia: 15 },
@@ -101,7 +101,6 @@ export const CONFIG = {
     descanso: 6,           // días que un equipo tarda como mínimo en poder repetir
     bloque: 28,            // los días se reparten en bloques, para no repetir equipo dentro de cada uno
     golesMaximos: 9,
-    puntos: { signo: 3, exacto: 4, goleador: 3 },
     ultimos: 10,           // retos que se enseñan en la lista
   },
 

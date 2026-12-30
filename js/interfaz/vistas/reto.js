@@ -1,17 +1,15 @@
-// Pantalla del reto del día: pronóstico obligatorio, partido y puntos. Y la tarjeta que lo anuncia en Inicio.
+// Pantalla del reto del día: pronóstico obligatorio, partido y carta que se gana. Y la tarjeta que lo anuncia en Inicio.
 import { CONFIG } from '../../config.js';
 import { apuntarCara, rankingVacio } from '../../ranking/index.js';
 import { apuntarReto, faltaReto, fechaReto, jugarReto, motorReto, pronosticoCompleto, resumenReto, retoDe } from '../../reto/index.js';
 import { escudo, listaGoles, nombreEnCampo } from '../componentes.js';
-import { cobrarCartas, htmlPremio } from '../cartas.js';
+import { cobrarCartas, htmlMini, htmlPremio, nombreCarta } from '../cartas.js';
 import { entregar } from '../entrega.js';
 import { avisar, entero, esc, nota3, porcentaje } from '../util.js';
 import { avisoDirecto } from './directo.js';
 
 const P = CONFIG.reto;
-const MAXIMO = P.puntos.signo + P.puntos.exacto + P.puntos.goleador;
 const sinCorte = (t) => esc(t.replaceAll('-', '\u2011'));
-const plural = (n, uno, varios) => `${entero(n)} ${n === 1 ? uno : varios}`;
 const dia = (fecha, opciones) => new Date(`${fecha}T12:00:00Z`).toLocaleDateString('es-ES', { timeZone: 'UTC', ...opciones });
 const falta = () => { const m = Math.ceil(faltaReto() / 60); return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
 // Mientras se ve en directo, el resultado no se enseña en ningún sitio.
@@ -22,7 +20,7 @@ export function tarjetaReto(contexto) {
   const hoy = fechaReto();
   const { a, b } = retoDe(hoy, contexto.equiposOriginales());
   const hecho = almacen.datos.reto.find((x) => x.fecha === hoy);
-  const estado = !hecho ? 'Haz tu pronóstico' : viendo(almacen, hoy) ? 'Sigue viéndolo' : plural(hecho.puntos, 'punto', 'puntos');
+  const estado = !hecho ? 'Haz tu pronóstico' : viendo(almacen, hoy) ? 'Sigue viéndolo' : hecho.carta ? `Carta ${nombreCarta(hecho.carta).toLowerCase()} ganada` : 'Ya jugado';
   return `<a class="tarjeta-reto${hecho ? ' hecho' : ''}" href="#/reto" style="--a:${esc(a.colores[0])};--b:${esc(b.colores[0])}">
     <small>Reto del día · ${esc(dia(hoy, { day: 'numeric', month: 'long' }))}</small>
     <span class="duelo">${escudo(a, 44)}<span><b>${sinCorte(a.nombre)}</b><b>${sinCorte(b.nombre)}</b></span>${escudo(b, 44)}</span>
@@ -56,11 +54,11 @@ export function reto(raiz, contexto) {
     const opciones = [a, b].map((e) => `<optgroup label="${esc(e.nombre)}">${e.titulares.map((j, i) => [j, i]).reverse().filter(([, i]) => i).map(([j]) => `<option value="${esc(j.id)}">${esc(j.nombre)}</option>`).join('')}</optgroup>`).join('');
     return `<div class="barra-1x2" aria-hidden="true"><i class="a" style="flex:${p.a}"></i><i class="x" style="flex:${p.empate}"></i><i class="b" style="flex:${p.b}"></i></div>
       <dl class="valores-1x2"><div class="a"><dt>Gana ${esc(a.nombreCorto)}</dt><dd>${porcentaje(p.a)}</dd></div><div class="x"><dt>Empate</dt><dd>${porcentaje(p.empate)}</dd></div><div class="b"><dt>Gana ${esc(b.nombreCorto)}</dt><dd>${porcentaje(p.b)}</dd></div></dl>
-      <label class="campo-form">Un goleador (opcional, suma puntos)<select name="goleador"><option value="">Sin elegir</option>${opciones}</select></label>
+      <label class="campo-form">Un goleador (opcional, para la carta oro)<select name="goleador"><option value="">Sin elegir</option>${opciones}</select></label>
       <button class="boton principal" data-jugar="directo" disabled>Pon tu marcador para jugar</button>
       <button class="boton" data-jugar="rapido" disabled>Ver solo el resultado</button>
-      <p class="ayuda">Aciertas quién gana: ${P.puntos.signo} puntos. Marcador exacto: ${P.puntos.exacto} más. Goleador: ${P.puntos.goleador} más. Es a 90 minutos y, al empezar, el pronóstico ya no se puede cambiar.</p>
-      <p class="ayuda">Además ganas una carta para Rachas: bronce por jugar, plata si aciertas quién gana, oro si aciertas también el goleador y diamante si clavas el marcador.</p>`;
+      <p class="ayuda">Es a 90 minutos y, al empezar, el pronóstico ya no se puede cambiar.</p>
+      <p class="ayuda">Ganas una carta para Rachas: bronce por jugar, plata si aciertas quién gana, oro si aciertas también el goleador y diamante si clavas el marcador.</p>`;
   }
 
   function htmlHecho() {
@@ -68,18 +66,17 @@ export function reto(raiz, contexto) {
     const autor = q.goleador && (jugador(a, q.goleador) ?? jugador(b, q.goleador));
     const tuyo = `<p class="tu-pronostico">Tu pronóstico: <b>${q.a}-${q.b}</b>${autor ? ` y gol de <b>${esc(nombreEnCampo(autor))}</b>` : ''}</p>`;
     if (enDirecto) return tuyo + (avisoDirecto(contexto, 'reto') || '<p class="ayuda">El resultado sale al acabar el partido.</p>');
-    const linea = (bien, texto, puntos) => `<li class="${bien ? 'bien' : 'mal'}"><i aria-hidden="true">${bien ? '✓' : '✕'}</i><span>${texto}</span><b>${bien ? `+${puntos}` : '0'}</b></li>`;
+    const linea = (bien, texto) => `<li class="${bien ? 'bien' : 'mal'}"><i aria-hidden="true">${bien ? '✓' : '✕'}</i><span>${texto}</span></li>`;
     // Los goleadores no se guardan: salen de la fecha. Si una versión nueva cambiara el partido, no se enseñan.
     const { partido, goles } = jugarReto(elReto);
     const mismo = hecho.a === a.id && hecho.b === b.id && partido.golesA === hecho.golesA && partido.golesB === hecho.golesB;
     return `<h2 class="titulo-reto">Resultado final</h2><p class="final-reto">${hecho.golesA}<span aria-hidden="true">-</span>${hecho.golesB}</p>
       ${goles.length ? (mismo ? `<h3 class="titulo-goles">${goles.length === 1 ? 'Gol' : 'Goles'}</h3>${listaGoles(goles, a, b)}` : '') : '<p class="tu-pronostico">No marcó nadie.</p>'}
       <h2 class="titulo-reto tuyo">Tu pronóstico</h2>${tuyo.replace('Tu pronóstico: ', 'Dijiste ')}
-      <ul class="puntos-reto">${linea(hecho.signo, 'Quién gana', P.puntos.signo)}${linea(hecho.exacto, 'Marcador exacto', P.puntos.exacto)}${autor ? linea(hecho.goleador, `${hecho.goleador ? 'Marcó' : 'No marcó'} ${esc(nombreEnCampo(autor))}`, P.puntos.goleador) : ''}</ul>
-      <p class="total-reto"><strong>${hecho.puntos}</strong> de ${MAXIMO} puntos</p>
+      <ul class="aciertos-reto">${linea(hecho.signo, 'Quién gana')}${linea(hecho.exacto, 'Marcador exacto')}${autor ? linea(hecho.goleador, `${hecho.goleador ? 'Marcó' : 'No marcó'} ${esc(nombreEnCampo(autor))}`) : ''}</ul>
       ${hecho.carta ? htmlPremio([hecho.carta]) : hecho.carta === null ? '<p class="ayuda">La carta de este día ya se había entregado en este dispositivo.</p>' : ''}
       <button class="boton principal" data-compartir>Retar a un amigo</button>
-      <p class="ayuda">Se envían tus puntos y el enlace, sin el resultado, para no estropearle el partido.</p>`;
+      <p class="ayuda">Se envían la carta que has ganado y el enlace, sin el resultado, para no estropearle el partido.</p>`;
   }
 
   // El de hoy no cuenta en pantalla hasta que se acaba de ver.
@@ -91,9 +88,9 @@ export function reto(raiz, contexto) {
     <div class="columnas"><section class="panel reto" style="--a:${esc(a.colores[0])};--b:${esc(b.colores[0])}">
       <div class="cartel-reto">${lado(a, 'a')}<span aria-hidden="true">vs</span>${lado(b, 'b')}</div>${hecho ? htmlHecho() : htmlPronostico()}</section>
     <div><section class="panel"><h2>Tus retos</h2>
-      <dl class="cifras-reto"><div><dd>${entero(r.puntos)}</dd><dt>Puntos</dt></div><div><dd>${r.signos}/${r.retos}</dd><dt>Aciertos</dt></div><div><dd>${entero(r.exactos)}</dd><dt>Exactos</dt></div><div><dd>${entero(r.racha)}</dd><dt>Racha</dt></div></dl>
+      <dl class="cifras-reto"><div><dd>${r.signos}/${r.retos}</dd><dt>Aciertos</dt></div><div><dd>${entero(r.exactos)}</dd><dt>Exactos</dt></div><div><dd>${entero(r.racha)}</dd><dt>Racha</dt></div></dl>
       <p class="ayuda">La racha son los aciertos seguidos. Si un día no entras, no pierdes nada.</p>
-      ${vistos.length ? `<ul class="lista historial-reto">${[...vistos].sort((x, y) => (x.fecha < y.fecha ? 1 : -1)).slice(0, P.ultimos).map((x) => `<li><small>${esc(dia(x.fecha, { day: 'numeric', month: 'short' }))}</small><span>${nombre(x.a)} <b>${x.golesA}-${x.golesB}</b> ${nombre(x.b)}<small>Dijiste ${x.pronostico.a}-${x.pronostico.b}</small></span><strong>+${x.puntos}</strong></li>`).join('')}</ul>` : ''}
+      ${vistos.length ? `<ul class="lista historial-reto">${[...vistos].sort((x, y) => (x.fecha < y.fecha ? 1 : -1)).slice(0, P.ultimos).map((x) => `<li><small>${esc(dia(x.fecha, { day: 'numeric', month: 'short' }))}</small><span>${nombre(x.a)} <b>${x.golesA}-${x.golesB}</b> ${nombre(x.b)}<small>Dijiste ${x.pronostico.a}-${x.pronostico.b}</small></span>${x.carta ? htmlMini(x.carta) : ''}</li>`).join('')}</ul>` : ''}
     </section><p class="ayuda" data-falta></p></div></div>`;
 
   const $ = (s) => raiz.querySelector(s);
@@ -104,7 +101,7 @@ export function reto(raiz, contexto) {
 
   $('[data-compartir]')?.addEventListener('click', async () => {
     const url = `${location.origin}${location.pathname}#/reto`;
-    const text = `⚽ Reto del día en Eternal XI: ${a.nombre} - ${b.nombre}. He hecho ${hecho.puntos} de ${MAXIMO} puntos. ¿Me superas?`;
+    const text = `⚽ Reto del día en Eternal XI: ${a.nombre} - ${b.nombre}. ${hecho.carta ? `He ganado una carta ${nombreCarta(hecho.carta).toLowerCase()}.` : 'Ya lo he jugado.'} ¿Me superas?`;
     try {
       if (navigator.share) await navigator.share({ text, url });
       else { await navigator.clipboard.writeText(`${text} ${url}`); avisar('Copiado. Pégalo donde quieras.'); }
