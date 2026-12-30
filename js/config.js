@@ -1,7 +1,7 @@
 // ÚNICO archivo de configuración: todos los parámetros ajustables están aquí.
 // Los de "motor.resultado" también se pueden cambiar desde Ajustes en la app.
 export const CONFIG = {
-  app: { nombre: 'Eternal XI', version: '0.53.0' },
+  app: { nombre: 'Eternal XI', version: '0.54.0' },
   // Contra las trampas en Rachas (js/guardado/copias.js y js/reloj.js). memoria: progresos anteriores que recuerda el dispositivo;
   // tolerancia: minutos que puede ir mal el reloj del dispositivo sin corregirlo.
   copias: { memoria: 20, tolerancia: 15 },
@@ -110,7 +110,7 @@ export const CONFIG = {
 
   // Rachas online: cuentas y ranking mundial (js/online/ en la app y servidor/ en el servidor).
   online: {
-    url: '',               // dirección del servidor; vacía, la app funciona como si el online no existiera
+    url: 'https://rtftonlsggasdrkmybsf.supabase.co/functions/v1/rachas', // dirección del servidor; vacía, la app funciona como si el online no existiera
     espera: 15000,         // milisegundos que se espera su respuesta
     refresco: 60000,       // milisegundos hasta volver a preguntar por la cuenta o el ranking
     apodo: { minimo: 3, maximo: 16 },

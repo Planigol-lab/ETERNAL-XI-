@@ -1,5 +1,5 @@
 {
- "version": "5bf2a296badf",
+ "version": "b3786fc3fa54",
  "base": {
   "css/estilos.css": "c005f1284a99f12e33754c756bdab44be10725e6ac016fd148d45dda63ec7032",
   "datos/escudos.json": "a80d3150444426feb30b91514234ebdbe65e12572c302d86828db757332be00c",
@@ -33,7 +33,7 @@
   "js/apuestas/mercados/tercero.js": "99b1a0f41822df88def2bd9a0d60effa95742599f126b3877c54b48762279fe3",
   "js/apuestas/trabajador.js": "de29f336ac384255732be22a9c5081e81d9bf66bda5e7b442d684cb0dd320a8e",
   "js/cartas/index.js": "a2970f0e12fc95637ac84fa7790c306cd8dee78c7f866b82722c0c143c49169c",
-  "js/config.js": "ab65c5c79cc325bf78aaef8cf4014634720c4e205eef26584d1288940f35e9d0",
+  "js/config.js": "984f989634f8a0cce9b5996f08d7e0b7dc787e8109bb774f6dfbc92577b9da35",
   "js/datos/equipos.js": "b2bbb270f800e76b2ca303558b09eab51e10199826d67663fa35c695c1e3fbed",
   "js/datos/formaciones.js": "564bf2776b8a2da0a9fb5423b17fdd073e678f3b6d77019f49c546a6bae98d26",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
