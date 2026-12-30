@@ -77,6 +77,9 @@ test('crear, entrar y borrar una cuenta', async () => {
   assert.equal(bd.filas.length, 0);
   for (let i = 0; i < CONFIG.online.cuentasDia; i++) await pedir('crear', { apodo: `grupo${'abcdefghijklmnopqrstuvwxyz'[i]}` }, null, '9.9.9.9');
   assert.equal((await pedir('crear', { apodo: 'otromas' }, null, '9.9.9.9')).error, 'cuentas');
+  for (let i = 0; i < CONFIG.online.cuentasDia; i++) await pedir('crear', { apodo: `movil${'abcdefghijklmnopqrstuvwxyz'[i]}` }, null, `2a02:9130:1:2:${i}::1`);
+  assert.equal((await pedir('crear', { apodo: 'otromovil' }, null, '2a02:9130:1:2:ff::9')).error, 'cuentas');
+  assert.equal((await pedir('crear', { apodo: 'otrared' }, null, '2a02:9130:1:3::9')).apodo, 'otrared');
 });
 
 test('jugar: la semilla no sale nunca antes, no se juega dos veces y solo valen las cartas que se tienen', async () => {

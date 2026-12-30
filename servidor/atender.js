@@ -17,6 +17,8 @@ const ESTADOS = { cuenta: 401, apodo: 400, cogido: 409, atrasado: 409, deprisa: 
 const responder = (datos, estado = 200) => new Response(JSON.stringify(datos), { status: estado, headers: { ...CABECERAS, 'content-type': 'application/json' } });
 const fallo = (error, mas = {}) => responder({ error, ...mas }, ESTADOS[error] ?? 400);
 const huella = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+// Con IPv6 un mismo móvil cambia de dirección cuando quiere, pero no de red: cuentan solo los cuatro primeros grupos.
+const red = (ip) => (ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip);
 const semillaNueva = () => `online|${crypto.randomUUID()}`;
 
 function codigoNuevo() {
@@ -36,7 +38,7 @@ export function crearServidor({ bd, equipos, sal, hora = () => new Date() }) {
     if (error) return fallo('apodo', { mensaje: error });
     // La dirección de internet no se guarda: solo una huella que cambia cada día.
     const dia = hora().toISOString().slice(0, 10);
-    if (await bd.sumarLimite(await huella(`${sal}|${dia}|${conexion}`)) > P.cuentasDia) return fallo('cuentas');
+    if (await bd.sumarLimite(await huella(`${sal}|${dia}|${red(conexion)}`)) > P.cuentasDia) return fallo('cuentas');
     const codigo = codigoNuevo();
     const { estado, nuevas } = partida.nueva({ ahora: hora() });
     const fila = { codigo: await huella(codigo), apodo: limpiarApodo(apodo), clave: claveApodo(apodo), estado, paso: 1, ...partida.puesto(estado.rachas) };
