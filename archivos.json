@@ -1,5 +1,5 @@
 {
- "version": "b3786fc3fa54",
+ "version": "658840a4bd9c",
  "base": {
   "css/estilos.css": "c005f1284a99f12e33754c756bdab44be10725e6ac016fd148d45dda63ec7032",
   "datos/escudos.json": "a80d3150444426feb30b91514234ebdbe65e12572c302d86828db757332be00c",
@@ -14,7 +14,7 @@
   "datos/tandas/tanda-07.json": "62339da4105d8141d93829a022e2cc7b3e1a30f2149665e5e35208294a0ec77d",
   "datos/tandas/tanda-08.json": "41e1ad88661ff79b6eb1aa32bc4281d66f36dbf44a9d9d8ecc8dd1f15764169a",
   "datos/tandas/tanda-09.json": "7d8c65dc58d75d3668dfddd573b027eb2efdd4c31783b8c0c59a87dfc7080a91",
-  "datos/tandas/tanda-10.json": "152eff7236bc39f7940cb7ea727b13b09d94af8ae65cc92dddf3e1e868e5c0ff",
+  "datos/tandas/tanda-10.json": "44ffe77bbc848f42ddeb86f9a1cfaa562e7ba42553da34a94a6135f3a8ece9d4",
   "datos/tandas/tanda-11.json": "b601bc2ed1d6c1dbbd37dd148059d267ce5e617fa9ec61bb71946fcb9e725076",
   "iconos/app-180.png": "9453bdf67acc1cdda1e08298dcb1b6e1dbcc117a20f7b085188aff0b327aeec3",
   "iconos/app-192.png": "0d395db16c41440e99ae0c2a678128d91f9630af248c898e0bacf182a034ce48",
@@ -33,7 +33,7 @@
   "js/apuestas/mercados/tercero.js": "99b1a0f41822df88def2bd9a0d60effa95742599f126b3877c54b48762279fe3",
   "js/apuestas/trabajador.js": "de29f336ac384255732be22a9c5081e81d9bf66bda5e7b442d684cb0dd320a8e",
   "js/cartas/index.js": "a2970f0e12fc95637ac84fa7790c306cd8dee78c7f866b82722c0c143c49169c",
-  "js/config.js": "984f989634f8a0cce9b5996f08d7e0b7dc787e8109bb774f6dfbc92577b9da35",
+  "js/config.js": "3e91aecc33d80ecf04a1011064476c50c51bd99119f85500641b7297d9dc76ef",
   "js/datos/equipos.js": "b2bbb270f800e76b2ca303558b09eab51e10199826d67663fa35c695c1e3fbed",
   "js/datos/formaciones.js": "564bf2776b8a2da0a9fb5423b17fdd073e678f3b6d77019f49c546a6bae98d26",
   "js/datos/mis-equipos.js": "01bb0cb11d9941212e65fb96d90a4c610172e518382d2d6d0a74735c458845ab",
